@@ -45,6 +45,10 @@ jobs:
           chmod -R 755 build_deb/DEBIAN
           dpkg-deb --build --root-owner-group build_deb "$PKG_DEB"
 
+          # 4. إنشاء نسخ بأسماء ثابتة لروابط التحميل المباشر في README
+          cp "$PKG_IPK" "E2Store-latest.ipk"
+          cp "$PKG_DEB" "E2Store-latest.deb"
+
           echo "pkg_ipk=$PKG_IPK" >> $GITHUB_ENV
           echo "pkg_deb=$PKG_DEB" >> $GITHUB_ENV
 
@@ -53,6 +57,9 @@ jobs:
         with:
           tag_name: ${{ steps.ver.outputs.v }}
           name: mizou1984-store ${{ steps.ver.outputs.v }}
+          make_latest: true
           files: |
             ${{ env.pkg_ipk }}
             ${{ env.pkg_deb }}
+            E2Store-latest.ipk
+            E2Store-latest.deb
