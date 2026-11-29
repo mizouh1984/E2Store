@@ -16,9 +16,9 @@ echo "  Installing mizou1984 E2 Store v5.8.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
-# Flash Space Guard before writing plugin files
-FREE_MB=$(df -m /usr 2>/dev/null | awk 'NR==2 {print $4}' | tr -dc '0-9')
-if [ -n "$FREE_MB" ] && [ "$FREE_MB" -lt 4 ]; then
+# Flash Space Guard before writing plugin files (BusyBox & MultiBoot safe)
+FREE_MB=$(df -k /usr 2>/dev/null | awk 'END {if (NF>=4 && $(NF-2) ~ /^[0-9]+$/) print int($(NF-2)/1024)}')
+if [ -n "$FREE_MB" ] && [ "$FREE_MB" -gt 0 ] && [ "$FREE_MB" -lt 4 ]; then
   echo "[mizou1984] ERROR: Critically low internal flash space (${FREE_MB} MB free on /usr)!"
   echo "[mizou1984] Free at least 15 MB before updating to prevent flash corruption."
   exit 1
