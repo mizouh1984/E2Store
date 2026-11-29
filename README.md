@@ -9,10 +9,10 @@
   </a>
   <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/latest/total?style=for-the-badge&label=Latest%20Downloads&color=orange" alt="Release Downloads" />
   <br>
-  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/enigma2-plugin-extensions-mizou1984store_5.7.0_all.ipk">
+  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/enigma2-plugin-extensions-mizou1984store_5.8.0_all.ipk">
     <img src="https://img.shields.io/badge/DOWNLOAD-.IPK%20(OpenATV%20%7C%20OpenPLi)-0284c7?style=for-the-badge&logo=linux&logoColor=white" alt="Download IPK" />
   </a>
-  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/enigma2-plugin-extensions-mizou1984store_5.7.0_all.deb">
+  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/enigma2-plugin-extensions-mizou1984store_5.8.0_all.deb">
     <img src="https://img.shields.io/badge/DOWNLOAD-.DEB%20(Dreambox%20%7C%20DreamOS)-8b5cf6?style=for-the-badge&logo=debian&logoColor=white" alt="Download DEB" />
   </a>
   <br>
