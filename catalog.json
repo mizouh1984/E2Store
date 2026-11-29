@@ -1,12 +1,11 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "5.8.0",
+  "store_version": "5.8.1",
   "updated_at": "2026-11-29",
   "changelog": [
-    "NEW Plugins & Skins: Sky Blue Display Studio, Ciefp OSCam Editor (v2.0.1), Sky Blue Football Events, Live Score, FootOnsat (v2.2), Mount Manager (v3.12), HbbTV, HasBahCa, Acherone Script, ESChColor, ES IPTV Player, E2BissKeyEditor, BissFeedAutoKey (v2.8), SoftCam Key Updaters, Plugins Panel (Lululla), Luka-FHD & Maxy Pro FHD Skins",
-    "NEW MultiBoot & Ready Backups: 7 additional NeoBoot editions (Official gutosie, v9.65 Mod ElSafty, v9.62, v9.60, v9.58-r3, E2Turk, LEA), BarryAllen Universal, plus SuperBackupImages & Ready-Made Tested Backups (OpenATV 7.6 / 7.5.1, EGAMI 11, PurE2 7.4)",
-    "NEW Live Enigma2 Images: TeamBlue 7.6 (GigaBlue), SatDreamGR 8 (OpenPLi-Core), and Dream-Elite 7.1 / DEP (Dreambox) with direct receiver browser & download",
-    "PANEL PERFORMANCE BOOST: Non-blocking background threading for cloud sync & live versions, persistent disk version cache (6h TTL), O(1) pre-indexed category lists, 15s cached Flash/RAM telemetry & 350ms scroll debounce"
+    "NEW Full Modern Panel Skin (Aurora Studio Dock): Completely redesigned architectural TV interface with Left Vertical Command Rail, Framed Brand & System Cards, Stacked Remote Color Dock, Top Live Telemetry Bar, Top Hero Spotlight Card with Inset Metadata, and Framed List Workspace (FullHD 1920x1080 & HD 1280x720)",
+    "NEW 4 Curated Color Themes (10 Total): Obsidian Copper, Nordic Frost Teal, Velvet Magenta Rose, and Carbon Electric Lime — switch skins & colors live anytime from MENU without restarting Enigma2",
+    "All v5.8.0 Plugins, Skins, 7 NeoBoot Editions, BarryAllen, Ready-Made Tested Backups, TeamBlue/SatDreamGR/Dream-Elite Live Images & Multi-Threaded Performance Engine included"
   ],
   "plugins": [
     {

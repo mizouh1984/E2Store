@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v5.8.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v5.8.1)
 # Includes: Full Uninstall Manager + 6 Languages + 6 Color Themes + 3 Skin Layouts
 #           + Enlarged Custom Icon (plugin.png) + Silent Background Auto-Update
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,13 +12,13 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v5.8.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v5.8.1 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
-# Flash Space Guard before writing plugin files (BusyBox & MultiBoot safe)
-FREE_MB=$(df -k /usr 2>/dev/null | awk 'END {if (NF>=4 && $(NF-2) ~ /^[0-9]+$/) print int($(NF-2)/1024)}')
-if [ -n "$FREE_MB" ] && [ "$FREE_MB" -gt 0 ] && [ "$FREE_MB" -lt 4 ]; then
+# Flash Space Guard before writing plugin files
+FREE_MB=$(df -m /usr 2>/dev/null | awk 'NR==2 {print $4}' | tr -dc '0-9')
+if [ -n "$FREE_MB" ] && [ "$FREE_MB" -lt 4 ]; then
   echo "[mizou1984] ERROR: Critically low internal flash space (${FREE_MB} MB free on /usr)!"
   echo "[mizou1984] Free at least 15 MB before updating to prevent flash corruption."
   exit 1
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "5.8.0" > "$STATE_DIR/store_version.txt"
+echo "5.8.1" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v5.8.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v5.8.1)
 # Full Uninstall Manager + 6 Languages + 6 Color Themes + 3 Panel Skin Layouts
 # Full-Screen Dark Frameless UI (wfNoBorder) + Enlarged Custom Plugin Icon
 # Silent Background Auto-Update + Direct Official Developer Sources
@@ -333,7 +333,7 @@ from Components.MenuList import MenuList
 from Components.Label import Label
 from enigma import getDesktop, eTimer
 
-PLUGIN_VERSION = "5.8.0"
+PLUGIN_VERSION = "5.8.1"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -461,6 +461,50 @@ PANEL_THEMES = {
         "text": "#f0f9ff",
         "muted": "#93c5fd",
     },
+    "obsidian_copper": {
+        "name": "Obsidian Copper",
+        "bg": "#0c0a09",
+        "bar": "#171311",
+        "panel": "#1f1916",
+        "border": "#3a2d26",
+        "accent": "#ea580c",
+        "accent_light": "#fb923c",
+        "text": "#fafaf9",
+        "muted": "#d6c5b9",
+    },
+    "nordic_teal": {
+        "name": "Nordic Frost Teal",
+        "bg": "#051114",
+        "bar": "#0a1e24",
+        "panel": "#0e2830",
+        "border": "#194450",
+        "accent": "#0d9488",
+        "accent_light": "#2dd4bf",
+        "text": "#f0fdfa",
+        "muted": "#99d5cf",
+    },
+    "rose_velvet": {
+        "name": "Velvet Magenta Rose",
+        "bg": "#130710",
+        "bar": "#210d1c",
+        "panel": "#1b0b17",
+        "border": "#421c38",
+        "accent": "#e11d48",
+        "accent_light": "#fb7185",
+        "text": "#fff1f2",
+        "muted": "#f4b6c2",
+    },
+    "carbon_lime": {
+        "name": "Carbon Electric Lime",
+        "bg": "#090d08",
+        "bar": "#121a10",
+        "panel": "#162114",
+        "border": "#2c4028",
+        "accent": "#65a30d",
+        "accent_light": "#a3e635",
+        "text": "#f7fee7",
+        "muted": "#bef264",
+    },
 }
 
 PANEL_THEME_ORDER = [
@@ -470,9 +514,14 @@ PANEL_THEME_ORDER = [
     "royal_gold",
     "violet_neon",
     "arctic_slate",
+    "obsidian_copper",
+    "nordic_teal",
+    "rose_velvet",
+    "carbon_lime",
 ]
 
 PANEL_LAYOUTS = [
+    ("aurora_dock", "Aurora Studio Dock (Modern Sidebar + Top Hero)"),
     ("classic_split", "Classic Split (List Left / Details Right)"),
     ("mirror_split", "Mirror Split (Details Left / List Right)"),
     ("cinema_wide", "Cinema Wide (Full-Width List + Bottom Bar)"),
@@ -3748,8 +3797,94 @@ def build_skin(theme_id, layout_id, desktop_width):
     muted = t["muted"]
 
     if desktop_width >= 1920:
-        if layout_id == "mirror_split":
-            body = """
+        if layout_id == "aurora_dock":
+            tpl = """
+        <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
+
+            <!-- Left Vertical Command Rail (Full Height Modern Sidebar) -->
+            <eLabel position="0,0" size="456,1080" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="456,6" backgroundColor="%(accent_l)s" zPosition="2" />
+            <eLabel position="456,0" size="2,1080" backgroundColor="%(border)s" zPosition="2" />
+
+            <!-- Framed Brand Showcase Card -->
+            <eLabel position="28,28" size="400,262" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,30" size="396,258" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,30" size="396,4" backgroundColor="%(accent)s" zPosition="4" />
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="88,46" size="280,108" alphatest="blend" scale="1" zPosition="5" />
+            <widget name="header" position="42,164" size="372,46" font="Regular;30" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <eLabel position="78,218" size="300,1" backgroundColor="%(border)s" zPosition="5" />
+            <widget name="brand" position="42,228" size="372,44" font="Regular;22" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Sidebar Live Edition & Theme Card -->
+            <eLabel position="28,312" size="400,168" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,314" size="396,164" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,314" size="5,164" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="detail_status" position="48,328" size="364,136" font="Regular;20" valign="center" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="28,502" size="400,2" backgroundColor="%(border)s" zPosition="2" />
+
+            <!-- Vertical Remote Command Dock (5 Stacked Color Action Bars) -->
+            <eLabel position="28,528" size="400,84" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,530" size="396,80" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,530" size="10,80" backgroundColor="#dc2626" zPosition="4" />
+            <widget name="key_red" position="54,530" size="358,80" font="Regular;26" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="28,630" size="400,84" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,632" size="396,80" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,632" size="10,80" backgroundColor="#16a34a" zPosition="4" />
+            <widget name="key_green" position="54,632" size="358,80" font="Regular;26" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="28,732" size="400,84" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,734" size="396,80" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,734" size="10,80" backgroundColor="#d97706" zPosition="4" />
+            <widget name="key_yellow" position="54,734" size="358,80" font="Regular;26" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="28,834" size="400,84" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="30,836" size="396,80" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,836" size="10,80" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="key_blue" position="54,836" size="358,80" font="Regular;26" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="28,936" size="400,84" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="30,938" size="396,80" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="30,938" size="10,80" backgroundColor="%(accent_l)s" zPosition="4" />
+            <widget name="key_menu" position="54,938" size="358,80" font="Regular;25" halign="left" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Right Main Canvas: Top Live Telemetry Ribbon -->
+            <eLabel position="492,28" size="1392,54" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="494,30" size="1388,50" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="494,30" size="8,50" backgroundColor="%(accent_l)s" zPosition="3" />
+            <widget name="sysinfo" position="518,30" size="1348,50" font="Regular;22" valign="center" foregroundColor="%(muted)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+
+            <!-- Right Main Canvas: Elevated Top Hero Spotlight Card -->
+            <eLabel position="492,100" size="1392,268" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="494,102" size="1388,264" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="494,102" size="1388,4" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="detail_kicker" position="522,120" size="830,30" font="Regular;20" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_title" position="522,154" size="830,54" font="Regular;38" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_desc" position="522,216" size="830,134" font="Regular;23" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+
+            <!-- Hero Inset Metadata Sub-Panel -->
+            <eLabel position="1376,122" size="484,224" backgroundColor="%(border)s" zPosition="3" />
+            <eLabel position="1378,124" size="480,220" backgroundColor="%(bar)s" zPosition="4" />
+            <eLabel position="1378,124" size="480,3" backgroundColor="%(accent_l)s" zPosition="5" />
+            <widget name="detail_meta" position="1398,142" size="440,186" font="Regular;22" valign="center" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="6" />
+
+            <!-- Right Main Canvas: Framed Catalog List Workspace -->
+            <eLabel position="492,388" size="1392,622" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="494,390" size="1388,618" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="494,390" size="1388,58" backgroundColor="%(bar)s" zPosition="3" />
+            <eLabel position="494,448" size="1388,2" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="list_title" position="522,396" size="1332,46" font="Regular;27" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="5" />
+            <widget name="list" position="512,462" size="1352,534" font="Regular;28" itemHeight="59" foregroundColor="%(txt)s" backgroundColor="%(panel)s" foregroundColorSelected="#ffffff" backgroundColorSelected="%(accent)s" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="5" />
+
+            <!-- Slim Bottom Guidance Strip -->
+            <widget name="detail_hint" position="502,1024" size="1372,36" font="Regular;20" valign="center" foregroundColor="%(muted)s" backgroundColor="%(bg)s" transparent="1" zPosition="4" />
+        </screen>
+        """
+        else:
+            if layout_id == "mirror_split":
+                body = """
             <eLabel position="60,152" size="630,788" backgroundColor="%(panel)s" zPosition="1" />
             <eLabel position="60,152" size="630,3" backgroundColor="%(accent)s" zPosition="2" />
             <eLabel position="60,938" size="630,2" backgroundColor="%(border)s" zPosition="2" />
@@ -3769,8 +3904,8 @@ def build_skin(theme_id, layout_id, desktop_width):
             <eLabel position="746,218" size="1088,1" backgroundColor="%(border)s" zPosition="2" />
             <widget name="list" position="738,232" size="1104,690" font="Regular;28" itemHeight="60" foregroundColor="%(txt)s" backgroundColor="%(panel)s" foregroundColorSelected="#ffffff" backgroundColorSelected="%(accent)s" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="3" />
             """
-        elif layout_id == "cinema_wide":
-            body = """
+            elif layout_id == "cinema_wide":
+                body = """
             <eLabel position="60,146" size="1800,520" backgroundColor="%(panel)s" zPosition="1" />
             <eLabel position="60,146" size="1800,3" backgroundColor="%(accent)s" zPosition="2" />
             <eLabel position="60,664" size="1800,2" backgroundColor="%(border)s" zPosition="2" />
@@ -3788,8 +3923,8 @@ def build_skin(theme_id, layout_id, desktop_width):
             <widget name="detail_meta" position="1256,704" size="580,104" font="Regular;21" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             <widget name="detail_status" position="1256,822" size="580,108" font="Regular;20" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             """
-        else:
-            body = """
+            else:
+                body = """
             <eLabel position="60,152" size="1140,788" backgroundColor="%(panel)s" zPosition="1" />
             <eLabel position="60,152" size="1140,2" backgroundColor="%(border)s" zPosition="2" />
             <eLabel position="60,938" size="1140,2" backgroundColor="%(border)s" zPosition="2" />
@@ -3810,7 +3945,7 @@ def build_skin(theme_id, layout_id, desktop_width):
             <widget name="detail_hint" position="1260,868" size="570,50" font="Regular;20" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             """
 
-        tpl = """
+            tpl = """
         <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
             <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
             <eLabel position="0,0" size="1920,120" backgroundColor="%(bar)s" zPosition="1" />
@@ -3842,8 +3977,93 @@ def build_skin(theme_id, layout_id, desktop_width):
         </screen>
         """
     else:
-        if layout_id == "mirror_split":
-            body = """
+        if layout_id == "aurora_dock":
+            tpl = """
+        <screen name="Mizou1984StoreScreen" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <eLabel position="0,0" size="1280,720" backgroundColor="%(bg)s" zPosition="0" />
+
+            <!-- Left Vertical Command Rail (HD 720p) -->
+            <eLabel position="0,0" size="304,720" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="304,4" backgroundColor="%(accent_l)s" zPosition="2" />
+            <eLabel position="304,0" size="2,720" backgroundColor="%(border)s" zPosition="2" />
+
+            <!-- Framed Brand Card -->
+            <eLabel position="18,18" size="268,176" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,20" size="264,172" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,20" size="264,3" backgroundColor="%(accent)s" zPosition="4" />
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="62,30" size="180,70" alphatest="blend" scale="1" zPosition="5" />
+            <widget name="header" position="28,106" size="248,32" font="Regular;20" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <eLabel position="52,142" size="200,1" backgroundColor="%(border)s" zPosition="5" />
+            <widget name="brand" position="28,148" size="248,34" font="Regular;15" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Sidebar Live Status Card -->
+            <eLabel position="18,208" size="268,112" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,210" size="264,108" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,210" size="4,108" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="detail_status" position="32,218" size="244,92" font="Regular;14" valign="center" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="18,334" size="268,2" backgroundColor="%(border)s" zPosition="2" />
+
+            <!-- Vertical Remote Command Dock -->
+            <eLabel position="18,350" size="268,58" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,352" size="264,54" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,352" size="7,54" backgroundColor="#dc2626" zPosition="4" />
+            <widget name="key_red" position="36,352" size="240,54" font="Regular;18" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="18,420" size="268,58" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,422" size="264,54" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,422" size="7,54" backgroundColor="#16a34a" zPosition="4" />
+            <widget name="key_green" position="36,422" size="240,54" font="Regular;18" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="18,490" size="268,58" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,492" size="264,54" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,492" size="7,54" backgroundColor="#d97706" zPosition="4" />
+            <widget name="key_yellow" position="36,492" size="240,54" font="Regular;18" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="18,560" size="268,58" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="20,562" size="264,54" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,562" size="7,54" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="key_blue" position="36,562" size="240,54" font="Regular;18" halign="left" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <eLabel position="18,630" size="268,58" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="20,632" size="264,54" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="20,632" size="7,54" backgroundColor="%(accent_l)s" zPosition="4" />
+            <widget name="key_menu" position="36,632" size="240,54" font="Regular;17" halign="left" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Right Main Canvas: Top Telemetry Strip -->
+            <eLabel position="326,18" size="932,36" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="328,20" size="928,32" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="328,20" size="6,32" backgroundColor="%(accent_l)s" zPosition="3" />
+            <widget name="sysinfo" position="344,20" size="900,32" font="Regular;15" valign="center" foregroundColor="%(muted)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+
+            <!-- Right Main Canvas: Top Hero Spotlight Card -->
+            <eLabel position="326,66" size="932,180" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="328,68" size="928,176" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="328,68" size="928,3" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="detail_kicker" position="346,80" size="560,22" font="Regular;14" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_title" position="346,104" size="560,36" font="Regular;25" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_desc" position="346,144" size="560,88" font="Regular;16" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+
+            <eLabel position="922,82" size="318,148" backgroundColor="%(border)s" zPosition="3" />
+            <eLabel position="924,84" size="314,144" backgroundColor="%(bar)s" zPosition="4" />
+            <eLabel position="924,84" size="314,2" backgroundColor="%(accent_l)s" zPosition="5" />
+            <widget name="detail_meta" position="936,94" size="290,124" font="Regular;15" valign="center" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="6" />
+
+            <!-- Right Main Canvas: Framed Catalog List -->
+            <eLabel position="326,258" size="932,420" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="328,260" size="928,416" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="328,260" size="928,40" backgroundColor="%(bar)s" zPosition="3" />
+            <eLabel position="328,300" size="928,2" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="list_title" position="346,264" size="892,32" font="Regular;18" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="5" />
+            <widget name="list" position="340,310" size="904,356" font="Regular;19" itemHeight="40" foregroundColor="%(txt)s" backgroundColor="%(panel)s" foregroundColorSelected="#ffffff" backgroundColorSelected="%(accent)s" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="5" />
+
+            <!-- Slim Bottom Guidance Strip -->
+            <widget name="detail_hint" position="334,686" size="916,24" font="Regular;14" valign="center" foregroundColor="%(muted)s" backgroundColor="%(bg)s" transparent="1" zPosition="4" />
+        </screen>
+        """
+        else:
+            if layout_id == "mirror_split":
+                body = """
             <eLabel position="36,104" size="434,524" backgroundColor="%(panel)s" zPosition="1" />
             <eLabel position="36,104" size="434,3" backgroundColor="%(accent)s" zPosition="2" />
             <widget name="detail_kicker" position="56,118" size="394,24" font="Regular;15" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
@@ -3857,8 +4077,8 @@ def build_skin(theme_id, layout_id, desktop_width):
             <widget name="list_title" position="506,116" size="720,30" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             <widget name="list" position="502,154" size="730,462" font="Regular;20" itemHeight="42" foregroundColor="%(txt)s" backgroundColor="%(panel)s" foregroundColorSelected="#ffffff" backgroundColorSelected="%(accent)s" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="3" />
             """
-        elif layout_id == "cinema_wide":
-            body = """
+            elif layout_id == "cinema_wide":
+                body = """
             <eLabel position="36,100" size="1208,348" backgroundColor="%(panel)s" zPosition="1" />
             <eLabel position="36,100" size="1208,3" backgroundColor="%(accent)s" zPosition="2" />
             <widget name="list_title" position="52,110" size="1176,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
@@ -3873,8 +4093,8 @@ def build_skin(theme_id, layout_id, desktop_width):
             <widget name="detail_meta" position="814,474" size="414,72" font="Regular;15" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             <widget name="detail_status" position="814,552" size="414,72" font="Regular;14" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             """
-        else:
-            body = """
+            else:
+                body = """
             <eLabel position="36,104" size="754,524" backgroundColor="%(panel)s" zPosition="1" />
             <widget name="list_title" position="52,116" size="720,30" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             <widget name="list" position="48,154" size="730,462" font="Regular;20" itemHeight="42" foregroundColor="%(txt)s" backgroundColor="%(panel)s" foregroundColorSelected="#ffffff" backgroundColorSelected="%(accent)s" scrollbarMode="showOnDemand" enableWrapAround="1" zPosition="3" />
@@ -3889,7 +4109,7 @@ def build_skin(theme_id, layout_id, desktop_width):
             <widget name="detail_hint" position="830,576" size="394,38" font="Regular;15" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="3" />
             """
 
-        tpl = """
+            tpl = """
         <screen name="Mizou1984StoreScreen" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="%(bg)s">
             <eLabel position="0,0" size="1280,720" backgroundColor="%(bg)s" zPosition="0" />
             <eLabel position="0,0" size="1280,84" backgroundColor="%(bar)s" zPosition="1" />
@@ -6926,7 +7146,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v5.8.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v5.8.1)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -8295,7 +8515,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/5.8.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/5.8.1" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -8360,7 +8580,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 5.8.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 5.8.1"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -8380,7 +8600,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-5.8.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-5.8.1}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -8388,7 +8608,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-5.8.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-5.8.1}..."
 sync
 sleep 1
 
