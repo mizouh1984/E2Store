@@ -1,11 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "5.8.1",
-  "updated_at": "2026-11-29",
+  "store_version": "5.9.0",
+  "updated_at": "2026-12-01",
   "changelog": [
-    "NEW Full Modern Panel Skin (Aurora Studio Dock): Completely redesigned architectural TV interface with Left Vertical Command Rail, Framed Brand & System Cards, Stacked Remote Color Dock, Top Live Telemetry Bar, Top Hero Spotlight Card with Inset Metadata, and Framed List Workspace (FullHD 1920x1080 & HD 1280x720)",
-    "NEW 4 Curated Color Themes (10 Total): Obsidian Copper, Nordic Frost Teal, Velvet Magenta Rose, and Carbon Electric Lime — switch skins & colors live anytime from MENU without restarting Enigma2",
-    "All v5.8.0 Plugins, Skins, 7 NeoBoot Editions, BarryAllen, Ready-Made Tested Backups, TeamBlue/SatDreamGR/Dream-Elite Live Images & Multi-Threaded Performance Engine included"
+    "NEW Deep Orphan Cleaner (Surgical Flash Recovery): Cleans unused language locales (keeps Arabic, English & French only), orphan picons missing from lamedb/lamedb5, stale XtraEvent posters/backdrops, and leftover configs from deleted plugins",
+    "NEW AI Crash Log Doctor (Green/Blue Screen Analyzer): Automatically reads the latest Enigma2 crash log, pinpoints the exact culprit plugin, skin, missing library, or flash issue in plain language, and offers 1-Click Direct Repair",
+    "NEW Executive Panel Organization: Clean 7-hub Home layout grouping Addons/IPTV, Skins/Channels/Picons, Images/MultiBoot/Backup, AI Crash Doctor, Deep Orphan Cleaner & System Care with zero scrolling clutter",
+    "Includes Aurora Studio Dock modern skin, 10 color themes, 214+ verified plugins, live image mirrors & multi-threaded performance engine"
   ],
   "plugins": [
     {

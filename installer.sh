@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v5.8.1)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v5.9.0)
 # Includes: Full Uninstall Manager + 6 Languages + 6 Color Themes + 3 Skin Layouts
 #           + Enlarged Custom Icon (plugin.png) + Silent Background Auto-Update
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v5.8.1 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v5.9.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "5.8.1" > "$STATE_DIR/store_version.txt"
+echo "5.9.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v5.8.1)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v5.9.0)
 # Full Uninstall Manager + 6 Languages + 6 Color Themes + 3 Panel Skin Layouts
 # Full-Screen Dark Frameless UI (wfNoBorder) + Enlarged Custom Plugin Icon
 # Silent Background Auto-Update + Direct Official Developer Sources
@@ -333,7 +333,7 @@ from Components.MenuList import MenuList
 from Components.Label import Label
 from enigma import getDesktop, eTimer
 
-PLUGIN_VERSION = "5.8.1"
+PLUGIN_VERSION = "5.9.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -627,6 +627,35 @@ TRANSLATIONS = {
         "ram_free_lbl": "RAM: %.0f MB",
         "flash_low_warn": "WARNING: Low Internal Flash Space!\n\nFree Flash: %.1f MB  (Recommended minimum: %d MB)\nTarget: %s\n\nInstalling now may fill your receiver flash and cause a freeze or crash.\nDo you still want to continue?",
         "ver_live_tag": "LIVE",
+        "hub_home_title": "mizou1984 Executive Hub (%d Verified Plugins)",
+        "hub_addons": "01. Addons, Softcams & IPTV Hub",
+        "hub_addons_desc": "Panels & Stores, Plugins Library, Softcams & BISS Keys, IPTV & Stalker Players, Sports & Live Scores, Subtitles & EPG Packs.",
+        "hub_visuals": "02. Skins, Channels, Picons & Bootlogos",
+        "hub_visuals_desc": "FullHD & 4K Skins (Luka, Maxy, HD Glass 17, Kraven, Fury), Channel Lists (Ciefp, Morph883, Vhannibal), Picons & 4K Bootlogos.",
+        "hub_system": "03. Images, MultiBoot, Backup & Tools",
+        "hub_system_desc": "Live Official Enigma2 Images, MultiBoot (NeoBoot 9x, BarryAllen, EGAMI Boot), Ready Tested Backups & System Tools.",
+        "hub_crash": "04. AI Crash Log Doctor  (Green/Blue Screen Fix)",
+        "hub_crash_desc": "Automatically reads the latest Enigma2 crash log, pinpoints the crashing plugin, skin, or missing library in simple language, and provides a 1-Click Direct Repair button.",
+        "hub_cleaner": "05. Deep Orphan Cleaner  (Surgical Flash Recovery)",
+        "hub_cleaner_desc": "Surgical Flash cleanup: strips unused languages (keeps AR / EN / FR only), removes orphan picons missing from lamedb, purges old XtraEvent posters & deleted plugin configs.",
+        "hub_care": "06. System Care & Uninstaller  (Doctor / Remove / RAM)",
+        "hub_care_desc": "Plugin Health Scanner & Auto-Repair, Full Uninstall Manager, RAM & Cache Booster, and Instant Quick Filter.",
+        "crash_kicker": "AI CRASH LOG DOCTOR  |  AUTO-DIAGNOSIS",
+        "crash_title": "AI Crash Log Doctor — %d Crash Log(s) Analyzed",
+        "crash_fix_btn": "Direct Fix",
+        "crash_ai_btn": "Re-Scan Logs",
+        "crash_hint": "OK / GREEN: Run Direct Fix  |  YELLOW: Re-Scan Crash Logs  |  RED: Back",
+        "crash_none": "No Enigma2 crash logs found! Your receiver is running cleanly.",
+        "cleaner_kicker": "DEEP ORPHAN CLEANER  |  SURGICAL FLASH RECOVERY",
+        "cleaner_title": "Deep Orphan Cleaner — Reclaimable: %.2f MB (%d items)",
+        "cleaner_run_btn": "Clean Selected",
+        "cleaner_all_btn": "Clean ALL",
+        "cleaner_hint": "OK / GREEN: Clean Selected  |  YELLOW: Full Surgical Sweep (ALL)  |  RED: Back",
+        "care_title": "System Care & Maintenance Center",
+        "care_ram": "RAM & Cache Booster (Free Memory Instantly)",
+        "care_filter": "Quick Filter (Jump A-Z / IPTV / Skins / Sports / Quran)",
+        "m_crash_doctor": "0. AI Crash Log Doctor (Green/Blue Screen Fix)",
+        "m_deep_cleaner": "0B. Deep Orphan Cleaner (Surgical Flash Recovery)",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -727,6 +756,35 @@ TRANSLATIONS = {
         "ram_free_lbl": "RAM : %.0f Mo",
         "flash_low_warn": "ATTENTION : Espace Flash interne faible !\n\nMémoire libre : %.1f Mo  (Minimum conseillé : %d Mo)\nCible : %s\n\nContinuer peut saturer la mémoire flash et bloquer le récepteur (Crash).\nVoulez-vous quand même installer ?",
         "ver_live_tag": "LIVE",
+        "hub_home_title": "Hub Principal mizou1984 (%d Plugins vérifiés)",
+        "hub_addons": "01. Plugins, Panels, Softcams & IPTV",
+        "hub_addons_desc": "Panels, Bibliothèque Plugins, Softcams & Clés BISS, Lecteurs IPTV/Stalker, Sport & Live Score, Sous-titres & EPG.",
+        "hub_visuals": "02. Skins 4K, Chaînes, Picons & Bootlogos",
+        "hub_visuals_desc": "Skins FullHD & 4K, Listes de chaînes (Ciefp, Morph883, Vhannibal), Picons & Bootlogos 4K.",
+        "hub_system": "03. Images, MultiBoot, Backup & Outils",
+        "hub_system_desc": "Images Enigma2 officielles, MultiBoot (NeoBoot 9x, BarryAllen), Backups prêts & Outils système.",
+        "hub_crash": "04. AI Crash Log Doctor  (Analyse Écran Vert/Bleu)",
+        "hub_crash_desc": "Lit automatiquement le dernier Crash Log, identifie le plugin, skin ou module responsable en langage simple et propose une réparation en 1 clic.",
+        "hub_cleaner": "05. Deep Orphan Cleaner  (Nettoyage Chirurgical Flash)",
+        "hub_cleaner_desc": "Supprime les langues inutilisées (garde AR / EN / FR), picons orphelins absents de lamedb, vieux posters XtraEvent et configs résiduelles.",
+        "hub_care": "06. Maintenance & Désinstallation  (Doctor / RAM)",
+        "hub_care_desc": "Scanner de santé des plugins, Gestionnaire de désinstallation, Booster RAM & Filtre rapide.",
+        "crash_kicker": "AI CRASH LOG DOCTOR  |  DIAGNOSTIC AUTO",
+        "crash_title": "AI Crash Log Doctor — %d Crash Log(s) analysé(s)",
+        "crash_fix_btn": "Réparer",
+        "crash_ai_btn": "Re-scanner",
+        "crash_hint": "OK / VERT: Réparation directe  |  JAUNE: Re-scanner  |  ROUGE: Retour",
+        "crash_none": "Aucun fichier Crash Log trouvé ! Votre récepteur fonctionne proprement.",
+        "cleaner_kicker": "DEEP ORPHAN CLEANER  |  NETTOYAGE CHIRURGICAL",
+        "cleaner_title": "Deep Orphan Cleaner — Libérable : %.2f MB (%d éléments)",
+        "cleaner_run_btn": "Nettoyer",
+        "cleaner_all_btn": "Tout nettoyer",
+        "cleaner_hint": "OK / VERT: Nettoyer la sélection  |  JAUNE: Nettoyage complet  |  ROUGE: Retour",
+        "care_title": "Centre de Maintenance & Système",
+        "care_ram": "RAM & Cache Booster (Libérer la mémoire)",
+        "care_filter": "Filtre Rapide (A-Z / IPTV / Skins / Sport / Coran)",
+        "m_crash_doctor": "0. AI Crash Log Doctor (Écran Vert/Bleu)",
+        "m_deep_cleaner": "0B. Deep Orphan Cleaner (Nettoyage Flash)",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -827,6 +885,35 @@ TRANSLATIONS = {
         "ram_free_lbl": "RAM: %.0f MB",
         "flash_low_warn": "UYARI: Dahili Flash Alanı Çok Az!\n\nBoş Alan: %.1f MB  (Önerilen en az: %d MB)\nHedef: %s\n\nKuruluma devam etmek flash belleği doldurabilir ve cihazı kilitleyebilir (Crash).\nYine de devam edilsin mi?",
         "ver_live_tag": "CANLI",
+        "hub_home_title": "mizou1984 Ana Merkez (%d Doğrulanmış Eklenti)",
+        "hub_addons": "01. Eklentiler, Paneller, Softcam & IPTV",
+        "hub_addons_desc": "Paneller, Eklenti Arşivi, Softcam & BISS, IPTV/Stalker Oynatıcılar, Spor & Canlı Skor, Altyazı & EPG.",
+        "hub_visuals": "02. Skinler 4K, Kanal Listeleri, Picon & Bootlogo",
+        "hub_visuals_desc": "FullHD & 4K Skinler, Kanal Listeleri (Ciefp, Morph883, Vhannibal), Piconlar & 4K Bootlogolar.",
+        "hub_system": "03. İmajlar, MultiBoot, Backup & Sistem Araçları",
+        "hub_system_desc": "Resmi Enigma2 İmajları, MultiBoot (NeoBoot, BarryAllen), Hazır Backuplar & Sistem Araçları.",
+        "hub_crash": "04. AI Crash Log Doctor  (Yeşil/Mavi Ekran Analizi)",
+        "hub_crash_desc": "Son Crash Log dosyasını otomatik okur, çökmeye neden olan eklenti/skin/kütüphaneyi tespit eder ve tek tıkla onarım sunar.",
+        "hub_cleaner": "05. Deep Orphan Cleaner  (Derin Flash Temizleyici)",
+        "hub_cleaner_desc": "Kullanılmayan dilleri (sadece AR/EN/FR kalır), lamedb dışı yetim piconları, eski XtraEvent posterlerini ve kalan ayarları temizler.",
+        "hub_care": "06. Sistem Bakımı & Kaldırma  (Doktor / RAM)",
+        "hub_care_desc": "Eklenti Sağlık Tarayıcı, Kaldırma Yöneticisi, RAM Booster ve Hızlı Filtre.",
+        "crash_kicker": "AI CRASH LOG DOCTOR  |  OTOMATİK TEŞHİS",
+        "crash_title": "AI Crash Log Doctor — %d Hata Kaydı Analiz Edildi",
+        "crash_fix_btn": "Onar",
+        "crash_ai_btn": "Yeniden Tara",
+        "crash_hint": "OK / YEŞİL: Doğrudan Onar  |  SARI: Yeniden Tara  |  KIRMIZI: Geri",
+        "crash_none": "Hata kaydı (Crash Log) bulunamadı! Cihazınız sorunsuz çalışıyor.",
+        "cleaner_kicker": "DEEP ORPHAN CLEANER  |  DERİN FLASH TEMİZLİK",
+        "cleaner_title": "Deep Orphan Cleaner — Kazanılacak Alan: %.2f MB (%d öğe)",
+        "cleaner_run_btn": "Temizle",
+        "cleaner_all_btn": "Tümünü Temizle",
+        "cleaner_hint": "OK / YEŞİL: Seçileni Temizle  |  SARI: Tam Temizlik  |  KIRMIZI: Geri",
+        "care_title": "Sistem Bakım ve Yönetim Merkezi",
+        "care_ram": "RAM & Önbellek Hızlandırıcı",
+        "care_filter": "Hızlı Filtre (A-Z / IPTV / Skin / Spor / Kuran)",
+        "m_crash_doctor": "0. AI Crash Log Doctor (Yeşil/Mavi Ekran Onarım)",
+        "m_deep_cleaner": "0B. Deep Orphan Cleaner (Derin Flash Temizleyici)",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -927,6 +1014,35 @@ TRANSLATIONS = {
         "ram_free_lbl": "رام: %.0f MB",
         "flash_low_warn": "تحذير: المساحة الداخلية للريسيفر منخفضة جداً!\n\nالمساحة الفارغة المتبقية: %.1f MB  (الحد الآمن: %d MB)\nالإضافة: %s\n\nالاستمرار في التثبيت قد يؤدي لامتلاء الفلاشة أو تجمد الجهاز (Crash).\nهل تريد المتابعة رغم التحذير؟",
         "ver_live_tag": "مباشر",
+        "hub_home_title": "المركز الرئيسي لبانل mizou1984 (%d إضافة معتمدة)",
+        "hub_addons": "01. مركز البلوجنز والبانلات والإيموهات والـ IPTV",
+        "hub_addons_desc": "البانلات، مكتبة البلوجنز، السوفتكام وشفرات BISS، مشغلات IPTV والستالكر، الرياضة والنتائج، الترجمة والـ EPG.",
+        "hub_visuals": "02. استوديو السكينات والقنوات والبيكونات والبوت لوقو",
+        "hub_visuals_desc": "سكينات FHD/4K (لوكا، ماكسي، HD Glass 17، كرافن، فوري)، قوائم القنوات، البيكونات وبوت لوقو 4K.",
+        "hub_system": "03. الصور الرسمية والمالتيبوت والباك أب وأدوات النظام",
+        "hub_system_desc": "تحميل الصور الرسمية مباشرة، مالتيبوت (NeoBoot 9 نسخ، BarryAllen)، باكابات جاهزة مجربة وأدوات النظام.",
+        "hub_crash": "04. محلل الشاشة الخضراء والزرقاء الذكي (AI Crash Doctor)",
+        "hub_crash_desc": "يقرأ آخر ملف Crash Log تلقائياً، يحدد الإضافة أو السكين أو المكتبة المسببة للعطل بلغة بسيطة، ويعرض زر إصلاح مباشر بضغطة زر.",
+        "hub_cleaner": "05. المنظّف الجراحي العميق للفلاش (Deep Orphan Cleaner)",
+        "hub_cleaner_desc": "تنظيف عميق للفلاش: حذف اللغات غير المستخدمة (الإبقاء على AR/EN/FR فقط)، البيكونات اليتيمة خارج lamedb، بوسترات XtraEvent القديمة ومخلفات الإضافات المحذوفة.",
+        "hub_care": "06. مركز الصيانة ومدير الحذف وتحسين الأداء",
+        "hub_care_desc": "فحص وإصلاح البلوجنز المثبتة، مدير الحذف الشامل، تسريع الرام، والفلتر السريع.",
+        "crash_kicker": "محلل الأعطال الذكي  |  AI CRASH LOG DOCTOR",
+        "crash_title": "محلل الشاشة الخضراء والزرقاء — تم تحليل %d ملف عطل",
+        "crash_fix_btn": "إصلاح مباشر",
+        "crash_ai_btn": "إعادة الفحص",
+        "crash_hint": "OK / أخضر: تنفيذ الإصلاح المباشر  |  أصفر: إعادة فحص السجلات  |  أحمر: رجوع",
+        "crash_none": "ممتاز! لا توجد ملفات أعطال (Crash Logs) حالياً على الريسيفر.",
+        "cleaner_kicker": "المنظّف الجراحي العميق للفلاش  |  DEEP ORPHAN CLEANER",
+        "cleaner_title": "المنظّف الجراحي — مساحة قابلة للاستعادة: %.2f MB (%d عنصر)",
+        "cleaner_run_btn": "تنظيف المحدد",
+        "cleaner_all_btn": "تنظيف الكل",
+        "cleaner_hint": "OK / أخضر: تنظيف القسم المحدد  |  أصفر: تنظيف جراحي شامل للكل  |  أحمر: رجوع",
+        "care_title": "مركز الصيانة الشاملة وإدارة الجهاز",
+        "care_ram": "تسريع الرام وتنظيف الكاش فوراً (RAM Booster)",
+        "care_filter": "فلتر سريع (أبجدي A-Z / سكينات / IPTV / رياضة / قرآن)",
+        "m_crash_doctor": "0. محلل الشاشة الخضراء والزرقاء الذكي (AI Crash Doctor)",
+        "m_deep_cleaner": "0B. المنظّف الجراحي العميق للفلاش (Deep Cleaner)",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1027,6 +1143,35 @@ TRANSLATIONS = {
         "ram_free_lbl": "RAM: %.0f MB",
         "flash_low_warn": "¡ADVERTENCIA: Poco espacio en la memoria Flash interna!\n\nEspacio libre: %.1f MB  (Mínimo recomendado: %d MB)\nElemento: %s\n\nInstalar ahora puede llenar la flash y congelar el receptor (Crash).\n¿Deseas continuar de todos modos?",
         "ver_live_tag": "EN VIVO",
+        "hub_home_title": "Centro Ejecutivo mizou1984 (%d Plugins verificados)",
+        "hub_addons": "01. Plugins, Paneles, Softcams e IPTV",
+        "hub_addons_desc": "Paneles, Biblioteca de Plugins, Softcams y BISS, Reproductores IPTV/Stalker, Deportes y Subtítulos/EPG.",
+        "hub_visuals": "02. Skins 4K, Listas de Canales, Picons y Bootlogos",
+        "hub_visuals_desc": "Skins FullHD y 4K, Listas de canales (Ciefp, Morph883, Vhannibal), Picons y Bootlogos 4K.",
+        "hub_system": "03. Imágenes, MultiBoot, Backups y Herramientas",
+        "hub_system_desc": "Imágenes Enigma2 oficiales, MultiBoot (NeoBoot, BarryAllen), Backups probados y herramientas del sistema.",
+        "hub_crash": "04. AI Crash Log Doctor  (Reparación Pantalla Verde/Azul)",
+        "hub_crash_desc": "Lee el último Crash Log automáticamente, identifica el plugin, skin o librería culpable en lenguaje sencillo y ofrece reparación directa.",
+        "hub_cleaner": "05. Deep Orphan Cleaner  (Limpieza Quirúrgica Flash)",
+        "hub_cleaner_desc": "Elimina idiomas no usados (mantiene AR/EN/FR), picons huérfanos fuera de lamedb, pósters viejos de XtraEvent y restos de plugins borrados.",
+        "hub_care": "06. Mantenimiento y Desinstalador  (Doctor / RAM)",
+        "hub_care_desc": "Escáner de salud de plugins, Desinstalador completo, Liberador de RAM y Filtro rápido.",
+        "crash_kicker": "AI CRASH LOG DOCTOR  |  DIAGNÓSTICO AUTOMÁTICO",
+        "crash_title": "AI Crash Log Doctor — %d Registro(s) analizado(s)",
+        "crash_fix_btn": "Reparar",
+        "crash_ai_btn": "Re-escanear",
+        "crash_hint": "OK / VERDE: Reparación directa  |  AMARILLO: Re-escanear  |  ROJO: Volver",
+        "crash_none": "No se encontraron registros de fallo (Crash Logs). Tu receptor está sano.",
+        "cleaner_kicker": "DEEP ORPHAN CLEANER  |  LIMPIEZA QUIRÚRGICA",
+        "cleaner_title": "Deep Orphan Cleaner — Recuperable: %.2f MB (%d elementos)",
+        "cleaner_run_btn": "Limpiar",
+        "cleaner_all_btn": "Limpiar TODO",
+        "cleaner_hint": "OK / VERDE: Limpiar selección  |  AMARILLO: Limpieza total  |  ROJO: Volver",
+        "care_title": "Centro de Mantenimiento del Sistema",
+        "care_ram": "Liberar RAM y Caché al instante",
+        "care_filter": "Filtro Rápido (A-Z / IPTV / Skins / Deportes)",
+        "m_crash_doctor": "0. AI Crash Log Doctor (Pantalla Verde/Azul)",
+        "m_deep_cleaner": "0B. Deep Orphan Cleaner (Limpieza Flash)",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1127,8 +1272,43 @@ TRANSLATIONS = {
         "ram_free_lbl": "RAM: %.0f MB",
         "flash_low_warn": "WARNUNG: Wenig interner Flash-Speicher!\n\nFreier Speicher: %.1f MB  (Empfohlen mindestens: %d MB)\nZiel: %s\n\nEine Installation kann den Flash füllen und einen Absturz (Crash) verursachen.\nTrotzdem fortfahren?",
         "ver_live_tag": "LIVE",
+        "hub_home_title": "mizou1984 Hauptzentrale (%d Geprüfte Plugins)",
+        "hub_addons": "01. Plugins, Panels, Softcams & IPTV",
+        "hub_addons_desc": "Panels, Plugin-Sammlung, Softcams & BISS, IPTV/Stalker Player, Sport & Live Score, Untertitel & EPG.",
+        "hub_visuals": "02. Skins 4K, Senderlisten, Picons & Bootlogos",
+        "hub_visuals_desc": "FullHD & 4K Skins, Senderlisten (Ciefp, Morph883, Vhannibal), Picons & 4K Bootlogos.",
+        "hub_system": "03. Images, MultiBoot, Backup & System-Tools",
+        "hub_system_desc": "Offizielle Enigma2 Images, MultiBoot (NeoBoot, BarryAllen), Fertige Backups & System-Tools.",
+        "hub_crash": "04. AI Crash Log Doctor  (Grün/Blau-Screen Analyse)",
+        "hub_crash_desc": "Liest automatisch das letzte Crash-Log, erkennt das defekte Plugin/Skin/Modul in einfacher Sprache und bietet 1-Klick-Reparatur.",
+        "hub_cleaner": "05. Deep Orphan Cleaner  (Tiefenreinigung Flash)",
+        "hub_cleaner_desc": "Entfernt ungenutzte Sprachen (behält AR/EN/FR), verwaiste Picons außerhalb lamedb, alte XtraEvent-Poster & Plugin-Reste.",
+        "hub_care": "06. Systempflege & Deinstallation  (Doctor / RAM)",
+        "hub_care_desc": "Plugin-Gesundheitsscan, Deinstallations-Manager, RAM-Booster & Schnellfilter.",
+        "crash_kicker": "AI CRASH LOG DOCTOR  |  AUTO-DIAGNOSE",
+        "crash_title": "AI Crash Log Doctor — %d Crash-Log(s) analysiert",
+        "crash_fix_btn": "Reparieren",
+        "crash_ai_btn": "Neu scannen",
+        "crash_hint": "OK / GRÜN: Direkt reparieren  |  GELB: Neu scannen  |  ROT: Zurück",
+        "crash_none": "Keine Crash-Logs gefunden! Dein Receiver läuft stabil.",
+        "cleaner_kicker": "DEEP ORPHAN CLEANER  |  FLASH-TIEFENREINIGUNG",
+        "cleaner_title": "Deep Orphan Cleaner — Freigebbar: %.2f MB (%d Elemente)",
+        "cleaner_run_btn": "Bereinigen",
+        "cleaner_all_btn": "ALLES bereinigen",
+        "cleaner_hint": "OK / GRÜN: Auswahl bereinigen  |  GELB: Alles bereinigen  |  ROT: Zurück",
+        "care_title": "Systempflege & Wartungszentrale",
+        "care_ram": "RAM & Cache Booster (Speicher freigeben)",
+        "care_filter": "Schnellfilter (A-Z / IPTV / Skins / Sport)",
+        "m_crash_doctor": "0. AI Crash Log Doctor (Grün/Blau-Screen Fix)",
+        "m_deep_cleaner": "0B. Deep Orphan Cleaner (Flash-Tiefenreinigung)",
     },
 }
+
+PANEL_HUBS = [
+    ("addons_hub", "hub_addons", "hub_addons_desc", ["panels", "plugins_hub", "softcams", "iptv", "sports_media", "epg_subtitles"]),
+    ("visuals_hub", "hub_visuals", "hub_visuals_desc", ["skins", "channels", "picons_feeds", "bootlogos"]),
+    ("system_hub", "hub_system", "hub_system_desc", ["images", "multiboot", "backup", "system_tools"]),
+]
 
 CATEGORIES = [
     ("all", "cat_all", "Browse all verified Enigma2 plugins from top developers with live official source installation."),
@@ -4866,6 +5046,645 @@ def build_repair_all_cmd(items):
     return "; ".join(cmds)
 
 
+# ================= DEEP ORPHAN CLEANER (SURGICAL FLASH RECOVERY) =================
+KEEP_LOCALE_BASES = set(["ar", "en", "fr", "c", "posix", "default"])
+
+ORPHAN_CONFIG_REGISTRY = [
+    ("/etc/enigma2/xstreamity", ["xstreamity"]),
+    ("/etc/enigma2/jediplaylists", ["jedimakerxtream", "jedi"]),
+    ("/etc/enigma2/e2m3u2bouquet", ["e2m3u2bouquet"]),
+    ("/etc/enigma2/xklass", ["xklass"]),
+    ("/etc/enigma2/estalker", ["estalker"]),
+    ("/etc/enigma2/bouquetmakerxtream", ["bouquetmakerxtream"]),
+    ("/etc/enigma2/epgimport", ["epgimport"]),
+    ("/etc/enigma2/subssupport", ["subssupport", "subsupport"]),
+    ("/etc/enigma2/foreca", ["foreca"]),
+    ("/etc/enigma2/xtraEvent", ["xtraevent"]),
+    ("/etc/enigma2/footonsat", ["footonsat"]),
+    ("/etc/enigma2/vavoo", ["vavoo"]),
+    ("/etc/enigma2/XCplugin", ["xcplugin"]),
+    ("/etc/enigma2/freeserver", ["freeserver"]),
+    ("/etc/enigma2/IPtoSAT", ["iptosat"]),
+    ("/etc/enigma2/skyrecorder", ["skyrecorder"]),
+    ("/etc/enigma2/MultiStalkerPro.json", ["multistalker"]),
+    ("/etc/enigma2/ajpanel_backup", ["ajpanel"]),
+    ("/etc/enigma2/E2iPlayer", ["iptvplayer", "e2iplayer"]),
+    ("/etc/enigma2/hbbtv", ["hbbtv"]),
+]
+
+
+def _is_kept_locale(name):
+    low = to_e2_str(name).strip().lower()
+    if not low:
+        return True
+    if low in KEEP_LOCALE_BASES:
+        return True
+    if low.startswith("ar_") or low.startswith("en_") or low.startswith("fr_") or low.startswith("ar-") or low.startswith("en-") or low.startswith("fr-"):
+        return True
+    return False
+
+
+def _calc_path_bytes(path):
+    total = 0
+    try:
+        if os.path.islink(path):
+            return 0
+        if os.path.isfile(path):
+            return os.path.getsize(path)
+        for root, _dirs, files in os.walk(path):
+            for fn in files:
+                fp = os.path.join(root, fn)
+                try:
+                    if not os.path.islink(fp):
+                        total += os.path.getsize(fp)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return total
+
+
+def _parse_lamedb_active_refs():
+    active_exact = set()
+    active_quads = set()
+    active_names = set()
+    ref_re = re.compile(r"([0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+:[0-9A-Fa-f]+)")
+
+    # 1. Parse lamedb5 (compact single-line format: s:SID:NS:TSID:ONID:TYPE:...)
+    lamedb5 = "/etc/enigma2/lamedb5"
+    if os.path.isfile(lamedb5):
+        try:
+            with open(lamedb5, "rb") as f:
+                for raw in f:
+                    ln = raw.decode("utf-8", "ignore").strip()
+                    if ln.startswith("s:"):
+                        head = ln[2:].split(",", 1)[0]
+                        parts = head.split(":")
+                        if len(parts) >= 5:
+                            try:
+                                sid = "%X" % int(parts[0], 16)
+                                ns = "%X" % int(parts[1], 16)
+                                tsid = "%X" % int(parts[2], 16)
+                                onid = "%X" % int(parts[3], 16)
+                                stype = "%X" % int(parts[4])
+                                active_exact.add("1_0_%s_%s_%s_%s_%s_0_0_0" % (stype, sid, tsid, onid, ns))
+                                active_quads.add("%s_%s_%s_%s" % (sid, tsid, onid, ns))
+                            except Exception:
+                                pass
+        except Exception:
+            pass
+
+    # 2. Parse classic lamedb (v4 format under 'services' section)
+    lamedb = "/etc/enigma2/lamedb"
+    if os.path.isfile(lamedb):
+        try:
+            in_services = False
+            with open(lamedb, "rb") as f:
+                lines = f.read().decode("utf-8", "ignore").splitlines()
+            i = 0
+            n = len(lines)
+            while i < n:
+                ln = lines[i].strip()
+                if ln == "services":
+                    in_services = True
+                    i += 1
+                    continue
+                if in_services:
+                    if ln == "end":
+                        break
+                    parts = ln.split(":")
+                    if len(parts) >= 5 and len(parts[0]) == 4:
+                        try:
+                            sid = "%X" % int(parts[0], 16)
+                            ns = "%X" % int(parts[1], 16)
+                            tsid = "%X" % int(parts[2], 16)
+                            onid = "%X" % int(parts[3], 16)
+                            stype = "%X" % int(parts[4])
+                            active_exact.add("1_0_%s_%s_%s_%s_%s_0_0_0" % (stype, sid, tsid, onid, ns))
+                            active_quads.add("%s_%s_%s_%s" % (sid, tsid, onid, ns))
+                        except Exception:
+                            pass
+                        if i + 1 < n:
+                            cname = re.sub(r"[^a-z0-9]", "", lines[i + 1].strip().lower())
+                            if cname:
+                                active_names.add(cname)
+                        i += 3
+                        continue
+                i += 1
+        except Exception:
+            pass
+
+    # 3. Parse user bouquets (*.tv / *.radio) so IPTV/custom refs are also protected
+    if os.path.isdir("/etc/enigma2"):
+        try:
+            for fn in os.listdir("/etc/enigma2"):
+                if fn.endswith(".tv") or fn.endswith(".radio"):
+                    fp = os.path.join("/etc/enigma2", fn)
+                    try:
+                        with open(fp, "rb") as f:
+                            txt = f.read().decode("utf-8", "ignore")
+                        for m in ref_re.finditer(txt):
+                            rparts = m.group(1).upper().split(":")
+                            if len(rparts) >= 10:
+                                srp = "_".join(rparts[:10])
+                                active_exact.add(srp)
+                                active_quads.add("%s_%s_%s_%s" % (rparts[3], rparts[4], rparts[5], rparts[6]))
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    return active_exact, active_quads, active_names
+
+
+def scan_deep_orphan_cleaner():
+    results = []
+
+    # 1. Unused Language Locales (Keep ONLY Arabic, English & French)
+    locale_targets = []
+    locale_bytes = 0
+    locale_roots = ["/usr/share/enigma2/po", "/usr/share/locale"]
+    for pbase in ("/usr/lib/enigma2/python/Plugins/Extensions", "/usr/lib/enigma2/python/Plugins/SystemPlugins"):
+        if os.path.isdir(pbase):
+            try:
+                for entry in os.listdir(pbase):
+                    loc_d = os.path.join(pbase, entry, "locale")
+                    if os.path.isdir(loc_d):
+                        locale_roots.append(loc_d)
+            except Exception:
+                pass
+    for lroot in locale_roots:
+        if not os.path.isdir(lroot):
+            continue
+        try:
+            for lang_dir in os.listdir(lroot):
+                if _is_kept_locale(lang_dir):
+                    continue
+                full_p = os.path.join(lroot, lang_dir)
+                if os.path.isdir(full_p) and not os.path.islink(full_p):
+                    sz = _calc_path_bytes(full_p)
+                    if sz > 0:
+                        locale_targets.append(full_p)
+                        locale_bytes += sz
+        except Exception:
+            pass
+    results.append({
+        "key": "unused_locales",
+        "tag": "[LOCALES]",
+        "title": "Unused Language Packs (Keep AR / EN / FR only)",
+        "count": len(locale_targets),
+        "bytes": locale_bytes,
+        "mb": locale_bytes / (1024.0 * 1024.0),
+        "targets": locale_targets,
+        "sample": ", ".join([os.path.basename(p) for p in locale_targets[:8]]) or "None detected",
+        "desc": "Safely deletes unused Enigma2 & plugin translation folders (DE, IT, PL, RU, NL, etc.) while strictly protecting Arabic (ar), English (en), and French (fr).",
+    })
+
+    # 2. Orphan Picons (Missing from lamedb / lamedb5 / Bouquets)
+    picon_targets = []
+    picon_bytes = 0
+    active_exact, active_quads, _active_names = _parse_lamedb_active_refs()
+    picon_skip_note = ""
+    srp_file_re = re.compile(r"^1_0_[0-9A-F]+_([0-9A-F]+)_([0-9A-F]+)_([0-9A-F]+)_([0-9A-F]+)_0_0_0\.png$", re.I)
+    if len(active_quads) < 20:
+        picon_skip_note = "Safety Guard: lamedb has <20 services — skipped to protect picons."
+    else:
+        for pdir in ("/usr/share/enigma2/picon", "/picon", "/media/hdd/picon", "/media/usb/picon"):
+            if not os.path.isdir(pdir):
+                continue
+            try:
+                for fn in os.listdir(pdir):
+                    m = srp_file_re.match(fn)
+                    if not m:
+                        continue
+                    stem = fn[:-4].upper()
+                    quad = "%s_%s_%s_%s" % (m.group(1).upper(), m.group(2).upper(), m.group(3).upper(), m.group(4).upper())
+                    if stem not in active_exact and quad not in active_quads:
+                        fp = os.path.join(pdir, fn)
+                        try:
+                            sz = os.path.getsize(fp)
+                            picon_targets.append(fp)
+                            picon_bytes += sz
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+    results.append({
+        "key": "orphan_picons",
+        "tag": "[PICONS]",
+        "title": "Orphan Picons (Channels removed from lamedb)",
+        "count": len(picon_targets),
+        "bytes": picon_bytes,
+        "mb": picon_bytes / (1024.0 * 1024.0),
+        "targets": picon_targets,
+        "sample": picon_skip_note if picon_skip_note else (", ".join([os.path.basename(p) for p in picon_targets[:4]]) or "All picons match active channels"),
+        "desc": "Cross-checks SRP picon files against /etc/enigma2/lamedb, lamedb5 & bouquets and removes only dead channel picons (SNP name picons are kept safe).",
+    })
+
+    # 3. Stale XtraEvent Posters / Backdrops / Banners (> 14 days or in Flash/tmp)
+    xtra_targets = []
+    xtra_bytes = 0
+    cutoff = time.time() - (14 * 86400)
+    xtra_dirs = [
+        ("/tmp/xtraEvent", True),
+        ("/usr/share/enigma2/xtraEvent", True),
+        ("/media/hdd/xtraEvent", False),
+        ("/media/usb/xtraEvent", False),
+        ("/media/mmc/xtraEvent", False),
+    ]
+    for base_d, force_flash in xtra_dirs:
+        if not os.path.isdir(base_d):
+            continue
+        try:
+            for root, _dirs, files in os.walk(base_d):
+                for fn in files:
+                    low = fn.lower()
+                    if not (low.endswith(".jpg") or low.endswith(".jpeg") or low.endswith(".png") or low.endswith(".json")):
+                        continue
+                    fp = os.path.join(root, fn)
+                    try:
+                        st = os.stat(fp)
+                        if force_flash or st.st_mtime < cutoff:
+                            xtra_targets.append(fp)
+                            xtra_bytes += st.st_size
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+    results.append({
+        "key": "xtraevent_cache",
+        "tag": "[XTRAEVENT]",
+        "title": "Old XtraEvent Posters & Backdrops (>14d / Flash)",
+        "count": len(xtra_targets),
+        "bytes": xtra_bytes,
+        "mb": xtra_bytes / (1024.0 * 1024.0),
+        "targets": xtra_targets,
+        "sample": "%d stale poster/backdrop files found" % len(xtra_targets) if xtra_targets else "No stale XtraEvent cache found",
+        "desc": "Purges expired XtraEvent poster/backdrop/banner images older than 14 days and any posters bloating internal Flash (/usr/share/enigma2/xtraEvent or /tmp).",
+    })
+
+    # 4. Leftover Config Folders from Deleted Plugins + Package Cache
+    cfg_targets = []
+    cfg_bytes = 0
+    installed_low = set()
+    for pbase in ("/usr/lib/enigma2/python/Plugins/Extensions", "/usr/lib/enigma2/python/Plugins/SystemPlugins"):
+        if os.path.isdir(pbase):
+            try:
+                for entry in os.listdir(pbase):
+                    installed_low.add(entry.lower())
+            except Exception:
+                pass
+    for cfg_path, req_keys in ORPHAN_CONFIG_REGISTRY:
+        if not os.path.exists(cfg_path):
+            continue
+        still_installed = False
+        for rk in req_keys:
+            for inst in installed_low:
+                if rk in inst:
+                    still_installed = True
+                    break
+            if still_installed:
+                break
+        if not still_installed:
+            sz = _calc_path_bytes(cfg_path)
+            cfg_targets.append(cfg_path)
+            cfg_bytes += sz
+
+    # Also include opkg cache & temp packages
+    for extra_dir in ("/var/cache/opkg", "/var/lib/opkg/tmp"):
+        if os.path.isdir(extra_dir):
+            try:
+                for fn in os.listdir(extra_dir):
+                    fp = os.path.join(extra_dir, fn)
+                    cfg_targets.append(fp)
+                    cfg_bytes += _calc_path_bytes(fp)
+            except Exception:
+                pass
+    if os.path.isdir("/tmp"):
+        try:
+            for fn in os.listdir("/tmp"):
+                if fn.endswith((".ipk", ".deb", ".tar.gz", ".tgz")):
+                    fp = os.path.join("/tmp", fn)
+                    cfg_targets.append(fp)
+                    cfg_bytes += _calc_path_bytes(fp)
+        except Exception:
+            pass
+
+    results.append({
+        "key": "orphan_configs",
+        "tag": "[CONFIGS]",
+        "title": "Deleted Plugin Leftovers & Package Cache",
+        "count": len(cfg_targets),
+        "bytes": cfg_bytes,
+        "mb": cfg_bytes / (1024.0 * 1024.0),
+        "targets": cfg_targets,
+        "sample": ", ".join([os.path.basename(p) for p in cfg_targets[:6]]) or "No leftover configs found",
+        "desc": "Removes leftover config directories in /etc/enigma2 belonging to plugins no longer installed, plus /var/cache/opkg & temp packages (active plugins & latest crash logs are untouched).",
+    })
+
+    return results
+
+
+def build_orphan_clean_cmd(items_to_clean):
+    paths = []
+    for it in items_to_clean:
+        for p in it.get("targets", []):
+            if p and p.startswith("/") and ".." not in p and p not in ("/", "/etc", "/etc/enigma2", "/usr", "/usr/share", "/usr/share/enigma2", "/media"):
+                paths.append(p)
+    if not paths:
+        return 'echo "[mizou1984 Cleaner] Nothing to clean — Flash is already spotless!"'
+    try:
+        with open("/tmp/mizou1984_clean_targets.json", "w") as f:
+            json.dump(paths, f)
+    except Exception:
+        return 'echo "[mizou1984 Cleaner] Unable to write target list to /tmp."'
+    py_bin = "python3" if sys.version_info[0] >= 3 else "python"
+    script_body = (
+        "import os, json, shutil\n"
+        "targets = json.load(open('/tmp/mizou1984_clean_targets.json'))\n"
+        "removed = 0\n"
+        "freed = 0\n"
+        "for p in targets:\n"
+        "    try:\n"
+        "        if not os.path.exists(p): continue\n"
+        "        if os.path.isdir(p) and not os.path.islink(p):\n"
+        "            for r, _d, fs in os.walk(p):\n"
+        "                for fn in fs:\n"
+        "                    try: freed += os.path.getsize(os.path.join(r, fn))\n"
+        "                    except Exception: pass\n"
+        "            shutil.rmtree(p, True)\n"
+        "            removed += 1\n"
+        "        else:\n"
+        "            try: freed += os.path.getsize(p)\n"
+        "            except Exception: pass\n"
+        "            os.remove(p)\n"
+        "            removed += 1\n"
+        "    except Exception as e:\n"
+        "        print('[Skip]', p, e)\n"
+        "print('[mizou1984 Surgical Cleaner] Removed %d items — Freed %.2f MB!' % (removed, freed / (1024.0 * 1024.0)))\n"
+    )
+    try:
+        with open("/tmp/mizou1984_surgical_clean.py", "w") as f:
+            f.write(script_body)
+    except Exception:
+        return 'echo "[mizou1984 Cleaner] Unable to write cleaner helper."'
+    return (
+        'echo "============================================================"; '
+        'echo "[mizou1984] Deep Orphan Cleaner — Surgical Flash Recovery"; '
+        'echo "============================================================"; '
+        'echo "[Before] Internal Flash:"; df -h / | tail -n 1; '
+        '%s /tmp/mizou1984_surgical_clean.py; '
+        'rm -f /tmp/mizou1984_surgical_clean.py /tmp/mizou1984_clean_targets.json; '
+        'sync; '
+        'echo "------------------------------------------------------------"; '
+        'echo "[After] Internal Flash:"; df -h / | tail -n 1; '
+        'echo "[mizou1984] Surgical Flash Recovery Complete!"'
+    ) % py_bin
+
+
+# ================= AI CRASH LOG DOCTOR (GREEN / BLUE SCREEN ANALYZER) =================
+def discover_crash_logs():
+    found = []
+    seen = set()
+    search_dirs = ("/home/root/logs", "/media/hdd", "/media/hdd/logs", "/media/usb", "/tmp")
+    for d in search_dirs:
+        if not os.path.isdir(d):
+            continue
+        try:
+            for fn in os.listdir(d):
+                low = fn.lower()
+                if ("enigma2_crash" in low or "dvbapp2_crash" in low or low.startswith("crash")) and low.endswith(".log"):
+                    fp = os.path.join(d, fn)
+                    real_p = os.path.realpath(fp)
+                    if real_p in seen:
+                        continue
+                    seen.add(real_p)
+                    try:
+                        st = os.stat(fp)
+                        found.append((st.st_mtime, fp, fn, max(1, int(st.st_size // 1024))))
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+    found.sort(key=lambda x: x[0], reverse=True)
+    return found[:12]
+
+
+def analyze_crash_log_file(fp, fn, mtime, size_kb, lang="en"):
+    mtime_str = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime)) if mtime else ""
+    try:
+        with open(fp, "rb") as f:
+            raw = f.read()[-49152:].decode("utf-8", "ignore")
+    except Exception:
+        raw = ""
+
+    lines = raw.splitlines()
+    # Extract active skin from crash log header
+    active_skin = ""
+    m_skin = re.search(r"config\.skin\.primary_skin\s*=\s*([^\s/]+)/", raw)
+    if m_skin:
+        active_skin = m_skin.group(1).strip()
+
+    # Extract last exception line
+    tech_error = ""
+    for ln in reversed(lines):
+        s = ln.strip()
+        if s and any(k in s for k in ("Error:", "Exception:", "SkinError", "No module named", "SyntaxError", "ImportError", "AttributeError", "KeyError", "TypeError", "ValueError", "OSError", "MemoryError", "No space left", "Segmentation fault", "SIGSEGV", "ParseError")):
+            tech_error = s[:140]
+            break
+
+    # Extract culprit plugin folder from traceback (last non-core plugin frame)
+    culprit_plugin = ""
+    culprit_scope = "Extensions"
+    for m in re.finditer(r"Plugins/(Extensions|SystemPlugins)/([A-Za-z0-9._-]+)", raw):
+        cand = m.group(2)
+        if cand and cand != "Mizou1984Store":
+            culprit_scope = m.group(1)
+            culprit_plugin = cand
+
+    # 1. Check Flash Full (ENOSPC)
+    if "No space left on device" in raw or "ENOSPC" in raw:
+        summary = (
+            "الذاكرة الداخلية (الفلاش) ممتلئة بالكامل مما أدى لانهيار النظام. شغّل المنظّف الجراحي العميق فوراً لاستعادة المساحة."
+            if lang == "ar"
+            else "Internal Flash memory is 100% full, causing Enigma2 to crash. Run Deep Orphan Cleaner immediately to reclaim Flash space."
+        )
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "flash_full", "severity": "CRITICAL",
+            "culprit": "Internal Flash Full (0 MB)", "culprit_path": "/",
+            "summary": summary, "tech_error": tech_error or "OSError: [Errno 28] No space left on device",
+            "fix_label": "Open Deep Orphan Cleaner (Free Flash Space)",
+            "fix_action": "open_cleaner", "fix_target": "/",
+        }
+
+    # 2. Check Missing Python Module / Shared Library
+    m_mod = re.search(r"No module named ['\"]?([A-Za-z0-9_.-]+)['\"]?", raw)
+    if m_mod:
+        mod_root = m_mod.group(1).split(".")[0]
+        pkg_name = MODULE_TO_PKG.get(mod_root, mod_root.lower().replace("_", "-"))
+        summary = (
+            "المكتبة البرمجية '%s' ناقصة على الجهاز (مطلوبة لتشغيل الإضافة %s). اضغط OK لتثبيت المكتبة الناقصة تلقائياً."
+            % (mod_root, culprit_plugin or "المسببة للعطل")
+            if lang == "ar"
+            else "Missing Python library '%s' required by %s. Press OK to automatically install the missing package (python3-%s)."
+            % (mod_root, culprit_plugin or "Enigma2 plugin", pkg_name)
+        )
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "missing_module", "severity": "HIGH",
+            "culprit": "Missing Library: %s" % mod_root, "culprit_path": pkg_name,
+            "summary": summary, "tech_error": tech_error or ("ModuleNotFoundError: No module named '%s'" % mod_root),
+            "fix_label": "Install Missing Library (python3-%s)" % pkg_name,
+            "fix_action": "install_module", "fix_target": pkg_name,
+        }
+
+    # 3. Check Skin Crash (SkinError / missing component / broken skin.xml)
+    m_skin_path = re.search(r"/usr/share/enigma2/([A-Za-z0-9._-]+)/skin[^\s]*\.xml", raw)
+    is_skin_crash = (
+        "SkinError" in raw
+        or "was not found in skin of screen" in raw
+        or ("skin.py" in raw and ("ParseError" in raw or "pixmap" in raw.lower() or "KeyError" in raw))
+        or bool(m_skin_path)
+    )
+    if is_skin_crash:
+        skin_name = (m_skin_path.group(1) if m_skin_path else active_skin) or "Active Custom Skin"
+        summary = (
+            "السكين '%s' غير متوافق أو ينقصه عنصر/ملف في skin.xml مما سبب الشاشة الخضراء/الزرقاء. اضغط OK للعودة الآمنة للسكين الافتراضي."
+            % skin_name
+            if lang == "ar"
+            else "Skin '%s' caused a Green/Blue Screen due to an incompatible or missing widget/pixmap in skin.xml. Press OK to safely reset to the default image skin."
+            % skin_name
+        )
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "skin", "severity": "CRITICAL",
+            "culprit": "Skin: %s" % skin_name, "culprit_path": "/usr/share/enigma2/" + skin_name,
+            "summary": summary, "tech_error": tech_error or "skin.SkinError: Incompatible skin element",
+            "fix_label": "Reset to Default Safe Skin (Backup settings)",
+            "fix_action": "reset_skin", "fix_target": skin_name,
+        }
+
+    # 4. Check Crashing Plugin
+    if culprit_plugin:
+        p_path = "/usr/lib/enigma2/python/Plugins/%s/%s" % (culprit_scope, culprit_plugin)
+        is_pyc_err = "Bad magic number" in raw or "magic number" in raw.lower()
+        if is_pyc_err:
+            summary = (
+                "الإضافة '%s' تحتوي على ملفات Python قديمة غير متوافقة مع نسخة بايثون الحالية. اضغط OK لتنظيف الكاش أو تعطيل الإضافة بأمان."
+                % culprit_plugin
+                if lang == "ar"
+                else "Plugin '%s' has incompatible compiled .pyc files for this Python version. Press OK to purge stale .pyc bytecode or safely disable the plugin."
+                % culprit_plugin
+            )
+            fix_act = "clean_pyc"
+            fix_lbl = "Purge Stale .pyc / Disable %s" % culprit_plugin
+        else:
+            summary = (
+                "الإضافة '%s' تسببت في انهيار الواجهة (الشاشة الخضراء/الزرقاء) بسبب خطأ برمجي. اضغط OK لتعطيل الإضافة بأمان أو حذفها."
+                % culprit_plugin
+                if lang == "ar"
+                else "Plugin '%s' crashed Enigma2 GUI (%s). Press OK to safely disable this plugin (reversible) or uninstall it."
+                % (culprit_plugin, tech_error[:60] if tech_error else "runtime error")
+            )
+            fix_act = "disable_plugin"
+            fix_lbl = "Safely Disable Plugin: %s" % culprit_plugin
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "plugin", "severity": "HIGH",
+            "culprit": "Plugin: %s" % culprit_plugin, "culprit_path": p_path,
+            "summary": summary, "tech_error": tech_error or "Unhandled exception in plugin",
+            "fix_label": fix_lbl, "fix_action": fix_act, "fix_target": p_path,
+        }
+
+    # 5. Check Out of Memory (OOM)
+    if "MemoryError" in raw or "Cannot allocate memory" in raw or "Out of memory" in raw:
+        summary = (
+            "نفدت ذاكرة الرام (RAM) أثناء تشغيل الإضافات أو البث. اضغط OK لتشغيل مسرّع الرام وتنظيف الكاش فوراً."
+            if lang == "ar"
+            else "Receiver ran out of RAM during playback or plugin load. Press OK to free memory with RAM & Cache Booster."
+        )
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "memory", "severity": "HIGH",
+            "culprit": "RAM Exhausted (OOM)", "culprit_path": "/proc/sys/vm/drop_caches",
+            "summary": summary, "tech_error": tech_error or "MemoryError: Out of RAM",
+            "fix_label": "Run RAM & Cache Booster Now",
+            "fix_action": "ram_boost", "fix_target": "",
+        }
+
+    # 6. Check Corrupted XML / JSON / Timers
+    if "ParseError" in raw or "JSONDecodeError" in raw or "timers.xml" in raw:
+        summary = (
+            "تم اكتشاف ملف إعدادات أو XML/JSON تالف سبب توقف الواجهة. اضغط OK لنسخ الإعدادات احتياطياً وتنظيف الكاش المؤقت."
+            if lang == "ar"
+            else "A corrupted XML/JSON config file triggered a GUI crash. Press OK to clean temporary caches and check system packages."
+        )
+        return {
+            "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+            "crash_type": "config", "severity": "MEDIUM",
+            "culprit": "Corrupted Config / XML", "culprit_path": "/etc/enigma2",
+            "summary": summary, "tech_error": tech_error or "XML/JSON ParseError",
+            "fix_label": "Clean Temp Cache & Repair Packages",
+            "fix_action": "repair_pkg", "fix_target": "",
+        }
+
+    # 7. General System / Binary Crash (SIGSEGV etc.)
+    summary = (
+        "انهيار عام في نواة Enigma2 (غالباً بسبب تعارض سكين أو مكتبة نظام). يمكنك فحص السكين أو تشغيل تحديث إصلاح الحزم."
+        if lang == "ar"
+        else "General Enigma2 core crash detected (often caused by driver/skin/package conflict). Press OK for safe recovery options."
+    )
+    return {
+        "filepath": fp, "filename": fn, "mtime_str": mtime_str, "size_kb": size_kb,
+        "crash_type": "system", "severity": "MEDIUM",
+        "culprit": "Enigma2 Core / Driver", "culprit_path": fp,
+        "summary": summary, "tech_error": tech_error or "System crash / SIGSEGV",
+        "fix_label": "Run System Package Repair / Reset Skin",
+        "fix_action": "repair_pkg", "fix_target": active_skin,
+    }
+
+
+def build_crash_fix_cmd(action_kind, target):
+    if action_kind == "reset_skin":
+        return (
+            'echo "[mizou1984 Crash Doctor] Backing up /etc/enigma2/settings..."; '
+            'cp -f /etc/enigma2/settings /etc/enigma2/settings.mizou_bak 2>/dev/null || true; '
+            'grep -v -F "config.skin.primary_skin=" /etc/enigma2/settings > /tmp/mizou_settings.tmp && mv -f /tmp/mizou_settings.tmp /etc/enigma2/settings; '
+            'sync; echo "[mizou1984 Crash Doctor] Reset to Default Safe Skin DONE! Restart Enigma2 GUI from MENU to apply."'
+        )
+    if action_kind == "disable_plugin" and is_safe_plugin_dir(target):
+        dst = target.rstrip("/") + ".disabled_by_mizou"
+        return (
+            'echo "[mizou1984 Crash Doctor] Safely disabling crashing plugin..."; '
+            'if [ -d "%s" ]; then rm -rf "%s" 2>/dev/null || true; mv "%s" "%s" && echo "[mizou1984 Crash Doctor] Disabled -> %s (Reversible!)"; '
+            'else echo "[mizou1984 Crash Doctor] Plugin folder already disabled or removed."; fi'
+        ) % (target, dst, target, dst, dst)
+    if action_kind == "remove_plugin" and is_safe_plugin_dir(target):
+        return (
+            'echo "[mizou1984 Crash Doctor] Removing crashing plugin folder..."; '
+            'rm -rf "%s" && echo "[mizou1984 Crash Doctor] Removed %s cleanly."'
+        ) % (target, target)
+    if action_kind == "clean_pyc" and is_safe_plugin_dir(target):
+        py_bin = "python3" if sys.version_info[0] >= 3 else "python"
+        return (
+            'echo "[mizou1984 Crash Doctor] Purging stale .pyc bytecode..."; '
+            'find "%s" -name "*.pyc" -delete 2>/dev/null || true; '
+            'find "%s" -name "*.pyo" -delete 2>/dev/null || true; '
+            'find "%s" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true; '
+            '(%s -m compileall -q "%s" 2>/dev/null || true); '
+            'echo "[mizou1984 Crash Doctor] Bytecode recompiled cleanly!"'
+        ) % (target, target, target, py_bin, target)
+    if action_kind == "install_module" and is_safe_pkg_name(target):
+        py_pref = "python3" if sys.version_info[0] >= 3 else "python"
+        if IS_DREAMOS:
+            return 'apt-get update && (apt-get install -y "%s-%s" || apt-get install -y "%s")' % (py_pref, target, target)
+        return 'opkg update && (opkg install "%s-%s" || opkg install "%s")' % (py_pref, target, target)
+    if IS_DREAMOS:
+        return 'dpkg --configure -a && apt-get -f install -y && echo "[mizou1984 Crash Doctor] System package check complete!"'
+    return 'opkg configure && opkg update && echo "[mizou1984 Crash Doctor] System package check complete!"'
+
+
 def format_update_message(lang, remote_ver, notes_list):
     lines = [tr_text(lang, "upd_avail") % remote_ver, ""]
     clean_notes = []
@@ -5684,11 +6503,16 @@ class Mizou1984StoreScreen(Screen):
         Screen.__init__(self, session)
         self.session = session
         self.mode = "categories"
+        self.current_hub = None
         self.current_category = "all"
         self.current_uninstall_filter = "all"
         self.pending_remove_item = None
         self.doctor_items = []
         self.pending_repair_item = None
+        self.crash_items = []
+        self.pending_crash_diag = None
+        self.cleaner_items = []
+        self.pending_cleaner_items = []
         self.pending_install_plugin = None
         self.pending_update_ver = ""
         self.current_image_id = None
@@ -5841,6 +6665,12 @@ class Mizou1984StoreScreen(Screen):
         if self.mode == "doctor_list":
             self["key_yellow"].setText(self.t("doctor_repair_all"))
             self["detail_hint"].setText(self.t("doctor_hint"))
+        elif self.mode == "crash_doctor":
+            self["key_yellow"].setText(self.t("crash_ai_btn"))
+            self["detail_hint"].setText(self.t("crash_hint"))
+        elif self.mode == "orphan_cleaner":
+            self["key_yellow"].setText(self.t("cleaner_all_btn"))
+            self["detail_hint"].setText(self.t("cleaner_hint"))
         elif self.mode in ("uninstall_menu", "uninstall_list"):
             self["key_yellow"].setText(self.t("auto_update"))
             self["detail_hint"].setText(self.t("hint_uninstall"))
@@ -6101,21 +6931,34 @@ class Mizou1984StoreScreen(Screen):
             return
         if self.mode == "categories":
             cat_id = sel[1]
-            if cat_id == "__doctor__":
-                self["detail_kicker"].setText(self.t("doctor_kicker"))
-                self["detail_title"].setText(self.t("cat_doctor"))
-                self["detail_meta"].setText(
-                    "%s\n%s" % (self.t("compat"), "Python Syntax | Missing Modules | __init__.py | .pyc | Crash Logs | opkg/dpkg")
-                )
-                self["detail_desc"].setText(self.t("cat_doctor_desc"))
+            if cat_id == "__crash_doctor__":
+                self["detail_kicker"].setText(self.t("crash_kicker"))
+                self["detail_title"].setText(self.t("hub_crash"))
+                self["detail_meta"].setText("Auto-Scan: /home/root/logs · /media/hdd · /tmp\nFixes: Disable Plugin | Reset Skin | Install Lib")
+                self["detail_desc"].setText(self.t("hub_crash_desc"))
                 return
-            if cat_id == "__uninstall__":
-                self["detail_kicker"].setText(self.t("uninstall_kicker"))
-                self["detail_title"].setText(self.t("cat_uninstall"))
+            if cat_id == "__orphan_cleaner__":
+                self["detail_kicker"].setText(self.t("cleaner_kicker"))
+                self["detail_title"].setText(self.t("hub_cleaner"))
+                self["detail_meta"].setText("Targets: Unused Locales (Keep AR/EN/FR) | Orphan Picons\nOld XtraEvent Posters | Deleted Plugin Configs")
+                self["detail_desc"].setText(self.t("hub_cleaner_desc"))
+                return
+            if cat_id == "__system_care__":
+                self["detail_kicker"].setText("SYSTEM CARE  |  MAINTENANCE SUITE")
+                self["detail_title"].setText(self.t("hub_care"))
+                self["detail_meta"].setText("Tools: Plugin Health Scanner | Uninstall Manager\nRAM & Cache Booster | Instant Quick Filter")
+                self["detail_desc"].setText(self.t("hub_care_desc"))
+                return
+            hub_match = [h for h in PANEL_HUBS if h[0] == cat_id]
+            if hub_match:
+                h_id, h_key, h_desc_key, h_cats = hub_match[0]
+                h_total = sum([self._cat_counts.get(cid, 0) for cid in h_cats])
+                self["detail_kicker"].setText("EXECUTIVE DEPARTMENT  |  %d SECTIONS" % len(h_cats))
+                self["detail_title"].setText(self.t(h_key))
                 self["detail_meta"].setText(
-                    "%s\n%s" % (self.t("compat"), "opkg / dpkg / /Extensions / /skins / /usr/bin")
+                    "%s\n%s\n%s" % (self.t("plugins_avail") % h_total, self.t("source_mode"), self.t("compat"))
                 )
-                self["detail_desc"].setText(self.t("cat_uninstall_desc"))
+                self["detail_desc"].setText(self.t(h_desc_key))
                 return
             cat_meta = [c for c in CATEGORIES if c[0] == cat_id]
             title = self.t(cat_meta[0][1]) if cat_meta else cat_id
@@ -6128,6 +6971,69 @@ class Mizou1984StoreScreen(Screen):
                 % (self.t("plugins_avail") % count, self.t("source_mode"), self.t("compat"))
             )
             self["detail_desc"].setText(desc)
+        elif self.mode == "hub_categories":
+            cat_id = sel[1]
+            cat_meta = [c for c in CATEGORIES if c[0] == cat_id]
+            title = self.t(cat_meta[0][1]) if cat_meta else cat_id
+            desc = cat_meta[0][2] if cat_meta else ""
+            count = self._cat_counts.get(cat_id, 0)
+            self["detail_kicker"].setText(self.t("cat_overview"))
+            self["detail_title"].setText(title)
+            self["detail_meta"].setText(
+                "%s\n%s\n%s"
+                % (self.t("plugins_avail") % count, self.t("source_mode"), self.t("compat"))
+            )
+            self["detail_desc"].setText(desc)
+        elif self.mode == "system_care":
+            act = sel[1]
+            if act == "doctor":
+                self["detail_kicker"].setText(self.t("doctor_kicker"))
+                self["detail_title"].setText(self.t("cat_doctor"))
+                self["detail_meta"].setText("Checks: Syntax | Missing Modules | __init__.py | .pyc | opkg/dpkg")
+                self["detail_desc"].setText(self.t("cat_doctor_desc"))
+            elif act == "uninstall":
+                self["detail_kicker"].setText(self.t("uninstall_kicker"))
+                self["detail_title"].setText(self.t("cat_uninstall"))
+                self["detail_meta"].setText("Scope: opkg / dpkg / Extensions / Skins / Softcam Binaries")
+                self["detail_desc"].setText(self.t("cat_uninstall_desc"))
+            elif act == "ram_boost":
+                self["detail_kicker"].setText("MEMORY OPTIMIZER")
+                self["detail_title"].setText(self.t("care_ram"))
+                self["detail_meta"].setText("Action: sync + drop_caches (Safe live memory recovery)")
+                self["detail_desc"].setText("Frees cached RAM safely without interrupting live TV playback or recordings.")
+            else:
+                self["detail_kicker"].setText("QUICK FILTER")
+                self["detail_title"].setText(self.t("care_filter"))
+                self["detail_meta"].setText("Instant jump across A-Z, IPTV, Skins, Softcams, MultiBoot & Sports")
+                self["detail_desc"].setText("Filter all %d catalog items instantly by letter or specialty." % len(self.catalog))
+        elif self.mode == "crash_doctor":
+            diag = sel[1]
+            self["detail_kicker"].setText(self.t("crash_kicker"))
+            if not diag:
+                self["detail_title"].setText("No Crash Logs Detected")
+                self["detail_meta"].setText("Scanned: /home/root/logs · /media/hdd · /media/usb · /tmp")
+                self["detail_desc"].setText(self.t("crash_none"))
+                return
+            self["detail_title"].setText("[%s] %s" % (diag.get("severity", "HIGH"), diag.get("culprit", "")))
+            self["detail_meta"].setText(
+                "File: %s (%s)\nError: %s\nFix: %s"
+                % (diag.get("filename", ""), diag.get("mtime_str", ""), diag.get("tech_error", "")[:58], diag.get("fix_label", ""))
+            )
+            self["detail_desc"].setText(to_e2_str(diag.get("summary", "")))
+        elif self.mode == "orphan_cleaner":
+            item = sel[1]
+            self["detail_kicker"].setText(self.t("cleaner_kicker"))
+            if not item:
+                self["detail_title"].setText("Flash Memory Clean")
+                self["detail_meta"].setText("")
+                self["detail_desc"].setText("No orphan leftovers detected.")
+                return
+            self["detail_title"].setText("%s  %s" % (item.get("tag", ""), item.get("title", "")))
+            self["detail_meta"].setText(
+                "Items Found: %d   |   Reclaimable: %.2f MB\nSample: %s"
+                % (item.get("count", 0), item.get("mb", 0.0), to_e2_str(item.get("sample", ""))[:72])
+            )
+            self["detail_desc"].setText(to_e2_str(item.get("desc", "")))
         elif self.mode == "plugins":
             p = sel[1]
             dev = to_e2_str(p.get("developer", "Official Developer"))
@@ -6307,19 +7213,166 @@ class Mizou1984StoreScreen(Screen):
 
     def loadCategories(self):
         self.mode = "categories"
+        self.current_hub = None
         entries = []
-        for cat_id, cat_key, _desc in CATEGORIES:
-            count = self._cat_counts.get(cat_id, 0)
-            if count > 0:
-                entries.append(("  %s   [%d]" % (self.t(cat_key), count), cat_id))
-        entries.append(("  [+]  %s" % self.t("cat_doctor"), "__doctor__"))
-        entries.append(("  [X]  %s" % self.t("cat_uninstall"), "__uninstall__"))
-        self["list_title"].setText(self.t("store_categories") % len(self.catalog))
+        for h_id, h_key, _h_desc, h_cats in PANEL_HUBS:
+            h_total = sum([self._cat_counts.get(cid, 0) for cid in h_cats])
+            if h_total > 0:
+                entries.append(("  %s   [%d]" % (self.t(h_key), h_total), h_id))
+        entries.append(("  %s" % self.t("hub_crash"), "__crash_doctor__"))
+        entries.append(("  %s" % self.t("hub_cleaner"), "__orphan_cleaner__"))
+        entries.append(("  %s" % self.t("hub_care"), "__system_care__"))
+        entries.append(("  00. %s   [%d]" % (self.t("cat_all"), self._cat_counts.get("all", len(self.catalog))), "all"))
+        self["list_title"].setText(self.t("hub_home_title") % len(self.catalog))
         self["list"].setList(entries)
         self["key_red"].setText(self.t("exit"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
         self.updateInspector()
+
+    def loadHubCategories(self, hub_id):
+        self.mode = "hub_categories"
+        self.current_hub = hub_id
+        hub_match = [h for h in PANEL_HUBS if h[0] == hub_id]
+        if not hub_match:
+            self.loadCategories()
+            return
+        _hid, h_key, _h_desc, h_cats = hub_match[0]
+        entries = []
+        for cat_id in h_cats:
+            cat_meta = [c for c in CATEGORIES if c[0] == cat_id]
+            count = self._cat_counts.get(cat_id, 0)
+            if cat_meta and count > 0:
+                entries.append(("  %s   [%d]" % (self.t(cat_meta[0][1]), count), cat_id))
+        self["list_title"].setText(self.t(h_key))
+        self["list"].setList(entries)
+        self["key_red"].setText(self.t("back"))
+        self["key_green"].setText(self.t("open_cat"))
+        self.applyStaticLabels()
+        self.updateInspector()
+
+    def loadSystemCareMenu(self):
+        self.mode = "system_care"
+        entries = [
+            ("  [+]  %s" % self.t("cat_doctor"), "doctor"),
+            ("  [X]  %s" % self.t("cat_uninstall"), "uninstall"),
+            ("  [M]  %s" % self.t("care_ram"), "ram_boost"),
+            ("  [F]  %s" % self.t("care_filter"), "quick_filter"),
+        ]
+        self["list_title"].setText(self.t("care_title"))
+        self["list"].setList(entries)
+        self["key_red"].setText(self.t("back"))
+        self["key_green"].setText(self.t("open_cat"))
+        self.applyStaticLabels()
+        self.updateInspector()
+
+    def loadCrashDoctor(self):
+        self.mode = "crash_doctor"
+        logs = discover_crash_logs()
+        self.crash_items = [analyze_crash_log_file(fp, fn, mt, kb, self.lang) for mt, fp, fn, kb in logs]
+        entries = []
+        for idx, dg in enumerate(self.crash_items):
+            tag = "[LATEST]" if idx == 0 else ("[%s]" % dg.get("severity", "ERR"))
+            lbl = "  %s  %s  —  %s (%s)" % (tag, dg.get("culprit", ""), dg.get("filename", ""), dg.get("mtime_str", ""))
+            entries.append((lbl, dg))
+        if not entries:
+            entries.append(("  [OK]  %s" % self.t("crash_none"), None))
+        self["list_title"].setText(self.t("crash_title") % len(self.crash_items))
+        self["list"].setList(entries)
+        self["key_red"].setText(self.t("back"))
+        self["key_green"].setText(self.t("crash_fix_btn"))
+        self.applyStaticLabels()
+        self.updateInspector()
+
+    def onCrashFixMenu(self, diag):
+        self.pending_crash_diag = diag
+        act = diag.get("fix_action", "repair_pkg")
+        tgt = diag.get("fix_target", "")
+        opts = []
+        if act == "open_cleaner":
+            opts.append(("[1] Launch Deep Orphan Cleaner (Free Flash Now)", ("open_cleaner", "")))
+        elif act == "install_module":
+            opts.append(("[1] Install Missing Library: python3-%s" % tgt, ("install_module", tgt)))
+        elif act == "reset_skin":
+            opts.append(("[1] Reset to Default Safe Skin (Backup settings)", ("reset_skin", tgt)))
+        elif act == "clean_pyc":
+            opts.append(("[1] Purge Stale .pyc Bytecode & Recompile", ("clean_pyc", tgt)))
+            opts.append(("[2] Safely Disable Crashing Plugin (Reversible)", ("disable_plugin", tgt)))
+            opts.append(("[3] Permanently Delete Crashing Plugin Folder", ("remove_plugin", tgt)))
+        elif act == "disable_plugin":
+            opts.append(("[1] Safely Disable Crashing Plugin (Reversible)", ("disable_plugin", tgt)))
+            opts.append(("[2] Purge .pyc Cache & Recompile Plugin", ("clean_pyc", tgt)))
+            opts.append(("[3] Permanently Delete Crashing Plugin Folder", ("remove_plugin", tgt)))
+        elif act == "ram_boost":
+            opts.append(("[1] Run RAM & Cache Booster Now", ("ram_boost", "")))
+        else:
+            opts.append(("[1] Run System Package Check (opkg / apt)", ("repair_pkg", "")))
+            opts.append(("[2] Reset to Default Safe Skin (If GUI loops)", ("reset_skin", "")))
+        opts.append(("[*] Restart Enigma2 GUI Cleanly", ("restart_gui", "")))
+        self.session.openWithCallback(
+            self.onCrashFixChosen,
+            ChoiceBox,
+            title="AI Crash Doctor — Direct Fix for %s" % to_e2_str(diag.get("culprit", "")),
+            list=opts,
+        )
+
+    def onCrashFixChosen(self, choice):
+        if not choice:
+            return
+        act, tgt = choice[1]
+        if act == "open_cleaner":
+            self.loadOrphanCleaner()
+            return
+        if act == "ram_boost":
+            self.onRamBoost()
+            return
+        if act == "restart_gui":
+            self.onRestartGui()
+            return
+        cmd = build_crash_fix_cmd(act, tgt)
+        self.session.openWithCallback(
+            self.onCrashFixFinished,
+            Console,
+            title="mizou1984 AI Crash Doctor — Executing Direct Fix",
+            cmdlist=[cmd],
+        )
+
+    def onCrashFixFinished(self, *args):
+        self.refreshHeaderInfo(force_stats=True)
+        self.loadCrashDoctor()
+
+    def loadOrphanCleaner(self):
+        self.mode = "orphan_cleaner"
+        self.cleaner_items = scan_deep_orphan_cleaner()
+        total_mb = sum([it.get("mb", 0.0) for it in self.cleaner_items])
+        total_cnt = sum([it.get("count", 0) for it in self.cleaner_items])
+        entries = []
+        for it in self.cleaner_items:
+            lbl = "  %s  %s   [%.2f MB | %d]" % (it["tag"], it["title"], it["mb"], it["count"])
+            entries.append((lbl, it))
+        self["list_title"].setText(self.t("cleaner_title") % (total_mb, total_cnt))
+        self["list"].setList(entries)
+        self["key_red"].setText(self.t("back"))
+        self["key_green"].setText(self.t("cleaner_run_btn"))
+        self.applyStaticLabels()
+        self.updateInspector()
+
+    def confirmOrphanClean(self, answer):
+        items = list(self.pending_cleaner_items)
+        self.pending_cleaner_items = []
+        if not answer or not items:
+            return
+        cmd = build_orphan_clean_cmd(items)
+        self.session.openWithCallback(
+            self.onOrphanCleanFinished,
+            Console,
+            title="mizou1984 Deep Orphan Cleaner — Surgical Cleanup",
+            cmdlist=[cmd],
+        )
+
+    def onOrphanCleanFinished(self, *args):
+        self.refreshHeaderInfo(force_stats=True)
+        self.loadOrphanCleaner()
 
     def loadDoctorScan(self):
         self.mode = "doctor_list"
@@ -6459,6 +7512,8 @@ class Mizou1984StoreScreen(Screen):
     def onOpenMenu(self):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         choices = [
+            (self.t("m_crash_doctor"), "crash_doctor"),
+            (self.t("m_deep_cleaner"), "orphan_cleaner"),
             (self.t("m_doctor"), "doctor"),
             (self.t("m_uninstall"), "uninstall"),
             (self.t("m_quick_filter"), "quick_filter"),
@@ -6483,7 +7538,11 @@ class Mizou1984StoreScreen(Screen):
         if not choice:
             return
         action = choice[1]
-        if action == "doctor":
+        if action == "crash_doctor":
+            self.loadCrashDoctor()
+        elif action == "orphan_cleaner":
+            self.loadOrphanCleaner()
+        elif action == "doctor":
             self.loadDoctorScan()
         elif action == "uninstall":
             self.loadUninstallMenu()
@@ -6966,12 +8025,52 @@ class Mizou1984StoreScreen(Screen):
         if not sel:
             return
         if self.mode == "categories":
-            if sel[1] == "__doctor__":
-                self.loadDoctorScan()
-            elif sel[1] == "__uninstall__":
-                self.loadUninstallMenu()
+            if sel[1] == "__crash_doctor__":
+                self.loadCrashDoctor()
+            elif sel[1] == "__orphan_cleaner__":
+                self.loadOrphanCleaner()
+            elif sel[1] == "__system_care__":
+                self.loadSystemCareMenu()
+            elif sel[1] in [h[0] for h in PANEL_HUBS]:
+                self.loadHubCategories(sel[1])
             else:
                 self.loadPlugins(sel[1])
+        elif self.mode == "hub_categories":
+            self.loadPlugins(sel[1])
+        elif self.mode == "system_care":
+            act = sel[1]
+            if act == "doctor":
+                self.loadDoctorScan()
+            elif act == "uninstall":
+                self.loadUninstallMenu()
+            elif act == "ram_boost":
+                self.onRamBoost()
+            elif act == "quick_filter":
+                self.onQuickFilter()
+        elif self.mode == "crash_doctor":
+            diag = sel[1]
+            if not diag:
+                self.session.open(MessageBox, self.t("crash_none"), MessageBox.TYPE_INFO, timeout=4)
+                return
+            self.onCrashFixMenu(diag)
+        elif self.mode == "orphan_cleaner":
+            item = sel[1]
+            if not item or item.get("count", 0) == 0:
+                self.session.open(
+                    MessageBox,
+                    "This section is already clean (0 orphan items found).",
+                    MessageBox.TYPE_INFO,
+                    timeout=4,
+                )
+                return
+            self.pending_cleaner_items = [item]
+            self.session.openWithCallback(
+                self.confirmOrphanClean,
+                MessageBox,
+                "Run Surgical Clean for:\n\n%s\nItems: %d  |  Space to Recover: %.2f MB\n\nProceed safely?"
+                % (item["title"], item["count"], item["mb"]),
+                MessageBox.TYPE_YESNO,
+            )
         elif self.mode == "plugins":
             plugin = sel[1]
             if plugin.get("id") in LIVE_IMAGE_IDS:
@@ -7084,14 +8183,45 @@ class Mizou1984StoreScreen(Screen):
                 self.loadPlugins(self.current_category)
         elif self.mode == "image_brands":
             self.loadPlugins(self.current_category)
-        elif self.mode == "plugins" or self.mode == "uninstall_menu" or self.mode == "doctor_list":
+        elif self.mode == "plugins":
+            if self.current_hub:
+                self.loadHubCategories(self.current_hub)
+            else:
+                self.loadCategories()
+        elif self.mode in ("hub_categories", "system_care", "crash_doctor", "orphan_cleaner"):
             self.loadCategories()
+        elif self.mode in ("uninstall_menu", "doctor_list"):
+            self.loadSystemCareMenu()
         elif self.mode == "uninstall_list":
             self.loadUninstallMenu()
         else:
             self.close()
 
     def onAutoUpdateAll(self):
+        if self.mode == "crash_doctor":
+            self.loadCrashDoctor()
+            return
+        if self.mode == "orphan_cleaner":
+            non_empty = [it for it in self.cleaner_items if it.get("count", 0) > 0]
+            if not non_empty:
+                self.session.open(
+                    MessageBox,
+                    "Your internal Flash is already spotless! 0 orphan items found.",
+                    MessageBox.TYPE_INFO,
+                    timeout=4,
+                )
+                return
+            tot_mb = sum([it.get("mb", 0.0) for it in non_empty])
+            tot_cnt = sum([it.get("count", 0) for it in non_empty])
+            self.pending_cleaner_items = non_empty
+            self.session.openWithCallback(
+                self.confirmOrphanClean,
+                MessageBox,
+                "Run FULL Surgical Flash Sweep across ALL %d categories?\n\nTotal Items: %d\nReclaimable Flash Space: %.2f MB\n\nArabic/English/French locales, active lamedb picons & installed plugins remain 100%% protected."
+                % (len(non_empty), tot_cnt, tot_mb),
+                MessageBox.TYPE_YESNO,
+            )
+            return
         if self.mode == "doctor_list":
             issues = [x for x in self.doctor_items if x.get("status") != "healthy"]
             if not issues:
@@ -7146,7 +8276,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v5.8.1)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v5.9.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -8515,7 +9645,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/5.8.1" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/5.9.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -8580,7 +9710,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 5.8.1"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 5.9.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -8600,7 +9730,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-5.8.1}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-5.9.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -8608,7 +9738,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-5.8.1}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-5.9.0}..."
 sync
 sleep 1
 
