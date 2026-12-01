@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mizou1984 E2Store | البانل الشامل لأجهزة Enigma2</title>
-  <meta name="description" content="Mizou1984 E2Store - البانل الشامل لأجهزة Enigma2 لتحميل صور OpenPLi, OpenATV, EGAMI, OpenBH، السيرفرات، الإضافات، والبيكونات لأجهزة Vu+ و Novaler و Dreambox.">
-  <meta name="keywords" content="enigma2, plugin, vuplus, novaler, dreambox, openpli, openatv, egami, openbh, oscam, cccam, picons, multiboot, e2store, mizou1984">
+  <meta name="description" content="Mizou1984 E2Store - البانل الشامل لأجهزة Enigma2 بواجهة Aurora Studio Dock، التنظيف العميق، طبيب الأعطال AI، تحميل الصور المباشرة، السيرفرات، الإضافات، والبيكونات لأجهزة Vu+ و Novaler و Dreambox.">
+  <meta name="keywords" content="enigma2, plugin, vuplus, novaler, dreambox, openpli, openatv, egami, openbh, teamblue, satdreamgr, dream-elite, oscam, cccam, picons, multiboot, neoboot, e2store, mizou1984">
   <meta name="author" content="Mizou1984">
   <style>
     * { box-sizing: border-box; }
@@ -25,106 +25,4 @@
     .btn-blue:hover { background: #388bfd; }
     .btn-purple { background: #8957e5; }
     .btn-purple:hover { background: #a371f7; }
-    .btn-gray { background: #21262d; border: 1px solid #30363d; }
-    .btn-gray:hover { background: #30363d; }
-    .section-title { color: #f0f6fc; font-size: 1.4rem; margin: 35px 0 18px; border-right: 4px solid #58a6ff; padding-right: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; transition: transform 0.2s, border-color 0.2s; }
-    .card:hover { transform: translateY(-3px); border-color: #58a6ff; }
-    .card h3 { color: #58a6ff; margin: 0 0 10px; font-size: 1.15rem; }
-    .card p { color: #8b949e; font-size: 0.93rem; margin: 0; }
-    .devices { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; margin-top: 30px; text-align: center; }
-    .tag { display: inline-block; background: #21262d; color: #c9d1d9; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 4px; border: 1px solid #30363d; }
-    footer { text-align: center; color: #8b949e; font-size: 0.88rem; padding: 30px 20px; border-top: 1px solid #21262d; margin-top: 40px; }
-  </style>
-</head>
-<body>
-
-  <div class="hero">
-    <h1>🛰️ Mizou1984 E2Store — Enigma2 All-in-One Panel</h1>
-    <p class="subtitle">البانل الشامل لأجهزة Enigma2 — تحميل الصور الرسمية، الإضافات، السيرفرات، القنوات، والنسخ الاحتياطي مباشرة من التلفاز</p>
-    <div class="badges">
-      <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/total?style=for-the-badge&logo=github&label=Total%20Downloads&color=007ec6" alt="Total Downloads">
-      <img src="https://img.shields.io/github/v/release/mizouh1984/E2Store?style=for-the-badge&label=Latest%20Version&color=2ea44f" alt="Latest Version">
-      <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/latest/total?style=for-the-badge&label=Latest%20Downloads&color=orange" alt="Latest Downloads">
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="cmd-box">
-      <span class="cmd-label">🚀 للتثبيت أو التحديث المباشر (IPK & DEB) عبر برنامج <b>Telnet / PuTTY</b> انسخ الأمر التالي:</span>
-      <div class="cmd-code" id="telnet-cmd">wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh -O - | /bin/sh</div>
-      <div class="actions">
-        <button class="btn" id="copy-btn" onclick="copyCmd()">📋 نسخ أمر التثبيت</button>
-        <a class="btn btn-blue" id="btn-ipk" href="https://github.com/mizouh1984/E2Store/releases/download/5.7.0/enigma2-plugin-extensions-mizou1984store_5.7.0_all.ipk">📥 تحميل ملف IPK</a>
-        <a class="btn btn-purple" id="btn-deb" href="https://github.com/mizouh1984/E2Store/releases/download/5.7.0/enigma2-plugin-extensions-mizou1984store_5.7.0_all.deb">📥 تحميل ملف DEB (Dreambox)</a>
-        <a class="btn btn-gray" href="https://github.com/mizouh1984/E2Store">💻 صفحة المشروع على GitHub</a>
-      </div>
-    </div>
-
-    <h2 class="section-title">✨ مميزات البانل الرئيسية</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>🖼️ متصفح الصور المباشر</h3>
-        <p>تحميل صور OpenPLi, OpenATV, EGAMI, OpenBH, HDSatelit و Hyperion مباشرة على الرسيفر مع دعم MultiBoot FlashOnline.</p>
-      </div>
-      <div class="card">
-        <h3>🔑 السيرفرات والبلوجينات</h3>
-        <p>أدوات إدخال أسطر CCcam و OSCam، سيرفرات مجانية محدثة، وأهم إضافات IPTV والترجمة والطقس بنقرة زر واحدة.</p>
-      </div>
-      <div class="card">
-        <h3>📡 القنوات والبيكونات</h3>
-        <p>تحديث ملفات القنوات المرتبة لكل الأقمار، وتحميل البيكونات (Picons) وشعارات الإقلاع (4K Bootlogos) بسهولة تامة.</p>
-      </div>
-      <div class="card">
-        <h3>🛡️ فحص وصيانة النظام</h3>
-        <p>حماية مساحة الفلاش (Flash Space Guard)، إصلاح البلوجينات المعطوبة تلقائياً، وأخذ نسخة احتياطية كاملة للإعدادات.</p>
-      </div>
-    </div>
-
-    <div class="devices">
-      <h3 style="margin-top:0; color:#f0f6fc;">📺 الأجهزة والصور المدعومة</h3>
-      <span class="tag">Vu+ 4K / HD</span>
-      <span class="tag">Novaler Multibox</span>
-      <span class="tag">Dreambox (DreamOS .deb)</span>
-      <span class="tag">Octagon / Zgemma</span>
-      <span class="tag">OpenATV</span>
-      <span class="tag">OpenPLi</span>
-      <span class="tag">EGAMI</span>
-      <span class="tag">OpenBH</span>
-      <span class="tag">Python 2.7 & 3.x</span>
-    </div>
-  </div>
-
-  <footer>
-    تم التطوير بواسطة <b>Mizou1984</b> &copy; 2026 — جميع الحقوق محفوظة لمشروع E2Store
-  </footer>
-
-  <script>
-    function copyCmd() {
-      const cmdText = document.getElementById('telnet-cmd').innerText;
-      navigator.clipboard.writeText(cmdText).then(() => {
-        const btn = document.getElementById('copy-btn');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '✅ تم نسخ الأمر!';
-        setTimeout(() => { btn.innerHTML = originalText; }, 2500);
-      });
-    }
-
-    fetch('https://api.github.com/repos/mizouh1984/E2Store/releases/latest')
-      .then(response => response.json())
-      .then(data => {
-        if (data && data.assets) {
-          data.assets.forEach(asset => {
-            if (asset.name.endsWith('.ipk')) {
-              document.getElementById('btn-ipk').href = asset.browser_download_url;
-            } else if (asset.name.endsWith('.deb')) {
-              document.getElementById('btn-deb').href = asset.browser_download_url;
-            }
-          });
-        }
-      })
-      .catch(err => console.error('Error fetching latest release:', err));
-  </script>
-</body>
-</html>
+    
