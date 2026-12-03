@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "6.1.0",
+  "store_version": "6.1.1",
   "updated_at": "2026-12-03",
   "changelog": [
-    "NEW Full-HD Grid Studio + Mini-TV Layout: Sleek 1080p 3x3 icon grid with crisp procedural PNG icons, live Channel Mini-TV preview (Pig), and live System Telemetry (Python version, Image, Internet Online/Offline, LAN IP, Flash & RAM)",
-    "NEW Batch Install & Batch Uninstall: Press 0 or INFO (or MENU) to multi-select plugins or installed items ([✓]) and install or remove entire batches in one click",
-    "NEW Protected Execution Mode Console with Hide Button: Runs downloads/opkg/dpkg safely under lockfile & auto-recovery protection — press YELLOW / EXIT to Hide console in background while continuing safely",
-    "NEW JAKITAKI & Pavel Cief (Ciefp) Ready Tested Backup Packs + Embedded QR Web Remote (8899) & Lcd4linux"
+    "FIX (v6.1.1): Resolved Enigma2 ActionMap TypeError crash when installing plugins or running Lcd4linux presets in Protected Execution Console + auto-install python3-dateutil for LCD4linux + fixed QR Web Remote mobile UI",
+    "Full-HD Grid Studio + Mini-TV Layout: 1080p 3x3 icon grid with procedural PNG icons, live Channel Mini-TV preview (Pig), and live System Telemetry (Python, Image, Net, LAN IP, Flash & RAM)",
+    "Batch Install & Batch Uninstall: Press 0 or INFO (or MENU) to multi-select plugins or installed items ([✓]) and install or remove entire batches in one click",
+    "Protected Execution Mode Console with Hide Button + JAKITAKI & Pavel Cief Backup Packs + Embedded QR Web Remote (8899) & Lcd4linux"
   ],
   "plugins": [
     {
