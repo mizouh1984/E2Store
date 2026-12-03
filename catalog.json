@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "6.1.2",
+  "store_version": "6.1.3",
   "updated_at": "2026-12-03",
   "changelog": [
-    "FIX (v6.1.2): Live Protected Console log now renders real-time command output cleanly on EGAMI/OE-Alliance with scrollable view + Hide-to-TV + [OK] completion; updated LCD4linux presets to authentic Box-Skin-LCD keys (LCDType1=50, 480x320/400x240/800x480) with live memory reload",
+    "FIX (v6.1.3): Fixed Session.openWithCallback() TypeError crash when launching Protected Execution Console for plugin installs, LCD4linux presets, or self-updates",
+    "FIX (v6.1.2): Live Protected Console log renders real-time command output cleanly on EGAMI/OE-Alliance with scrollable view + Hide-to-TV + [OK] completion; updated LCD4linux presets to authentic Box-Skin-LCD keys",
     "FIX (v6.1.1): Resolved ActionMap TypeError crash + auto-install python3-dateutil for LCD4linux + fixed QR Web Remote mobile UI",
-    "Full-HD Grid Studio + Mini-TV Layout: 1080p 3x3 icon grid with procedural PNG icons, live Channel Mini-TV preview (Pig), and live System Telemetry",
-    "Batch Install & Batch Uninstall + Protected Execution Mode + Embedded QR Web Remote (8899) & Lcd4linux Studio"
+    "Full-HD Grid Studio + Mini-TV Layout + Batch Install/Uninstall + Embedded QR Web Remote (8899)"
   ],
   "plugins": [
     {
