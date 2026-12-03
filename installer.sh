@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.1.1)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v6.1.2)
 # Includes: Full-HD Grid UI + Mini-TV + JAKITAKI & Pavel Cief Backups + Batch Install/Remove
 #           + Protected Execution Console (Hide) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.1.1 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v6.1.2 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.1.1" > "$STATE_DIR/store_version.txt"
+echo "6.1.2" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.1.1)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.1.2)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -355,7 +355,7 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.1.1"
+PLUGIN_VERSION = "6.1.2"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -7847,36 +7847,222 @@ def generate_qr_png(text, out_path=WEB_QR_PNG_PATH, target_px=260):
         return None
 
 
-# ==================== v6.0.0 LCD4LINUX FRONT DISPLAY PRESETS ====================
+# ==================== v6.1.2 GENUINE LCD4LINUX FRONT DISPLAY PRESETS ====================
+def _detect_picon_path():
+    for cand in (
+        "/usr/share/enigma2/picon/",
+        "/media/usb/picon/",
+        "/media/hdd/picon/",
+        "/picon/",
+    ):
+        if os.path.isdir(cand):
+            return cand
+    return "/usr/share/enigma2/picon/"
+
+
+def detect_box_lcd_profile():
+    box = ""
+    for path in ("/proc/stb/info/vumodel", "/proc/stb/info/boxtype", "/proc/stb/info/model", "/etc/model"):
+        if os.path.isfile(path):
+            try:
+                val = open(path, "r").read().strip().lower()
+                if val and val not in ("unknown", "bm750"):
+                    box = val
+                    break
+            except Exception:
+                pass
+    if not box:
+        try:
+            box = to_e2_str(detect_box_info()).lower()
+        except Exception:
+            box = ""
+    if "ultimo4k" in box:
+        return ("50", "800x480", 1.45)
+    if "duo4k" in box:
+        return ("50", "480x320", 1.0)
+    if "uno4kse" in box or "solo4k" in box:
+        return ("50", "400x240", 0.78)
+    if "duo2" in box:
+        return ("930", "400x240", 0.78)
+    if any(k in box for k in ("dm900", "dm920", "dm7080", "gbquad", "gbue4k", "quad4k", "ue4k")):
+        return ("50", "400x240", 0.78)
+    if any(k in box for k in ("220", "sf4008", "mutant", "hd51", "ax51")):
+        return ("50", "220x176", 0.56)
+    return ("50", "480x320", 1.0)
+
+
+def _scale_lcd_val(base_val, scale):
+    return str(max(8, int(round(base_val * scale))))
+
+
 LCD4LINUX_PRESETS = [
     (
         "full_color_picon",
         "01. Full Color Picon + Clock + Progress + SNR (Balanced)",
-        "config.Enable=true\nconfig.WebIfType=2\nconfig.LCD1Type=98\nconfig.BrightnessOn=9\nconfig.BrightnessIdle=4\nconfig.BackgroundColor=black\nconfig.PiconPath=/usr/share/enigma2/picon/\nconfig.Picon=1\nconfig.PiconSize=170\nconfig.Clock=1\nconfig.ClockSize=54\nconfig.ClockColor=cyan\nconfig.Date=1\nconfig.Prog=1\nconfig.Progress=1\nconfig.ProgressColor=cyan\nconfig.ProgNext=1\nconfig.Tuner=1\nconfig.VideoSize=1\nconfig.IdleClock=1\nconfig.IdleClockSize=88\nconfig.IdleClockColor=cyan\nconfig.IdleDate=1\nconfig.IdleWeather=1\n",
+        "accent=cyan|picon=1|date=1|prog=1|progress=1|next=1|info=1|br=9|idle_br=3",
     ),
     (
         "cinema_clock",
         "02. Cinema Clean (Large Picon + Amber Clock + Now/Next)",
-        "config.Enable=true\nconfig.WebIfType=2\nconfig.LCD1Type=98\nconfig.BrightnessOn=8\nconfig.BrightnessIdle=3\nconfig.BackgroundColor=black\nconfig.PiconPath=/usr/share/enigma2/picon/\nconfig.Picon=1\nconfig.PiconSize=185\nconfig.Clock=1\nconfig.ClockSize=58\nconfig.ClockColor=gold\nconfig.Date=0\nconfig.Prog=1\nconfig.Progress=1\nconfig.ProgressColor=gold\nconfig.ProgNext=1\nconfig.Tuner=0\nconfig.VideoSize=0\nconfig.IdleClock=1\nconfig.IdleClockSize=92\nconfig.IdleClockColor=gold\nconfig.IdleDate=1\nconfig.IdleWeather=1\n",
+        "accent=gold|picon=1|date=0|prog=1|progress=1|next=1|info=0|br=8|idle_br=2",
     ),
     (
         "pro_telemetry",
-        "03. Pro Telemetry (Picon + SNR/AGC Signal + 4K Resolution)",
-        "config.Enable=true\nconfig.WebIfType=2\nconfig.LCD1Type=98\nconfig.BrightnessOn=10\nconfig.BrightnessIdle=4\nconfig.BackgroundColor=black\nconfig.PiconPath=/usr/share/enigma2/picon/\nconfig.Picon=1\nconfig.PiconSize=160\nconfig.Clock=1\nconfig.ClockSize=50\nconfig.ClockColor=lightgreen\nconfig.Date=1\nconfig.Prog=1\nconfig.Progress=1\nconfig.ProgressColor=lightgreen\nconfig.ProgNext=0\nconfig.Tuner=1\nconfig.TunerColor=lightgreen\nconfig.VideoSize=1\nconfig.IdleClock=1\nconfig.IdleClockSize=86\nconfig.IdleClockColor=lightgreen\nconfig.IdleDate=1\nconfig.IdleWeather=1\n",
+        "03. Pro Telemetry (Picon + SNR/AGC Signal + CPU/Temp)",
+        "accent=lightgreen|picon=1|date=1|prog=1|progress=1|next=0|info=1|br=10|idle_br=3",
     ),
     (
         "standby_clock",
         "04. Night Standby Clock (Dim Big Digital Clock + Weather)",
-        "config.Enable=true\nconfig.WebIfType=2\nconfig.LCD1Type=98\nconfig.BrightnessOn=7\nconfig.BrightnessIdle=3\nconfig.BackgroundColor=black\nconfig.PiconPath=/usr/share/enigma2/picon/\nconfig.Picon=0\nconfig.Clock=1\nconfig.ClockSize=76\nconfig.ClockColor=salmon\nconfig.Date=1\nconfig.Prog=0\nconfig.Progress=0\nconfig.ProgNext=0\nconfig.Tuner=0\nconfig.VideoSize=0\nconfig.IdleClock=1\nconfig.IdleClockSize=96\nconfig.IdleClockColor=salmon\nconfig.IdleDate=1\nconfig.IdleWeather=1\n",
+        "accent=tomato|picon=0|date=1|prog=0|progress=0|next=0|info=0|br=6|idle_br=2",
     ),
 ]
 
 
-def apply_lcd4linux_preset_local(preset_id):
+def render_lcd4linux_preset_config(preset_id):
     match = [p for p in LCD4LINUX_PRESETS if p[0] == preset_id]
     if not match:
+        return (None, None)
+    pid, title, spec = match[0]
+    opts = {}
+    for pair in spec.split("|"):
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            opts[k] = v
+    lcd_type, xml_res, sc = detect_box_lcd_profile()
+    accent = opts.get("accent", "cyan")
+    if accent not in ("cyan", "gold", "lightgreen", "tomato", "white"):
+        accent = "cyan"
+    show_picon = opts.get("picon", "1") == "1"
+    show_date = opts.get("date", "1") == "1"
+    show_prog = opts.get("prog", "1") == "1"
+    show_progress = opts.get("progress", "1") == "1"
+    show_next = opts.get("next", "0") == "1"
+    show_info = opts.get("info", "0") == "1"
+    br_on = opts.get("br", "9")
+    br_idle = opts.get("idle_br", "3")
+    picon_path = _detect_picon_path()
+    picon_sz = _scale_lcd_val(182 if (show_picon and not show_info) else 166, sc)
+    lines = [
+        "# Applied by mizou1984 E2 Store v%s (%s | LCDType=%s | %s)" % (PLUGIN_VERSION, pid, lcd_type, xml_res),
+        "config.Enable=true",
+        "config.LCDType1=%s" % lcd_type,
+        "config.LCDColor1=black",
+        "config.LCDRotate1=0",
+        "config.Helligkeit=%s" % br_on,
+        "config.Night=%s" % br_idle,
+        "config.WebIfType=0",
+        "config.WebIfRefresh=3",
+        "config.WebIfAllow=127. 192.168. 172. 10.",
+        "config.xmlLCDType=%s" % xml_res,
+        "config.xmlLCDColor=32",
+        "config.xmlType01=true",
+        "config.xmlType02=true",
+        "config.xmlType03=true",
+        "config.ScreenActive=1",
+        "config.ScreenMax=1",
+        "config.ScreenSwitch=2",
+        "config.ScreenSwitchLCD=0",
+        "config.Picon=%s" % ("1" if show_picon else "0"),
+        "config.PiconLCD=1",
+        "config.PiconPath=%s" % picon_path,
+        "config.PiconSize=%s" % picon_sz,
+        "config.PiconPos=%s" % _scale_lcd_val(10, sc),
+        "config.PiconAlign=0",
+        "config.PiconTransparenz=2",
+        "config.Clock=1",
+        "config.ClockLCD=1",
+        "config.ClockType=%s" % ("112" if show_date else "12"),
+        "config.ClockSize=%s" % _scale_lcd_val(48 if show_picon else 76, sc),
+        "config.ClockPos=%s" % _scale_lcd_val(14 if show_picon else 54, sc),
+        "config.ClockAlign=%s" % ("2" if show_picon else "1"),
+        "config.ClockColor=%s" % accent,
+        "config.ClockShadow=true",
+        "config.Prog=%s" % ("1" if show_prog else "0"),
+        "config.ProgLCD=1",
+        "config.ProgType=1",
+        "config.ProgSize=%s" % _scale_lcd_val(28, sc),
+        "config.ProgLines=2",
+        "config.ProgPos=%s" % _scale_lcd_val(186, sc),
+        "config.ProgAlign=0",
+        "config.ProgColor=white",
+        "config.Progress=%s" % ("1" if show_progress else "0"),
+        "config.ProgressLCD=1",
+        "config.ProgressType=3",
+        "config.ProgressSize=%s" % _scale_lcd_val(14, sc),
+        "config.ProgressLen=95",
+        "config.ProgressAlign=1",
+        "config.ProgressPos=%s" % _scale_lcd_val(254, sc),
+        "config.ProgressColor=%s" % accent,
+        "config.ProgressColorText=white",
+        "config.ProgressBorder=true",
+        "config.ProgNext=%s" % ("1" if show_next else "0"),
+        "config.ProgNextLCD=1",
+        "config.ProgNextType=1",
+        "config.ProgNextSize=%s" % _scale_lcd_val(22, sc),
+        "config.ProgNextLines=1",
+        "config.ProgNextPos=%s" % _scale_lcd_val(278, sc),
+        "config.ProgNextAlign=0",
+        "config.ProgNextColor=silver",
+        "config.Info=%s" % ("1" if show_info else "0"),
+        "config.InfoLCD=1",
+        "config.InfoTuner=AB",
+        "config.InfoCPU=P",
+        "config.InfoSensor=T",
+        "config.InfoSize=%s" % _scale_lcd_val(22, sc),
+        "config.InfoPos=%s" % _scale_lcd_val(128, sc),
+        "config.InfoAlign=2",
+        "config.InfoColor=%s" % accent,
+        "config.StandbyHelligkeit=%s" % br_idle,
+        "config.StandbyClock=1",
+        "config.StandbyClockLCD=1",
+        "config.StandbyClockType=1123",
+        "config.StandbyClockSize=%s" % _scale_lcd_val(76, sc),
+        "config.StandbyClockPos=%s" % _scale_lcd_val(64, sc),
+        "config.StandbyClockAlign=1",
+        "config.StandbyClockColor=%s" % accent,
+        "config.StandbyWetter=1",
+        "config.StandbyWetterLCD=1",
+        "config.StandbyWetterPos=%s" % _scale_lcd_val(200, sc),
+        "config.StandbyWetterAlign=1",
+        "config.StandbyWetterType=3",
+    ]
+    return (title, "\n".join(lines) + "\n")
+
+
+def reload_lcd4linux_live():
+    try:
+        from Plugins.Extensions.LCD4linux import plugin as l4l_mod
+        cfg_file = getattr(l4l_mod, "LCD4config", "/etc/enigma2/lcd4config")
+        def_file = getattr(l4l_mod, "LCD4default", "")
+        if hasattr(l4l_mod, "LCD4linux"):
+            if def_file and os.path.isfile(def_file):
+                l4l_mod.LCD4linux.loadFromFile(def_file)
+            if os.path.isfile(cfg_file):
+                l4l_mod.LCD4linux.loadFromFile(cfg_file)
+            l4l_mod.LCD4linux.load()
+            try:
+                if str(l4l_mod.LCD4linux.LCDType1.value)[0] == "5" and hasattr(l4l_mod, "xmlSkin") and hasattr(l4l_mod, "xmlWrite"):
+                    if l4l_mod.xmlSkin():
+                        try:
+                            from Components.config import configfile
+                            configfile.save()
+                        except Exception:
+                            pass
+                        l4l_mod.xmlWrite()
+                        return "reloaded_skin"
+            except Exception:
+                pass
+            return "reloaded"
+    except Exception:
+        pass
+    return "disk_only"
+
+
+def apply_lcd4linux_preset_local(preset_id):
+    title, body = render_lcd4linux_preset_config(preset_id)
+    if not body:
         return (False, "Unknown Lcd4linux preset.")
-    pid, title, body = match[0]
     cfg_path = "/etc/enigma2/lcd4config"
     try:
         if os.path.exists(cfg_path):
@@ -7884,18 +8070,22 @@ def apply_lcd4linux_preset_local(preset_id):
             with open(cfg_path, "rb") as rf, open(bak, "wb") as wf:
                 wf.write(rf.read())
         with open(cfg_path, "w") as f:
-            f.write("# Applied by mizou1984 E2 Store v%s (%s)\n" % (PLUGIN_VERSION, pid))
             f.write(body)
+        status = reload_lcd4linux_live()
+        if status == "reloaded_skin":
+            return (True, "Applied %s + enabled Box-Skin-LCD (restart Enigma2 GUI once to show on front screen)." % title)
+        if status == "reloaded":
+            return (True, "Applied %s & reloaded live into LCD4linux!" % title)
         return (True, "Applied %s to /etc/enigma2/lcd4config (backup saved)." % title)
     except Exception as e:
         return (False, "Could not write /etc/enigma2/lcd4config: %s" % str(e))
 
 
 def build_lcd4linux_preset_cmd(preset_id):
-    match = [p for p in LCD4LINUX_PRESETS if p[0] == preset_id]
-    if not match:
+    title, body = render_lcd4linux_preset_config(preset_id)
+    if not body:
         return 'echo "[mizou1984] Unknown Lcd4linux preset."'
-    pid, title, body = match[0]
+    lcd_type, xml_res, _sc = detect_box_lcd_profile()
     py_bin = "python3" if sys.version_info[0] >= 3 else "python"
     deps_list = (
         "python3-dateutil python3-pillow python3-six python3-simplejson"
@@ -7912,6 +8102,7 @@ def build_lcd4linux_preset_cmd(preset_id):
     return (
         'echo "============================================================"; '
         'echo "[mizou1984] Lcd4linux Front-Panel Setup: %s"; '
+        'echo "[DETECTED LCD] LCDType1=%s  |  Resolution=%s (32-bit Color)"; '
         'echo "============================================================"; '
         'if [ ! -d /usr/lib/enigma2/python/Plugins/Extensions/LCD4linux ]; then '
         'echo "[1/3] Installing Lcd4linux..."; %s || true; '
@@ -7926,9 +8117,9 @@ def build_lcd4linux_preset_cmd(preset_id):
         'echo "[OK] Python dateutil module verified ready!"; '
         'else echo "[WARN] Could not verify python dateutil — check internet/image feed."; fi; '
         'if [ -f /etc/enigma2/lcd4config ]; then cp -f /etc/enigma2/lcd4config /etc/enigma2/lcd4config.bak; fi; '
-        "printf '%%s\n%%s' '# mizou1984 Lcd4linux preset: %s' '%s' > /etc/enigma2/lcd4config; "
-        'echo "[3/3] [OK] /etc/enigma2/lcd4config updated! Restart Enigma2 GUI cleanly to apply."'
-    ) % (title, install_cmd, py_bin, deps_list, dep_cmd, py_bin, py_bin, pid, escaped_body)
+        "printf '%%s' '%s' > /etc/enigma2/lcd4config; "
+        'echo "[3/3] [OK] Wrote /etc/enigma2/lcd4config (%s / %s)!"'
+    ) % (title, lcd_type, xml_res, install_cmd, py_bin, deps_list, dep_cmd, py_bin, py_bin, escaped_body, lcd_type, xml_res)
 
 
 # ==================== v6.0.0 SAFE PHONE-TO-BOX IPTV & OSCAM INJECTORS ====================
@@ -8837,6 +9028,7 @@ def wrap_protected_command(raw_cmd, title="Protected Task"):
     else:
         prep = "rm -f /var/run/opkg.lock >/dev/null 2>&1 || true"
     return (
+        'exec 2>&1; '
         'LOCKF="/tmp/mizou1984_exec.lock"; '
         'if [ -f "$LOCKF" ]; then '
         'OLD_PID=$(cat "$LOCKF" 2>/dev/null); '
@@ -8861,9 +9053,9 @@ def wrap_protected_command(raw_cmd, title="Protected Task"):
 def build_batch_install_cmd(plugins):
     cmds = []
     if IS_DREAMOS:
-        cmds.append("(apt-get update >/dev/null 2>&1 || true)")
+        cmds.append("(apt-get update 2>&1 || true)")
     else:
-        cmds.append("(opkg update >/dev/null 2>&1 || true)")
+        cmds.append("(opkg update 2>&1 || true)")
     total = len(plugins)
     for idx, p in enumerate(plugins):
         register_installed_plugin(p["id"])
@@ -8891,6 +9083,9 @@ def build_batch_remove_cmd(items):
     return "; ".join(cmds)
 
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
+
 class MizouProtectedJobManager(object):
     def __init__(self):
         self.running = False
@@ -8898,21 +9093,45 @@ class MizouProtectedJobManager(object):
         self.retval = 0
         self.title = ""
         self.lines = []
+        self._partial = ""
+        self.version = 0
         self.container = None
         self.viewer = None
         self.callback = None
         self.session = None
         self.hidden_to_tv = False
 
+    def get_lines(self):
+        out = list(self.lines)
+        if self._partial:
+            out.append(self._partial)
+        return out[-400:]
+
     def get_text(self):
-        return "\n".join(self.lines[-320:])
+        return "\n".join(self.get_lines()[-320:])
 
     def _append_chunk(self, chunk):
         txt = to_e2_str(chunk.decode("utf-8", "ignore") if isinstance(chunk, bytes) else chunk)
-        for ln in txt.splitlines():
-            self.lines.append(ln)
-        if len(self.lines) > 400:
-            self.lines = self.lines[-400:]
+        if not txt:
+            return
+        txt = _ANSI_RE.sub("", txt)
+        txt = txt.replace("\r\n", "\n")
+        for ch in txt:
+            if ch == "\n":
+                self.lines.append(self._partial)
+                self._partial = ""
+            elif ch == "\r":
+                if self._partial:
+                    if self.lines and not self.lines[-1].startswith("[PROTECTED") and not self.lines[-1].startswith("===="):
+                        self.lines[-1] = self._partial
+                    else:
+                        self.lines.append(self._partial)
+                    self._partial = ""
+            else:
+                self._partial += ch
+        if len(self.lines) > 450:
+            self.lines = self.lines[-450:]
+        self.version += 1
         if self.viewer is not None:
             try:
                 self.viewer.onJobOutput()
@@ -8920,6 +9139,9 @@ class MizouProtectedJobManager(object):
                 pass
 
     def _on_done(self, retval=0):
+        if self._partial:
+            self.lines.append(self._partial)
+            self._partial = ""
         self.running = False
         self.finished = True
         self.retval = int(retval or 0)
@@ -8930,6 +9152,7 @@ class MizouProtectedJobManager(object):
             self.lines.append("============================================================")
         else:
             self.lines.append("[ ! ]  FINISHED WITH EXIT CODE: %d" % self.retval)
+        self.version += 1
         try:
             with open("/tmp/mizou1984_protected.log", "w") as f:
                 f.write("\n".join(self.lines))
@@ -8967,9 +9190,14 @@ class MizouProtectedJobManager(object):
         self.finished = False
         self.retval = 0
         self.hidden_to_tv = False
+        self._partial = ""
         if session is not None:
             self.session = session
-        self.lines = ["[PROTECTED MODE] Starting: %s" % self.title]
+        self.lines = [
+            "[PROTECTED MODE] Starting: %s" % self.title,
+            "------------------------------------------------------------",
+        ]
+        self.version += 1
         self.callback = callback
         wrapped = wrap_protected_command(raw_cmd, title)
         if eConsoleAppContainer is not None:
@@ -8977,9 +9205,13 @@ class MizouProtectedJobManager(object):
                 self.container = eConsoleAppContainer()
                 try:
                     self.container.dataAvail.append(self._append_chunk)
+                    if hasattr(self.container, "stderrAvail"):
+                        self.container.stderrAvail.append(self._append_chunk)
                     self.container.appClosed.append(self._on_done)
                 except Exception:
                     self.container.dataAvail_conn = self.container.dataAvail.connect(self._append_chunk)
+                    if hasattr(self.container, "stderrAvail"):
+                        self.container.stderrAvail_conn = self.container.stderrAvail.connect(self._append_chunk)
                     self.container.appClosed_conn = self.container.appClosed.connect(self._on_done)
                 self.container.execute(wrapped)
                 return
@@ -8989,12 +9221,16 @@ class MizouProtectedJobManager(object):
             rc = 0
             try:
                 proc = subprocess.Popen(["/bin/sh", "-c", wrapped], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-                out, _err = proc.communicate()
-                if out:
-                    self._append_chunk(out)
-                rc = proc.returncode
+                if proc.stdout is not None:
+                    while True:
+                        line = proc.stdout.readline()
+                        if not line and proc.poll() is not None:
+                            break
+                        if line:
+                            self._append_chunk(line)
+                rc = proc.wait()
             except Exception as e:
-                self._append_chunk(str(e))
+                self._append_chunk(str(e) + "\n")
                 rc = 1
             self._on_done(rc)
         th = threading.Thread(target=_sub_worker)
@@ -9009,6 +9245,8 @@ class Mizou1984ProtectedConsole(Screen):
     def __init__(self, session, title="Protected Execution", raw_cmd=None, theme_id="midnight_cyan", callback=None, attach_only=False):
         t = PANEL_THEMES.get(theme_id, PANEL_THEMES["midnight_cyan"])
         if DESKTOP_WIDTH >= 1900:
+            self.max_cols = 104
+            self.visible_lines = 19
             self.skin = (
                 '<screen name="Mizou1984ProtectedConsole" position="120,76" size="1680,928" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
                 '<eLabel position="0,0" size="1680,928" backgroundColor="' + t["border"] + '" zPosition="0" />'
@@ -9017,7 +9255,8 @@ class Mizou1984ProtectedConsole(Screen):
                 '<eLabel position="2,80" size="1676,3" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
                 '<widget name="title" position="28,16" size="1220,48" font="Regular;30" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
                 '<widget name="badge" position="1260,20" size="390,40" font="Regular;24" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="text" position="28,94" size="1624,668" font="Regular;22" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<eLabel position="28,94" size="1624,668" backgroundColor="' + t["bg"] + '" zPosition="2" />'
+                '<widget name="text" position="44,104" size="1592,648" font="Regular;22" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="1" valign="top" halign="left" zPosition="4" />'
                 '<widget name="ok_banner" position="28,772" size="1624,58" font="Regular;28" halign="center" valign="center" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" zPosition="4" />'
                 '<eLabel position="2,844" size="1676,82" backgroundColor="' + t["bar"] + '" zPosition="2" />'
                 '<widget name="key_red" position="36,858" size="380,52" font="Regular;24" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
@@ -9026,6 +9265,8 @@ class Mizou1984ProtectedConsole(Screen):
                 '</screen>'
             )
         else:
+            self.max_cols = 76
+            self.visible_lines = 16
             self.skin = (
                 '<screen name="Mizou1984ProtectedConsole" position="60,44" size="1160,632" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
                 '<eLabel position="0,0" size="1160,632" backgroundColor="' + t["border"] + '" zPosition="0" />'
@@ -9034,7 +9275,8 @@ class Mizou1984ProtectedConsole(Screen):
                 '<eLabel position="2,58" size="1156,2" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
                 '<widget name="title" position="18,10" size="820,36" font="Regular;21" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
                 '<widget name="badge" position="850,14" size="290,28" font="Regular;17" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="text" position="18,66" size="1124,444" font="Regular;17" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<eLabel position="18,66" size="1124,444" backgroundColor="' + t["bg"] + '" zPosition="2" />'
+                '<widget name="text" position="28,74" size="1104,428" font="Regular;17" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="1" valign="top" halign="left" zPosition="4" />'
                 '<widget name="ok_banner" position="18,516" size="1124,44" font="Regular;19" halign="center" valign="center" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" zPosition="4" />'
                 '<eLabel position="2,568" size="1156,62" backgroundColor="' + t["bar"] + '" zPosition="2" />'
                 '<widget name="key_red" position="24,578" size="260,40" font="Regular;17" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
@@ -9047,9 +9289,14 @@ class Mizou1984ProtectedConsole(Screen):
         self.job_title = title
         self.attach_only = attach_only
         self.job_callback = callback
+        self.scroll_offset = 0
+        self.auto_follow = True
+        self._wrapped_lines = []
+        self._last_ver = -1
+        self._done_shown = False
         self["title"] = Label(title)
         self["badge"] = Label("INSTALLING / RUNNING...")
-        self["text"] = ScrollLabel("")
+        self["text"] = Label("")
         self["ok_banner"] = Label("Installing / Running...  Press YELLOW or EXIT to Hide All & Watch TV")
         self["key_red"] = Label("RED: Back to Store")
         self["key_yellow"] = Label("YELLOW / EXIT: Hide All (Watch TV)")
@@ -9064,9 +9311,20 @@ class Mizou1984ProtectedConsole(Screen):
                 "yellow": self.hideToWatchTV,
                 "up": self.onScrollUp,
                 "down": self.onScrollDown,
+                "left": self.onPageUp,
+                "right": self.onPageDown,
             },
             -2,
         )
+        self.pollTimer = None
+        try:
+            self.pollTimer = eTimer()
+            try:
+                self.pollTimer.callback.append(self._onPollTick)
+            except Exception:
+                self.pollTimer.timeout.connect(self._onPollTick)
+        except Exception:
+            self.pollTimer = None
         PROTECTED_JOB_MGR.viewer = self
         PROTECTED_JOB_MGR.session = session
         PROTECTED_JOB_MGR.hidden_to_tv = False
@@ -9074,8 +9332,57 @@ class Mizou1984ProtectedConsole(Screen):
         self.onLayoutFinish.append(self.startOrAttach)
 
     def _detachViewer(self):
+        try:
+            if self.pollTimer is not None:
+                self.pollTimer.stop()
+        except Exception:
+            pass
         if PROTECTED_JOB_MGR.viewer is self:
             PROTECTED_JOB_MGR.viewer = None
+
+    def _onPollTick(self):
+        if PROTECTED_JOB_MGR.version != self._last_ver:
+            self.onJobOutput()
+        if PROTECTED_JOB_MGR.finished and not self._done_shown:
+            self.onJobFinished(PROTECTED_JOB_MGR.retval)
+
+    def _wrap_raw_lines(self, raw_lines):
+        wrapped = []
+        cols = self.max_cols
+        for ln in raw_lines:
+            s = to_e2_str(ln).replace("\t", "    ")
+            if not s:
+                wrapped.append("")
+                continue
+            while len(s) > cols:
+                cut = s.rfind(" ", 0, cols + 1)
+                if cut < int(cols * 0.45):
+                    cut = cols
+                wrapped.append(s[:cut].rstrip())
+                s = s[cut:].lstrip()
+            if s or not wrapped:
+                wrapped.append(s)
+        return wrapped
+
+    def _render_log(self):
+        total = len(self._wrapped_lines)
+        vis = self.visible_lines
+        max_off = max(0, total - vis)
+        if self.auto_follow:
+            self.scroll_offset = max_off
+        else:
+            if self.scroll_offset > max_off:
+                self.scroll_offset = max_off
+            if self.scroll_offset < 0:
+                self.scroll_offset = 0
+        view = self._wrapped_lines[self.scroll_offset : self.scroll_offset + vis]
+        try:
+            self["text"].setText("\n".join(view))
+            if total > 0:
+                end_n = min(total, self.scroll_offset + len(view))
+                self["hint"].setText("Lines %d-%d / %d  |  UP/DOWN: Scroll" % (self.scroll_offset + 1, end_n, total))
+        except Exception:
+            pass
 
     def startOrAttach(self):
         if not self.attach_only and self.raw_cmd is not None:
@@ -9085,16 +9392,27 @@ class Mizou1984ProtectedConsole(Screen):
         self.onJobOutput()
         if PROTECTED_JOB_MGR.finished:
             self.onJobFinished(PROTECTED_JOB_MGR.retval)
+        elif self.pollTimer is not None:
+            try:
+                self.pollTimer.start(250, False)
+            except Exception:
+                pass
 
     def onJobOutput(self):
         try:
-            self["text"].setText(PROTECTED_JOB_MGR.get_text())
-            if hasattr(self["text"], "lastPage"):
-                self["text"].lastPage()
+            self._last_ver = PROTECTED_JOB_MGR.version
+            self._wrapped_lines = self._wrap_raw_lines(PROTECTED_JOB_MGR.get_lines())
+            self._render_log()
         except Exception:
             pass
 
     def onJobFinished(self, retval=0):
+        self._done_shown = True
+        try:
+            if self.pollTimer is not None:
+                self.pollTimer.stop()
+        except Exception:
+            pass
         try:
             code = int(retval or 0)
             if code == 0:
@@ -9109,18 +9427,28 @@ class Mizou1984ProtectedConsole(Screen):
             pass
 
     def onScrollUp(self):
-        try:
-            if hasattr(self["text"], "pageUp"):
-                self["text"].pageUp()
-        except Exception:
-            pass
+        self.auto_follow = False
+        self.scroll_offset = max(0, self.scroll_offset - 5)
+        self._render_log()
 
     def onScrollDown(self):
-        try:
-            if hasattr(self["text"], "pageDown"):
-                self["text"].pageDown()
-        except Exception:
-            pass
+        max_off = max(0, len(self._wrapped_lines) - self.visible_lines)
+        self.scroll_offset = min(max_off, self.scroll_offset + 5)
+        if self.scroll_offset >= max_off:
+            self.auto_follow = True
+        self._render_log()
+
+    def onPageUp(self):
+        self.auto_follow = False
+        self.scroll_offset = max(0, self.scroll_offset - self.visible_lines)
+        self._render_log()
+
+    def onPageDown(self):
+        max_off = max(0, len(self._wrapped_lines) - self.visible_lines)
+        self.scroll_offset = min(max_off, self.scroll_offset + self.visible_lines)
+        if self.scroll_offset >= max_off:
+            self.auto_follow = True
+        self._render_log()
 
     def onOkPressed(self):
         if PROTECTED_JOB_MGR.finished:
@@ -10479,7 +10807,10 @@ class Mizou1984StoreScreen(Screen):
         if not choice:
             return
         cmd = build_lcd4linux_preset_cmd(choice[1])
-        self.runProtectedCmd("mizou1984 — Applying Lcd4linux Front LCD Preset", cmd)
+        def _after_lcd(_rc=0):
+            st = reload_lcd4linux_live()
+            PROTECTED_JOB_MGR._append_chunk("[mizou1984] Live LCD4linux reload status: %s\n" % st)
+        self.runProtectedCmd("mizou1984 — Applying Lcd4linux Front LCD Preset", cmd, callback=_after_lcd)
 
     def openRateSelectedPlugin(self):
         sel = self._get_selected_pair()
@@ -11383,7 +11714,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.1.1)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.1.2)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -12782,7 +13113,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.1.1" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.1.2" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -12847,7 +13178,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.1.1"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.1.2"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -12867,7 +13198,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.1.1}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.1.2}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -12875,7 +13206,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.1.1}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.1.2}..."
 sync
 sleep 1
 
