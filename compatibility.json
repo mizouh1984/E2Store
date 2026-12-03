@@ -1,6 +1,6 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "updated_at": "2026-12-03",
   "plugins": {
     "ajpanel": {
@@ -3414,6 +3414,85 @@
         "openatv"
       ],
       "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "backup-jakitaki-pack-hub": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "backup-jakitaki-openatv-openbh": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openbh",
+        "egami",
+        "pure2",
+        "openspa"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "backup-pavel-ciefp-hub": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "backup-pavel-ciefp-openpli-atv": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openpli",
+        "openatv",
+        "egami",
+        "openbh",
+        "openvix"
+      ],
+      "badge": "Py3/Py2 / ALL",
       "works": 0,
       "broken": 0,
       "by_image": {}

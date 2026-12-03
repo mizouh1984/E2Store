@@ -1,8 +1,8 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.0.0)
-# Includes: Full Uninstall Manager + 6 Languages + 6 Color Themes + 3 Skin Layouts
-#           + Enlarged Custom Icon (plugin.png) + Silent Background Auto-Update
+# mizou1984 Exclusive E2 Store — Official Public Installer (v6.1.0)
+# Includes: Full-HD Grid UI + Mini-TV + JAKITAKI & Pavel Cief Backups + Batch Install/Remove
+#           + Protected Execution Console (Hide) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
 # Supports Python 2.7 & Python 3.x (3.9 -> 3.14+)
 # ==============================================================================
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.0.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v6.1.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.0.0" > "$STATE_DIR/store_version.txt"
+echo "6.1.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.0.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.1.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -338,18 +338,30 @@ from Components.ActionMap import ActionMap
 from Components.MenuList import MenuList
 from Components.Label import Label
 try:
+    from Components.ScrollLabel import ScrollLabel
+except Exception:
+    ScrollLabel = Label
+try:
     from Components.Pixmap import Pixmap
 except Exception:
     Pixmap = Label
-from enigma import getDesktop, eTimer
+try:
+    from Components.Sources.StaticText import StaticText
+except Exception:
+    StaticText = None
+try:
+    from enigma import getDesktop, eTimer, eConsoleAppContainer
+except Exception:
+    from enigma import getDesktop, eTimer
+    eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.0.0"
+PLUGIN_VERSION = "6.1.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
 DEFAULT_LANG = "en"
 DEFAULT_THEME = "midnight_cyan"
-DEFAULT_LAYOUT = "classic_split"
+DEFAULT_LAYOUT = "fhd_grid_tv"
 
 IS_DREAMOS = os.path.exists("/var/lib/dpkg/status")
 DESKTOP_WIDTH = getDesktop(0).size().width()
@@ -535,6 +547,7 @@ PANEL_THEME_ORDER = [
 ]
 
 PANEL_LAYOUTS = [
+    ("fhd_grid_tv", "Full-HD Grid + Mini-TV (Icons & Live Telemetry)"),
     ("aurora_dock", "Aurora Studio Dock (Modern Sidebar + Top Hero)"),
     ("classic_split", "Classic Split (List Left / Details Right)"),
     ("mirror_split", "Mirror Split (Details Left / List Right)"),
@@ -678,6 +691,14 @@ TRANSLATIONS = {
         "care_web_remote": "QR Web Remote Server (Port 8899 — Scan from Phone)",
         "care_lcd4linux": "Lcd4linux Color Front-Panel LCD Presets & Installer",
         "compat_label": "Compatibility: %s",
+        "batch_install": "Install Batch (%d)",
+        "batch_remove": "Remove Batch (%d)",
+        "hint_batch": "0/INFO: Select [v] (%d)  |  GREEN: Run Batch  |  MENU: Settings",
+        "m_batch_toggle": "0A. Toggle Select Current Item [v]",
+        "m_batch_all": "0B. Select ALL in Section",
+        "m_batch_clear": "0C. Clear Batch Selection (%d)",
+        "m_batch_run": "0D. Execute Batch (%d Selected)",
+        "m_bg_task": "0F. View Protected Background Task",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -807,6 +828,14 @@ TRANSLATIONS = {
         "care_filter": "Filtre Rapide (A-Z / IPTV / Skins / Sport / Coran)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Écran Vert/Bleu)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Nettoyage Flash)",
+        "batch_install": "Installer Lot (%d)",
+        "batch_remove": "Supprimer Lot (%d)",
+        "hint_batch": "0/INFO: Sélection [v] (%d)  |  VERT: Exécuter Lot  |  MENU: Réglages",
+        "m_batch_toggle": "0A. Cocher / Décocher l'élément [v]",
+        "m_batch_all": "0B. Tout Sélectionner dans cette section",
+        "m_batch_clear": "0C. Effacer la sélection (%d)",
+        "m_batch_run": "0D. Exécuter le Lot (%d sélectionnés)",
+        "m_bg_task": "0F. Voir Tâche Protégée en Arrière-plan",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -936,6 +965,14 @@ TRANSLATIONS = {
         "care_filter": "Hızlı Filtre (A-Z / IPTV / Skin / Spor / Kuran)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Yeşil/Mavi Ekran Onarım)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Derin Flash Temizleyici)",
+        "batch_install": "Toplu Yükle (%d)",
+        "batch_remove": "Toplu Sil (%d)",
+        "hint_batch": "0/INFO: Çoklu Seçim [v] (%d)  |  YEŞİL: Toplu İşlem  |  MENU: Ayarlar",
+        "m_batch_toggle": "0A. Geçerli Öğeyi Seç / Kaldır [v]",
+        "m_batch_all": "0B. Bölümdeki Tümünü Seç",
+        "m_batch_clear": "0C. Seçimi Temizle (%d)",
+        "m_batch_run": "0D. Toplu İşlemi Başlat (%d Seçili)",
+        "m_bg_task": "0F. Arka Plandaki Korumalı Görevi Gör",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -1073,6 +1110,14 @@ TRANSLATIONS = {
         "care_filter": "فلتر سريع (أبجدي A-Z / سكينات / IPTV / رياضة / قرآن)",
         "m_crash_doctor": "0. محلل الشاشة الخضراء والزرقاء الذكي (AI Crash Doctor)",
         "m_deep_cleaner": "0B. المنظّف الجراحي العميق للفلاش (Deep Cleaner)",
+        "batch_install": "تثبيت جماعي (%d)",
+        "batch_remove": "حذف جماعي (%d)",
+        "hint_batch": "0/INFO: تحديد [v] (%d)  |  أخضر: تنفيذ جماعي  |  MENU: إعدادات",
+        "m_batch_toggle": "0A. تحديد / إلغاء تحديد العنصر الحالي [v]",
+        "m_batch_all": "0B. تحديد الكل في هذا القسم",
+        "m_batch_clear": "0C. مسح التحديد الجماعي (%d)",
+        "m_batch_run": "0D. تنفيذ العملية الجماعية (%d عناصر)",
+        "m_bg_task": "0F. عرض مهمة الوضع المحمي بالخلفية",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1202,6 +1247,14 @@ TRANSLATIONS = {
         "care_filter": "Filtro Rápido (A-Z / IPTV / Skins / Deportes)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Pantalla Verde/Azul)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Limpieza Flash)",
+        "batch_install": "Instalar Lote (%d)",
+        "batch_remove": "Eliminar Lote (%d)",
+        "hint_batch": "0/INFO: Selección [v] (%d)  |  VERDE: Ejecutar Lote  |  MENU: Ajustes",
+        "m_batch_toggle": "0A. Marcar / Desmarcar Elemento [v]",
+        "m_batch_all": "0B. Seleccionar TODO en la Sección",
+        "m_batch_clear": "0C. Limpiar Selección (%d)",
+        "m_batch_run": "0D. Ejecutar Lote (%d marcados)",
+        "m_bg_task": "0F. Ver Tarea Protegida en Segundo Plano",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1331,6 +1384,14 @@ TRANSLATIONS = {
         "care_filter": "Schnellfilter (A-Z / IPTV / Skins / Sport)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Grün/Blau-Screen Fix)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Flash-Tiefenreinigung)",
+        "batch_install": "Stapel Installieren (%d)",
+        "batch_remove": "Stapel Löschen (%d)",
+        "hint_batch": "0/INFO: Auswahl [v] (%d)  |  GRÜN: Stapel starten  |  MENU: Optionen",
+        "m_batch_toggle": "0A. Aktuelles Element wählen [v]",
+        "m_batch_all": "0B. Alle in Kategorie wählen",
+        "m_batch_clear": "0C. Auswahl aufheben (%d)",
+        "m_batch_run": "0D. Stapel ausführen (%d gewählt)",
+        "m_bg_task": "0F. Geschützte Hintergrundaufgabe anzeigen",
     },
 }
 
@@ -1418,6 +1479,66 @@ PLUGIN_CATALOG = [
         "cmd_opkg": "if [ -x /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh ]; then sh /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh hdd; else echo \"[mizou1984] Installing BackupSuite for Full Image Backup...\"; wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh; fi",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh",
         "restart": False,
+    },
+    {
+        "id": "backup-jakitaki-pack-hub",
+        "name": "[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2)",
+        "developer": "JAKITAKI (Pro E2 Backups)",
+        "category": "backup",
+        "version": "2026-Pro",
+        "size": "Curated Pack",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2) by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "backup-jakitaki-openatv-openbh",
+        "name": "[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack",
+        "developer": "JAKITAKI (Pro E2 Backups)",
+        "category": "backup",
+        "version": "7.6-JKT",
+        "size": "Ready Pack",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openbh","egami","pure2","openspa"],
+        "description": "[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "backup-pavel-ciefp-hub",
+        "name": "[Pavel Čief Backup] Ciefp Complete Settings, Plugins & MultiSat Pack",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
+        "category": "backup",
+        "version": "2026-Ciefp",
+        "size": "Curated Pack",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "[Pavel Čief Backup] Ciefp Complete Settings, Plugins & MultiSat Pack by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "backup-pavel-ciefp-openpli-atv",
+        "name": "[Pavel Čief Edition] Ciefp OpenPLi / OpenATV Ready Setup & OSCam Pack",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
+        "category": "backup",
+        "version": "9.2-Ciefp",
+        "size": "Ready Pack",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openpli","openatv","egami","openbh","openvix"],
+        "description": "[Pavel Čief Edition] Ciefp OpenPLi / OpenATV Ready Setup & OSCam Pack by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
+        "restart": True,
     },
     {
         "id": "backup-ready-egami-11",
@@ -1947,14 +2068,14 @@ PLUGIN_CATALOG = [
     {
         "id": "ciefp-opensubtitles",
         "name": "Ciefp OpenSubtitles",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "epg_subtitles",
         "version": "1.5",
         "size": "890 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Ciefp OpenSubtitles by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Ciefp OpenSubtitles by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOpenSubtitles/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOpenSubtitles/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1962,14 +2083,14 @@ PLUGIN_CATALOG = [
     {
         "id": "ciefp-oscam-editor",
         "name": "Ciefp OSCam Editor",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "softcams",
         "version": "2.0.1",
         "size": "1.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Ciefp OSCam Editor by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Ciefp OSCam Editor by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1977,14 +2098,14 @@ PLUGIN_CATALOG = [
     {
         "id": "ciefp-panel",
         "name": "Ciefp Panel (CIFP)",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "panels",
         "version": "2.9",
         "size": "1.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Ciefp Panel (CIFP) by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Ciefp Panel (CIFP) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1992,14 +2113,14 @@ PLUGIN_CATALOG = [
     {
         "id": "ciefp-picon-manager",
         "name": "ciefp Picon Manager",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "picons_feeds",
         "version": "2.8.0",
         "size": "1.2 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "ciefp Picon Manager by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "ciefp Picon Manager by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2007,14 +2128,14 @@ PLUGIN_CATALOG = [
     {
         "id": "channels-ciefp-motor",
         "name": "Ciefp Settings — All Satellites Motor",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
         "version": "Latest",
         "size": "1.5 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Ciefp Settings — All Satellites Motor by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Ciefp Settings — All Satellites Motor by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/ciefp-motor/ciefp-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/ciefp-motor/ciefp-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -2022,14 +2143,14 @@ PLUGIN_CATALOG = [
     {
         "id": "channels-ciefp-panel",
         "name": "Ciefp Settings Panel (Auto-Updater)",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
         "version": "5.0",
         "size": "950 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Ciefp Settings Panel (Auto-Updater) by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Ciefp Settings Panel (Auto-Updater) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ciefpsettingspanel/ciefpsettingspanel.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ciefpsettingspanel/ciefpsettingspanel.sh -O - | /bin/sh",
         "restart": True,
@@ -2052,14 +2173,14 @@ PLUGIN_CATALOG = [
     {
         "id": "dish-pointer",
         "name": "Dish Pointer (CiefpDishPointer)",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "system_tools",
         "version": "1.1",
         "size": "1.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Dish Pointer (CiefpDishPointer) by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Dish Pointer (CiefpDishPointer) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2795,8 +2916,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Lcd4linux (Color Front-Panel LCD/OLED Controller) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "opkg update && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo \"[mizou1984] Lcd4linux ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
-        "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux installed on DreamOS!\"",
+        "cmd_opkg": "opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install \"$_d\" >/dev/null 2>&1 || true; done) && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo \"[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
+        "cmd_dpkg": "apt-get update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson; do apt-get install -y \"$_d\" >/dev/null 2>&1 || true; done) && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux + dependencies installed on DreamOS!\"",
         "restart": True,
     },
     {
@@ -3822,14 +3943,14 @@ PLUGIN_CATALOG = [
     {
         "id": "screen-grab",
         "name": "Screen Grab (CiefpScreenGrab)",
-        "developer": "Ciefp (CIFP)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "plugins_hub",
         "version": "1.5",
         "size": "780 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Screen Grab (CiefpScreenGrab) by Ciefp (CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Screen Grab (CiefpScreenGrab) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpScreenGrab/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpScreenGrab/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4664,7 +4785,92 @@ def build_skin(theme_id, layout_id, desktop_width):
     muted = t["muted"]
 
     if desktop_width >= 1920:
-        if layout_id == "aurora_dock":
+        if layout_id == "fhd_grid_tv":
+            cards = []
+            for idx in range(9):
+                col = idx % 3
+                row = idx // 3
+                cx = 672 + (col * 404)
+                cy = 204 + (row * 252)
+                cards.append(
+                    '            <eLabel position="%d,%d" size="382,232" backgroundColor="%%(border)s" zPosition="3" />\n'
+                    '            <widget name="grid_sel_%d" position="%d,%d" size="382,232" backgroundColor="%%(accent_l)s" zPosition="4" />\n'
+                    '            <eLabel position="%d,%d" size="374,224" backgroundColor="%%(panel)s" zPosition="5" />\n'
+                    '            <eLabel position="%d,%d" size="374,5" backgroundColor="%%(accent)s" zPosition="6" />\n'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="72,72" alphatest="blend" scale="1" zPosition="7" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="148,36" font="Regular;22" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="346,66" font="Regular;25" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="346,38" font="Regular;19" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
+                    % (
+                        cx, cy,
+                        idx, cx, cy,
+                        cx + 4, cy + 4,
+                        cx + 4, cy + 4,
+                        idx, cx + 18, cy + 20,
+                        idx, cx + 210, cy + 22,
+                        idx, cx + 18, cy + 104,
+                        idx, cx + 18, cy + 176,
+                    )
+                )
+            grid_xml = "\n".join(cards)
+            tpl = """
+        <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
+            <eLabel position="0,0" size="1920,108" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="1920,4" backgroundColor="%(accent_l)s" zPosition="2" />
+            <eLabel position="0,106" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
+
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="36,12" size="210,82" alphatest="blend" scale="1" zPosition="3" />
+            <widget name="header" position="264,14" size="1180,42" font="Regular;34" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+            <widget name="sysinfo" position="264,60" size="1260,34" font="Regular;21" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+            <widget name="brand" position="1520,28" size="364,44" font="Regular;25" halign="right" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+
+            <!-- Mini-TV Frame (Border Strips Keep Center Video Hole Clear Across All Images) -->
+            <eLabel position="36,124" size="590,48" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="36,124" size="590,4" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="36,124" size="16,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="610,124" size="16,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="36,452" size="590,16" backgroundColor="%(panel)s" zPosition="2" />
+            <widget name="minitv_title" position="52,134" size="558,30" font="Regular;20" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget source="session.VideoPicture" render="Pig" position="52,172" size="558,280" backgroundColor="transparent" zPosition="5" />
+
+            <!-- Left Inspector Card -->
+            <eLabel position="36,484" size="590,476" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="38,486" size="586,472" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="38,486" size="586,4" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="detail_kicker" position="56,500" size="550,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_title" position="56,532" size="550,64" font="Regular;29" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_meta" position="56,602" size="550,96" font="Regular;21" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_desc" position="56,704" size="550,132" font="Regular;21" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <eLabel position="56,844" size="550,1" backgroundColor="%(border)s" zPosition="3" />
+            <widget name="detail_status" position="56,852" size="550,66" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_hint" position="56,922" size="550,28" font="Regular;18" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+
+            <!-- Right 3x3 Full-HD Icon Grid Workspace -->
+            <eLabel position="648,124" size="1236,836" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="650,126" size="1232,832" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="650,126" size="1232,58" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="650,184" size="1232,2" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="list_title" position="672,134" size="860,42" font="Regular;26" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="grid_page" position="1540,134" size="320,42" font="Regular;22" halign="right" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+""" + grid_xml + """
+
+            <!-- Footer Command Dock -->
+            <eLabel position="0,972" size="1920,108" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,972" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="60,992" size="350,6" backgroundColor="#dc2626" zPosition="2" />
+            <widget name="key_red" position="60,1004" size="350,52" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="440,992" size="350,6" backgroundColor="#16a34a" zPosition="2" />
+            <widget name="key_green" position="440,1004" size="350,52" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="820,992" size="350,6" backgroundColor="#d97706" zPosition="2" />
+            <widget name="key_yellow" position="820,1004" size="350,52" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1200,992" size="320,6" backgroundColor="%(accent)s" zPosition="2" />
+            <widget name="key_blue" position="1200,1004" size="320,52" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1550,992" size="310,6" backgroundColor="%(accent_l)s" zPosition="2" />
+            <widget name="key_menu" position="1550,1004" size="310,52" font="Regular;23" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" zPosition="3" />
+        </screen>
+        """
+        elif layout_id == "aurora_dock":
             tpl = """
         <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
             <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
@@ -4844,7 +5050,89 @@ def build_skin(theme_id, layout_id, desktop_width):
         </screen>
         """
     else:
-        if layout_id == "aurora_dock":
+        if layout_id == "fhd_grid_tv":
+            cards = []
+            for idx in range(9):
+                col = idx % 3
+                row = idx // 3
+                cx = 448 + (col * 268)
+                cy = 136 + (row * 166)
+                cards.append(
+                    '            <eLabel position="%d,%d" size="254,154" backgroundColor="%%(border)s" zPosition="3" />\n'
+                    '            <widget name="grid_sel_%d" position="%d,%d" size="254,154" backgroundColor="%%(accent_l)s" zPosition="4" />\n'
+                    '            <eLabel position="%d,%d" size="248,148" backgroundColor="%%(panel)s" zPosition="5" />\n'
+                    '            <eLabel position="%d,%d" size="248,4" backgroundColor="%%(accent)s" zPosition="6" />\n'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="48,48" alphatest="blend" scale="1" zPosition="7" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="96,26" font="Regular;15" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="230,44" font="Regular;17" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="230,26" font="Regular;13" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
+                    % (
+                        cx, cy,
+                        idx, cx, cy,
+                        cx + 3, cy + 3,
+                        cx + 3, cy + 3,
+                        idx, cx + 12, cy + 14,
+                        idx, cx + 146, cy + 14,
+                        idx, cx + 12, cy + 70,
+                        idx, cx + 12, cy + 116,
+                    )
+                )
+            grid_xml = "\n".join(cards)
+            tpl = """
+        <screen name="Mizou1984StoreScreen" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <eLabel position="0,0" size="1280,720" backgroundColor="%(bg)s" zPosition="0" />
+            <eLabel position="0,0" size="1280,74" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="1280,3" backgroundColor="%(accent_l)s" zPosition="2" />
+            <eLabel position="0,72" size="1280,2" backgroundColor="%(border)s" zPosition="2" />
+
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="24,8" size="140,56" alphatest="blend" scale="1" zPosition="3" />
+            <widget name="header" position="176,10" size="760,28" font="Regular;22" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+            <widget name="sysinfo" position="176,40" size="840,24" font="Regular;14" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+            <widget name="brand" position="1020,18" size="236,30" font="Regular;17" halign="right" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="3" />
+
+            <!-- Mini-TV Frame (720p) -->
+            <eLabel position="24,84" size="392,32" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="24,84" size="392,3" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="24,84" size="10,228" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="406,84" size="10,228" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="24,302" size="392,10" backgroundColor="%(panel)s" zPosition="2" />
+            <widget name="minitv_title" position="34,90" size="372,20" font="Regular;14" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget source="session.VideoPicture" render="Pig" position="34,116" size="372,186" backgroundColor="transparent" zPosition="5" />
+
+            <!-- Left Inspector Card (720p) -->
+            <eLabel position="24,322" size="392,316" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="26,324" size="388,312" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="26,324" size="388,3" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="detail_kicker" position="34,332" size="372,20" font="Regular;13" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_title" position="34,354" size="372,44" font="Regular;20" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_meta" position="34,402" size="372,64" font="Regular;14" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_desc" position="34,470" size="372,88" font="Regular;14" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_status" position="34,564" size="372,46" font="Regular;13" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="detail_hint" position="34,612" size="372,20" font="Regular;12" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+
+            <!-- Right 3x3 HD Icon Grid Workspace -->
+            <eLabel position="432,84" size="824,554" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="434,86" size="820,550" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="434,86" size="820,40" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="434,126" size="820,2" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="list_title" position="448,90" size="580,28" font="Regular;18" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="grid_page" position="1034,90" size="206,28" font="Regular;15" halign="right" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+""" + grid_xml + """
+
+            <eLabel position="0,646" size="1280,74" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="36,658" size="224,4" backgroundColor="#dc2626" zPosition="2" />
+            <widget name="key_red" position="36,666" size="224,40" font="Regular;18" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="276,658" size="224,4" backgroundColor="#16a34a" zPosition="2" />
+            <widget name="key_green" position="276,666" size="224,40" font="Regular;18" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="516,658" size="234,4" backgroundColor="#d97706" zPosition="2" />
+            <widget name="key_yellow" position="516,666" size="234,40" font="Regular;18" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="766,658" size="234,4" backgroundColor="%(accent)s" zPosition="2" />
+            <widget name="key_blue" position="766,666" size="234,40" font="Regular;18" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1016,658" size="228,4" backgroundColor="%(accent_l)s" zPosition="2" />
+            <widget name="key_menu" position="1016,666" size="228,40" font="Regular;17" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" zPosition="3" />
+        </screen>
+        """
+        elif layout_id == "aurora_dock":
             tpl = """
         <screen name="Mizou1984StoreScreen" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="%(bg)s">
             <eLabel position="0,0" size="1280,720" backgroundColor="%(bg)s" zPosition="0" />
@@ -5579,6 +5867,15 @@ def scan_plugins_health(catalog=None, roots=None):
 
             if has_plugin_py:
                 req_mods = _extract_third_party_imports(os.path.join(full_p, "plugin.py"), local_mods)
+                for extra_fn in py_files[:5]:
+                    if extra_fn != "plugin.py":
+                        for extra_m in _extract_third_party_imports(os.path.join(full_p, extra_fn), local_mods):
+                            if extra_m not in req_mods:
+                                req_mods.append(extra_m)
+                if entry.lower() == "lcd4linux":
+                    for lcd_m in ("dateutil", "PIL", "six"):
+                        if lcd_m not in req_mods:
+                            req_mods.append(lcd_m)
                 for mname in req_mods:
                     if not _check_mod_available(mname):
                         missing_mods.append(mname)
@@ -5674,16 +5971,19 @@ def build_plugin_repair_cmd(item):
 
     if "install_deps" in flags and missing_mods:
         pkgs = []
+        pip_pkgs = []
         for m in missing_mods:
             p = MODULE_TO_PKG.get(m, m.lower())
             if is_safe_pkg_name(p):
                 pkgs.append(py_prefix + p)
+                pip_pkgs.append("python-dateutil" if p == "dateutil" else p)
         if pkgs:
             pkg_str = " ".join(pkgs)
+            pip_str = " ".join(pip_pkgs)
             if IS_DREAMOS:
-                steps.append('apt-get update && (apt-get install -y %s || pip3 install %s || true)' % (pkg_str, " ".join([MODULE_TO_PKG.get(m, m) for m in missing_mods])))
+                steps.append('apt-get update && (for _pk in %s; do apt-get install -y "$_pk" || true; done; (command -v pip3 >/dev/null 2>&1 && pip3 install %s) || true)' % (pkg_str, pip_str))
             else:
-                steps.append('opkg update && (opkg install %s || pip3 install %s || true)' % (pkg_str, " ".join([MODULE_TO_PKG.get(m, m) for m in missing_mods])))
+                steps.append('opkg update && (for _pk in %s; do opkg install "$_pk" || true; done; (command -v pip3 >/dev/null 2>&1 && pip3 install %s) || true)' % (pkg_str, pip_str))
 
     if "pkg_fix" in flags:
         if IS_DREAMOS:
@@ -6364,9 +6664,10 @@ def build_crash_fix_cmd(action_kind, target):
         ) % (target, target, target, py_bin, target)
     if action_kind == "install_module" and is_safe_pkg_name(target):
         py_pref = "python3" if sys.version_info[0] >= 3 else "python"
+        pip_name = "python-dateutil" if target == "dateutil" else target
         if IS_DREAMOS:
-            return 'apt-get update && (apt-get install -y "%s-%s" || apt-get install -y "%s")' % (py_pref, target, target)
-        return 'opkg update && (opkg install "%s-%s" || opkg install "%s")' % (py_pref, target, target)
+            return 'apt-get update && (apt-get install -y "%s-%s" || apt-get install -y "%s" || (command -v pip3 >/dev/null 2>&1 && pip3 install "%s"))' % (py_pref, target, target, pip_name)
+        return 'opkg update && (opkg install "%s-%s" || opkg install "%s" || (command -v pip3 >/dev/null 2>&1 && pip3 install "%s"))' % (py_pref, target, target, pip_name)
     if IS_DREAMOS:
         return 'dpkg --configure -a && apt-get -f install -y && echo "[mizou1984 Crash Doctor] System package check complete!"'
     return 'opkg configure && opkg update && echo "[mizou1984 Crash Doctor] System package check complete!"'
@@ -6494,6 +6795,8 @@ INTERACTIVE_BACKUP_IDS = set([
     "backup-channels-now",
     "backup-emus-subs-now",
     "backup-restore-now",
+    "backup-jakitaki-pack-hub",
+    "backup-pavel-ciefp-hub",
 ])
 
 _OPENSPA_TREE_CACHE = None
@@ -7593,11 +7896,18 @@ def build_lcd4linux_preset_cmd(preset_id):
     if not match:
         return 'echo "[mizou1984] Unknown Lcd4linux preset."'
     pid, title, body = match[0]
-    install_cmd = (
-        "apt-get update && apt-get install -y enigma2-plugin-extensions-lcd4linux"
-        if IS_DREAMOS
-        else "opkg update && opkg install enigma2-plugin-extensions-lcd4linux"
+    py_bin = "python3" if sys.version_info[0] >= 3 else "python"
+    deps_list = (
+        "python3-dateutil python3-pillow python3-six python3-simplejson"
+        if sys.version_info[0] >= 3
+        else "python-dateutil python-imaging python-six python-simplejson"
     )
+    if IS_DREAMOS:
+        install_cmd = "apt-get update && apt-get install -y enigma2-plugin-extensions-lcd4linux"
+        dep_cmd = 'apt-get update >/dev/null 2>&1 || true; for pkg in %s; do apt-get install -y "$pkg" || true; done' % deps_list
+    else:
+        install_cmd = "opkg update && opkg install enigma2-plugin-extensions-lcd4linux"
+        dep_cmd = 'opkg update >/dev/null 2>&1 || true; for pkg in %s; do opkg install "$pkg" || true; done' % deps_list
     escaped_body = body.replace("'", "")
     return (
         'echo "============================================================"; '
@@ -7605,11 +7915,20 @@ def build_lcd4linux_preset_cmd(preset_id):
         'echo "============================================================"; '
         'if [ ! -d /usr/lib/enigma2/python/Plugins/Extensions/LCD4linux ]; then '
         'echo "[1/3] Installing Lcd4linux..."; %s || true; '
-        'else echo "[1/3] Lcd4linux already installed."; fi; '
+        'else echo "[1/3] Lcd4linux plugin folder already installed."; fi; '
+        'echo "[2/3] Checking Python dependencies (dateutil, pillow, six)..."; '
+        'if ! %s -c "import dateutil, PIL, six" 2>/dev/null; then '
+        'echo "[2/3] Installing missing runtime dependencies (%s)..."; '
+        '%s; '
+        'if ! %s -c "import dateutil" 2>/dev/null && command -v pip3 >/dev/null 2>&1; then pip3 install --no-input python-dateutil || true; fi; '
+        'fi; '
+        'if %s -c "import dateutil" 2>/dev/null; then '
+        'echo "[OK] Python dateutil module verified ready!"; '
+        'else echo "[WARN] Could not verify python dateutil — check internet/image feed."; fi; '
         'if [ -f /etc/enigma2/lcd4config ]; then cp -f /etc/enigma2/lcd4config /etc/enigma2/lcd4config.bak; fi; '
-        "printf '# mizou1984 Lcd4linux preset: %s\n%s' > /etc/enigma2/lcd4config; "
-        'echo "[OK] /etc/enigma2/lcd4config updated! Restart Enigma2 GUI to see changes."'
-    ) % (title, install_cmd, pid, escaped_body)
+        "printf '%%s\n%%s' '# mizou1984 Lcd4linux preset: %s' '%s' > /etc/enigma2/lcd4config; "
+        'echo "[3/3] [OK] /etc/enigma2/lcd4config updated! Restart Enigma2 GUI cleanly to apply."'
+    ) % (title, install_cmd, py_bin, deps_list, dep_cmd, py_bin, py_bin, pid, escaped_body)
 
 
 # ==================== v6.0.0 SAFE PHONE-TO-BOX IPTV & OSCAM INJECTORS ====================
@@ -7794,65 +8113,99 @@ def _build_mobile_web_html(pin, box_name):
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>mizou1984 E2Store Web v' + PLUGIN_VERSION + '</title>'
         '<style>'
-        '*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#090f1d;color:#f1f5f9;padding-bottom:40px}'
-        'header{background:#0f172a;border-bottom:1px solid #1e293b;padding:14px 16px;position:sticky;top:0;z-index:10}'
-        '.brand{font-weight:800;font-size:17px;color:#38bdf8}.sub{font-size:12px;color:#94a3b8;margin-top:2px}'
-        '.tabs{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:#0d1424;border-bottom:1px solid #1e293b}'
-        '.tab{border:1px solid #334155;background:#111827;color:#cbd5e1;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}'
+        '*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#090f1d;color:#f1f5f9;padding-bottom:44px}'
+        'header{background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 14px;position:sticky;top:0;z-index:10}'
+        '.brand{font-weight:800;font-size:16px;color:#38bdf8}.sub{font-size:12px;color:#94a3b8;margin-top:3px}'
+        '.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 12px;background:#0d1424;border-bottom:1px solid #1e293b}'
+        '@media(min-width:600px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+        '.tab{border:1px solid #334155;background:#111827;color:#cbd5e1;padding:9px 8px;border-radius:8px;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}'
         '.tab.active{background:#0284c7;border-color:#38bdf8;color:#fff}'
-        '.wrap{max-width:760px;margin:0 auto;padding:14px}'
-        '.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:12px}'
+        '.wrap{max-width:760px;margin:0 auto;padding:12px}'
+        '.card{background:#111827;border:1px solid #1e293b;border-radius:10px;padding:13px;margin-bottom:10px}'
+        '.card.checked{border-color:#38bdf8}'
         'input,select,textarea{width:100%;background:#090f1d;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:10px;font-size:13px;margin-top:6px}'
-        'button.btn{background:#0284c7;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px}'
+        'input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#0284c7;flex-shrink:0}'
+        'button.btn{background:#0284c7;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer;margin-top:6px}'
         'button.btn-ok{background:#059669}button.btn-warn{background:#dc2626}button.btn-sec{background:#1e293b;color:#e2e8f0}'
         '.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
+        '.title-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex:1}'
         '.badge{font-family:monospace;font-size:11px;font-weight:700;color:#34d399}.badge.bad{color:#f87171}.badge.warn{color:#fbbf24}'
         '.msg{padding:10px;border-radius:8px;background:#0f291e;border:1px solid #059669;color:#a7f3d0;font-size:12px;margin-top:8px;display:none}'
         '.msg.err{background:#2d0f14;border-color:#dc2626;color:#fecaca}'
+        '.batchbar{display:none;background:#0f172a;border:1px solid #0284c7;border-radius:10px;padding:10px 12px;margin-bottom:10px}'
+        '.btn-group{display:flex;gap:6px;flex-wrap:wrap}'
         '</style></head><body>'
         '<header><div class="brand">mizou1984 E2Store Web v' + PLUGIN_VERSION + '</div>'
         '<div class="sub">' + safe_box + ' · ' + BOX_IMAGE_ID.upper() + ' · ' + BOX_PY_SHORT + '/' + BOX_ARCH_SHORT + '</div></header>'
         '<div class="tabs">'
-        '<button class="tab active" onclick="showTab(0,this)">المتجر والتثبيت</button>'
-        '<button class="tab" onclick="showTab(1,this)">حاقن IPTV و OSCam</button>'
-        '<button class="tab" onclick="showTab(2,this)">طبيب الأعطال Crash</button>'
-        '<button class="tab" onclick="showTab(3,this)">شاشة Lcd4linux</button>'
+        '<button type="button" class="tab active" data-tab="0">المتجر والتثبيت</button>'
+        '<button type="button" class="tab" data-tab="1">حاقن IPTV و OSCam</button>'
+        '<button type="button" class="tab" data-tab="2">طبيب الأعطال</button>'
+        '<button type="button" class="tab" data-tab="3">شاشة Lcd4linux</button>'
         '</div><div class="wrap">'
-        '<div id="t0"><div class="card"><input id="q" placeholder="ابحث عن بلوجن أو سكين أو إيمو..." oninput="renderPlugins()">'
-        '<div id="st_msg" class="msg"></div></div><div id="plist">جارٍ التحميل...</div></div>'
+        '<div id="t0">'
+        '<div class="card">'
+        '<input id="q" type="search" placeholder="ابحث عن بلوجن أو سكين أو باك آب (JAKITAKI / Ciefp)...">'
+        '<select id="cat"><option value="all">كل الأقسام</option></select>'
+        '<div id="st_msg" class="msg"></div>'
+        '</div>'
+        '<div id="batch_bar" class="batchbar"><div class="row">'
+        '<b id="batch_lbl">تم تحديد 0</b>'
+        '<div class="btn-group">'
+        '<button type="button" class="btn btn-ok" id="btn_batch_go">تثبيت المحدد دفعة واحدة</button>'
+        '<button type="button" class="btn btn-sec" id="btn_batch_clr">مسح</button>'
+        '</div></div></div>'
+        '<div id="plist"><div class="card">جارٍ تحميل القائمة من الرسيفر...</div></div>'
+        '</div>'
         '<div id="t1" style="display:none"><div class="card"><b>إرسال اشتراك IPTV من الهاتف مباشرة للرسيفر</b>'
         '<select id="iptv_tgt"><option value="xstreamity">XStreamity (playlists.txt)</option><option value="jedi">JediMakerXtream</option><option value="bouquet">باقة قنوات مباشرة (UserBouquet .tv)</option></select>'
         '<input id="iptv_name" value="Phone_IPTV" placeholder="اسم القائمة">'
         '<textarea id="iptv_url" rows="3" dir="ltr" placeholder="الصق رابط M3U / Xtream get.php الكامل هنا..."></textarea>'
-        '<button class="btn btn-ok" onclick="sendIptv()">إرسال إلى الرسيفر الآن</button><div id="iptv_msg" class="msg"></div></div>'
+        '<button type="button" class="btn btn-ok" id="btn_send_iptv">إرسال إلى الرسيفر الآن</button><div id="iptv_msg" class="msg"></div></div>'
         '<div class="card"><b>لصق أسطر CCcam / OSCam من الهاتف مباشرة</b>'
         '<select id="osc_tgt"><option value="oscam">OSCam (تحويل تلقائي إلى oscam.server)</option><option value="cccam">CCcam (/etc/CCcam.cfg)</option></select>'
         '<textarea id="osc_lines" rows="4" dir="ltr" placeholder="C: host port user pass&#10;أو [reader] جاهز..."></textarea>'
-        '<button class="btn" onclick="sendOscam()">حفظ السيرفر في الرسيفر</button><div id="osc_msg" class="msg"></div></div></div>'
+        '<button type="button" class="btn" id="btn_send_oscam">حفظ السيرفر في الرسيفر</button><div id="osc_msg" class="msg"></div></div></div>'
         '<div id="t2" style="display:none"><div class="card"><div class="row"><b>تقارير الشاشة الخضراء والزرقاء (AI Crash Doctor)</b>'
-        '<button class="btn btn-sec" onclick="loadCrashes()">تحديث الفحص</button></div><div id="cr_msg" class="msg"></div></div><div id="clist"></div></div>'
+        '<button type="button" class="btn btn-sec" id="btn_reload_crash">تحديث الفحص</button></div><div id="cr_msg" class="msg"></div></div><div id="clist"></div></div>'
         '<div id="t3" style="display:none"><div class="card"><b>قوالب شاشة الرسيفر الأمامية الملونة (Lcd4linux)</b>'
         '<p class="sub">اختر نمط العرض ليتم تطبيقه مباشرة على /etc/enigma2/lcd4config مع نسخة احتياطية .bak</p>'
         '<div id="lcd_msg" class="msg"></div>'
-        '<button class="btn" onclick="setLcd(\'full_color_picon\')">1. شعار القناة + الساعة + شريط التقدم + الإشارة</button><br>'
-        '<button class="btn btn-sec" onclick="setLcd(\'cinema_clock\')">2. النمط السينمائي الهادئ (Picon + ساعة ذهبية)</button><br>'
-        '<button class="btn btn-sec" onclick="setLcd(\'pro_telemetry\')">3. نمط المعلومات الاحترافي (SNR + 4K)</button><br>'
-        '<button class="btn btn-sec" onclick="setLcd(\'standby_clock\')">4. الساعة الليلية لوضع الاستعداد + الطقس</button>'
-        '</div></div></div>'
+        '<div class="btn-group" style="flex-direction:column;margin-top:8px">'
+        '<button type="button" class="btn lcd-btn" data-preset="full_color_picon">1. شعار القناة + الساعة + شريط التقدم + الإشارة</button>'
+        '<button type="button" class="btn btn-sec lcd-btn" data-preset="cinema_clock">2. النمط السينمائي الهادئ (Picon + ساعة ذهبية)</button>'
+        '<button type="button" class="btn btn-sec lcd-btn" data-preset="pro_telemetry">3. نمط المعلومات الاحترافي (SNR + 4K)</button>'
+        '<button type="button" class="btn btn-sec lcd-btn" data-preset="standby_clock">4. الساعة الليلية لوضع الاستعداد + الطقس</button>'
+        '</div></div></div></div>'
         '<script>'
-        'var PIN="' + safe_pin + '";var PLUGINS=[];'
-        'function showTab(i,el){for(var k=0;k<4;k++){document.getElementById("t"+k).style.display=(k===i?"block":"none");}var ts=document.querySelectorAll(".tab");for(var j=0;j<ts.length;j++)ts[j].classList.remove("active");el.classList.add("active");if(i===2)loadCrashes();}'
+        'var PIN=' + json.dumps(safe_pin) + ';'
+        'var PLUGINS=[];'
+        'var BATCH={};'
+        'function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined&&txt!==null)n.textContent=txt;return n;}'
+        'function showTab(i){for(var k=0;k<4;k++){document.getElementById("t"+k).style.display=(k===i?"block":"none");}var ts=document.querySelectorAll(".tab");for(var j=0;j<ts.length;j++){ts[j].classList.toggle("active",j===i);}if(i===2)loadCrashes();}'
         'function flash(id,txt,err){var e=document.getElementById(id);e.textContent=txt;e.className="msg"+(err?" err":"");e.style.display="block";}'
-        'function api(path,body){var opts={method:body?"POST":"GET",headers:{"X-Mizou-Pin":PIN,"Content-Type":"application/json"}};if(body)opts.body=JSON.stringify(body);return fetch(path+(path.indexOf("?")>-1?"&":"?")+"pin="+encodeURIComponent(PIN),opts).then(function(r){return r.json();});}'
-        'function loadPlugins(){api("/api/plugins").then(function(d){PLUGINS=d.plugins||[];renderPlugins();});}'
-        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var list=PLUGINS.filter(function(p){return !q||(p.name+" "+p.id+" "+p.category).toLowerCase().indexOf(q)>-1;}).slice(0,60);var h="";for(var i=0;i<list.length;i++){var p=list[i];var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");h+="<div class=\"card\"><div class=\"row\"><b>"+p.name+"</b><span class=\"badge "+bc+"\">"+p.compat_badge+"</span></div><div class=\"sub\">v"+p.version+" · "+p.developer+" · يعمل: "+p.works+" | لا يعمل: "+p.broken+"</div><div class=\"row\"><button class=\"btn\" onclick=\"installP('"+p.id+"')\">تثبيت على الرسيفر</button><div><button class=\"btn btn-ok\" onclick=\"voteP('"+p.id+"',true)\">تعمل</button> <button class=\"btn btn-warn\" onclick=\"voteP('"+p.id+"',false)\">لا تعمل</button></div></div></div>";}document.getElementById("plist").innerHTML=h||"<div class=\"card\">لا توجد نتائج مطابقة.</div>";}'
-        'function installP(id){flash("st_msg","جارٍ إرسال أمر التثبيت للرسيفر...");api("/api/install",{plugin_id:id}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت",!d.ok);});}'
-        'function voteP(id,w){api("/api/compat/vote",{plugin_id:id,works:w}).then(function(d){flash("st_msg",d.message||"تم حفظ تقييمك",!d.ok);loadPlugins();});}'
-        'function sendIptv(){api("/api/inject/iptv",{target:document.getElementById("iptv_tgt").value,name:document.getElementById("iptv_name").value,url:document.getElementById("iptv_url").value}).then(function(d){flash("iptv_msg",d.message,!d.ok);});}'
-        'function sendOscam(){api("/api/inject/oscam",{target:document.getElementById("osc_tgt").value,lines:document.getElementById("osc_lines").value}).then(function(d){flash("osc_msg",d.message,!d.ok);});}'
-        'function loadCrashes(){api("/api/crashes").then(function(d){var arr=d.crashes||[];var h="";for(var i=0;i<arr.length;i++){var c=arr[i];h+="<div class=\"card\"><div class=\"row\"><b>"+c.culprit+"</b><span class=\"badge warn\">"+c.severity+"</span></div><div class=\"sub\">"+c.filename+" · "+c.tech_error+"</div><p style=\"font-size:13px\">"+c.summary+"</p><button class=\"btn btn-ok\" onclick=\"fixCrash('"+c.fix_action+"','"+(c.fix_target||"").replace(/'/g,"")+"')\">إصلاح مباشر: "+c.fix_label+"</button></div>";}document.getElementById("clist").innerHTML=h||"<div class=\"card\">لا توجد ملفات أعطال (Crash Logs) — جهازك يعمل بسلاسة!</div>";});}'
-        'function fixCrash(act,tgt){flash("cr_msg","جارٍ تنفيذ الإصلاح الآمن...");api("/api/crashes/fix",{action:act,target:tgt}).then(function(d){flash("cr_msg",d.message,!d.ok);});}'
-        'function setLcd(pid){api("/api/lcd4linux/preset",{preset_id:pid}).then(function(d){flash("lcd_msg",d.message,!d.ok);});}'
+        'function api(path,body){var opts={method:body?"POST":"GET",headers:{"X-Mizou-Pin":PIN,"Content-Type":"application/json"}};if(body)opts.body=JSON.stringify(body);return fetch(path+(path.indexOf("?")>-1?"&":"?")+"pin="+encodeURIComponent(PIN),opts).then(function(r){if(!r.ok){throw new Error("HTTP "+r.status);}return r.json();});}'
+        'function updateBatchBar(){var cnt=0;for(var k in BATCH){if(BATCH[k])cnt++;}var bar=document.getElementById("batch_bar");bar.style.display=cnt>0?"block":"none";document.getElementById("batch_lbl").textContent="تم تحديد "+cnt+" إضافة للتثبيت الجماعي";}'
+        'function populateCats(){var sel=document.getElementById("cat");var seen={};while(sel.options.length>1)sel.remove(1);for(var i=0;i<PLUGINS.length;i++){var c=PLUGINS[i].category||"other";if(!seen[c]){seen[c]=1;var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}}}'
+        'function loadPlugins(){api("/api/plugins").then(function(d){PLUGINS=d.plugins||[];populateCats();renderPlugins();}).catch(function(err){var box=document.getElementById("plist");box.innerHTML="";var c=el("div","card");c.appendChild(el("b","","تعذر تحميل القائمة: "+err.message));var rb=el("button","btn","إعادة المحاولة");rb.type="button";rb.onclick=loadPlugins;c.appendChild(document.createElement("br"));c.appendChild(rb);box.appendChild(c);});}'
+        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var cat=document.getElementById("cat").value;var list=PLUGINS.filter(function(p){if(cat!=="all"&&p.category!==cat)return false;if(!q)return true;return (p.name+" "+p.id+" "+p.category+" "+(p.developer||"")).toLowerCase().indexOf(q)>-1;}).slice(0,80);var box=document.getElementById("plist");box.innerHTML="";if(!list.length){box.appendChild(el("div","card","لا توجد نتائج مطابقة."));return;}for(var i=0;i<list.length;i++){(function(p){var checked=!!BATCH[p.id];var card=el("div","card"+(checked?" checked":""));var top=el("div","row");var tw=el("label","title-wrap");var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=function(){if(cb.checked){BATCH[p.id]=true;card.classList.add("checked");}else{delete BATCH[p.id];card.classList.remove("checked");}updateBatchBar();};tw.appendChild(cb);tw.appendChild(el("b","",p.name));var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");top.appendChild(tw);top.appendChild(el("span","badge "+bc,p.compat_badge));card.appendChild(top);card.appendChild(el("div","sub","v"+p.version+" · "+(p.developer||"")+" · "+(p.category||"")+" · يعمل: "+p.works+" | لا يعمل: "+p.broken));var act=el("div","row");var bInst=el("button","btn","تثبيت على الرسيفر");bInst.type="button";bInst.onclick=function(){installP(p.id);};var vg=el("div","btn-group");var bOk=el("button","btn btn-ok","تعمل");bOk.type="button";bOk.onclick=function(){voteP(p.id,true);};var bBad=el("button","btn btn-warn","لا تعمل");bBad.type="button";bBad.onclick=function(){voteP(p.id,false);};vg.appendChild(bOk);vg.appendChild(bBad);act.appendChild(bInst);act.appendChild(vg);card.appendChild(act);box.appendChild(card);})(list[i]);}}'
+        'function installP(id){flash("st_msg","جارٍ إرسال أمر التثبيت للرسيفر...");api("/api/install",{plugin_id:id}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت",!d.ok);}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
+        'function installBatch(){var ids=[];for(var k in BATCH){if(BATCH[k])ids.push(k);}if(!ids.length)return;flash("st_msg","جارٍ بدء التثبيت الجماعي ("+ids.length+" إضافات)...");api("/api/install_batch",{plugin_ids:ids}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت الجماعي",!d.ok);if(d.ok){BATCH={};updateBatchBar();renderPlugins();}}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
+        'function voteP(id,w){api("/api/compat/vote",{plugin_id:id,works:w}).then(function(d){flash("st_msg",d.message||"تم حفظ تقييمك",!d.ok);loadPlugins();}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
+        'function sendIptv(){api("/api/inject/iptv",{target:document.getElementById("iptv_tgt").value,name:document.getElementById("iptv_name").value,url:document.getElementById("iptv_url").value}).then(function(d){flash("iptv_msg",d.message,!d.ok);}).catch(function(e){flash("iptv_msg","خطأ: "+e.message,true);});}'
+        'function sendOscam(){api("/api/inject/oscam",{target:document.getElementById("osc_tgt").value,lines:document.getElementById("osc_lines").value}).then(function(d){flash("osc_msg",d.message,!d.ok);}).catch(function(e){flash("osc_msg","خطأ: "+e.message,true);});}'
+        'function loadCrashes(){var box=document.getElementById("clist");box.innerHTML="";box.appendChild(el("div","card","جارٍ فحص ملفات الأعطال..."));api("/api/crashes").then(function(d){var arr=d.crashes||[];box.innerHTML="";if(!arr.length){box.appendChild(el("div","card","لا توجد ملفات أعطال (Crash Logs) — جهازك يعمل بسلاسة!"));return;}for(var i=0;i<arr.length;i++){(function(c){var card=el("div","card");var top=el("div","row");top.appendChild(el("b","",c.culprit));top.appendChild(el("span","badge warn",c.severity));card.appendChild(top);card.appendChild(el("div","sub",c.filename+" · "+c.tech_error));var p=el("p","",c.summary);p.style.fontSize="13px";card.appendChild(p);var bf=el("button","btn btn-ok","إصلاح مباشر: "+c.fix_label);bf.type="button";bf.onclick=function(){fixCrash(c.fix_action,c.fix_target||"");};card.appendChild(bf);box.appendChild(card);})(arr[i]);}}).catch(function(e){box.innerHTML="";box.appendChild(el("div","card","تعذر قراءة الأعطال: "+e.message));});}'
+        'function fixCrash(act,tgt){flash("cr_msg","جارٍ تنفيذ الإصلاح الآمن...");api("/api/crashes/fix",{action:act,target:tgt}).then(function(d){flash("cr_msg",d.message,!d.ok);}).catch(function(e){flash("cr_msg","خطأ: "+e.message,true);});}'
+        'function setLcd(pid){api("/api/lcd4linux/preset",{preset_id:pid}).then(function(d){flash("lcd_msg",d.message,!d.ok);}).catch(function(e){flash("lcd_msg","خطأ: "+e.message,true);});}'
+        'var tabs=document.querySelectorAll(".tab");for(var ti=0;ti<tabs.length;ti++){(function(idx){tabs[idx].onclick=function(){showTab(idx);};})(ti);}'
+        'document.getElementById("q").addEventListener("input",renderPlugins);'
+        'document.getElementById("cat").addEventListener("change",renderPlugins);'
+        'document.getElementById("btn_batch_go").addEventListener("click",installBatch);'
+        'document.getElementById("btn_batch_clr").addEventListener("click",function(){BATCH={};updateBatchBar();renderPlugins();});'
+        'document.getElementById("btn_send_iptv").addEventListener("click",sendIptv);'
+        'document.getElementById("btn_send_oscam").addEventListener("click",sendOscam);'
+        'document.getElementById("btn_reload_crash").addEventListener("click",loadCrashes);'
+        'var lbtns=document.querySelectorAll(".lcd-btn");for(var li=0;li<lbtns.length;li++){(function(btn){btn.onclick=function(){setLcd(btn.getAttribute("data-preset"));};})(lbtns[li]);}'
         'loadPlugins();'
         '</script></body></html>'
     )
@@ -7923,97 +8276,136 @@ class MizouWebRemoteManager(object):
                         return {}
 
                 def render_GET(self, req):
-                    path = req.path.decode("utf-8", "ignore") if isinstance(req.path, bytes) else req.path
-                    if not mgr.check_pin(req):
-                        req.setResponseCode(403)
-                        req.setHeader(b"Content-Type", b"text/plain; charset=utf-8")
-                        return b"Access denied: scan the QR Code on your TV screen (invalid or missing PIN)."
-                    if path == "/" or path == "":
-                        req.setHeader(b"Content-Type", b"text/html; charset=utf-8")
-                        req.setHeader(b"Cache-Control", b"no-store")
-                        return _build_mobile_web_html(mgr.pin, mgr.box_name).encode("utf-8")
-                    if path == "/api/status":
-                        return self._json(req, {
-                            "ok": True,
-                            "version": PLUGIN_VERSION,
-                            "image": BOX_IMAGE_ID,
-                            "arch": BOX_ARCH_ID,
-                            "python": BOX_PY_SHORT,
-                            "flash_mb": get_free_flash_mb("/", force=False),
-                            "ram_mb": get_free_ram_mb(force=False),
-                        })
-                    if path == "/api/plugins":
-                        items = []
-                        for p in mgr.catalog_ref:
-                            badge, state, w, b = get_plugin_compat_info(p)
-                            items.append({
-                                "id": p.get("id", ""),
-                                "name": p.get("name", ""),
-                                "developer": p.get("developer", ""),
-                                "category": p.get("category", ""),
-                                "version": p.get("version", ""),
-                                "compat_badge": badge,
-                                "compat_state": state,
-                                "works": w,
-                                "broken": b,
+                    try:
+                        path = req.path.decode("utf-8", "ignore") if isinstance(req.path, bytes) else req.path
+                        if path == "/favicon.ico":
+                            req.setResponseCode(204)
+                            return b""
+                        if not mgr.check_pin(req):
+                            req.setResponseCode(403)
+                            req.setHeader(b"Content-Type", b"text/plain; charset=utf-8")
+                            return b"Access denied: scan the QR Code on your TV screen (invalid or missing PIN)."
+                        if path == "/" or path == "":
+                            req.setHeader(b"Content-Type", b"text/html; charset=utf-8")
+                            req.setHeader(b"Cache-Control", b"no-store")
+                            return _build_mobile_web_html(mgr.pin, mgr.box_name).encode("utf-8")
+                        if path == "/api/status":
+                            return self._json(req, {
+                                "ok": True,
+                                "version": PLUGIN_VERSION,
+                                "image": BOX_IMAGE_ID,
+                                "arch": BOX_ARCH_ID,
+                                "python": BOX_PY_SHORT,
+                                "flash_mb": get_free_flash_mb("/", force=False),
+                                "ram_mb": get_free_ram_mb(force=False),
                             })
-                        return self._json(req, {"ok": True, "plugins": items})
-                    if path == "/api/crashes":
-                        logs = discover_crash_logs()
-                        diags = [analyze_crash_log_file(fp, fn, mt, kb, "ar") for mt, fp, fn, kb in logs[:10]]
-                        return self._json(req, {"ok": True, "crashes": diags})
-                    return self._json(req, {"ok": False, "message": "Not found"}, 404)
+                        if path == "/api/plugins":
+                            items = []
+                            for p in mgr.catalog_ref:
+                                badge, state, w, b = get_plugin_compat_info(p)
+                                items.append({
+                                    "id": p.get("id", ""),
+                                    "name": p.get("name", ""),
+                                    "developer": p.get("developer", ""),
+                                    "category": p.get("category", ""),
+                                    "version": p.get("version", ""),
+                                    "compat_badge": badge,
+                                    "compat_state": state,
+                                    "works": w,
+                                    "broken": b,
+                                })
+                            return self._json(req, {"ok": True, "plugins": items})
+                        if path == "/api/crashes":
+                            logs = discover_crash_logs()
+                            diags = [analyze_crash_log_file(fp, fn, mt, kb, "ar") for mt, fp, fn, kb in logs[:10]]
+                            return self._json(req, {"ok": True, "crashes": diags})
+                        return self._json(req, {"ok": False, "message": "Not found"}, 404)
+                    except Exception as e:
+                        return self._json(req, {"ok": False, "message": str(e)}, 500)
 
                 def render_POST(self, req):
-                    path = req.path.decode("utf-8", "ignore") if isinstance(req.path, bytes) else req.path
-                    if not mgr.check_pin(req):
-                        return self._json(req, {"ok": False, "message": "Invalid session PIN."}, 403)
-                    body = self._read_json(req)
-                    if path == "/api/install":
-                        pid = to_e2_str(body.get("plugin_id", "")).strip()
-                        found = [p for p in mgr.catalog_ref if p.get("id") == pid]
-                        if not found:
-                            return self._json(req, {"ok": False, "message": "Plugin not found in verified catalog."}, 404)
-                        p = found[0]
-                        register_installed_plugin(pid)
-                        cmd = p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"]
-                        def _run_bg(c):
+                    try:
+                        path = req.path.decode("utf-8", "ignore") if isinstance(req.path, bytes) else req.path
+                        if not mgr.check_pin(req):
+                            return self._json(req, {"ok": False, "message": "Invalid session PIN."}, 403)
+                        body = self._read_json(req)
+                        if path == "/api/install":
+                            pid = to_e2_str(body.get("plugin_id", "")).strip()
+                            found = [p for p in mgr.catalog_ref if p.get("id") == pid]
+                            if not found:
+                                return self._json(req, {"ok": False, "message": "Plugin not found in verified catalog."}, 404)
+                            p = found[0]
+                            register_installed_plugin(pid)
+                            cmd = wrap_protected_command(p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"])
+                            def _run_bg(c):
+                                try:
+                                    subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
+                                except Exception:
+                                    pass
+                            th = threading.Thread(target=_run_bg, args=(cmd,))
+                            th.daemon = True
+                            th.start()
+                            return self._json(req, {"ok": True, "message": "Started protected install for %s on receiver!" % to_e2_str(p.get("name", pid))})
+                        if path == "/api/install_batch":
+                            pids = body.get("plugin_ids") or []
+                            if not isinstance(pids, list) or not pids:
+                                return self._json(req, {"ok": False, "message": "No plugins selected."}, 400)
+                            by_id = dict([(p.get("id"), p) for p in mgr.catalog_ref])
+                            selected = [by_id[pid] for pid in pids if pid in by_id]
+                            if not selected:
+                                return self._json(req, {"ok": False, "message": "Selected plugins not found."}, 404)
+                            cmd = wrap_protected_command(build_batch_install_cmd(selected))
+                            def _run_batch(c):
+                                try:
+                                    subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
+                                except Exception:
+                                    pass
+                            th = threading.Thread(target=_run_batch, args=(cmd,))
+                            th.daemon = True
+                            th.start()
+                            return self._json(req, {"ok": True, "message": "Started protected batch install (%d plugins) on receiver!" % len(selected)})
+                        if path == "/api/compat/vote":
+                            pid = to_e2_str(body.get("plugin_id", "")).strip()
+                            works = bool(body.get("works", True))
+                            if not any(p.get("id") == pid for p in mgr.catalog_ref):
+                                return self._json(req, {"ok": False, "message": "Unknown plugin ID."}, 400)
+                            save_local_compat_vote(pid, works)
+                            return self._json(req, {"ok": True, "message": "Saved compatibility rating (%s) for %s!" % ("Works" if works else "Broken", BOX_IMAGE_ID)})
+                        if path == "/api/inject/iptv":
+                            ok, msg = inject_iptv_from_web(body.get("target", "xstreamity"), body.get("name", "Phone_IPTV"), body.get("url", ""))
+                            return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
+                        if path == "/api/inject/oscam":
+                            ok, msg = inject_oscam_from_web(body.get("target", "oscam"), body.get("lines", ""))
+                            return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
+                        if path == "/api/crashes/fix":
+                            act = to_e2_str(body.get("action", ""))
+                            tgt = to_e2_str(body.get("target", ""))
+                            if act not in ("reset_skin", "disable_plugin", "clean_pyc", "install_module", "repair_pkg"):
+                                return self._json(req, {"ok": False, "message": "Unsupported fix action."}, 400)
+                            cmd = build_crash_fix_cmd(act, tgt)
                             try:
-                                subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
-                            except Exception:
-                                pass
-                        th = threading.Thread(target=_run_bg, args=(cmd,))
-                        th.daemon = True
-                        th.start()
-                        return self._json(req, {"ok": True, "message": "Started installing %s in background on receiver!" % to_e2_str(p.get("name", pid))})
-                    if path == "/api/compat/vote":
-                        pid = to_e2_str(body.get("plugin_id", "")).strip()
-                        works = bool(body.get("works", True))
-                        if not any(p.get("id") == pid for p in mgr.catalog_ref):
-                            return self._json(req, {"ok": False, "message": "Unknown plugin ID."}, 400)
-                        save_local_compat_vote(pid, works)
-                        return self._json(req, {"ok": True, "message": "Saved compatibility rating (%s) for %s!" % ("Works" if works else "Broken", BOX_IMAGE_ID)})
-                    if path == "/api/inject/iptv":
-                        ok, msg = inject_iptv_from_web(body.get("target", "xstreamity"), body.get("name", "Phone_IPTV"), body.get("url", ""))
-                        return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
-                    if path == "/api/inject/oscam":
-                        ok, msg = inject_oscam_from_web(body.get("target", "oscam"), body.get("lines", ""))
-                        return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
-                    if path == "/api/crashes/fix":
-                        act = to_e2_str(body.get("action", ""))
-                        tgt = to_e2_str(body.get("target", ""))
-                        if act not in ("reset_skin", "disable_plugin", "clean_pyc", "install_module", "repair_pkg"):
-                            return self._json(req, {"ok": False, "message": "Unsupported fix action."}, 400)
-                        cmd = build_crash_fix_cmd(act, tgt)
-                        try:
-                            subprocess.Popen(cmd, shell=True, stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT)
-                            return self._json(req, {"ok": True, "message": "Executed safe repair action (%s) on receiver!" % act})
-                        except Exception as e:
-                            return self._json(req, {"ok": False, "message": str(e)}, 500)
-                    if path == "/api/lcd4linux/preset":
-                        ok, msg = apply_lcd4linux_preset_local(to_e2_str(body.get("preset_id", "")))
-                        return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
-                    return self._json(req, {"ok": False, "message": "Unknown endpoint."}, 404)
+                                subprocess.Popen(cmd, shell=True, stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT)
+                                return self._json(req, {"ok": True, "message": "Executed safe repair action (%s) on receiver!" % act})
+                            except Exception as e:
+                                return self._json(req, {"ok": False, "message": str(e)}, 500)
+                        if path == "/api/lcd4linux/preset":
+                            preset_id = to_e2_str(body.get("preset_id", ""))
+                            ok, msg = apply_lcd4linux_preset_local(preset_id)
+                            if ok and (not os.path.isdir("/usr/lib/enigma2/python/Plugins/Extensions/LCD4linux") or not _check_mod_available("dateutil")):
+                                lcmd = wrap_protected_command(build_lcd4linux_preset_cmd(preset_id), "Lcd4linux Dependencies")
+                                def _run_lcd_deps(c):
+                                    try:
+                                        subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_lcd.log", "w"), stderr=subprocess.STDOUT)
+                                    except Exception:
+                                        pass
+                                th = threading.Thread(target=_run_lcd_deps, args=(lcmd,))
+                                th.daemon = True
+                                th.start()
+                                msg = msg + " Installing missing Lcd4linux / python3-dateutil dependencies in background."
+                            return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
+                        return self._json(req, {"ok": False, "message": "Unknown endpoint."}, 404)
+                    except Exception as e:
+                        return self._json(req, {"ok": False, "message": str(e)}, 500)
 
             site = tw_server.Site(MizouWebResource())
             self.listener = tw_reactor.listenTCP(self.port, site)
@@ -8145,12 +8537,572 @@ class Mizou1984WebRemoteScreen(Screen):
         self.close()
 
 
+# ==================== v6.1.0 GRID ICONS, LIVE TELEMETRY & PROTECTED CONSOLE ====================
+GRID_ICON_DIR = "/tmp/mizou1984_icons"
+_GRID_ICON_READY = False
+_NET_STATUS_CACHE = {"state": "Checking", "ts": 0.0, "inflight": False}
+_LAN_IP_CACHE = {"ip": "", "ts": 0.0}
+_IMAGE_NAME_CACHE = None
+
+_ICON_THEMES = {
+    "addons_hub": ((14, 116, 144), (56, 189, 248), "tools"),
+    "visuals_hub": ((109, 40, 217), (192, 132, 252), "skin"),
+    "system_hub": ((4, 120, 87), (52, 211, 153), "backup"),
+    "__crash_doctor__": ((185, 28, 28), (248, 113, 113), "crash"),
+    "__orphan_cleaner__": ((180, 83, 9), (251, 191, 36), "clean"),
+    "__system_care__": ((15, 118, 110), (45, 212, 191), "care"),
+    "__web_remote__": ((29, 78, 216), (96, 165, 250), "qr"),
+    "all": ((51, 65, 85), (148, 163, 184), "all"),
+    "panels": ((2, 132, 199), (125, 211, 252), "tools"),
+    "plugins_hub": ((13, 148, 136), (94, 234, 212), "tools"),
+    "softcams": ((190, 24, 93), (244, 114, 182), "key"),
+    "iptv": ((37, 99, 235), (147, 197, 253), "tv"),
+    "sports_media": ((22, 163, 74), (134, 239, 172), "ball"),
+    "epg_subtitles": ((79, 70, 229), (165, 180, 252), "sub"),
+    "skins": ((124, 58, 237), (216, 180, 254), "skin"),
+    "channels": ((8, 145, 178), (103, 232, 249), "dish"),
+    "picons_feeds": ((147, 51, 234), (216, 180, 254), "dish"),
+    "bootlogos": ((219, 39, 119), (249, 168, 212), "boot"),
+    "images": ((3, 105, 161), (56, 189, 248), "tv"),
+    "multiboot": ((217, 119, 6), (253, 224, 71), "boot"),
+    "backup": ((5, 150, 105), (110, 231, 183), "backup"),
+    "system_tools": ((71, 85, 105), (203, 213, 225), "care"),
+    "web_remote": ((29, 78, 216), (96, 165, 250), "qr"),
+    "lcd4linux": ((14, 116, 144), (103, 232, 249), "tv"),
+    "doctor": ((220, 38, 38), (252, 165, 165), "crash"),
+    "uninstall": ((194, 65, 12), (253, 186, 116), "clean"),
+    "ram_boost": ((5, 150, 105), (110, 231, 183), "care"),
+    "quick_filter": ((109, 40, 217), (196, 181, 253), "all"),
+}
+
+
+def _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_path, sz=72):
+    rows = []
+    white = (248, 250, 252)
+    r_outer = 14
+    for y in range(sz):
+        row = bytearray([0])
+        dy = 0
+        if y < r_outer:
+            dy = r_outer - y
+        elif y >= sz - r_outer:
+            dy = y - (sz - 1 - r_outer)
+        shade = 1.0 - (0.22 * (float(y) / float(sz)))
+        for x in range(sz):
+            dx = 0
+            if x < r_outer:
+                dx = r_outer - x
+            elif x >= sz - r_outer:
+                dx = x - (sz - 1 - r_outer)
+            dist2 = (dx * dx) + (dy * dy)
+            if dist2 > (r_outer * r_outer):
+                row.extend(struct.pack("!BBBB", 0, 0, 0, 0))
+                continue
+            in_border = (x < 3 or x >= sz - 3 or y < 3 or y >= sz - 3 or dist2 > ((r_outer - 3) * (r_outer - 3)))
+            if in_border:
+                pr, pg, pb = hi_rgb
+            else:
+                pr = int(bg_rgb[0] * shade)
+                pg = int(bg_rgb[1] * shade)
+                pb = int(bg_rgb[2] * shade)
+            is_fg = False
+            is_hi = False
+            if glyph == "tv":
+                if (14 <= x <= 57 and 18 <= y <= 46 and (x in (14, 15, 56, 57) or y in (18, 19, 45, 46))):
+                    is_fg = True
+                elif (24 <= x <= 47 and 51 <= y <= 54) or (33 <= x <= 38 and 46 <= y <= 51):
+                    is_fg = True
+                elif 30 <= x <= 44 and 25 <= y <= 39 and (y - 25) >= (x - 30) // 2 and (39 - y) >= (x - 30) // 2:
+                    is_hi = True
+            elif glyph == "skin":
+                if (16 <= x <= 44 and 18 <= y <= 46) and (x < 20 or x > 40 or y < 22 or y > 42):
+                    is_fg = True
+                elif 28 <= x <= 56 and 28 <= y <= 54:
+                    is_hi = True
+            elif glyph == "key":
+                c2 = (x - 26) * (x - 26) + (y - 28) * (y - 28)
+                if 25 <= c2 <= 100 or (35 <= x <= 56 and 26 <= y <= 30) or (46 <= x <= 54 and 30 <= y <= 39):
+                    is_fg = True
+            elif glyph == "dish":
+                c2 = (x - 42) * (x - 42) + (y - 44) * (y - 44)
+                if 190 <= c2 <= 320 and x <= 46 and y <= 48:
+                    is_fg = True
+                elif 38 <= x <= 46 and 38 <= y <= 46:
+                    is_hi = True
+                elif (x - 42) * (x - 42) + (y - 22) * (y - 22) <= 22:
+                    is_hi = True
+            elif glyph == "boot":
+                for by in (18, 32, 46):
+                    if 16 <= x <= 55 and by <= y <= by + 9:
+                        is_fg = True if by != 32 else False
+                        if by == 32:
+                            is_hi = True
+            elif glyph == "backup":
+                if 16 <= x <= 55 and 38 <= y <= 54 and (x <= 20 or x >= 51 or y >= 50):
+                    is_fg = True
+                elif (33 <= x <= 38 and 16 <= y <= 36) or (25 <= x <= 46 and 30 <= y <= 35 and abs(x - 35) <= (42 - y)):
+                    is_hi = True
+            elif glyph == "ball":
+                c2 = (x - 36) * (x - 36) + (y - 36) * (y - 36)
+                if 260 <= c2 <= 420 or c2 <= 64 or (abs(x - 36) <= 2 and 16 <= y <= 56) or (abs(y - 36) <= 2 and 16 <= x <= 56):
+                    is_fg = True
+            elif glyph == "sub":
+                if 14 <= x <= 57 and 18 <= y <= 48 and (x in (14, 15, 56, 57) or y in (18, 19, 47, 48)):
+                    is_fg = True
+                elif 20 <= x <= 50 and (26 <= y <= 29 or 36 <= y <= 39):
+                    is_hi = True
+            elif glyph == "crash":
+                if 32 <= x <= 39 and 16 <= y <= 55 or (16 <= x <= 55 and 32 <= y <= 39):
+                    is_fg = True
+            elif glyph == "clean":
+                if (18 <= x <= 53 and 34 <= y <= 37) or (34 <= x <= 37 and 18 <= y <= 53) or (abs(x - y) <= 2 and 20 <= x <= 51):
+                    is_hi = True
+            elif glyph == "care":
+                if (16 <= x <= 26 and 36 <= y <= 39) or (26 <= x <= 34 and abs((y - 36) + (x - 26) * 2) <= 2) or (34 <= x <= 42 and abs((y - 20) - (x - 34) * 3) <= 2) or (42 <= x <= 55 and 36 <= y <= 39):
+                    is_hi = True
+            elif glyph == "qr":
+                for qx, qy in ((16, 16), (40, 16), (16, 40)):
+                    if qx <= x <= qx + 16 and qy <= y <= qy + 16 and (x <= qx + 3 or x >= qx + 13 or y <= qy + 3 or y >= qy + 13 or (qx + 6 <= x <= qx + 10 and qy + 6 <= y <= qy + 10)):
+                        is_fg = True
+                if 42 <= x <= 54 and 42 <= y <= 54:
+                    is_hi = True
+            elif glyph == "all":
+                for gy in (18, 31, 44):
+                    for gx in (18, 31, 44):
+                        if gx <= x <= gx + 9 and gy <= y <= gy + 9:
+                            is_fg = True
+            else:
+                if (16 <= x <= 55 and 20 <= y <= 52 and (x <= 19 or x >= 52 or y <= 23 or y >= 49)) or (26 <= x <= 45 and 31 <= y <= 41):
+                    is_fg = True
+            if is_fg:
+                pr, pg, pb = white
+            elif is_hi:
+                pr, pg, pb = hi_rgb
+            row.extend(struct.pack("!BBBB", max(0, min(255, pr)), max(0, min(255, pg)), max(0, min(255, pb)), 255))
+        rows.append(bytes(row))
+    raw_img = b"".join(rows)
+    ihdr = struct.pack("!IIBBBBB", sz, sz, 8, 6, 0, 0, 0)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(raw_img, 6))
+        + _png_chunk(b"IEND", b"")
+    )
+    with open(out_path, "wb") as f:
+        f.write(png)
+
+
+def ensure_grid_icons():
+    global _GRID_ICON_READY
+    marker = os.path.join(GRID_ICON_DIR, "v610.ok")
+    if _GRID_ICON_READY and os.path.exists(marker):
+        return True
+    try:
+        if not os.path.isdir(GRID_ICON_DIR):
+            os.makedirs(GRID_ICON_DIR)
+        if os.path.exists(marker):
+            _GRID_ICON_READY = True
+            return True
+        for key, (bg_rgb, hi_rgb, glyph) in _ICON_THEMES.items():
+            out_p = os.path.join(GRID_ICON_DIR, "%s.png" % key)
+            if not os.path.exists(out_p):
+                _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_p, 72)
+        with open(marker, "w") as f:
+            f.write(PLUGIN_VERSION)
+        _GRID_ICON_READY = True
+        return True
+    except Exception:
+        return False
+
+
+def get_grid_icon_path(key, mode="categories", item=None):
+    ensure_grid_icons()
+    if mode == "plugins" and isinstance(item, dict):
+        cid = to_e2_str(item.get("category", ""))
+        cand = os.path.join(GRID_ICON_DIR, "%s.png" % cid)
+        if os.path.exists(cand):
+            return cand
+    if mode == "crash_doctor":
+        cand = os.path.join(GRID_ICON_DIR, "__crash_doctor__.png")
+        if os.path.exists(cand):
+            return cand
+    if mode == "orphan_cleaner":
+        cand = os.path.join(GRID_ICON_DIR, "__orphan_cleaner__.png")
+        if os.path.exists(cand):
+            return cand
+    if mode in ("doctor_list",):
+        cand = os.path.join(GRID_ICON_DIR, "doctor.png")
+        if os.path.exists(cand):
+            return cand
+    if mode in ("uninstall_menu", "uninstall_list"):
+        cand = os.path.join(GRID_ICON_DIR, "uninstall.png")
+        if os.path.exists(cand):
+            return cand
+    if mode in ("image_brands", "image_boxes", "image_builds"):
+        cand = os.path.join(GRID_ICON_DIR, "images.png")
+        if os.path.exists(cand):
+            return cand
+    cand = os.path.join(GRID_ICON_DIR, "%s.png" % to_e2_str(key))
+    if os.path.exists(cand):
+        return cand
+    fallback = os.path.join(GRID_ICON_DIR, "all.png")
+    return fallback if os.path.exists(fallback) else os.path.join(PLUGIN_DIR, "plugin.png")
+
+
+def detect_installed_image_name():
+    global _IMAGE_NAME_CACHE
+    if _IMAGE_NAME_CACHE:
+        return _IMAGE_NAME_CACHE
+    try:
+        if os.path.exists("/etc/image-version"):
+            kv = {}
+            with open("/etc/image-version", "r") as f:
+                for ln in f:
+                    if "=" in ln:
+                        k, v = ln.split("=", 1)
+                        kv[k.strip().lower()] = v.strip().strip('"')
+            distro = kv.get("distro") or kv.get("box_type") or ""
+            ver = kv.get("version") or kv.get("imageversion") or ""
+            if distro:
+                _IMAGE_NAME_CACHE = ("%s %s" % (distro.upper() if len(distro) <= 4 else distro.capitalize(), ver)).strip()
+                return _IMAGE_NAME_CACHE
+        if os.path.exists("/etc/issue"):
+            txt = open("/etc/issue", "r").read().splitlines()[0]
+            txt = re.sub(r"\\[a-zA-Z]", "", txt).strip()
+            if txt:
+                _IMAGE_NAME_CACHE = txt[:28]
+                return _IMAGE_NAME_CACHE
+    except Exception:
+        pass
+    _IMAGE_NAME_CACHE = BOX_IMAGE_ID.upper()
+    return _IMAGE_NAME_CACHE
+
+
+def get_cached_lan_ip():
+    now = time.time()
+    if _LAN_IP_CACHE["ip"] and (now - _LAN_IP_CACHE["ts"]) < 30.0:
+        return _LAN_IP_CACHE["ip"]
+    ip = get_lan_ip()
+    _LAN_IP_CACHE["ip"] = ip
+    _LAN_IP_CACHE["ts"] = now
+    return ip
+
+
+def _net_probe_worker():
+    ok = False
+    for host, port in (("1.1.1.1", 443), ("8.8.8.8", 53)):
+        s = None
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.settimeout(1.5)
+            s.connect((host, port))
+            ok = True
+            break
+        except Exception:
+            pass
+        finally:
+            if s is not None:
+                try:
+                    s.close()
+                except Exception:
+                    pass
+    _NET_STATUS_CACHE["state"] = "Online" if ok else "Offline"
+    _NET_STATUS_CACHE["ts"] = time.time()
+    _NET_STATUS_CACHE["inflight"] = False
+
+
+def refresh_internet_status_async(force=False):
+    now = time.time()
+    if _NET_STATUS_CACHE["inflight"]:
+        return
+    if not force and _NET_STATUS_CACHE["ts"] > 0 and (now - _NET_STATUS_CACHE["ts"]) < 45.0:
+        return
+    _NET_STATUS_CACHE["inflight"] = True
+    try:
+        th = threading.Thread(target=_net_probe_worker)
+        th.daemon = True
+        th.start()
+    except Exception:
+        _NET_STATUS_CACHE["inflight"] = False
+
+
+def get_internet_status_label():
+    return _NET_STATUS_CACHE.get("state", "Checking")
+
+
+def wrap_protected_command(raw_cmd, title="Protected Task"):
+    safe_title = to_e2_str(title).replace('"', "'")
+    if IS_DREAMOS:
+        prep = "dpkg --configure -a >/dev/null 2>&1 || true"
+    else:
+        prep = "rm -f /var/run/opkg.lock >/dev/null 2>&1 || true"
+    return (
+        'LOCKF="/tmp/mizou1984_exec.lock"; '
+        'if [ -f "$LOCKF" ]; then '
+        'OLD_PID=$(cat "$LOCKF" 2>/dev/null); '
+        'if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then '
+        'echo "[mizou1984] Waiting for previous protected task (PID $OLD_PID)..."; '
+        'WAIT_C=0; while kill -0 "$OLD_PID" 2>/dev/null && [ "$WAIT_C" -lt 25 ]; do sleep 1; WAIT_C=$((WAIT_C + 1)); done; '
+        'fi; fi; '
+        'echo $$ > "$LOCKF"; '
+        'trap "rm -f $LOCKF" EXIT INT TERM; '
+        'echo "============================================================"; '
+        'echo "[PROTECTED MODE] %s"; '
+        'echo "============================================================"; '
+        '%s; '
+        '%s; '
+        'RES=$?; sync; '
+        'echo "------------------------------------------------------------"; '
+        'echo "[PROTECTED MODE] Finished with exit code: $RES"; '
+        'exit $RES'
+    ) % (safe_title, prep, raw_cmd)
+
+
+def build_batch_install_cmd(plugins):
+    cmds = []
+    if IS_DREAMOS:
+        cmds.append("(apt-get update >/dev/null 2>&1 || true)")
+    else:
+        cmds.append("(opkg update >/dev/null 2>&1 || true)")
+    total = len(plugins)
+    for idx, p in enumerate(plugins):
+        register_installed_plugin(p["id"])
+        pname = to_e2_str(p.get("name", p.get("id", ""))).replace('"', "'")
+        pcmd = p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"]
+        cmds.append('echo "============================================================"')
+        cmds.append('echo "[BATCH %d/%d] Installing: %s"' % (idx + 1, total, pname))
+        cmds.append('echo "============================================================"')
+        cmds.append("(%s) || echo '[WARN] Step %d failed, continuing safely...'" % (pcmd, idx + 1))
+    cmds.append('echo "[mizou1984] BATCH INSTALL COMPLETE (%d items)!"' % total)
+    return "; ".join(cmds)
+
+
+def build_batch_remove_cmd(items):
+    cmds = []
+    total = len(items)
+    for idx, it in enumerate(items):
+        nm = to_e2_str(it.get("name", "")).replace('"', "'")
+        rcmd = build_remove_command(it)
+        cmds.append('echo "============================================================"')
+        cmds.append('echo "[BATCH REMOVE %d/%d] %s"' % (idx + 1, total, nm))
+        cmds.append('echo "============================================================"')
+        cmds.append("(%s) || true" % rcmd)
+    cmds.append('echo "[mizou1984] BATCH UNINSTALL COMPLETE (%d items)!"' % total)
+    return "; ".join(cmds)
+
+
+class MizouProtectedJobManager(object):
+    def __init__(self):
+        self.running = False
+        self.finished = False
+        self.retval = 0
+        self.title = ""
+        self.lines = []
+        self.container = None
+        self.viewer = None
+        self.callback = None
+
+    def get_text(self):
+        return "\n".join(self.lines[-320:])
+
+    def _append_chunk(self, chunk):
+        txt = to_e2_str(chunk.decode("utf-8", "ignore") if isinstance(chunk, bytes) else chunk)
+        for ln in txt.splitlines():
+            self.lines.append(ln)
+        if len(self.lines) > 400:
+            self.lines = self.lines[-400:]
+        if self.viewer is not None:
+            try:
+                self.viewer.onJobOutput()
+            except Exception:
+                pass
+
+    def _on_done(self, retval=0):
+        self.running = False
+        self.finished = True
+        self.retval = int(retval or 0)
+        try:
+            with open("/tmp/mizou1984_protected.log", "w") as f:
+                f.write("\n".join(self.lines))
+        except Exception:
+            pass
+        if self.viewer is not None:
+            try:
+                self.viewer.onJobFinished(self.retval)
+            except Exception:
+                pass
+        if self.callback is not None:
+            cb = self.callback
+            self.callback = None
+            try:
+                cb(self.retval)
+            except Exception:
+                pass
+
+    def start(self, title, raw_cmd, callback=None):
+        self.title = to_e2_str(title)
+        self.running = True
+        self.finished = False
+        self.retval = 0
+        self.lines = ["[PROTECTED MODE] Starting: %s" % self.title]
+        self.callback = callback
+        wrapped = wrap_protected_command(raw_cmd, title)
+        if eConsoleAppContainer is not None:
+            try:
+                self.container = eConsoleAppContainer()
+                try:
+                    self.container.dataAvail.append(self._append_chunk)
+                    self.container.appClosed.append(self._on_done)
+                except Exception:
+                    self.container.dataAvail_conn = self.container.dataAvail.connect(self._append_chunk)
+                    self.container.appClosed_conn = self.container.appClosed.connect(self._on_done)
+                self.container.execute(wrapped)
+                return
+            except Exception:
+                pass
+        def _sub_worker():
+            rc = 0
+            try:
+                proc = subprocess.Popen(["/bin/sh", "-c", wrapped], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                out, _err = proc.communicate()
+                if out:
+                    self._append_chunk(out)
+                rc = proc.returncode
+            except Exception as e:
+                self._append_chunk(str(e))
+                rc = 1
+            self._on_done(rc)
+        th = threading.Thread(target=_sub_worker)
+        th.daemon = True
+        th.start()
+
+
+PROTECTED_JOB_MGR = MizouProtectedJobManager()
+
+
+class Mizou1984ProtectedConsole(Screen):
+    def __init__(self, session, title="Protected Execution", raw_cmd=None, theme_id="midnight_cyan", callback=None, attach_only=False):
+        t = PANEL_THEMES.get(theme_id, PANEL_THEMES["midnight_cyan"])
+        if DESKTOP_WIDTH >= 1900:
+            self.skin = (
+                '<screen name="Mizou1984ProtectedConsole" position="120,76" size="1680,928" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
+                '<eLabel position="0,0" size="1680,928" backgroundColor="' + t["border"] + '" zPosition="0" />'
+                '<eLabel position="2,2" size="1676,924" backgroundColor="' + t["panel"] + '" zPosition="1" />'
+                '<eLabel position="2,2" size="1676,78" backgroundColor="' + t["bar"] + '" zPosition="2" />'
+                '<eLabel position="2,80" size="1676,3" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
+                '<widget name="title" position="28,16" size="1260,48" font="Regular;30" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="badge" position="1300,20" size="350,40" font="Regular;22" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="text" position="28,98" size="1624,734" font="Console;23" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<eLabel position="2,844" size="1676,82" backgroundColor="' + t["bar"] + '" zPosition="2" />'
+                '<widget name="key_red" position="36,858" size="360,52" font="Regular;24" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="key_yellow" position="440,858" size="540,52" font="Regular;24" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="hint" position="1010,858" size="630,52" font="Regular;20" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
+                '</screen>'
+            )
+        else:
+            self.skin = (
+                '<screen name="Mizou1984ProtectedConsole" position="60,44" size="1160,632" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
+                '<eLabel position="0,0" size="1160,632" backgroundColor="' + t["border"] + '" zPosition="0" />'
+                '<eLabel position="2,2" size="1156,628" backgroundColor="' + t["panel"] + '" zPosition="1" />'
+                '<eLabel position="2,2" size="1156,56" backgroundColor="' + t["bar"] + '" zPosition="2" />'
+                '<eLabel position="2,58" size="1156,2" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
+                '<widget name="title" position="18,10" size="860,36" font="Regular;21" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="badge" position="890,14" size="250,28" font="Regular;16" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="text" position="18,68" size="1124,492" font="Console;17" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<eLabel position="2,568" size="1156,62" backgroundColor="' + t["bar"] + '" zPosition="2" />'
+                '<widget name="key_red" position="24,578" size="250,40" font="Regular;17" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="key_yellow" position="300,578" size="380,40" font="Regular;17" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="hint" position="700,578" size="436,40" font="Regular;15" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
+                '</screen>'
+            )
+        Screen.__init__(self, session)
+        self.raw_cmd = raw_cmd
+        self.job_title = title
+        self.attach_only = attach_only
+        self.job_callback = callback
+        self["title"] = Label(title)
+        self["badge"] = Label("PROTECTED MODE ACTIVE")
+        self["text"] = ScrollLabel("")
+        self["key_red"] = Label("RED / OK: Close")
+        self["key_yellow"] = Label("YELLOW / EXIT: Hide (Background)")
+        self["hint"] = Label("UP/DOWN: Scroll Log  |  Safe Lock Active")
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "ColorActions", "DirectionActions", "WizardActions"],
+            {
+                "ok": self.closeConsole,
+                "cancel": self.hideConsole,
+                "back": self.hideConsole,
+                "red": self.closeConsole,
+                "yellow": self.hideConsole,
+                "up": self.onScrollUp,
+                "down": self.onScrollDown,
+            },
+            -2,
+        )
+        PROTECTED_JOB_MGR.viewer = self
+        self.onClose.append(self._detachViewer)
+        self.onLayoutFinish.append(self.startOrAttach)
+
+    def _detachViewer(self):
+        if PROTECTED_JOB_MGR.viewer is self:
+            PROTECTED_JOB_MGR.viewer = None
+
+    def startOrAttach(self):
+        if not self.attach_only and self.raw_cmd is not None:
+            PROTECTED_JOB_MGR.start(self.job_title, self.raw_cmd, self.job_callback)
+        else:
+            self["title"].setText(PROTECTED_JOB_MGR.title or self.job_title)
+        self.onJobOutput()
+        if PROTECTED_JOB_MGR.finished:
+            self.onJobFinished(PROTECTED_JOB_MGR.retval)
+
+    def onJobOutput(self):
+        try:
+            self["text"].setText(PROTECTED_JOB_MGR.get_text())
+            if hasattr(self["text"], "lastPage"):
+                self["text"].lastPage()
+        except Exception:
+            pass
+
+    def onJobFinished(self, retval=0):
+        try:
+            if int(retval or 0) == 0:
+                self["badge"].setText("COMPLETE [OK]")
+            else:
+                self["badge"].setText("FINISHED [CODE %d]" % int(retval or 0))
+            self["key_yellow"].setText("Done — Press OK / RED")
+        except Exception:
+            pass
+
+    def onScrollUp(self):
+        try:
+            if hasattr(self["text"], "pageUp"):
+                self["text"].pageUp()
+        except Exception:
+            pass
+
+    def onScrollDown(self):
+        try:
+            if hasattr(self["text"], "pageDown"):
+                self["text"].pageDown()
+        except Exception:
+            pass
+
+    def hideConsole(self):
+        self._detachViewer()
+        self.close()
+
+    def closeConsole(self):
+        self.hideConsole()
+
+
 class Mizou1984StoreScreen(Screen):
     def __init__(self, session):
         prefs = load_panel_settings()
         self.lang = prefs["lang"]
         self.theme_id = prefs["theme"]
         self.layout_id = prefs["layout"]
+        self.is_grid_mode = (self.layout_id == "fhd_grid_tv")
         self.skin = build_skin(self.theme_id, self.layout_id, DESKTOP_WIDTH)
 
         Screen.__init__(self, session)
@@ -8174,6 +9126,10 @@ class Mizou1984StoreScreen(Screen):
         self.current_image_box = None
         self.image_has_brands = False
         self.pending_image_build = None
+        self._entries = []
+        self._grid_index = 0
+        self.batch_selected = {}
+        self.batch_order = []
         self.detected_box, self.detected_brand = detect_box_info()
         self.catalog = list(PLUGIN_CATALOG)
         self._cat_plugins = {}
@@ -8186,6 +9142,8 @@ class Mizou1984StoreScreen(Screen):
         self.is_cloud_synced = False
         _load_live_ver_disk_cache()
         load_compat_matrix()
+        ensure_grid_icons()
+        refresh_internet_status_async(force=True)
         self.rebuildCatalogIndex()
 
         self["header"] = Label("mizou1984 E2 Store")
@@ -8193,6 +9151,15 @@ class Mizou1984StoreScreen(Screen):
         self["sysinfo"] = Label("")
         self["list_title"] = Label("")
         self["list"] = MenuList([])
+        if self.is_grid_mode:
+            self["minitv_title"] = Label("LIVE TV PREVIEW  |  MINI-TV")
+            self["grid_page"] = Label("")
+            for _gi in range(9):
+                self["grid_sel_%d" % _gi] = Label("")
+                self["grid_icon_%d" % _gi] = Pixmap()
+                self["grid_chk_%d" % _gi] = Label("")
+                self["grid_title_%d" % _gi] = Label("")
+                self["grid_sub_%d" % _gi] = Label("")
 
         self["detail_kicker"] = Label("")
         self["detail_title"] = Label("mizou1984 E2 Store")
@@ -8230,6 +9197,12 @@ class Mizou1984StoreScreen(Screen):
         except AttributeError:
             self.bgSyncApplyTimer_conn = self.bgSyncApplyTimer.timeout.connect(self.applyBgCloudSync)
 
+        self.netTimer = eTimer()
+        try:
+            self.netTimer.callback.append(self.onTelemetryTick)
+        except AttributeError:
+            self.netTimer_conn = self.netTimer.timeout.connect(self.onTelemetryTick)
+
         self["actions"] = ActionMap(
             [
                 "OkCancelActions",
@@ -8239,6 +9212,8 @@ class Mizou1984StoreScreen(Screen):
                 "ListboxActions",
                 "DirectionActions",
                 "ChannelSelectBaseActions",
+                "NumberActions",
+                "EPGSelectActions",
                 "MenuActions",
             ],
             {
@@ -8250,18 +9225,20 @@ class Mizou1984StoreScreen(Screen):
                 "yellow": self.onAutoUpdateAll,
                 "blue": self.onCheckStoreUpdate,
                 "menu": self.onOpenMenu,
+                "0": self.onToggleBatchSelect,
+                "info": self.onToggleBatchSelect,
                 "up": self.onMoveUp,
                 "upRepeated": self.onMoveUp,
                 "moveUp": self.onMoveUp,
                 "down": self.onMoveDown,
                 "downRepeated": self.onMoveDown,
                 "moveDown": self.onMoveDown,
-                "left": self.onPageUp,
-                "leftRepeated": self.onPageUp,
+                "left": self.onMoveLeft,
+                "leftRepeated": self.onMoveLeft,
+                "right": self.onMoveRight,
+                "rightRepeated": self.onMoveRight,
                 "pageUp": self.onPageUp,
                 "prevBouquet": self.onPageUp,
-                "right": self.onPageDown,
-                "rightRepeated": self.onPageDown,
                 "pageDown": self.onPageDown,
                 "nextBouquet": self.onPageDown,
                 "top": self.onMoveTop,
@@ -8281,12 +9258,16 @@ class Mizou1984StoreScreen(Screen):
         self.applyStaticLabels()
         self.refreshHeaderInfo()
         self.loadCategories()
+        try:
+            self.netTimer.start(1800, False)
+        except Exception:
+            pass
         if UPDATE_FEED_BASE:
             self.onLayoutFinish.append(self.startSilentCheck)
 
     def _stopAllTimers(self):
         self._is_closed = True
-        for tname in ("verTimer", "verApplyTimer", "syncTimer", "bgSyncApplyTimer"):
+        for tname in ("verTimer", "verApplyTimer", "syncTimer", "bgSyncApplyTimer", "netTimer"):
             tm = getattr(self, tname, None)
             if tm is not None:
                 try:
@@ -8297,6 +9278,18 @@ class Mizou1984StoreScreen(Screen):
     def close(self, *args):
         self._stopAllTimers()
         return Screen.close(self, *args)
+
+    def onTelemetryTick(self):
+        if self._is_closed:
+            return
+        refresh_internet_status_async(force=False)
+        self.refreshHeaderInfo(force_stats=False)
+        if _NET_STATUS_CACHE.get("state") in ("Online", "Offline"):
+            try:
+                self.netTimer.stop()
+                self.netTimer.start(25000, False)
+            except Exception:
+                pass
 
     def rebuildCatalogIndex(self):
         grouped = {}
@@ -8325,14 +9318,21 @@ class Mizou1984StoreScreen(Screen):
         elif self.mode == "orphan_cleaner":
             self["key_yellow"].setText(self.t("cleaner_all_btn"))
             self["detail_hint"].setText(self.t("cleaner_hint"))
-        elif self.mode in ("uninstall_menu", "uninstall_list"):
+        elif self.mode == "uninstall_list":
+            self["key_yellow"].setText(self.t("auto_update"))
+            self["detail_hint"].setText(self.t("hint_batch") % len(self.batch_order))
+        elif self.mode == "uninstall_menu":
             self["key_yellow"].setText(self.t("auto_update"))
             self["detail_hint"].setText(self.t("hint_uninstall"))
+        elif self.mode == "plugins":
+            self["key_yellow"].setText(self.t("auto_update"))
+            self["detail_hint"].setText(self.t("hint_batch") % len(self.batch_order))
         else:
             self["key_yellow"].setText(self.t("auto_update"))
             self["detail_hint"].setText(self.t("hint_main"))
         self["key_blue"].setText(self.t("update_store"))
         self["key_menu"].setText(self.t("menu_btn"))
+        self._update_batch_green_btn()
 
     def startSilentCheck(self):
         self.syncTimer.start(700, True)
@@ -8399,18 +9399,10 @@ class Mizou1984StoreScreen(Screen):
             self.is_cloud_synced = True
             self.refreshHeaderInfo()
             if self.mode == "categories":
-                prev_idx = 0
-                try:
-                    prev_idx = self["list"].getSelectionIndex()
-                except Exception:
-                    pass
+                prev_idx = self._get_selected_idx()
                 self.loadCategories()
-                try:
-                    if prev_idx > 0 and prev_idx < len(self["list"].list):
-                        self["list"].moveToIndex(prev_idx)
-                        self.updateInspector()
-                except Exception:
-                    pass
+                if prev_idx > 0 and prev_idx < len(self._entries):
+                    self._set_selected_idx(prev_idx)
         remote_ver = res.get("remote_ver")
         if remote_ver and remote_ver != PLUGIN_VERSION:
             self.pending_update_ver = remote_ver
@@ -8512,32 +9504,296 @@ class Mizou1984StoreScreen(Screen):
                 STATE_DIR,
                 exp_ver,
             )
-            self.session.open(
-                Console,
-                title="Updating mizou1984 Exclusive E2 Store -> v%s..." % (exp_ver or "Latest"),
-                cmdlist=[cmd],
+            self.runProtectedCmd(
+                "Updating mizou1984 Exclusive E2 Store -> v%s..." % (exp_ver or "Latest"),
+                cmd,
             )
 
     def refreshHeaderInfo(self, force_stats=False):
         py_ver = "%d.%d" % (sys.version_info[0], sys.version_info[1])
-        pkg_short = "DreamOS" if IS_DREAMOS else "OE2/opkg"
+        img_name = detect_installed_image_name()
+        net_state = get_internet_status_label()
+        ip_addr = get_cached_lan_ip()
         sync_label = self.t("cloud_synced") if self.is_cloud_synced else self.t("direct_sources")
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         free_mb = get_free_flash_mb("/", force=force_stats)
         ram_mb = get_free_ram_mb(force=force_stats)
-        parts = [pkg_short, "Py %s" % py_ver]
+        parts = [img_name, "Py %s" % py_ver, "Net: %s" % net_state, "IP: %s" % ip_addr]
         if free_mb is not None:
             parts.append((self.t("flash_low_lbl") if free_mb < 25.0 else self.t("flash_free_lbl")) % free_mb)
         if ram_mb is not None:
             parts.append(self.t("ram_free_lbl") % ram_mb)
-        parts.append(sync_label)
         self["sysinfo"].setText("  |  ".join(parts))
+        bg_note = "  [BG RUNNING]" if PROTECTED_JOB_MGR.running else ""
         self["detail_status"].setText(
-            self.t("status_line")
-            % (BRAND_MARK, PLUGIN_VERSION, AUTO_SCHEDULE, theme_name, get_lang_name(self.lang))
+            (self.t("status_line") % (BRAND_MARK, PLUGIN_VERSION, AUTO_SCHEDULE, theme_name, get_lang_name(self.lang)))
+            + ("\n%s%s" % (sync_label, bg_note))
         )
 
+    def _clear_batch(self):
+        self.batch_selected = {}
+        self.batch_order = []
+
+    def _item_batch_key(self, data):
+        if not isinstance(data, dict):
+            return None
+        if self.mode == "plugins":
+            pid = data.get("id", "")
+            if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS:
+                return None
+            return pid
+        if self.mode == "uninstall_list":
+            return to_e2_str(data.get("target") or data.get("name") or "")
+        return None
+
+    def _update_batch_green_btn(self):
+        cnt = len(self.batch_order)
+        if self.mode == "plugins":
+            self["key_green"].setText((self.t("batch_install") % cnt) if cnt > 0 else self.t("install"))
+            self["detail_hint"].setText(self.t("hint_batch") % cnt)
+        elif self.mode == "uninstall_list":
+            self["key_green"].setText((self.t("batch_remove") % cnt) if cnt > 0 else self.t("remove"))
+            self["detail_hint"].setText(self.t("hint_batch") % cnt)
+
+    def _format_plugin_row(self, p):
+        pid = p.get("id", "")
+        dev = to_e2_str(p.get("developer", ""))
+        live_tag = self.t("ver_live_tag")
+        with _LIVE_VER_LOCK:
+            cached_v = _LIVE_VER_CACHE.get(pid)
+        ver = to_e2_str(cached_v if cached_v else p.get("version", ""))
+        pname = to_e2_str(p.get("name", pid))
+        c_badge, _c_state, _cw, _cb = get_plugin_compat_info(p)
+        prefix = "[v] " if pid in self.batch_selected else "    "
+        if dev:
+            if cached_v:
+                return "%s%s  v%s [%s | %s]  (%s)" % (prefix, pname, ver, live_tag, c_badge, dev)
+            return "%s%s  v%s [%s]  (%s)" % (prefix, pname, ver, c_badge, dev)
+        return "%s%s [%s]" % (prefix, pname, c_badge)
+
+    def _format_uninstall_row(self, item):
+        key = self._item_batch_key(item)
+        prefix = "[v] " if (key and key in self.batch_selected) else "    "
+        return "%s%s  %s  (%s)" % (prefix, item["tag"], item["name"], item["version"])
+
+    def _set_entries(self, entries, reset_idx=True):
+        self._entries = list(entries)
+        if reset_idx:
+            self._grid_index = 0
+        elif self._grid_index >= len(self._entries):
+            self._grid_index = max(0, len(self._entries) - 1)
+        self["list"].setList(self._entries)
+        if not reset_idx and self._entries:
+            try:
+                self["list"].moveToIndex(self._grid_index)
+            except Exception:
+                pass
+        self._render_grid_page()
+
+    def _get_selected_idx(self):
+        if self.is_grid_mode:
+            return self._grid_index
+        try:
+            return self["list"].getSelectedIndex()
+        except Exception:
+            return self._grid_index
+
+    def _set_selected_idx(self, idx):
+        count = len(self._entries)
+        if count <= 0:
+            self._grid_index = 0
+            return
+        idx = max(0, min(count - 1, int(idx)))
+        self._grid_index = idx
+        try:
+            self["list"].moveToIndex(idx)
+        except Exception:
+            pass
+        if self.is_grid_mode:
+            self._render_grid_page()
+        self.updateInspector()
+
+    def _get_selected_pair(self):
+        if self.is_grid_mode:
+            if 0 <= self._grid_index < len(self._entries):
+                return self._entries[self._grid_index]
+            return None
+        try:
+            cur = self["list"].getCurrent()
+            if cur:
+                return cur
+        except Exception:
+            pass
+        if 0 <= self._grid_index < len(self._entries):
+            return self._entries[self._grid_index]
+        return None
+
+    def _grid_tile_text(self, label, payload):
+        raw = to_e2_str(label).strip()
+        if raw.startswith("[v] "):
+            raw = raw[4:].strip()
+        if self.mode == "plugins" and isinstance(payload, dict):
+            title = to_e2_str(payload.get("name", raw))
+            ver = to_e2_str(payload.get("version", ""))
+            dev = to_e2_str(payload.get("developer", ""))
+            badge, _st, _w, _b = get_plugin_compat_info(payload)
+            bkey = self._item_batch_key(payload)
+            chk = "[v] %s" % badge if (bkey and bkey in self.batch_selected) else badge
+            sub = "v%s  |  %s" % (ver, dev) if dev else ("v%s" % ver if ver else badge)
+            return (title[:38], sub[:34], chk)
+        if self.mode == "uninstall_list" and isinstance(payload, dict):
+            title = to_e2_str(payload.get("name", raw))
+            bkey = self._item_batch_key(payload)
+            chk = "[v] DEL" if (bkey and bkey in self.batch_selected) else to_e2_str(payload.get("tag", ""))
+            sub = "%s | %s" % (to_e2_str(payload.get("kind", "")), to_e2_str(payload.get("version", "")))
+            return (title[:38], sub[:34], chk)
+        m_cnt = re.search(r"\[([0-9]+)\]$", raw)
+        chk = ("[%s]" % m_cnt.group(1)) if m_cnt else ""
+        title_clean = re.sub(r"\s*\[[0-9]+\]$", "", raw).strip()
+        sub = ""
+        if "  (" in title_clean:
+            pts = title_clean.split("  (", 1)
+            title_clean = pts[0].strip()
+            sub = "(" + pts[1].strip()
+        elif " — " in title_clean:
+            pts = title_clean.split(" — ", 1)
+            title_clean = pts[0].strip()
+            sub = pts[1].strip()
+        elif self.mode == "categories":
+            sub = "Open Section"
+        return (title_clean[:40], sub[:34], chk)
+
+    def _render_grid_page(self):
+        if not self.is_grid_mode:
+            return
+        total = len(self._entries)
+        per_page = 9
+        pages = max(1, (total + per_page - 1) // per_page)
+        cur_idx = max(0, min(max(0, total - 1), self._grid_index))
+        self._grid_index = cur_idx
+        page = cur_idx // per_page
+        start = page * per_page
+        try:
+            self["grid_page"].setText("Page %d / %d  (%d)" % (page + 1, pages, total))
+        except Exception:
+            pass
+        for slot in range(per_page):
+            e_idx = start + slot
+            sel_w = self["grid_sel_%d" % slot]
+            icon_w = self["grid_icon_%d" % slot]
+            chk_w = self["grid_chk_%d" % slot]
+            ttl_w = self["grid_title_%d" % slot]
+            sub_w = self["grid_sub_%d" % slot]
+            if e_idx < total:
+                label, payload = self._entries[e_idx]
+                t_txt, s_txt, c_txt = self._grid_tile_text(label, payload)
+                is_active = (e_idx == cur_idx)
+                try:
+                    if is_active:
+                        sel_w.show()
+                    else:
+                        sel_w.hide()
+                except Exception:
+                    pass
+                try:
+                    ttl_w.setText(("> " + t_txt) if is_active else t_txt)
+                    sub_w.setText(s_txt)
+                    chk_w.setText(c_txt)
+                    ttl_w.show()
+                    sub_w.show()
+                    chk_w.show()
+                    icon_w.show()
+                except Exception:
+                    pass
+                icon_key = payload if isinstance(payload, str) else (payload.get("category", "all") if isinstance(payload, dict) else "all")
+                ipng = get_grid_icon_path(icon_key, self.mode, payload)
+                try:
+                    if getattr(icon_w, "instance", None) is not None and ipng and os.path.exists(ipng):
+                        icon_w.instance.setPixmapFromFile(ipng)
+                except Exception:
+                    pass
+            else:
+                try:
+                    sel_w.hide()
+                    ttl_w.setText("")
+                    sub_w.setText("")
+                    chk_w.setText("")
+                    icon_w.hide()
+                except Exception:
+                    pass
+
+    def runProtectedCmd(self, title, cmd, callback=None):
+        self.session.open(Mizou1984ProtectedConsole, title=title, raw_cmd=cmd, theme_id=self.theme_id, callback=callback)
+
+    def onToggleBatchSelect(self):
+        if self.mode not in ("plugins", "uninstall_list"):
+            return
+        cur = self._get_selected_pair()
+        if not cur or not isinstance(cur[1], dict):
+            return
+        key = self._item_batch_key(cur[1])
+        if not key:
+            self.session.open(MessageBox, "This interactive item must be opened individually with OK.", MessageBox.TYPE_INFO, timeout=3)
+            return
+        if key in self.batch_selected:
+            del self.batch_selected[key]
+            self.batch_order = [k for k in self.batch_order if k != key]
+        else:
+            self.batch_selected[key] = cur[1]
+            self.batch_order.append(key)
+        idx = self._get_selected_idx()
+        if 0 <= idx < len(self._entries):
+            new_lbl = self._format_plugin_row(cur[1]) if self.mode == "plugins" else self._format_uninstall_row(cur[1])
+            self._entries[idx] = (new_lbl, cur[1])
+            self._set_entries(self._entries, reset_idx=False)
+        self._update_batch_green_btn()
+        self.updateInspector()
+
+    def onBatchSelectAll(self):
+        if self.mode not in ("plugins", "uninstall_list"):
+            return
+        updated = []
+        for _lbl, data in self._entries:
+            k = self._item_batch_key(data)
+            if k:
+                if k not in self.batch_selected:
+                    self.batch_order.append(k)
+                self.batch_selected[k] = data
+            nlbl = self._format_plugin_row(data) if (self.mode == "plugins" and isinstance(data, dict)) else (self._format_uninstall_row(data) if (self.mode == "uninstall_list" and isinstance(data, dict)) else _lbl)
+            updated.append((nlbl, data))
+        self._set_entries(updated, reset_idx=False)
+        self._update_batch_green_btn()
+
+    def onBatchClearAll(self):
+        if self.mode not in ("plugins", "uninstall_list"):
+            return
+        self._clear_batch()
+        updated = []
+        for _lbl, data in self._entries:
+            nlbl = self._format_plugin_row(data) if (self.mode == "plugins" and isinstance(data, dict)) else (self._format_uninstall_row(data) if (self.mode == "uninstall_list" and isinstance(data, dict)) else _lbl)
+            updated.append((nlbl, data))
+        self._set_entries(updated, reset_idx=False)
+        self._update_batch_green_btn()
+
+    def onMoveLeft(self):
+        if self.is_grid_mode:
+            if self._grid_index > 0:
+                self._set_selected_idx(self._grid_index - 1)
+            return
+        self.onPageUp()
+
+    def onMoveRight(self):
+        if self.is_grid_mode:
+            if self._grid_index + 1 < len(self._entries):
+                self._set_selected_idx(self._grid_index + 1)
+            return
+        self.onPageDown()
+
     def onMoveUp(self):
+        if self.is_grid_mode:
+            if len(self._entries) > 0:
+                self._set_selected_idx(max(0, self._grid_index - 3))
+            return
         if self["list"].instance is not None:
             try:
                 self["list"].up()
@@ -8546,6 +9802,10 @@ class Mizou1984StoreScreen(Screen):
         self.updateInspector()
 
     def onMoveDown(self):
+        if self.is_grid_mode:
+            if len(self._entries) > 0:
+                self._set_selected_idx(min(len(self._entries) - 1, self._grid_index + 3))
+            return
         if self["list"].instance is not None:
             try:
                 self["list"].down()
@@ -8554,6 +9814,10 @@ class Mizou1984StoreScreen(Screen):
         self.updateInspector()
 
     def onPageUp(self):
+        if self.is_grid_mode:
+            if len(self._entries) > 0:
+                self._set_selected_idx(max(0, self._grid_index - 9))
+            return
         if self["list"].instance is not None:
             try:
                 self["list"].pageUp()
@@ -8562,6 +9826,10 @@ class Mizou1984StoreScreen(Screen):
         self.updateInspector()
 
     def onPageDown(self):
+        if self.is_grid_mode:
+            if len(self._entries) > 0:
+                self._set_selected_idx(min(len(self._entries) - 1, self._grid_index + 9))
+            return
         if self["list"].instance is not None:
             try:
                 self["list"].pageDown()
@@ -8570,23 +9838,15 @@ class Mizou1984StoreScreen(Screen):
         self.updateInspector()
 
     def onMoveTop(self):
-        try:
-            self["list"].moveToIndex(0)
-        except Exception:
-            pass
-        self.updateInspector()
+        self._set_selected_idx(0)
 
     def onMoveEnd(self):
-        try:
-            count = len(self["list"].list)
-            if count > 0:
-                self["list"].moveToIndex(count - 1)
-        except Exception:
-            pass
-        self.updateInspector()
+        count = len(self._entries)
+        if count > 0:
+            self._set_selected_idx(count - 1)
 
     def updateInspector(self):
-        sel = self["list"].getCurrent()
+        sel = self._get_selected_pair()
         if not sel:
             return
         if self.mode == "categories":
@@ -8831,7 +10091,7 @@ class Mizou1984StoreScreen(Screen):
     def refreshSelectedPluginLiveVersion(self):
         if self.mode != "plugins" or self._is_closed:
             return
-        sel = self["list"].getCurrent()
+        sel = self._get_selected_pair()
         if not sel or not isinstance(sel[1], dict):
             return
         p = sel[1]
@@ -8863,24 +10123,17 @@ class Mizou1984StoreScreen(Screen):
             pid, live_v = item
             if self.mode == "plugins":
                 try:
-                    cur_idx = self["list"].getSelectedIndex()
-                    cur_list = list(self["list"].list)
+                    cur_list = list(self._entries)
                     changed = False
-                    live_tag = self.t("ver_live_tag")
                     for i, row in enumerate(cur_list):
                         rp = row[1]
                         if isinstance(rp, dict) and rp.get("id") == pid:
                             rp["version"] = live_v
-                            dev = to_e2_str(rp.get("developer", ""))
-                            pname = to_e2_str(rp.get("name", pid))
-                            new_lbl = "  %s  v%s [%s]  (%s)" % (pname, to_e2_str(live_v), live_tag, dev) if dev else "  %s  v%s" % (pname, to_e2_str(live_v))
-                            cur_list[i] = (new_lbl, rp)
+                            cur_list[i] = (self._format_plugin_row(rp), rp)
                             changed = True
                             break
                     if changed:
-                        self["list"].setList(cur_list)
-                        if 0 <= cur_idx < len(cur_list):
-                            self["list"].moveToIndex(cur_idx)
+                        self._set_entries(cur_list, reset_idx=False)
                         self.updateInspector()
                 except Exception:
                     pass
@@ -8893,6 +10146,7 @@ class Mizou1984StoreScreen(Screen):
     def loadCategories(self):
         self.mode = "categories"
         self.current_hub = None
+        self._clear_batch()
         entries = []
         for h_id, h_key, _h_desc, h_cats in PANEL_HUBS:
             h_total = sum([self._cat_counts.get(cid, 0) for cid in h_cats])
@@ -8904,7 +10158,7 @@ class Mizou1984StoreScreen(Screen):
         entries.append(("  %s" % self.t("hub_web_lcd"), "__web_remote__"))
         entries.append(("  00. %s   [%d]" % (self.t("cat_all"), self._cat_counts.get("all", len(self.catalog))), "all"))
         self["list_title"].setText(self.t("hub_home_title") % len(self.catalog))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("exit"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
@@ -8913,6 +10167,7 @@ class Mizou1984StoreScreen(Screen):
     def loadHubCategories(self, hub_id):
         self.mode = "hub_categories"
         self.current_hub = hub_id
+        self._clear_batch()
         hub_match = [h for h in PANEL_HUBS if h[0] == hub_id]
         if not hub_match:
             self.loadCategories()
@@ -8925,7 +10180,7 @@ class Mizou1984StoreScreen(Screen):
             if cat_meta and count > 0:
                 entries.append(("  %s   [%d]" % (self.t(cat_meta[0][1]), count), cat_id))
         self["list_title"].setText(self.t(h_key))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
@@ -8933,6 +10188,7 @@ class Mizou1984StoreScreen(Screen):
 
     def loadSystemCareMenu(self):
         self.mode = "system_care"
+        self._clear_batch()
         entries = [
             ("  [QR] %s" % self.t("care_web_remote"), "web_remote"),
             ("  [LC] %s" % self.t("care_lcd4linux"), "lcd4linux"),
@@ -8942,7 +10198,7 @@ class Mizou1984StoreScreen(Screen):
             ("  [F]  %s" % self.t("care_filter"), "quick_filter"),
         ]
         self["list_title"].setText(self.t("care_title"))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
@@ -8950,6 +10206,7 @@ class Mizou1984StoreScreen(Screen):
 
     def loadCrashDoctor(self):
         self.mode = "crash_doctor"
+        self._clear_batch()
         logs = discover_crash_logs()
         self.crash_items = [analyze_crash_log_file(fp, fn, mt, kb, self.lang) for mt, fp, fn, kb in logs]
         entries = []
@@ -8960,7 +10217,7 @@ class Mizou1984StoreScreen(Screen):
         if not entries:
             entries.append(("  [OK]  %s" % self.t("crash_none"), None))
         self["list_title"].setText(self.t("crash_title") % len(self.crash_items))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("crash_fix_btn"))
         self.applyStaticLabels()
@@ -9012,12 +10269,7 @@ class Mizou1984StoreScreen(Screen):
             self.onRestartGui()
             return
         cmd = build_crash_fix_cmd(act, tgt)
-        self.session.openWithCallback(
-            self.onCrashFixFinished,
-            Console,
-            title="mizou1984 AI Crash Doctor — Executing Direct Fix",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 AI Crash Doctor — Executing Direct Fix", cmd, self.onCrashFixFinished)
 
     def onCrashFixFinished(self, *args):
         self.refreshHeaderInfo(force_stats=True)
@@ -9025,6 +10277,7 @@ class Mizou1984StoreScreen(Screen):
 
     def loadOrphanCleaner(self):
         self.mode = "orphan_cleaner"
+        self._clear_batch()
         self.cleaner_items = scan_deep_orphan_cleaner()
         total_mb = sum([it.get("mb", 0.0) for it in self.cleaner_items])
         total_cnt = sum([it.get("count", 0) for it in self.cleaner_items])
@@ -9033,7 +10286,7 @@ class Mizou1984StoreScreen(Screen):
             lbl = "  %s  %s   [%.2f MB | %d]" % (it["tag"], it["title"], it["mb"], it["count"])
             entries.append((lbl, it))
         self["list_title"].setText(self.t("cleaner_title") % (total_mb, total_cnt))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("cleaner_run_btn"))
         self.applyStaticLabels()
@@ -9045,12 +10298,7 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not items:
             return
         cmd = build_orphan_clean_cmd(items)
-        self.session.openWithCallback(
-            self.onOrphanCleanFinished,
-            Console,
-            title="mizou1984 Deep Orphan Cleaner — Surgical Cleanup",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 Deep Orphan Cleaner — Surgical Cleanup", cmd, self.onOrphanCleanFinished)
 
     def onOrphanCleanFinished(self, *args):
         self.refreshHeaderInfo(force_stats=True)
@@ -9058,6 +10306,7 @@ class Mizou1984StoreScreen(Screen):
 
     def loadDoctorScan(self):
         self.mode = "doctor_list"
+        self._clear_batch()
         self.doctor_items = scan_plugins_health(self.catalog)
         n_broken = len([x for x in self.doctor_items if x["status"] == "broken"])
         n_stopped = len([x for x in self.doctor_items if x["status"] == "stopped"])
@@ -9079,7 +10328,7 @@ class Mizou1984StoreScreen(Screen):
         if not entries:
             entries.append(("  %s" % self.t("d_empty"), None))
         self["list_title"].setText(self.t("doctor_title") % (n_broken, n_stopped, n_ok))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("doctor_repair"))
         self.applyStaticLabels()
@@ -9094,49 +10343,22 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not item:
             return
         cmd = build_plugin_repair_cmd(item)
-        self.session.openWithCallback(
-            self.onDoctorRepairFinished,
-            Console,
-            title="mizou1984 Doctor — Repairing %s" % to_e2_str(item.get("name", "")),
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 Doctor — Repairing %s" % to_e2_str(item.get("name", "")), cmd, self.onDoctorRepairFinished)
 
     def confirmRepairAll(self, answer):
         if not answer:
             return
         cmd = build_repair_all_cmd(self.doctor_items)
-        self.session.openWithCallback(
-            self.onDoctorRepairFinished,
-            Console,
-            title="mizou1984 Doctor — Auto-Repairing All Issues",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 Doctor — Auto-Repairing All Issues", cmd, self.onDoctorRepairFinished)
 
     def loadPlugins(self, cat_id):
         self.mode = "plugins"
         self.current_category = cat_id
+        self._clear_batch()
         filtered = self._cat_plugins.get(cat_id, [])
-        entries = []
-        live_tag = self.t("ver_live_tag")
-        with _LIVE_VER_LOCK:
-            ver_snap = dict(_LIVE_VER_CACHE)
-        for p in filtered:
-            dev = to_e2_str(p.get("developer", ""))
-            pid = p.get("id", "")
-            cached_v = ver_snap.get(pid)
-            ver = to_e2_str(cached_v if cached_v else p.get("version", ""))
-            pname = to_e2_str(p.get("name", pid))
-            c_badge, _c_state, _cw, _cb = get_plugin_compat_info(p)
-            if dev:
-                if cached_v:
-                    label = "  %s  v%s [%s | %s]  (%s)" % (pname, ver, live_tag, c_badge, dev)
-                else:
-                    label = "  %s  v%s [%s]  (%s)" % (pname, ver, c_badge, dev)
-            else:
-                label = "  %s [%s]" % (pname, c_badge)
-            entries.append((label, p))
+        entries = [(self._format_plugin_row(p), p) for p in filtered]
         self["list_title"].setText(self.t("plugins_in_cat") % len(entries))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("install"))
         self.applyStaticLabels()
@@ -9144,6 +10366,7 @@ class Mizou1984StoreScreen(Screen):
 
     def loadUninstallMenu(self):
         self.mode = "uninstall_menu"
+        self._clear_batch()
         entries = [
             ("  %s" % self.t("u_all"), "all"),
             ("  %s" % self.t("u_plugins"), "plugins"),
@@ -9153,7 +10376,7 @@ class Mizou1984StoreScreen(Screen):
             ("  %s" % self.t("u_manual"), "manual"),
         ]
         self["list_title"].setText(self.t("uninstall_title"))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
@@ -9162,21 +10385,20 @@ class Mizou1984StoreScreen(Screen):
     def loadUninstallList(self, filter_kind):
         self.mode = "uninstall_list"
         self.current_uninstall_filter = filter_kind
+        self._clear_batch()
         found = scan_installed_items(filter_kind)
-        entries = []
-        for item in found:
-            label = "  %s  %s  (%s)" % (item["tag"], item["name"], item["version"])
-            entries.append((label, item))
+        entries = [(self._format_uninstall_row(item), item) for item in found]
         if not entries:
             entries.append(("  %s" % self.t("u_empty"), None))
         self["list_title"].setText(self.t("uninstall_list_title") % len(found))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("remove"))
         self.applyStaticLabels()
         self.updateInspector()
 
     def onUninstallFinished(self, *args):
+        self._clear_batch()
         self.loadUninstallList(self.current_uninstall_filter)
 
     def confirmRemoveItem(self, answer):
@@ -9185,12 +10407,7 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not item:
             return
         cmd = build_remove_command(item)
-        self.session.openWithCallback(
-            self.onUninstallFinished,
-            Console,
-            title=self.t("u_console_title") % to_e2_str(item.get("name", "")),
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd(self.t("u_console_title") % to_e2_str(item.get("name", "")), cmd, self.onUninstallFinished)
 
     def openWebRemoteScreen(self):
         self.session.open(Mizou1984WebRemoteScreen, self.catalog, self.detected_box or "Enigma2 Receiver", self.theme_id)
@@ -9208,14 +10425,10 @@ class Mizou1984StoreScreen(Screen):
         if not choice:
             return
         cmd = build_lcd4linux_preset_cmd(choice[1])
-        self.session.open(
-            Console,
-            title="mizou1984 — Applying Lcd4linux Front LCD Preset",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 — Applying Lcd4linux Front LCD Preset", cmd)
 
     def openRateSelectedPlugin(self):
-        sel = self["list"].getCurrent()
+        sel = self._get_selected_pair()
         if self.mode != "plugins" or not sel or not isinstance(sel[1], dict):
             self.session.open(MessageBox, "Select a plugin inside any category first, then press MENU to rate compatibility.", MessageBox.TYPE_INFO, timeout=4)
             return
@@ -9248,12 +10461,21 @@ class Mizou1984StoreScreen(Screen):
 
     def onOpenMenu(self):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
-        choices = [
+        choices = []
+        if PROTECTED_JOB_MGR.running or PROTECTED_JOB_MGR.finished:
+            choices.append((self.t("m_bg_task"), "bg_task"))
+        if self.mode in ("plugins", "uninstall_list"):
+            choices.append((self.t("m_batch_toggle"), "batch_toggle"))
+            choices.append((self.t("m_batch_all"), "batch_all"))
+            if len(self.batch_order) > 0:
+                choices.append((self.t("m_batch_run") % len(self.batch_order), "batch_run"))
+                choices.append((self.t("m_batch_clear") % len(self.batch_order), "batch_clear"))
+        choices.extend([
             (self.t("m_web_remote"), "web_remote"),
             (self.t("m_lcd4linux"), "lcd4linux"),
             (self.t("m_crash_doctor"), "crash_doctor"),
             (self.t("m_deep_cleaner"), "orphan_cleaner"),
-        ]
+        ])
         if self.mode == "plugins":
             choices.append((self.t("m_rate_plugin"), "rate_plugin"))
         choices.extend([
@@ -9281,7 +10503,17 @@ class Mizou1984StoreScreen(Screen):
         if not choice:
             return
         action = choice[1]
-        if action == "web_remote":
+        if action == "bg_task":
+            self.session.open(Mizou1984ProtectedConsole, title=PROTECTED_JOB_MGR.title or "Protected Background Task", theme_id=self.theme_id, attach_only=True)
+        elif action == "batch_toggle":
+            self.onToggleBatchSelect()
+        elif action == "batch_all":
+            self.onBatchSelectAll()
+        elif action == "batch_clear":
+            self.onBatchClearAll()
+        elif action == "batch_run":
+            self.executeBatchAction()
+        elif action == "web_remote":
             self.openWebRemoteScreen()
         elif action == "lcd4linux":
             self.openLcd4linuxMenu()
@@ -9394,15 +10626,10 @@ class Mizou1984StoreScreen(Screen):
                 items.append(p)
         self.mode = "plugins"
         self.current_category = "all"
-        entries = []
-        for p in items:
-            dev = to_e2_str(p.get("developer", ""))
-            ver = to_e2_str(p.get("version", ""))
-            pname = to_e2_str(p.get("name", p.get("id")))
-            lbl = "  %s  v%s  (%s)" % (pname, ver, dev) if dev else "  %s" % pname
-            entries.append((lbl, p))
+        self._clear_batch()
+        entries = [(self._format_plugin_row(p), p) for p in items]
         self["list_title"].setText(self.t("filter_title") % (label_txt.split("  ")[0], len(entries)))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("install"))
         self.applyStaticLabels()
@@ -9425,12 +10652,7 @@ class Mizou1984StoreScreen(Screen):
             '(free -m 2>/dev/null || free 2>/dev/null || true); '
             'echo "[mizou1984] RAM & Cache Boost Complete!"'
         )
-        self.session.openWithCallback(
-            self.onMaintenanceFinished,
-            Console,
-            title="mizou1984 — RAM & Cache Booster",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 — RAM & Cache Booster", cmd, self.onMaintenanceFinished)
 
     def onCleanJunk(self):
         cmd = (
@@ -9452,12 +10674,7 @@ class Mizou1984StoreScreen(Screen):
             'df -h / /usr 2>/dev/null | head -n 4; '
             'echo "[mizou1984] Temp, Cache & Old Crash Logs Cleaned!"'
         )
-        self.session.openWithCallback(
-            self.onMaintenanceFinished,
-            Console,
-            title="mizou1984 — Flash & Junk Cleaner",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 — Flash & Junk Cleaner", cmd, self.onMaintenanceFinished)
 
     def onRestartGui(self):
         self.session.openWithCallback(
@@ -9476,11 +10693,7 @@ class Mizou1984StoreScreen(Screen):
             '(wget -qO- "http://127.0.0.1/web/powerstate?newstate=3" >/dev/null 2>&1 || true); '
             '(sleep 2; if [ -f /var/lib/dpkg/status ]; then systemctl restart enigma2; else killall -9 enigma2; fi) >/dev/null 2>&1 &'
         )
-        self.session.open(
-            Console,
-            title="mizou1984 — Restarting Enigma2 GUI",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 — Restarting Enigma2 GUI", cmd)
 
     def onLanguageSelected(self, choice):
         if not choice:
@@ -9543,17 +10756,14 @@ class Mizou1984StoreScreen(Screen):
 
     def onSystemUpgrade(self):
         cmd = "apt-get update && apt-get upgrade -y" if IS_DREAMOS else "opkg update && opkg upgrade"
-        self.session.open(
-            Console,
-            title="mizou1984 Store — System Feed Upgrade",
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 Store — System Feed Upgrade", cmd, self.onMaintenanceFinished)
 
     def openImageBrowser(self, plugin):
         self.current_image_id = plugin.get("id")
         self.current_image_title = to_e2_str(plugin.get("name", self.current_image_id))
         self.current_image_brand = None
         self.current_image_box = None
+        self._clear_batch()
         next_mode, items, title = fetch_image_step1(self.current_image_id)
         self.image_has_brands = (next_mode == "image_brands")
         self.mode = next_mode
@@ -9561,7 +10771,7 @@ class Mizou1984StoreScreen(Screen):
         if not entries:
             entries = [("  No receivers returned — check internet connection", None)]
         self["list_title"].setText(title)
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("open_cat"))
         self.applyStaticLabels()
@@ -9569,13 +10779,14 @@ class Mizou1984StoreScreen(Screen):
 
     def openImageBrand(self, brand_item):
         self.current_image_brand = brand_item
+        self._clear_batch()
         next_mode, items, title = fetch_image_boxes_for_brand(self.current_image_id, brand_item)
         self.mode = next_mode
         entries = [("  %s" % to_e2_str(it["label"]), it) for it in items]
         if not entries:
             entries = [("  No receivers found for this brand", None)]
         self["list_title"].setText(title)
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("install") if next_mode == "image_builds" else self.t("open_cat"))
         self.applyStaticLabels()
@@ -9583,13 +10794,14 @@ class Mizou1984StoreScreen(Screen):
 
     def openImageBuilds(self, box_item):
         self.current_image_box = box_item
+        self._clear_batch()
         builds = fetch_image_builds(self.current_image_id, box_item)
         self.mode = "image_builds"
         entries = [("  %s" % to_e2_str(b["label"]), b) for b in builds]
         if not entries:
             entries = [("  No .zip builds found for %s" % to_e2_str(box_item.get("label", "")), None)]
         self["list_title"].setText("%s — %s (%d)" % (self.current_image_title, to_e2_str(box_item.get("key", "")), len(builds)))
-        self["list"].setList(entries)
+        self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("install"))
         self.applyStaticLabels()
@@ -9630,14 +10842,36 @@ class Mizou1984StoreScreen(Screen):
             'ls -lh "%s" && '
             'echo "[mizou1984] DOWNLOAD COMPLETE! Ready to flash via FlashOnline / MultiBoot!"'
         ) % (target_dir, fname, dest, dest, url, dest, url, dest)
-        self.session.open(
-            Console,
-            title="mizou1984 — Downloading %s" % fname,
-            cmdlist=[cmd],
-        )
+        self.runProtectedCmd("mizou1984 — Downloading %s" % fname, cmd)
 
     def handleBackupAction(self, plugin):
         pid = plugin.get("id", "")
+        if pid == "backup-jakitaki-pack-hub":
+            opts = [
+                ("01. JAKITAKI Full Curated Stack (SuperBackupImages + AJPanel + Channels)", "jaki_full"),
+                ("02. JAKITAKI MultiSat Channels + Chocholousek Picons + Fury-FHD", "jaki_visual"),
+                ("03. JAKITAKI Softcam Pack (OSCam-ICam + SoftCam.Key + E2iPlayer)", "jaki_cam"),
+            ]
+            self.session.openWithCallback(
+                self.onCuratedBackupPackChosen,
+                ChoiceBox,
+                title="JAKITAKI Tested Backups — Select Preset Pack",
+                list=opts,
+            )
+            return
+        if pid == "backup-pavel-ciefp-hub":
+            opts = [
+                ("01. Pavel Cief Full Pack (CiefpSettingsDownloader + CiefpPlugins)", "ciefp_full"),
+                ("02. Pavel Cief Motor Channels + CiefpOscamEditor + Picons", "ciefp_channels"),
+                ("03. SuperBackupImages Ready Tested Multi-Image Hub", "ciefp_hub"),
+            ]
+            self.session.openWithCallback(
+                self.onCuratedBackupPackChosen,
+                ChoiceBox,
+                title="Pavel Cief (ciefp) Tested Backups — Select Preset Pack",
+                list=opts,
+            )
+            return
         if pid == "backup-restore-now":
             archives = []
             for base_dir in ("/media/hdd/mizou1984_backups", "/media/usb/mizou1984_backups", "/tmp/mizou1984_backups"):
@@ -9702,6 +10936,24 @@ class Mizou1984StoreScreen(Screen):
             list=dirs,
         )
 
+    def onCuratedBackupPackChosen(self, choice):
+        if not choice:
+            return
+        pk = choice[1]
+        if pk == "jaki_full":
+            cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/superbackupimages/superbackupimages.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://raw.githubusercontent.com/biko-73/AjPanel/main/installer.sh -O - | /bin/sh'
+        elif pk == "jaki_visual":
+            cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/settings/-/raw/main/ciefp/ciefp.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/chocholousekpicons/chocholousekpicons.sh -O - | /bin/sh'
+        elif pk == "jaki_cam":
+            cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/oscam/oscam.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer.sh -O - | /bin/sh'
+        elif pk == "ciefp_full":
+            cmd = 'wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh'
+        elif pk == "ciefp_channels":
+            cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/settings/-/raw/main/ciefp/ciefp.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh'
+        else:
+            cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/superbackupimages/superbackupimages.sh -O - | /bin/sh'
+        self.runProtectedCmd("mizou1984 — Installing %s" % choice[0][:42], cmd, self.onInstallFinished)
+
     def onBackupTargetChosen(self, choice):
         plugin = getattr(self, "pending_backup_plugin", None)
         self.pending_backup_plugin = None
@@ -9719,7 +10971,7 @@ class Mizou1984StoreScreen(Screen):
                 'if [ -x /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh ]; then '
                 'sh /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh %s; fi; fi'
             ) % (target, target, target)
-            self.session.open(Console, title="mizou1984 — Full Image Backup (%s)" % target.upper(), cmdlist=[cmd])
+            self.runProtectedCmd("mizou1984 — Full Image Backup (%s)" % target.upper(), cmd)
             return
 
         if pid == "backup-channels-now":
@@ -9743,7 +10995,7 @@ class Mizou1984StoreScreen(Screen):
             'if [ -s "$OUT" ]; then ls -lh "$OUT" && echo "[mizou1984] BACKUP COMPLETE! Saved safely."; '
             'else echo "[mizou1984] Backup failed — check free space on %s"; fi'
         ) % (target, target, prefix, prep, paths, target)
-        self.session.open(Console, title="mizou1984 — %s" % to_e2_str(plugin.get("name", "Backup")), cmdlist=[cmd])
+        self.runProtectedCmd("mizou1984 — %s" % to_e2_str(plugin.get("name", "Backup")), cmd)
 
     def onRestoreArchiveSelected(self, choice):
         if not choice:
@@ -9767,10 +11019,65 @@ class Mizou1984StoreScreen(Screen):
             '(wget -qO- "http://127.0.0.1/web/servicelistreload?mode=0" >/dev/null 2>&1 || true) && '
             'echo "[mizou1984] RESTORE COMPLETE! Restart Enigma2 GUI if needed."'
         ) % (path, path)
-        self.session.open(Console, title="mizou1984 — Restoring Backup", cmdlist=[cmd])
+        self.runProtectedCmd("mizou1984 — Restoring Backup", cmd)
+
+    def executeBatchAction(self):
+        if not self.batch_order:
+            return
+        items = [self.batch_selected[k] for k in self.batch_order if k in self.batch_selected]
+        if not items:
+            return
+        if self.mode == "plugins":
+            free_mb = get_free_flash_mb("/", force=True)
+            heavy_cats = ("skins", "picons_feeds", "bootlogos", "multiboot", "panels", "images")
+            min_mb = 25 if any(p.get("category") in heavy_cats for p in items) else 15
+            if free_mb is not None and free_mb < float(min_mb):
+                self.session.openWithCallback(
+                    self.confirmBatchInstall,
+                    MessageBox,
+                    "LOW FLASH WARNING: %.1f MB free (Recommended: %d MB)!\n\nBatch Install %d selected plugins in Protected Mode anyway?"
+                    % (free_mb, min_mb, len(items)),
+                    MessageBox.TYPE_YESNO,
+                )
+                return
+            self.session.openWithCallback(
+                self.confirmBatchInstall,
+                MessageBox,
+                "Install %d selected plugin(s) together in Protected Execution Mode?\n\nYou can press YELLOW to Hide and continue browsing while installing." % len(items),
+                MessageBox.TYPE_YESNO,
+            )
+        elif self.mode == "uninstall_list":
+            self.session.openWithCallback(
+                self.confirmBatchRemove,
+                MessageBox,
+                "Permanently remove %d selected item(s) in Protected Execution Mode?" % len(items),
+                MessageBox.TYPE_YESNO,
+            )
+
+    def confirmBatchInstall(self, answer):
+        if not answer or not self.batch_order:
+            return
+        items = [self.batch_selected[k] for k in self.batch_order if k in self.batch_selected]
+        self._clear_batch()
+        self.loadPlugins(self.current_category)
+        if items:
+            cmd = build_batch_install_cmd(items)
+            self.runProtectedCmd("mizou1984 Batch Install (%d items)" % len(items), cmd, self.onInstallFinished)
+
+    def confirmBatchRemove(self, answer):
+        if not answer or not self.batch_order:
+            return
+        items = [self.batch_selected[k] for k in self.batch_order if k in self.batch_selected]
+        self._clear_batch()
+        if items:
+            cmd = build_batch_remove_cmd(items)
+            self.runProtectedCmd("mizou1984 Batch Uninstall (%d items)" % len(items), cmd, self.onUninstallFinished)
 
     def onOk(self):
-        sel = self["list"].getCurrent()
+        if self.mode in ("plugins", "uninstall_list") and len(self.batch_order) > 0:
+            self.executeBatchAction()
+            return
+        sel = self._get_selected_pair()
         if not sel:
             return
         if self.mode == "categories":
@@ -9913,12 +11220,7 @@ class Mizou1984StoreScreen(Screen):
         else:
             prefix = "(apt-get update >/dev/null 2>&1 || true); " if IS_DREAMOS else "(opkg update >/dev/null 2>&1 || true); "
             full_cmd = prefix + cmd
-        self.session.openWithCallback(
-            self.onInstallFinished,
-            Console,
-            title="mizou1984 Store — Installing %s" % to_e2_str(plugin["name"]),
-            cmdlist=[full_cmd],
-        )
+        self.runProtectedCmd("mizou1984 Store — Installing %s" % to_e2_str(plugin["name"]), full_cmd, self.onInstallFinished)
 
     def onInstallFinished(self, *args):
         self.refreshHeaderInfo(force_stats=True)
@@ -9997,11 +11299,7 @@ class Mizou1984StoreScreen(Screen):
             )
             return
         if os.path.exists(AUTO_UPDATER_BIN):
-            self.session.open(
-                Console,
-                title="mizou1984 Auto-Updater — Syncing Store & Official Sources",
-                cmdlist=["sh %s" % AUTO_UPDATER_BIN],
-            )
+            self.runProtectedCmd("mizou1984 Auto-Updater — Syncing Store & Official Sources", "sh %s" % AUTO_UPDATER_BIN, self.onInstallFinished)
         else:
             self.onSystemUpgrade()
 
@@ -10031,7 +11329,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.0.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.1.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -11183,8 +12481,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "lcd4linux")
       API_URL=""
-      CMD_OPKG='opkg update && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo "[mizou1984] Lcd4linux ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio."'
-      CMD_DPKG='apt-get update && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo "[mizou1984] Lcd4linux installed on DreamOS!"'
+      CMD_OPKG='opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install "$_d" >/dev/null 2>&1 || true; done) && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo "[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio."'
+      CMD_DPKG='apt-get update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson; do apt-get install -y "$_d" >/dev/null 2>&1 || true; done) && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo "[mizou1984] Lcd4linux + dependencies installed on DreamOS!"'
       PLUGIN_NAME="Lcd4linux (Color Front-Panel LCD/OLED Controller)"
       ;;
     "ciefp-oscam-editor")
@@ -11288,6 +12586,30 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/openatv/openatv-7.5-settings.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/openatv/openatv-7.5-settings.sh -O - | /bin/sh'
       PLUGIN_NAME="[Ready Backup] OpenATV 7.5 Complete Settings & Tweaks Pack"
+      ;;
+    "backup-jakitaki-pack-hub")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2)"
+      ;;
+    "backup-jakitaki-openatv-openbh")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack"
+      ;;
+    "backup-pavel-ciefp-hub")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="[Pavel Čief Backup] Ciefp Complete Settings, Plugins & MultiSat Pack"
+      ;;
+    "backup-pavel-ciefp-openpli-atv")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="[Pavel Čief Edition] Ciefp OpenPLi / OpenATV Ready Setup & OSCam Pack"
       ;;
     "hbbtv-enigma2")
       API_URL=""
@@ -11406,7 +12728,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.0.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.1.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -11471,7 +12793,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.0.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.1.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -11491,7 +12813,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.0.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.1.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -11499,7 +12821,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.0.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.1.0}..."
 sync
 sleep 1
 
