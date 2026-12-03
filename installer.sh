@@ -8901,6 +8901,8 @@ class MizouProtectedJobManager(object):
         self.container = None
         self.viewer = None
         self.callback = None
+        self.session = None
+        self.hidden_to_tv = False
 
     def get_text(self):
         return "\n".join(self.lines[-320:])
@@ -8922,6 +8924,12 @@ class MizouProtectedJobManager(object):
         self.finished = True
         self.retval = int(retval or 0)
         self.container = None
+        if self.retval == 0:
+            self.lines.append("============================================================")
+            self.lines.append("[ OK ]  COMPLETED SUCCESSFULLY!")
+            self.lines.append("============================================================")
+        else:
+            self.lines.append("[ ! ]  FINISHED WITH EXIT CODE: %d" % self.retval)
         try:
             with open("/tmp/mizou1984_protected.log", "w") as f:
                 f.write("\n".join(self.lines))
@@ -8929,7 +8937,20 @@ class MizouProtectedJobManager(object):
             pass
         if self.viewer is not None:
             try:
+                self.viewer.onJobOutput()
                 self.viewer.onJobFinished(self.retval)
+            except Exception:
+                pass
+        elif self.hidden_to_tv and self.session is not None:
+            self.hidden_to_tv = False
+            try:
+                if self.retval == 0:
+                    msg = "[ OK ]  %s\n\nOK — Installation / Task Completed Successfully!" % self.title
+                    mtype = MessageBox.TYPE_INFO
+                else:
+                    msg = "[ ! ]  %s\n\nFinished with Exit Code: %d" % (self.title, self.retval)
+                    mtype = MessageBox.TYPE_WARNING
+                self.session.open(MessageBox, msg, mtype, timeout=6)
             except Exception:
                 pass
         if self.callback is not None:
@@ -8940,11 +8961,14 @@ class MizouProtectedJobManager(object):
             except Exception:
                 pass
 
-    def start(self, title, raw_cmd, callback=None):
+    def start(self, title, raw_cmd, callback=None, session=None):
         self.title = to_e2_str(title)
         self.running = True
         self.finished = False
         self.retval = 0
+        self.hidden_to_tv = False
+        if session is not None:
+            self.session = session
         self.lines = ["[PROTECTED MODE] Starting: %s" % self.title]
         self.callback = callback
         wrapped = wrap_protected_command(raw_cmd, title)
@@ -8991,13 +9015,14 @@ class Mizou1984ProtectedConsole(Screen):
                 '<eLabel position="2,2" size="1676,924" backgroundColor="' + t["panel"] + '" zPosition="1" />'
                 '<eLabel position="2,2" size="1676,78" backgroundColor="' + t["bar"] + '" zPosition="2" />'
                 '<eLabel position="2,80" size="1676,3" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
-                '<widget name="title" position="28,16" size="1260,48" font="Regular;30" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="badge" position="1300,20" size="350,40" font="Regular;22" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="text" position="28,98" size="1624,734" font="Regular;22" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<widget name="title" position="28,16" size="1220,48" font="Regular;30" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="badge" position="1260,20" size="390,40" font="Regular;24" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="text" position="28,94" size="1624,668" font="Regular;22" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<widget name="ok_banner" position="28,772" size="1624,58" font="Regular;28" halign="center" valign="center" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" zPosition="4" />'
                 '<eLabel position="2,844" size="1676,82" backgroundColor="' + t["bar"] + '" zPosition="2" />'
-                '<widget name="key_red" position="36,858" size="360,52" font="Regular;24" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
-                '<widget name="key_yellow" position="440,858" size="540,52" font="Regular;24" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
-                '<widget name="hint" position="1010,858" size="630,52" font="Regular;20" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
+                '<widget name="key_red" position="36,858" size="380,52" font="Regular;24" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="key_yellow" position="444,858" size="560,52" font="Regular;24" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="hint" position="1024,858" size="620,52" font="Regular;20" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
                 '</screen>'
             )
         else:
@@ -9007,13 +9032,14 @@ class Mizou1984ProtectedConsole(Screen):
                 '<eLabel position="2,2" size="1156,628" backgroundColor="' + t["panel"] + '" zPosition="1" />'
                 '<eLabel position="2,2" size="1156,56" backgroundColor="' + t["bar"] + '" zPosition="2" />'
                 '<eLabel position="2,58" size="1156,2" backgroundColor="' + t["accent_light"] + '" zPosition="3" />'
-                '<widget name="title" position="18,10" size="860,36" font="Regular;21" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="badge" position="890,14" size="250,28" font="Regular;16" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
-                '<widget name="text" position="18,68" size="1124,492" font="Regular;17" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<widget name="title" position="18,10" size="820,36" font="Regular;21" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="badge" position="850,14" size="290,28" font="Regular;17" halign="right" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="4" />'
+                '<widget name="text" position="18,66" size="1124,444" font="Regular;17" foregroundColor="' + t["text"] + '" backgroundColor="' + t["bg"] + '" transparent="0" zPosition="3" />'
+                '<widget name="ok_banner" position="18,516" size="1124,44" font="Regular;19" halign="center" valign="center" foregroundColor="#34d399" backgroundColor="' + t["bar"] + '" zPosition="4" />'
                 '<eLabel position="2,568" size="1156,62" backgroundColor="' + t["bar"] + '" zPosition="2" />'
-                '<widget name="key_red" position="24,578" size="250,40" font="Regular;17" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
-                '<widget name="key_yellow" position="300,578" size="380,40" font="Regular;17" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
-                '<widget name="hint" position="700,578" size="436,40" font="Regular;15" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
+                '<widget name="key_red" position="24,578" size="260,40" font="Regular;17" halign="center" valign="center" foregroundColor="#f87171" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="key_yellow" position="304,578" size="390,40" font="Regular;17" halign="center" valign="center" foregroundColor="#fbbf24" backgroundColor="' + t["panel"] + '" zPosition="3" />'
+                '<widget name="hint" position="710,578" size="426,40" font="Regular;15" halign="right" valign="center" foregroundColor="' + t["muted"] + '" backgroundColor="' + t["bar"] + '" transparent="1" zPosition="3" />'
                 '</screen>'
             )
         Screen.__init__(self, session)
@@ -9022,25 +9048,28 @@ class Mizou1984ProtectedConsole(Screen):
         self.attach_only = attach_only
         self.job_callback = callback
         self["title"] = Label(title)
-        self["badge"] = Label("PROTECTED MODE ACTIVE")
+        self["badge"] = Label("INSTALLING / RUNNING...")
         self["text"] = ScrollLabel("")
-        self["key_red"] = Label("RED / OK: Close")
-        self["key_yellow"] = Label("YELLOW / EXIT: Hide (Background)")
+        self["ok_banner"] = Label("Installing / Running...  Press YELLOW or EXIT to Hide All & Watch TV")
+        self["key_red"] = Label("RED: Back to Store")
+        self["key_yellow"] = Label("YELLOW / EXIT: Hide All (Watch TV)")
         self["hint"] = Label("UP/DOWN: Scroll Log  |  Safe Lock Active")
         self["actions"] = ActionMap(
             ["OkCancelActions", "ColorActions", "DirectionActions", "WizardActions"],
             {
-                "ok": self.closeConsole,
-                "cancel": self.hideConsole,
-                "back": self.hideConsole,
-                "red": self.closeConsole,
-                "yellow": self.hideConsole,
+                "ok": self.onOkPressed,
+                "cancel": self.onExitPressed,
+                "back": self.onExitPressed,
+                "red": self.closeToStore,
+                "yellow": self.hideToWatchTV,
                 "up": self.onScrollUp,
                 "down": self.onScrollDown,
             },
             -2,
         )
         PROTECTED_JOB_MGR.viewer = self
+        PROTECTED_JOB_MGR.session = session
+        PROTECTED_JOB_MGR.hidden_to_tv = False
         self.onClose.append(self._detachViewer)
         self.onLayoutFinish.append(self.startOrAttach)
 
@@ -9050,7 +9079,7 @@ class Mizou1984ProtectedConsole(Screen):
 
     def startOrAttach(self):
         if not self.attach_only and self.raw_cmd is not None:
-            PROTECTED_JOB_MGR.start(self.job_title, self.raw_cmd, self.job_callback)
+            PROTECTED_JOB_MGR.start(self.job_title, self.raw_cmd, self.job_callback, session=self.session)
         else:
             self["title"].setText(PROTECTED_JOB_MGR.title or self.job_title)
         self.onJobOutput()
@@ -9067,11 +9096,15 @@ class Mizou1984ProtectedConsole(Screen):
 
     def onJobFinished(self, retval=0):
         try:
-            if int(retval or 0) == 0:
-                self["badge"].setText("COMPLETE [OK]")
+            code = int(retval or 0)
+            if code == 0:
+                self["badge"].setText("[ OK ]  COMPLETE")
+                self["ok_banner"].setText("[ OK ]   Completed Successfully!  —  Press OK / RED to Back or YELLOW for TV")
             else:
-                self["badge"].setText("FINISHED [CODE %d]" % int(retval or 0))
-            self["key_yellow"].setText("Done — Press OK / RED")
+                self["badge"].setText("FINISHED [CODE %d]" % code)
+                self["ok_banner"].setText("[ ! ]   Finished with Exit Code %d  —  Press OK / RED to Close" % code)
+            self["key_red"].setText("OK / RED: Back to Store")
+            self["key_yellow"].setText("YELLOW: Close Panel (Watch TV)")
         except Exception:
             pass
 
@@ -9089,12 +9122,26 @@ class Mizou1984ProtectedConsole(Screen):
         except Exception:
             pass
 
-    def hideConsole(self):
-        self._detachViewer()
-        self.close()
+    def onOkPressed(self):
+        if PROTECTED_JOB_MGR.finished:
+            self.closeToStore()
 
-    def closeConsole(self):
-        self.hideConsole()
+    def onExitPressed(self):
+        if PROTECTED_JOB_MGR.running:
+            self.hideToWatchTV()
+        else:
+            self.closeToStore()
+
+    def hideToWatchTV(self):
+        if PROTECTED_JOB_MGR.running:
+            PROTECTED_JOB_MGR.hidden_to_tv = True
+        self._detachViewer()
+        self.close("hide_tv")
+
+    def closeToStore(self):
+        PROTECTED_JOB_MGR.hidden_to_tv = False
+        self._detachViewer()
+        self.close("back_store")
 
 
 class Mizou1984StoreScreen(Screen):
@@ -9725,8 +9772,12 @@ class Mizou1984StoreScreen(Screen):
                 except Exception:
                     pass
 
+    def onConsoleClosed(self, result=None):
+        if result == "hide_tv":
+            self.close()
+
     def runProtectedCmd(self, title, cmd, callback=None):
-        self.session.open(Mizou1984ProtectedConsole, title=title, raw_cmd=cmd, theme_id=self.theme_id, callback=callback)
+        self.session.openWithCallback(self.onConsoleClosed, Mizou1984ProtectedConsole, title=title, raw_cmd=cmd, theme_id=self.theme_id, callback=callback)
 
     def onToggleBatchSelect(self):
         if self.mode not in ("plugins", "uninstall_list"):
@@ -10507,7 +10558,7 @@ class Mizou1984StoreScreen(Screen):
             return
         action = choice[1]
         if action == "bg_task":
-            self.session.open(Mizou1984ProtectedConsole, title=PROTECTED_JOB_MGR.title or "Protected Background Task", theme_id=self.theme_id, attach_only=True)
+            self.session.openWithCallback(self.onConsoleClosed, Mizou1984ProtectedConsole, title=PROTECTED_JOB_MGR.title or "Protected Background Task", theme_id=self.theme_id, attach_only=True)
         elif action == "batch_toggle":
             self.onToggleBatchSelect()
         elif action == "batch_all":
