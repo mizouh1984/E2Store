@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "5.9.0",
-  "updated_at": "2026-12-01",
+  "store_version": "6.0.0",
+  "updated_at": "2026-12-03",
   "changelog": [
-    "NEW Deep Orphan Cleaner (Surgical Flash Recovery): Cleans unused language locales (keeps Arabic, English & French only), orphan picons missing from lamedb/lamedb5, stale XtraEvent posters/backdrops, and leftover configs from deleted plugins",
-    "NEW AI Crash Log Doctor (Green/Blue Screen Analyzer): Automatically reads the latest Enigma2 crash log, pinpoints the exact culprit plugin, skin, missing library, or flash issue in plain language, and offers 1-Click Direct Repair",
-    "NEW Executive Panel Organization: Clean 7-hub Home layout grouping Addons/IPTV, Skins/Channels/Picons, Images/MultiBoot/Backup, AI Crash Doctor, Deep Orphan Cleaner & System Care with zero scrolling clutter",
-    "Includes Aurora Studio Dock modern skin, 10 color themes, 214+ verified plugins, live image mirrors & multi-threaded performance engine"
+    "NEW E2Store Web Remote with On-Screen QR Code (Port 8899): Built-in Twisted web server shows a real scannable QR code on your TV — scan with your phone to browse/install plugins, view & fix Crash Logs, and paste IPTV M3U/Xtream or OSCam/CCcam lines straight from your phone clipboard",
+    "NEW Live Compatibility Badges (compatibility.json): Displays clear Py3.13/ARM or DreamOS compatibility status beside every plugin with Works / Broken on my Image quick community rating",
+    "NEW Lcd4linux Full Color Front-Panel LCD Controller: Built-in Lcd4linux installer + 4 pro display presets (Picon + Clock + Progress, Cinema Clock, Pro Telemetry SNR/4K, Standby Night Clock)",
+    "Includes Deep Orphan Cleaner, AI Crash Log Doctor, Aurora Studio Dock modern skin, 10 color themes & 215+ verified plugins"
   ],
   "plugins": [
     {
@@ -1147,6 +1147,18 @@
       "description": "KravenHD Skin by Lululla (Linuxsat) — Auto-updated directly from official developer source.",
       "cmd_opkg": "rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && mkdir -p /tmp/kravenhd_extract && (wget --no-check-certificate -q -O /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenhd.tar.gz -C /tmp/kravenhd_extract && cp -rf /tmp/kravenhd_extract/KravenHD-master/usr / && ([ -d /tmp/kravenhd_extract/KravenHD-master/etc ] && cp -rf /tmp/kravenhd_extract/KravenHD-master/etc / || true) && rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && echo \"[mizou1984] KravenHD installed! Open KravenHD plugin & press GREEN to activate.\"",
       "cmd_dpkg": "rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && mkdir -p /tmp/kravenhd_extract && (wget --no-check-certificate -q -O /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenhd.tar.gz -C /tmp/kravenhd_extract && cp -rf /tmp/kravenhd_extract/KravenHD-master/usr / && ([ -d /tmp/kravenhd_extract/KravenHD-master/etc ] && cp -rf /tmp/kravenhd_extract/KravenHD-master/etc / || true) && rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && echo \"[mizou1984] KravenHD installed! Open KravenHD plugin & press GREEN to activate.\"",
+      "restart": true
+    },
+    {
+      "id": "lcd4linux",
+      "name": "Lcd4linux (Color Front-Panel LCD/OLED Controller)",
+      "developer": "MOHAMED_OS",
+      "category": "plugins_hub",
+      "version": "5.1-r9",
+      "size": "2.9 MB",
+      "description": "Lcd4linux (Color Front-Panel LCD/OLED Controller) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "opkg update && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo \"[mizou1984] Lcd4linux ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
+      "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux installed on DreamOS!\"",
       "restart": true
     },
     {
