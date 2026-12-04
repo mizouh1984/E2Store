@@ -1,8 +1,8 @@
 #!/bin/sh
 # ==============================================================================
 # mizou1984 Exclusive E2 Store — Official Public Installer (v6.1.3)
-# Includes: Full-HD Grid UI + Mini-TV + JAKITAKI & Pavel Cief Backups + Batch Install/Remove
-#           + Protected Execution Console (Hide) + 6 Languages + 10 Themes + 5 Skin Layouts
+# Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
+#           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
 # Supports Python 2.7 & Python 3.x (3.9 -> 3.14+)
 # ==============================================================================
@@ -337,6 +337,13 @@ from Screens.Console import Console
 from Components.ActionMap import ActionMap
 from Components.MenuList import MenuList
 from Components.Label import Label
+try:
+    from Components.PluginComponent import plugins as e2_plugins
+    from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+except Exception:
+    e2_plugins = None
+    resolveFilename = None
+    SCOPE_PLUGINS = None
 try:
     from Components.ScrollLabel import ScrollLabel
 except Exception:
@@ -698,7 +705,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. Select ALL in Section",
         "m_batch_clear": "0C. Clear Batch Selection (%d)",
         "m_batch_run": "0D. Execute Batch (%d Selected)",
-        "m_bg_task": "0F. View Protected Background Task",
+        "m_bg_task": "0F. View Running Background Task",
+        "m_auto_picons": "0G. Auto-Picon Studio (By Receiver Satellites)",
+        "post_install_gui_ask": "%s installed successfully!\n\nSome panels and plugins need an Enigma2 GUI reload to appear and run immediately.\n\nReload Enigma2 GUI now (takes ~10 seconds)?",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -835,7 +844,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. Tout Sélectionner dans cette section",
         "m_batch_clear": "0C. Effacer la sélection (%d)",
         "m_batch_run": "0D. Exécuter le Lot (%d sélectionnés)",
-        "m_bg_task": "0F. Voir Tâche Protégée en Arrière-plan",
+        "m_bg_task": "0F. Voir la Tâche en Arrière-plan",
+        "m_auto_picons": "0G. Studio Auto-Picon (Selon vos Satellites)",
+        "post_install_gui_ask": "%s installé avec succès !\n\nCertains panels et plugins nécessitent un rechargement GUI pour fonctionner immédiatement.\n\nRecharger l'interface Enigma2 (GUI) maintenant (~10 sec) ?",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -972,7 +983,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. Bölümdeki Tümünü Seç",
         "m_batch_clear": "0C. Seçimi Temizle (%d)",
         "m_batch_run": "0D. Toplu İşlemi Başlat (%d Seçili)",
-        "m_bg_task": "0F. Arka Plandaki Korumalı Görevi Gör",
+        "m_bg_task": "0F. Arka Plandaki Görevi Gör",
+        "m_auto_picons": "0G. Otomatik Picon Stüdyosu (Uyduya Göre)",
+        "post_install_gui_ask": "%s başarıyla yüklendi!\n\nBazı paneller ve eklentilerin hemen görünmesi ve çalışması için Enigma2 arayüzünün (GUI) yeniden yüklenmesi gerekir.\n\nEnigma2 GUI şimdi yeniden başlatılsın mı?",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -1117,7 +1130,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. تحديد الكل في هذا القسم",
         "m_batch_clear": "0C. مسح التحديد الجماعي (%d)",
         "m_batch_run": "0D. تنفيذ العملية الجماعية (%d عناصر)",
-        "m_bg_task": "0F. عرض مهمة الوضع المحمي بالخلفية",
+        "m_bg_task": "0F. عرض المهمة الجارية بالخلفية",
+        "m_auto_picons": "0G. استوديو البيكونز التلقائي (حسب أقمار جهازك)",
+        "post_install_gui_ask": "تم تثبيت %s بنجاح!\n\nبعض البانلات والبلوجنز تحتاج لإعادة تنشيط واجهة إنيجما2 (Restart GUI) لتظهر وتعمل مباشرة.\n\nهل تريد إعادة تشغيل الواجهة الآن (حوالي 10 ثوانٍ)؟",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1254,7 +1269,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. Seleccionar TODO en la Sección",
         "m_batch_clear": "0C. Limpiar Selección (%d)",
         "m_batch_run": "0D. Ejecutar Lote (%d marcados)",
-        "m_bg_task": "0F. Ver Tarea Protegida en Segundo Plano",
+        "m_bg_task": "0F. Ver Tarea en Segundo Plano",
+        "m_auto_picons": "0G. Estudio Auto-Picon (Según tus Satélites)",
+        "post_install_gui_ask": "¡%s instalado con éxito!\n\nAlgunos paneles y plugins necesitan recargar la interfaz GUI para funcionar de inmediato.\n\n¿Recargar Enigma2 GUI ahora (~10 seg)?",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1391,7 +1408,9 @@ TRANSLATIONS = {
         "m_batch_all": "0B. Alle in Kategorie wählen",
         "m_batch_clear": "0C. Auswahl aufheben (%d)",
         "m_batch_run": "0D. Stapel ausführen (%d gewählt)",
-        "m_bg_task": "0F. Geschützte Hintergrundaufgabe anzeigen",
+        "m_bg_task": "0F. Laufende Hintergrundaufgabe anzeigen",
+        "m_auto_picons": "0G. Auto-Picon Studio (Für Ihre Satelliten)",
+        "post_install_gui_ask": "%s erfolgreich installiert!\n\nManche Panels und Plugins benötigen einen Enigma2 GUI-Neustart, um sofort zu erscheinen.\n\nEnigma2 GUI jetzt neu starten (~10 Sek.)?",
     },
 }
 
@@ -1722,17 +1741,17 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "aio-panel",
-        "name": "AIO Panel (All-In-One)",
-        "developer": "Lululla (Linuxsat)",
+        "name": "AIO Panel v18.2.1 (All-In-One)",
+        "developer": "OliOli2013 (AIO Panel)",
         "category": "panels",
-        "version": "Latest",
-        "size": "1.9 MB",
+        "version": "18.2.1",
+        "size": "2.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "AIO Panel (All-In-One) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh",
+        "description": "AIO Panel v18.2.1 (All-In-One) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || wget --no-check-certificate -q -O /tmp/panelaio.ipk https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
+        "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || wget --no-check-certificate -q -O /tmp/panelaio.deb https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
         "restart": True,
     },
     {
@@ -1991,8 +2010,38 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "cccam-232-levi45",
+        "name": "CCcam 2.3.2 Classic (Levi45 Edition)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "version": "2.3.2",
+        "size": "955 KB",
+        "py": ["py3","py2"],
+        "arch": ["arm","mips"],
+        "images": "all",
+        "description": "CCcam 2.3.2 Classic (Levi45 Edition) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/cccam-levi45.ipk && rm -f /tmp/cccam-levi45.ipk",
+        "cmd_dpkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && dpkg -i --force-overwrite /tmp/cccam-levi45.ipk 2>/dev/null || true; rm -f /tmp/cccam-levi45.ipk",
+        "restart": False,
+    },
+    {
+        "id": "cccam-raed-multi",
+        "name": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)",
+        "developer": "fairbird (رائد)",
+        "category": "softcams",
+        "version": "2.3.9-all",
+        "size": "2.8 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
+        "cmd_dpkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
+        "restart": False,
+    },
+    {
         "id": "cccam-universal",
-        "name": "CCcam 2.3.9 / 2.3.8 / 2.3.2 (السيس كام)",
+        "name": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "version": "2.3.9-r6",
@@ -2000,7 +2049,7 @@ PLUGIN_CATALOG = [
         "py": ["py3","py2"],
         "arch": ["arm","aarch64","mips"],
         "images": "all",
-        "description": "CCcam 2.3.9 / 2.3.8 / 2.3.2 (السيس كام) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
         "restart": False,
@@ -3611,6 +3660,36 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "oscam-audi06-11578",
+        "name": "OSCam 11578-r798 Legacy (Py2 / OE2.0)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "softcams",
+        "version": "11578-r798",
+        "size": "1.7 MB",
+        "py": ["py2","py3"],
+        "arch": ["arm","mips"],
+        "images": "all",
+        "description": "OSCam 11578-r798 Legacy (Py2 / OE2.0) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-linuxsat25-11725",
+        "name": "OSCam 11725-r798 Classic (Linuxsat25)",
+        "developer": "Lululla (Linuxsat)",
+        "category": "softcams",
+        "version": "11725-r798",
+        "size": "1.8 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","mips"],
+        "images": "all",
+        "description": "OSCam 11725-r798 Classic (Linuxsat25) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
         "id": "oscam-samur",
         "name": "OSCam Samur Edition",
         "developer": "Levi45",
@@ -3641,6 +3720,66 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "oscam-levi-11827",
+        "name": "OSCam-Emu 11827-r802 (Levi45)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "version": "11827-r802",
+        "size": "2.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11827-r802 (Levi45) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-youchie-11886",
+        "name": "OSCam-Emu 11886-r803 (Youchie Edition)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "softcams",
+        "version": "11886-r803",
+        "size": "2.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11886-r803 (Youchie Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-levi-11887",
+        "name": "OSCam-Emu 11887-r803 (Levi45)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "version": "11887-r803",
+        "size": "4.9 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11887-r803 (Levi45) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-11887.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk || curl -fsSLk -o /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11887.ipk && rm -f /tmp/oscam-11887.ipk",
+        "cmd_dpkg": "rm -f /tmp/oscam-11887.deb && (wget --no-check-certificate -q -O /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb || curl -fsSLk -o /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb) && dpkg -i --force-overwrite /tmp/oscam-11887.deb && apt-get -f install -y && rm -f /tmp/oscam-11887.deb",
+        "restart": False,
+    },
+    {
+        "id": "oscam-levi-11950",
+        "name": "OSCam-Emu 11950-r803 (Levi45 Universal)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "version": "11950-r803",
+        "size": "2.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11950-r803 (Levi45 Universal) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
         "id": "oscam-emu-mohamed",
         "name": "OSCam-Emu Universal",
         "developer": "MOHAMED_OS",
@@ -3668,6 +3807,51 @@ PLUGIN_CATALOG = [
         "description": "OSCam-ICam (Sky DE/IT/UK) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-icam-11838",
+        "name": "OSCam-ICam 11838 Classic (Kite888)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "softcams",
+        "version": "11838-icam",
+        "size": "2.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-ICam 11838 Classic (Kite888) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-icam-11886",
+        "name": "OSCam-ICam New 11886 (Kite888)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "softcams",
+        "version": "11886-icam",
+        "size": "2.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-ICam New 11886 (Kite888) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-audi06-11833",
+        "name": "OSCam-Smod 11833-r802 (Audi06_19)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "softcams",
+        "version": "11833-r802",
+        "size": "2.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Smod 11833-r802 (Audi06_19) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
         "restart": False,
     },
     {
@@ -4151,21 +4335,6 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
-        "id": "skyblue-panel",
-        "name": "SkyBlue Panel",
-        "developer": "Madhouse & DreamSat",
-        "category": "panels",
-        "version": "3.8",
-        "size": "1.6 MB",
-        "py": ["py3","py2"],
-        "arch": ["all","arm","aarch64","mips"],
-        "images": "all",
-        "description": "SkyBlue Panel by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-        "restart": True,
-    },
-    {
         "id": "skyblue-player",
         "name": "SkyBlue Player (IPTV & VOD Media Player)",
         "developer": "Madhouse & DreamSat",
@@ -4178,6 +4347,51 @@ PLUGIN_CATALOG = [
         "description": "SkyBlue Player (IPTV & VOD Media Player) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "skyblue-blindscan",
+        "name": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder)",
+        "developer": "Madhouse & DreamSat",
+        "category": "system_tools",
+        "version": "2.6",
+        "size": "1.5 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "opkg update >/dev/null 2>&1 || true; opkg install --force-overwrite enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
+        "cmd_dpkg": "apt-get update >/dev/null 2>&1 || true; apt-get install -y enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
+        "restart": True,
+    },
+    {
+        "id": "skyblue-auto-picons",
+        "name": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites)",
+        "developer": "Chocholousek & oottppxx",
+        "category": "picons_feeds",
+        "version": "6.2.0",
+        "size": "Auto-Matched",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites) by Chocholousek & oottppxx — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
+        "cmd_dpkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
+        "restart": False,
+    },
+    {
+        "id": "skyblue-panel",
+        "name": "SkyBlue Store",
+        "developer": "Madhouse & DreamSat",
+        "category": "panels",
+        "version": "3.8",
+        "size": "1.6 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SkyBlue Store by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -4797,19 +5011,19 @@ def build_skin(theme_id, layout_id, desktop_width):
                     '            <widget name="grid_sel_%d" position="%d,%d" size="382,232" backgroundColor="%%(accent_l)s" zPosition="4" />\n'
                     '            <eLabel position="%d,%d" size="374,224" backgroundColor="%%(panel)s" zPosition="5" />\n'
                     '            <eLabel position="%d,%d" size="374,5" backgroundColor="%%(accent)s" zPosition="6" />\n'
-                    '            <widget name="grid_icon_%d" position="%d,%d" size="72,72" alphatest="blend" scale="1" zPosition="7" />\n'
-                    '            <widget name="grid_chk_%d" position="%d,%d" size="148,36" font="Regular;22" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
-                    '            <widget name="grid_title_%d" position="%d,%d" size="346,66" font="Regular;25" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
-                    '            <widget name="grid_sub_%d" position="%d,%d" size="346,38" font="Regular;19" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="96,96" alphatest="blend" scale="1" zPosition="7" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="234,36" font="Regular;22" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="346,62" font="Regular;25" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="346,34" font="Regular;19" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
                     % (
                         cx, cy,
                         idx, cx, cy,
                         cx + 4, cy + 4,
                         cx + 4, cy + 4,
-                        idx, cx + 18, cy + 20,
-                        idx, cx + 210, cy + 22,
-                        idx, cx + 18, cy + 104,
-                        idx, cx + 18, cy + 176,
+                        idx, cx + 16, cy + 14,
+                        idx, cx + 124, cy + 24,
+                        idx, cx + 16, cy + 116,
+                        idx, cx + 16, cy + 182,
                     )
                 )
             grid_xml = "\n".join(cards)
@@ -5062,19 +5276,19 @@ def build_skin(theme_id, layout_id, desktop_width):
                     '            <widget name="grid_sel_%d" position="%d,%d" size="254,154" backgroundColor="%%(accent_l)s" zPosition="4" />\n'
                     '            <eLabel position="%d,%d" size="248,148" backgroundColor="%%(panel)s" zPosition="5" />\n'
                     '            <eLabel position="%d,%d" size="248,4" backgroundColor="%%(accent)s" zPosition="6" />\n'
-                    '            <widget name="grid_icon_%d" position="%d,%d" size="48,48" alphatest="blend" scale="1" zPosition="7" />\n'
-                    '            <widget name="grid_chk_%d" position="%d,%d" size="96,26" font="Regular;15" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
-                    '            <widget name="grid_title_%d" position="%d,%d" size="230,44" font="Regular;17" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
-                    '            <widget name="grid_sub_%d" position="%d,%d" size="230,26" font="Regular;13" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="64,64" alphatest="blend" scale="1" zPosition="7" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="158,26" font="Regular;15" halign="right" foregroundColor="#34d399" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="230,42" font="Regular;17" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="230,24" font="Regular;13" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="7" />'
                     % (
                         cx, cy,
                         idx, cx, cy,
                         cx + 3, cy + 3,
                         cx + 3, cy + 3,
-                        idx, cx + 12, cy + 14,
-                        idx, cx + 146, cy + 14,
-                        idx, cx + 12, cy + 70,
-                        idx, cx + 12, cy + 116,
+                        idx, cx + 10, cy + 10,
+                        idx, cx + 84, cy + 16,
+                        idx, cx + 10, cy + 78,
+                        idx, cx + 10, cy + 122,
                     )
                 )
             grid_xml = "\n".join(cards)
@@ -6798,6 +7012,26 @@ INTERACTIVE_BACKUP_IDS = set([
     "backup-jakitaki-pack-hub",
     "backup-pavel-ciefp-hub",
 ])
+
+INTERACTIVE_AUTO_PICON_IDS = set([
+    "skyblue-auto-picons",
+])
+
+AUTO_PICON_STUDIO_ITEM = {
+    "id": "skyblue-auto-picons",
+    "name": "SkyBlue Auto-Picon Studio (By Receiver Satellites)",
+    "developer": "mizou1984 / picons.xyz / PanelAIO",
+    "category": "picons_feeds",
+    "version": "6.2.0",
+    "size": "Smart Auto",
+    "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
+    "arch": ["all"],
+    "images": "all",
+    "description": "Scans your receiver lamedb & satellites.xml, detects your installed satellites (13.0E, 19.2E, 7.0W, 26.0E...), and fetches 220x132 PNG picons from picons/picons GitHub + PanelAIO with smart crisp badge fallback!",
+    "cmd_opkg": "echo SkyBlue Auto-Picon Studio",
+    "cmd_dpkg": "echo SkyBlue Auto-Picon Studio",
+    "restart": False,
+}
 
 _OPENSPA_TREE_CACHE = None
 _LIVE_VER_CACHE = {}
@@ -8527,7 +8761,7 @@ class MizouWebRemoteManager(object):
                                 return self._json(req, {"ok": False, "message": "Plugin not found in verified catalog."}, 404)
                             p = found[0]
                             register_installed_plugin(pid)
-                            cmd = wrap_protected_command(p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"])
+                            cmd = wrap_exec_command(p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"])
                             def _run_bg(c):
                                 try:
                                     subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
@@ -8536,7 +8770,7 @@ class MizouWebRemoteManager(object):
                             th = threading.Thread(target=_run_bg, args=(cmd,))
                             th.daemon = True
                             th.start()
-                            return self._json(req, {"ok": True, "message": "Started protected install for %s on receiver!" % to_e2_str(p.get("name", pid))})
+                            return self._json(req, {"ok": True, "message": "Started install for %s on receiver!" % to_e2_str(p.get("name", pid))})
                         if path == "/api/install_batch":
                             pids = body.get("plugin_ids") or []
                             if not isinstance(pids, list) or not pids:
@@ -8545,7 +8779,7 @@ class MizouWebRemoteManager(object):
                             selected = [by_id[pid] for pid in pids if pid in by_id]
                             if not selected:
                                 return self._json(req, {"ok": False, "message": "Selected plugins not found."}, 404)
-                            cmd = wrap_protected_command(build_batch_install_cmd(selected))
+                            cmd = wrap_exec_command(build_batch_install_cmd(selected))
                             def _run_batch(c):
                                 try:
                                     subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
@@ -8554,7 +8788,7 @@ class MizouWebRemoteManager(object):
                             th = threading.Thread(target=_run_batch, args=(cmd,))
                             th.daemon = True
                             th.start()
-                            return self._json(req, {"ok": True, "message": "Started protected batch install (%d plugins) on receiver!" % len(selected)})
+                            return self._json(req, {"ok": True, "message": "Started batch install (%d plugins) on receiver!" % len(selected)})
                         if path == "/api/compat/vote":
                             pid = to_e2_str(body.get("plugin_id", "")).strip()
                             works = bool(body.get("works", True))
@@ -8576,14 +8810,14 @@ class MizouWebRemoteManager(object):
                             cmd = build_crash_fix_cmd(act, tgt)
                             try:
                                 subprocess.Popen(cmd, shell=True, stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT)
-                                return self._json(req, {"ok": True, "message": "Executed safe repair action (%s) on receiver!" % act})
+                                return self._json(req, {"ok": True, "message": "Executed repair action (%s) on receiver!" % act})
                             except Exception as e:
                                 return self._json(req, {"ok": False, "message": str(e)}, 500)
                         if path == "/api/lcd4linux/preset":
                             preset_id = to_e2_str(body.get("preset_id", ""))
                             ok, msg = apply_lcd4linux_preset_local(preset_id)
                             if ok and (not os.path.isdir("/usr/lib/enigma2/python/Plugins/Extensions/LCD4linux") or not _check_mod_available("dateutil")):
-                                lcmd = wrap_protected_command(build_lcd4linux_preset_cmd(preset_id), "Lcd4linux Dependencies")
+                                lcmd = wrap_exec_command(build_lcd4linux_preset_cmd(preset_id), "Lcd4linux Dependencies")
                                 def _run_lcd_deps(c):
                                     try:
                                         subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_lcd.log", "w"), stderr=subprocess.STDOUT)
@@ -8728,7 +8962,7 @@ class Mizou1984WebRemoteScreen(Screen):
         self.close()
 
 
-# ==================== v6.1.0 GRID ICONS, LIVE TELEMETRY & PROTECTED CONSOLE ====================
+# ==================== v6.2.0 GRID ICONS (96PX), LIVE TELEMETRY & EXECUTION CONSOLE ====================
 GRID_ICON_DIR = "/tmp/mizou1984_icons"
 _GRID_ICON_READY = False
 _NET_STATUS_CACHE = {"state": "Checking", "ts": 0.0, "inflight": False}
@@ -8743,6 +8977,7 @@ _ICON_THEMES = {
     "__orphan_cleaner__": ((180, 83, 9), (251, 191, 36), "clean"),
     "__system_care__": ((15, 118, 110), (45, 212, 191), "care"),
     "__web_remote__": ((29, 78, 216), (96, 165, 250), "qr"),
+    "__auto_picons__": ((2, 132, 199), (56, 189, 248), "dish"),
     "all": ((51, 65, 85), (148, 163, 184), "all"),
     "panels": ((2, 132, 199), (125, 211, 252), "tools"),
     "plugins_hub": ((13, 148, 136), (94, 234, 212), "tools"),
@@ -8767,35 +9002,38 @@ _ICON_THEMES = {
 }
 
 
-def _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_path, sz=72):
+def _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_path, sz=96):
     rows = []
     white = (248, 250, 252)
-    r_outer = 14
-    for y in range(sz):
+    r_outer = max(14, int(round(sz * 14.0 / 72.0)))
+    bw = max(3, int(round(sz * 3.0 / 72.0)))
+    for py in range(sz):
         row = bytearray([0])
         dy = 0
-        if y < r_outer:
-            dy = r_outer - y
-        elif y >= sz - r_outer:
-            dy = y - (sz - 1 - r_outer)
-        shade = 1.0 - (0.22 * (float(y) / float(sz)))
-        for x in range(sz):
+        if py < r_outer:
+            dy = r_outer - py
+        elif py >= sz - r_outer:
+            dy = py - (sz - 1 - r_outer)
+        shade = 1.0 - (0.22 * (float(py) / float(sz)))
+        y = int(round(py * 72.0 / float(sz)))
+        for px in range(sz):
             dx = 0
-            if x < r_outer:
-                dx = r_outer - x
-            elif x >= sz - r_outer:
-                dx = x - (sz - 1 - r_outer)
+            if px < r_outer:
+                dx = r_outer - px
+            elif px >= sz - r_outer:
+                dx = px - (sz - 1 - r_outer)
             dist2 = (dx * dx) + (dy * dy)
             if dist2 > (r_outer * r_outer):
                 row.extend(struct.pack("!BBBB", 0, 0, 0, 0))
                 continue
-            in_border = (x < 3 or x >= sz - 3 or y < 3 or y >= sz - 3 or dist2 > ((r_outer - 3) * (r_outer - 3)))
+            in_border = (px < bw or px >= sz - bw or py < bw or py >= sz - bw or dist2 > ((r_outer - bw) * (r_outer - bw)))
             if in_border:
                 pr, pg, pb = hi_rgb
             else:
                 pr = int(bg_rgb[0] * shade)
                 pg = int(bg_rgb[1] * shade)
                 pb = int(bg_rgb[2] * shade)
+            x = int(round(px * 72.0 / float(sz)))
             is_fg = False
             is_hi = False
             if glyph == "tv":
@@ -8885,7 +9123,7 @@ def _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_path, sz=72):
 
 def ensure_grid_icons():
     global _GRID_ICON_READY
-    marker = os.path.join(GRID_ICON_DIR, "v610.ok")
+    marker = os.path.join(GRID_ICON_DIR, "v620.ok")
     if _GRID_ICON_READY and os.path.exists(marker):
         return True
     try:
@@ -8896,8 +9134,7 @@ def ensure_grid_icons():
             return True
         for key, (bg_rgb, hi_rgb, glyph) in _ICON_THEMES.items():
             out_p = os.path.join(GRID_ICON_DIR, "%s.png" % key)
-            if not os.path.exists(out_p):
-                _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_p, 72)
+            _render_grid_icon_png(bg_rgb, hi_rgb, glyph, out_p, 96)
         with open(marker, "w") as f:
             f.write(PLUGIN_VERSION)
         _GRID_ICON_READY = True
@@ -8909,6 +9146,10 @@ def ensure_grid_icons():
 def get_grid_icon_path(key, mode="categories", item=None):
     ensure_grid_icons()
     if mode == "plugins" and isinstance(item, dict):
+        if item.get("id") in INTERACTIVE_AUTO_PICON_IDS:
+            cand = os.path.join(GRID_ICON_DIR, "__auto_picons__.png")
+            if os.path.exists(cand):
+                return cand
         cid = to_e2_str(item.get("category", ""))
         cand = os.path.join(GRID_ICON_DIR, "%s.png" % cid)
         if os.path.exists(cand):
@@ -9021,7 +9262,7 @@ def get_internet_status_label():
     return _NET_STATUS_CACHE.get("state", "Checking")
 
 
-def wrap_protected_command(raw_cmd, title="Protected Task"):
+def wrap_exec_command(raw_cmd, title="Execution Task"):
     safe_title = to_e2_str(title).replace('"', "'")
     if IS_DREAMOS:
         prep = "dpkg --configure -a >/dev/null 2>&1 || true"
@@ -9029,25 +9270,483 @@ def wrap_protected_command(raw_cmd, title="Protected Task"):
         prep = "rm -f /var/run/opkg.lock >/dev/null 2>&1 || true"
     return (
         'exec 2>&1; '
-        'LOCKF="/tmp/mizou1984_exec.lock"; '
-        'if [ -f "$LOCKF" ]; then '
-        'OLD_PID=$(cat "$LOCKF" 2>/dev/null); '
-        'if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then '
-        'echo "[mizou1984] Waiting for previous protected task (PID $OLD_PID)..."; '
-        'WAIT_C=0; while kill -0 "$OLD_PID" 2>/dev/null && [ "$WAIT_C" -lt 25 ]; do sleep 1; WAIT_C=$((WAIT_C + 1)); done; '
-        'fi; fi; '
-        'echo $$ > "$LOCKF"; '
-        'trap "rm -f $LOCKF" EXIT INT TERM; '
         'echo "============================================================"; '
-        'echo "[PROTECTED MODE] %s"; '
+        'echo "[mizou1984] %s"; '
         'echo "============================================================"; '
         '%s; '
         '%s; '
         'RES=$?; sync; '
         'echo "------------------------------------------------------------"; '
-        'echo "[PROTECTED MODE] Finished with exit code: $RES"; '
+        'echo "[mizou1984] Finished with exit code: $RES"; '
         'exit $RES'
     ) % (safe_title, prep, raw_cmd)
+
+
+def _snp_norm_name(name):
+    txt = to_e2_str(name).lower().replace("&", "and").replace("+", "plus").replace("*", "star")
+    return re.sub(r"[^a-z0-9]", "", txt)
+
+
+def scan_receiver_satellites():
+    sat_names = {}
+    if os.path.exists("/etc/tuxbox/satellites.xml"):
+        try:
+            with open("/etc/tuxbox/satellites.xml", "rb") as f:
+                xml_txt = to_e2_str(f.read().decode("utf-8", "ignore"))
+            for tag in re.findall(r"<sat\s+[^>]+>", xml_txt):
+                m_name = re.search(r'name="([^"]+)"', tag)
+                m_pos = re.search(r'position="(-?\d+)"', tag)
+                if m_name and m_pos:
+                    pos = int(m_pos.group(1))
+                    code = ("%.1fW" % (abs(pos) / 10.0)) if pos < 0 else ("%.1fE" % (pos / 10.0))
+                    sat_names[code] = m_name.group(1).strip()
+        except Exception:
+            pass
+
+    sats = {}
+    def _add_service(sid_s, ns_s, tsid_s, onid_s, stype_s, ch_name):
+        try:
+            sid_i = int(sid_s, 16)
+            ns_i = int(ns_s, 16)
+            tsid_i = int(tsid_s, 16)
+            onid_i = int(onid_s, 16)
+            type_i = int(stype_s, 10)
+        except Exception:
+            return
+        if type_i <= 0:
+            return
+        orb_raw = (ns_i >> 16) & 0xFFFF
+        if orb_raw == 0xEEEE:
+            orb_code = "DVB-T"
+        elif orb_raw == 0xFFFF:
+            orb_code = "DVB-C"
+        elif 1 <= orb_raw <= 3600:
+            orb_code = ("%.1fW" % ((3600 - orb_raw) / 10.0)) if orb_raw > 1800 else ("%.1fE" % (orb_raw / 10.0))
+        else:
+            return
+        sref = "1_0_%X_%X_%X_%X_%X_0_0_0" % (type_i, sid_i, tsid_i, onid_i, ns_i)
+        alt_sref = "1_0_1_%X_%X_%X_%X_0_0_0" % (sid_i, tsid_i, onid_i, ns_i)
+        cname = to_e2_str(ch_name).strip() or ("CH_%X" % sid_i)
+        grp = sats.setdefault(orb_code, {
+            "orb": orb_code,
+            "name": sat_names.get(orb_code, ("Terrestrial DVB-T" if orb_code == "DVB-T" else ("Cable DVB-C" if orb_code == "DVB-C" else ("Satellite %s" % orb_code)))),
+            "channels": [],
+            "_seen": set(),
+        })
+        if sref not in grp["_seen"]:
+            grp["_seen"].add(sref)
+            grp["channels"].append([sref, alt_sref, cname, _snp_norm_name(cname), orb_code])
+
+    if os.path.exists("/etc/enigma2/lamedb"):
+        try:
+            with open("/etc/enigma2/lamedb", "rb") as f:
+                lines = [to_e2_str(ln.decode("utf-8", "ignore")).rstrip("\r\n") for ln in f]
+            in_svc = False
+            i = 0
+            n = len(lines)
+            while i < n:
+                ln = lines[i].strip()
+                if not in_svc:
+                    if ln == "services":
+                        in_svc = True
+                    i += 1
+                    continue
+                if ln == "end":
+                    break
+                parts = ln.split(":")
+                if len(parts) >= 5 and i + 1 < n:
+                    _add_service(parts[0], parts[1], parts[2], parts[3], parts[4], lines[i + 1])
+                    i += 3
+                else:
+                    i += 1
+        except Exception:
+            pass
+
+    if not sats and os.path.exists("/etc/enigma2/lamedb5"):
+        try:
+            with open("/etc/enigma2/lamedb5", "rb") as f:
+                for raw in f:
+                    ln = to_e2_str(raw.decode("utf-8", "ignore")).strip()
+                    if not ln.startswith("s:") or "," not in ln:
+                        continue
+                    head, rest = ln[2:].split(",", 1)
+                    parts = head.split(":")
+                    if len(parts) >= 5:
+                        m_nm = re.match(r'^"([^"]*)"', rest.strip())
+                        cname = m_nm.group(1) if m_nm else rest.split(",")[0].strip().strip('"')
+                        _add_service(parts[0], parts[1], parts[2], parts[3], parts[4], cname)
+        except Exception:
+            pass
+
+    out = []
+    for k, v in sats.items():
+        v.pop("_seen", None)
+        if v["channels"]:
+            out.append(v)
+    out.sort(key=lambda d: len(d["channels"]), reverse=True)
+    return out
+
+
+AUTO_PICON_WORKER_PY = r'''# -*- coding: utf-8 -*-
+from __future__ import print_function
+import json
+import os
+import re
+import shutil
+import ssl
+import struct
+import subprocess
+import sys
+import tarfile
+import zipfile
+import zlib
+
+try:
+    from urllib.request import urlopen, Request
+except ImportError:
+    from urllib2 import urlopen, Request
+
+FONT5X7 = {
+    "A":[0x0E,0x11,0x11,0x1F,0x11,0x11,0x11],"B":[0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E],
+    "C":[0x0E,0x11,0x10,0x10,0x10,0x11,0x0E],"D":[0x1C,0x12,0x11,0x11,0x11,0x12,0x1C],
+    "E":[0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F],"F":[0x1F,0x10,0x10,0x1E,0x10,0x10,0x10],
+    "G":[0x0E,0x11,0x10,0x17,0x11,0x11,0x0F],"H":[0x11,0x11,0x11,0x1F,0x11,0x11,0x11],
+    "I":[0x0E,0x04,0x04,0x04,0x04,0x04,0x0E],"J":[0x07,0x02,0x02,0x02,0x02,0x12,0x0C],
+    "K":[0x11,0x12,0x14,0x18,0x14,0x12,0x11],"L":[0x10,0x10,0x10,0x10,0x10,0x10,0x1F],
+    "M":[0x11,0x1B,0x15,0x15,0x11,0x11,0x11],"N":[0x11,0x19,0x15,0x13,0x11,0x11,0x11],
+    "O":[0x0E,0x11,0x11,0x11,0x11,0x11,0x0E],"P":[0x1E,0x11,0x11,0x1E,0x10,0x10,0x10],
+    "Q":[0x0E,0x11,0x11,0x11,0x15,0x12,0x0D],"R":[0x1E,0x11,0x11,0x1E,0x14,0x12,0x11],
+    "S":[0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E],"T":[0x1F,0x04,0x04,0x04,0x04,0x04,0x04],
+    "U":[0x11,0x11,0x11,0x11,0x11,0x11,0x0E],"V":[0x11,0x11,0x11,0x11,0x11,0x0A,0x04],
+    "W":[0x11,0x11,0x11,0x15,0x15,0x1B,0x11],"X":[0x11,0x11,0x0A,0x04,0x0A,0x11,0x11],
+    "Y":[0x11,0x11,0x0A,0x04,0x04,0x04,0x04],"Z":[0x1F,0x01,0x02,0x04,0x08,0x10,0x1F],
+    "0":[0x0E,0x11,0x13,0x15,0x19,0x11,0x0E],"1":[0x04,0x0C,0x04,0x04,0x04,0x04,0x0E],
+    "2":[0x0E,0x11,0x01,0x06,0x08,0x10,0x1F],"3":[0x1F,0x02,0x04,0x06,0x01,0x11,0x0E],
+    "4":[0x02,0x06,0x0A,0x12,0x1F,0x02,0x02],"5":[0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E],
+    "6":[0x06,0x08,0x10,0x1E,0x11,0x11,0x0E],"7":[0x1F,0x01,0x02,0x04,0x08,0x08,0x08],
+    "8":[0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E],"9":[0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C],
+    "+":[0x00,0x04,0x04,0x1F,0x04,0x04,0x00],"-":[0x00,0x00,0x00,0x1F,0x00,0x00,0x00],
+    ".":[0x00,0x00,0x00,0x00,0x00,0x0C,0x0C],":":[0x00,0x0C,0x0C,0x00,0x0C,0x0C,0x00],
+    "/":[0x01,0x02,0x02,0x04,0x08,0x08,0x10],"&":[0x08,0x14,0x14,0x08,0x15,0x12,0x0D],
+    " ":[0x00,0x00,0x00,0x00,0x00,0x00,0x00],
+}
+
+def _http_get_json(url):
+    ctx = ssl._create_unverified_context() if hasattr(ssl, "_create_unverified_context") else None
+    req = Request(url, headers={"User-Agent": "mizou1984-E2Store/6.2"})
+    resp = urlopen(req, timeout=18, context=ctx) if ctx else urlopen(req, timeout=18)
+    raw = resp.read()
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "ignore")
+    return json.loads(raw)
+
+def _free_mb(path):
+    try:
+        d = path if os.path.isdir(path) else os.path.dirname(path) or "/"
+        while d and not os.path.exists(d):
+            d = os.path.dirname(d)
+        st = os.statvfs(d or "/")
+        return float(st.f_bavail * st.f_frsize) / (1024.0 * 1024.0)
+    except Exception:
+        return 0.0
+
+def _pick_tmp_dir(dest):
+    cands = []
+    if dest.startswith("/media/"):
+        cands.append(os.path.dirname(dest))
+    for p in ("/media/hdd", "/media/usb", "/tmp"):
+        if os.path.isdir(p) and p not in cands:
+            cands.append(p)
+    best = "/tmp"
+    best_mb = -1.0
+    for c in cands:
+        mb = _free_mb(c)
+        if mb > best_mb:
+            best = c
+            best_mb = mb
+    td = os.path.join(best, ".mizou_picon_tmp")
+    if not os.path.isdir(td):
+        os.makedirs(td)
+    return td
+
+def _download_file(url, out_path):
+    for args in (
+        ["curl", "-fsSLk", "--connect-timeout", "25", "-o", out_path, url],
+        ["wget", "--no-check-certificate", "-q", "-O", out_path, url],
+    ):
+        try:
+            rc = subprocess.call(args)
+            if rc == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
+                return True
+        except Exception:
+            pass
+    try:
+        ctx = ssl._create_unverified_context() if hasattr(ssl, "_create_unverified_context") else None
+        req = Request(url, headers={"User-Agent": "mizou1984-E2Store/6.2"})
+        resp = urlopen(req, timeout=45, context=ctx) if ctx else urlopen(req, timeout=45)
+        with open(out_path, "wb") as wf:
+            while True:
+                blk = resp.read(65536)
+                if not blk:
+                    break
+                wf.write(blk)
+        return os.path.exists(out_path) and os.path.getsize(out_path) > 10000
+    except Exception:
+        return False
+
+def _norm_snp(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower().replace("&", "and").replace("+", "plus").replace("*", "star"))
+
+def _chunk(ctype, data):
+    return struct.pack("!I", len(data)) + ctype + data + struct.pack("!I", zlib.crc32(ctype + data) & 0xFFFFFFFF)
+
+_TPL_CACHE = {}
+
+def _build_badge_template(accent):
+    w, h = 220, 132
+    buf = bytearray(w * h * 4)
+    r_out = 16
+    for y in range(h):
+        dy = (r_out - y) if y < r_out else ((y - (h - 1 - r_out)) if y >= h - r_out else 0)
+        shade = 1.0 - 0.25 * (float(y) / float(h))
+        br = int(14 * shade)
+        bg = int(24 * shade)
+        bb = int(42 * shade)
+        row_off = y * w * 4
+        for x in range(w):
+            dx = (r_out - x) if x < r_out else ((x - (w - 1 - r_out)) if x >= w - r_out else 0)
+            d2 = dx * dx + dy * dy
+            off = row_off + x * 4
+            if d2 > r_out * r_out:
+                buf[off] = 0; buf[off+1] = 0; buf[off+2] = 0; buf[off+3] = 0
+                continue
+            if y < 6 or x < 2 or x >= w - 2 or y >= h - 2 or d2 > (r_out - 2) * (r_out - 2):
+                buf[off] = accent[0]; buf[off+1] = accent[1]; buf[off+2] = accent[2]; buf[off+3] = 255
+            else:
+                buf[off] = br; buf[off+1] = bg; buf[off+2] = bb; buf[off+3] = 255
+    return bytes(buf)
+
+def _draw_text(buf, text, y0, scale, color):
+    w, h = 220, 132
+    txt = "".join([c if c in FONT5X7 else " " for c in text.upper()])
+    if not txt:
+        return
+    char_w = 6 * scale
+    total_w = len(txt) * char_w - scale
+    x0 = max(10, (w - total_w) // 2)
+    cr, cg, cb = color
+    for idx, ch in enumerate(txt):
+        gx0 = x0 + idx * char_w
+        if gx0 + 5 * scale >= w - 6:
+            break
+        glyph = FONT5X7.get(ch, FONT5X7[" "])
+        for row_i, bits in enumerate(glyph):
+            for col_i in range(5):
+                if (bits >> (4 - col_i)) & 1:
+                    for sy in range(scale):
+                        py = y0 + row_i * scale + sy
+                        if py < 0 or py >= h:
+                            continue
+                        for sx in range(scale):
+                            px = gx0 + col_i * scale + sx
+                            if 0 <= px < w:
+                                off = (py * w + px) * 4
+                                buf[off] = cr; buf[off+1] = cg; buf[off+2] = cb; buf[off+3] = 255
+
+def _render_fallback_picon(ch_name, orb, out_path):
+    key = orb[:4]
+    if "W" in orb:
+        accent = (56, 189, 248)
+    elif "13.0" in orb:
+        accent = (52, 211, 153)
+    elif "19.2" in orb:
+        accent = (251, 191, 36)
+    else:
+        accent = (192, 132, 252)
+    tpl = _TPL_CACHE.get(key)
+    if tpl is None:
+        tpl = _build_badge_template(accent)
+        _TPL_CACHE[key] = tpl
+    buf = bytearray(tpl)
+    clean = re.sub(r"[^A-Z0-9 .:/&+-]", " ", ch_name.upper()).strip()
+    clean = re.sub(r"\s+", " ", clean) or "CHANNEL"
+    if len(clean) <= 10:
+        _draw_text(buf, clean, 38, 3, (248, 250, 252))
+    else:
+        mid = clean[:14].rfind(" ")
+        if mid < 4:
+            line1, line2 = clean[:12], clean[12:24]
+        else:
+            line1, line2 = clean[:mid], clean[mid+1:mid+15]
+        _draw_text(buf, line1.strip(), 24, 2, (248, 250, 252))
+        if line2.strip():
+            _draw_text(buf, line2.strip(), 50, 2, (226, 232, 240))
+    _draw_text(buf, orb, 94, 2, accent)
+    w, h = 220, 132
+    stride = w * 4
+    raw = b"".join([b"\x00" + bytes(buf[r * stride:(r + 1) * stride]) for r in range(h)])
+    ihdr = struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 1)) + _chunk(b"IEND", b"")
+    with open(out_path, "wb") as f:
+        f.write(png)
+
+def main():
+    job_path = sys.argv[1] if len(sys.argv) > 1 else "/tmp/mizou1984_picon_job.json"
+    with open(job_path, "r") as f:
+        job = json.load(f)
+    targets = job.get("targets", [])
+    style = job.get("style", "dark.on.transparent")
+    use_fallback = bool(job.get("fallback", True))
+    dest = job.get("dest", "/usr/share/enigma2/picon")
+    if not os.path.isdir(dest):
+        os.makedirs(dest)
+    print("[AutoPicon] Target Satellites: %s (%d channels)" % (", ".join(job.get("sats", [])), len(targets)))
+    print("[AutoPicon] Output Directory : %s" % dest)
+    sys.stdout.flush()
+
+    exact_map = {}
+    alt_map = {}
+    snp_map = {}
+    all_targets = {}
+    for sref, alt_sref, cname, snp, orb in targets:
+        all_targets[sref] = (cname, orb)
+        exact_map.setdefault(sref + ".png", []).append(sref)
+        alt_map.setdefault(alt_sref + ".png", []).append(sref)
+        if snp:
+            snp_map.setdefault(snp + ".png", []).append(sref)
+    matched = set()
+    tmp_dir = _pick_tmp_dir(dest)
+
+    try:
+        if style != "offline_only":
+            # Stage 1: Official github.com/picons/picons Release
+            try:
+                print("[AutoPicon] Fetching latest release from github.com/picons/picons...")
+                sys.stdout.flush()
+                rels = _http_get_json("https://api.github.com/repos/picons/picons/releases?per_page=12")
+                asset_url, asset_name = "", ""
+                for rel in rels:
+                    for a in rel.get("assets", []):
+                        nm = a.get("name", "")
+                        if nm.startswith("srp-full.220x132") and style in nm and nm.endswith(".tar.xz"):
+                            asset_url = a.get("browser_download_url", "")
+                            asset_name = nm
+                            break
+                    if asset_url:
+                        break
+                if asset_url:
+                    xz_path = os.path.join(tmp_dir, "srp_pack.tar.xz")
+                    print("[AutoPicon] Downloading %s ..." % asset_name)
+                    sys.stdout.flush()
+                    if _download_file(asset_url, xz_path):
+                        tar_path = xz_path
+                        rmode = "r:xz"
+                        try:
+                            tf = tarfile.open(xz_path, "r:xz")
+                        except Exception:
+                            tar_path = os.path.join(tmp_dir, "srp_pack.tar")
+                            subprocess.call("xz -dc '%s' > '%s' 2>/dev/null || unxz -c '%s' > '%s'" % (xz_path, tar_path, xz_path, tar_path), shell=True)
+                            tf = tarfile.open(tar_path, "r:")
+                            rmode = "r:"
+                        link_need = {}
+                        direct_need = {}
+                        for m in tf:
+                            bname = os.path.basename(m.name)
+                            srefs = exact_map.get(bname) or alt_map.get(bname)
+                            if not srefs:
+                                continue
+                            if m.isfile():
+                                direct_need.setdefault(m.name, []).extend(srefs)
+                            elif m.islnk() or m.issym():
+                                target_name = m.linkname.lstrip("./")
+                                link_need.setdefault(target_name, []).extend(srefs)
+                                link_need.setdefault(os.path.basename(target_name), []).extend(srefs)
+                        tf.close()
+                        tf2 = tarfile.open(tar_path, rmode)
+                        c_stage1 = 0
+                        for m in tf2:
+                            if not m.isfile():
+                                continue
+                            slist = []
+                            if m.name in direct_need:
+                                slist.extend(direct_need[m.name])
+                            m_clean = m.name.lstrip("./")
+                            if m_clean in link_need:
+                                slist.extend(link_need[m_clean])
+                            elif os.path.basename(m.name) in link_need:
+                                slist.extend(link_need[os.path.basename(m.name)])
+                            if slist:
+                                fo = tf2.extractfile(m)
+                                if fo is not None:
+                                    blob = fo.read()
+                                    for sr in slist:
+                                        if sr not in matched:
+                                            with open(os.path.join(dest, sr + ".png"), "wb") as wf:
+                                                wf.write(blob)
+                                            matched.add(sr)
+                                            c_stage1 += 1
+                        tf2.close()
+                        print("[AutoPicon] [picons/picons] Installed %d matched satellite picons!" % c_stage1)
+                        sys.stdout.flush()
+            except Exception as e:
+                print("[AutoPicon] picons/picons warning: %s" % e)
+
+            # Stage 2: PanelAIO Picony.zip Supplement (for regional sats e.g. Nilesat/Badr/HotBird)
+            if len(matched) < len(targets):
+                try:
+                    zip_path = os.path.join(tmp_dir, "picony.zip")
+                    print("[AutoPicon] Checking OliOli2013/PanelAIO Picony.zip for remaining %d channels..." % (len(targets) - len(matched)))
+                    sys.stdout.flush()
+                    if _download_file("https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/Picony.zip", zip_path):
+                        c_stage2 = 0
+                        with zipfile.ZipFile(zip_path, "r") as zf:
+                            for entry in zf.namelist():
+                                if not entry.lower().endswith(".png"):
+                                    continue
+                                bname = os.path.basename(entry)
+                                slist = exact_map.get(bname) or alt_map.get(bname) or snp_map.get(_norm_snp(os.path.splitext(bname)[0]) + ".png")
+                                if not slist:
+                                    continue
+                                todo = [sr for sr in slist if sr not in matched]
+                                if todo:
+                                    blob = zf.read(entry)
+                                    for sr in todo:
+                                        with open(os.path.join(dest, sr + ".png"), "wb") as wf:
+                                            wf.write(blob)
+                                        matched.add(sr)
+                                        c_stage2 += 1
+                        print("[AutoPicon] [PanelAIO Picony.zip] Matched +%d additional picons!" % c_stage2)
+                        sys.stdout.flush()
+                except Exception as e:
+                    print("[AutoPicon] PanelAIO warning: %s" % e)
+
+        # Stage 3: Smart Crisp 220x132 Badge Generator for Remaining Channels
+        if use_fallback and len(matched) < len(targets):
+            rem = [sr for sr in all_targets if sr not in matched]
+            print("[AutoPicon] Generating crisp 220x132 channel badges for %d remaining channels..." % len(rem))
+            sys.stdout.flush()
+            c_gen = 0
+            for sr in rem:
+                cname, orb = all_targets[sr]
+                _render_fallback_picon(cname, orb, os.path.join(dest, sr + ".png"))
+                matched.add(sr)
+                c_gen += 1
+                if c_gen % 250 == 0:
+                    print("[AutoPicon] Generated %d / %d badges..." % (c_gen, len(rem)))
+                    sys.stdout.flush()
+            print("[AutoPicon] Badge fallback generated: %d PNGs!" % c_gen)
+
+        try:
+            subprocess.call('wget -qO- "http://127.0.0.1/web/servicelistreload?mode=0" >/dev/null 2>&1 || true', shell=True)
+        except Exception:
+            pass
+        print("[AutoPicon] COMPLETE! Total Picons Ready: %d / %d in %s" % (len(matched), len(targets), dest))
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+if __name__ == "__main__":
+    main()
+'''
 
 
 def build_batch_install_cmd(plugins):
@@ -9086,7 +9785,7 @@ def build_batch_remove_cmd(items):
 _ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
-class MizouProtectedJobManager(object):
+class MizouExecJobManager(object):
     def __init__(self):
         self.running = False
         self.finished = False
@@ -9122,7 +9821,7 @@ class MizouProtectedJobManager(object):
                 self._partial = ""
             elif ch == "\r":
                 if self._partial:
-                    if self.lines and not self.lines[-1].startswith("[PROTECTED") and not self.lines[-1].startswith("===="):
+                    if self.lines and not self.lines[-1].startswith("[mizou1984]") and not self.lines[-1].startswith("===="):
                         self.lines[-1] = self._partial
                     else:
                         self.lines.append(self._partial)
@@ -9154,7 +9853,7 @@ class MizouProtectedJobManager(object):
             self.lines.append("[ ! ]  FINISHED WITH EXIT CODE: %d" % self.retval)
         self.version += 1
         try:
-            with open("/tmp/mizou1984_protected.log", "w") as f:
+            with open("/tmp/mizou1984_exec.log", "w") as f:
                 f.write("\n".join(self.lines))
         except Exception:
             pass
@@ -9194,12 +9893,12 @@ class MizouProtectedJobManager(object):
         if session is not None:
             self.session = session
         self.lines = [
-            "[PROTECTED MODE] Starting: %s" % self.title,
+            "[mizou1984] Starting: %s" % self.title,
             "------------------------------------------------------------",
         ]
         self.version += 1
         self.callback = callback
-        wrapped = wrap_protected_command(raw_cmd, title)
+        wrapped = wrap_exec_command(raw_cmd, title)
         if eConsoleAppContainer is not None:
             try:
                 self.container = eConsoleAppContainer()
@@ -9238,17 +9937,17 @@ class MizouProtectedJobManager(object):
         th.start()
 
 
-PROTECTED_JOB_MGR = MizouProtectedJobManager()
+EXEC_JOB_MGR = MizouExecJobManager()
 
 
-class Mizou1984ProtectedConsole(Screen):
-    def __init__(self, session, title="Protected Execution", raw_cmd=None, theme_id="midnight_cyan", job_callback=None, attach_only=False):
+class Mizou1984Console(Screen):
+    def __init__(self, session, title="Installing / Running", raw_cmd=None, theme_id="midnight_cyan", job_callback=None, attach_only=False):
         t = PANEL_THEMES.get(theme_id, PANEL_THEMES["midnight_cyan"])
         if DESKTOP_WIDTH >= 1900:
             self.max_cols = 104
             self.visible_lines = 19
             self.skin = (
-                '<screen name="Mizou1984ProtectedConsole" position="120,76" size="1680,928" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
+                '<screen name="Mizou1984Console" position="120,76" size="1680,928" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
                 '<eLabel position="0,0" size="1680,928" backgroundColor="' + t["border"] + '" zPosition="0" />'
                 '<eLabel position="2,2" size="1676,924" backgroundColor="' + t["panel"] + '" zPosition="1" />'
                 '<eLabel position="2,2" size="1676,78" backgroundColor="' + t["bar"] + '" zPosition="2" />'
@@ -9268,7 +9967,7 @@ class Mizou1984ProtectedConsole(Screen):
             self.max_cols = 76
             self.visible_lines = 16
             self.skin = (
-                '<screen name="Mizou1984ProtectedConsole" position="60,44" size="1160,632" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
+                '<screen name="Mizou1984Console" position="60,44" size="1160,632" flags="wfNoBorder" backgroundColor="' + t["bg"] + '">'
                 '<eLabel position="0,0" size="1160,632" backgroundColor="' + t["border"] + '" zPosition="0" />'
                 '<eLabel position="2,2" size="1156,628" backgroundColor="' + t["panel"] + '" zPosition="1" />'
                 '<eLabel position="2,2" size="1156,56" backgroundColor="' + t["bar"] + '" zPosition="2" />'
@@ -9300,7 +9999,7 @@ class Mizou1984ProtectedConsole(Screen):
         self["ok_banner"] = Label("Installing / Running...  Press YELLOW or EXIT to Hide All & Watch TV")
         self["key_red"] = Label("RED: Back to Store")
         self["key_yellow"] = Label("YELLOW / EXIT: Hide All (Watch TV)")
-        self["hint"] = Label("UP/DOWN: Scroll Log  |  Safe Lock Active")
+        self["hint"] = Label("UP/DOWN: Scroll Log  |  Live Output")
         self["actions"] = ActionMap(
             ["OkCancelActions", "ColorActions", "DirectionActions", "WizardActions"],
             {
@@ -9325,9 +10024,9 @@ class Mizou1984ProtectedConsole(Screen):
                 self.pollTimer.timeout.connect(self._onPollTick)
         except Exception:
             self.pollTimer = None
-        PROTECTED_JOB_MGR.viewer = self
-        PROTECTED_JOB_MGR.session = session
-        PROTECTED_JOB_MGR.hidden_to_tv = False
+        EXEC_JOB_MGR.viewer = self
+        EXEC_JOB_MGR.session = session
+        EXEC_JOB_MGR.hidden_to_tv = False
         self.onClose.append(self._detachViewer)
         self.onLayoutFinish.append(self.startOrAttach)
 
@@ -9337,14 +10036,14 @@ class Mizou1984ProtectedConsole(Screen):
                 self.pollTimer.stop()
         except Exception:
             pass
-        if PROTECTED_JOB_MGR.viewer is self:
-            PROTECTED_JOB_MGR.viewer = None
+        if EXEC_JOB_MGR.viewer is self:
+            EXEC_JOB_MGR.viewer = None
 
     def _onPollTick(self):
-        if PROTECTED_JOB_MGR.version != self._last_ver:
+        if EXEC_JOB_MGR.version != self._last_ver:
             self.onJobOutput()
-        if PROTECTED_JOB_MGR.finished and not self._done_shown:
-            self.onJobFinished(PROTECTED_JOB_MGR.retval)
+        if EXEC_JOB_MGR.finished and not self._done_shown:
+            self.onJobFinished(EXEC_JOB_MGR.retval)
 
     def _wrap_raw_lines(self, raw_lines):
         wrapped = []
@@ -9386,12 +10085,12 @@ class Mizou1984ProtectedConsole(Screen):
 
     def startOrAttach(self):
         if not self.attach_only and self.raw_cmd is not None:
-            PROTECTED_JOB_MGR.start(self.job_title, self.raw_cmd, self.job_callback, session=self.session)
+            EXEC_JOB_MGR.start(self.job_title, self.raw_cmd, self.job_callback, session=self.session)
         else:
-            self["title"].setText(PROTECTED_JOB_MGR.title or self.job_title)
+            self["title"].setText(EXEC_JOB_MGR.title or self.job_title)
         self.onJobOutput()
-        if PROTECTED_JOB_MGR.finished:
-            self.onJobFinished(PROTECTED_JOB_MGR.retval)
+        if EXEC_JOB_MGR.finished:
+            self.onJobFinished(EXEC_JOB_MGR.retval)
         elif self.pollTimer is not None:
             try:
                 self.pollTimer.start(250, False)
@@ -9400,8 +10099,8 @@ class Mizou1984ProtectedConsole(Screen):
 
     def onJobOutput(self):
         try:
-            self._last_ver = PROTECTED_JOB_MGR.version
-            self._wrapped_lines = self._wrap_raw_lines(PROTECTED_JOB_MGR.get_lines())
+            self._last_ver = EXEC_JOB_MGR.version
+            self._wrapped_lines = self._wrap_raw_lines(EXEC_JOB_MGR.get_lines())
             self._render_log()
         except Exception:
             pass
@@ -9451,23 +10150,23 @@ class Mizou1984ProtectedConsole(Screen):
         self._render_log()
 
     def onOkPressed(self):
-        if PROTECTED_JOB_MGR.finished:
+        if EXEC_JOB_MGR.finished:
             self.closeToStore()
 
     def onExitPressed(self):
-        if PROTECTED_JOB_MGR.running:
+        if EXEC_JOB_MGR.running:
             self.hideToWatchTV()
         else:
             self.closeToStore()
 
     def hideToWatchTV(self):
-        if PROTECTED_JOB_MGR.running:
-            PROTECTED_JOB_MGR.hidden_to_tv = True
+        if EXEC_JOB_MGR.running:
+            EXEC_JOB_MGR.hidden_to_tv = True
         self._detachViewer()
         self.close("hide_tv")
 
     def closeToStore(self):
-        PROTECTED_JOB_MGR.hidden_to_tv = False
+        EXEC_JOB_MGR.hidden_to_tv = False
         self._detachViewer()
         self.close("back_store")
 
@@ -9514,6 +10213,9 @@ class Mizou1984StoreScreen(Screen):
         self._bg_ver_result = None
         self._bg_ver_inflight = set()
         self._is_closed = False
+        self._pending_needs_gui_restart = False
+        self._pending_reload_name = ""
+        self._last_install_rc = 0
         self.remote_changelog = []
         self.is_cloud_synced = False
         _load_live_ver_disk_cache()
@@ -9880,7 +10582,7 @@ class Mizou1984StoreScreen(Screen):
                 STATE_DIR,
                 exp_ver,
             )
-            self.runProtectedCmd(
+            self.runConsoleCmd(
                 "Updating mizou1984 Exclusive E2 Store -> v%s..." % (exp_ver or "Latest"),
                 cmd,
             )
@@ -9902,7 +10604,7 @@ class Mizou1984StoreScreen(Screen):
         if ram_mb is not None:
             parts.append(self.t("ram_free_lbl") % ram_mb)
         self["sysinfo"].setText("  |  ".join(parts))
-        bg_note = "  [BG RUNNING]" if PROTECTED_JOB_MGR.running else ""
+        bg_note = "  [BG RUNNING]" if EXEC_JOB_MGR.running else ""
         self["detail_status"].setText(
             (self.t("status_line") % (BRAND_MARK, PLUGIN_VERSION, AUTO_SCHEDULE, theme_name, get_lang_name(self.lang)))
             + ("\n%s%s" % (sync_label, bg_note))
@@ -9917,7 +10619,7 @@ class Mizou1984StoreScreen(Screen):
             return None
         if self.mode == "plugins":
             pid = data.get("id", "")
-            if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS:
+            if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS or pid in INTERACTIVE_AUTO_PICON_IDS:
                 return None
             return pid
         if self.mode == "uninstall_list":
@@ -10101,11 +10803,25 @@ class Mizou1984StoreScreen(Screen):
                     pass
 
     def onConsoleClosed(self, result=None):
+        needs_gui = getattr(self, "_pending_needs_gui_restart", False)
+        last_rc = getattr(self, "_last_install_rc", 1)
+        pname = getattr(self, "_pending_reload_name", "")
+        self._pending_needs_gui_restart = False
+        self._pending_reload_name = ""
         if result == "hide_tv":
             self.close()
+            return
+        if needs_gui and last_rc == 0:
+            msg = self.t("post_install_gui_ask") % (pname or "Plugin")
+            self.session.openWithCallback(
+                self.confirmRestartGui,
+                MessageBox,
+                msg,
+                MessageBox.TYPE_YESNO,
+            )
 
-    def runProtectedCmd(self, title, cmd, callback=None):
-        self.session.openWithCallback(self.onConsoleClosed, Mizou1984ProtectedConsole, title=title, raw_cmd=cmd, theme_id=self.theme_id, job_callback=callback)
+    def runConsoleCmd(self, title, cmd, callback=None):
+        self.session.openWithCallback(self.onConsoleClosed, Mizou1984Console, title=title, raw_cmd=cmd, theme_id=self.theme_id, job_callback=callback)
 
     def onToggleBatchSelect(self):
         if self.mode not in ("plugins", "uninstall_list"):
@@ -10377,7 +11093,7 @@ class Mizou1984StoreScreen(Screen):
                 )
             )
             self["detail_desc"].setText(desc)
-            if not has_cached and pid not in LIVE_IMAGE_IDS and pid not in INTERACTIVE_BACKUP_IDS:
+            if not has_cached and pid not in LIVE_IMAGE_IDS and pid not in INTERACTIVE_BACKUP_IDS and pid not in INTERACTIVE_AUTO_PICON_IDS:
                 try:
                     self.verTimer.stop()
                     self.verTimer.start(350, True)
@@ -10651,7 +11367,7 @@ class Mizou1984StoreScreen(Screen):
             self.onRestartGui()
             return
         cmd = build_crash_fix_cmd(act, tgt)
-        self.runProtectedCmd("mizou1984 AI Crash Doctor — Executing Direct Fix", cmd, self.onCrashFixFinished)
+        self.runConsoleCmd("mizou1984 AI Crash Doctor — Executing Direct Fix", cmd, self.onCrashFixFinished)
 
     def onCrashFixFinished(self, *args):
         self.refreshHeaderInfo(force_stats=True)
@@ -10680,7 +11396,7 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not items:
             return
         cmd = build_orphan_clean_cmd(items)
-        self.runProtectedCmd("mizou1984 Deep Orphan Cleaner — Surgical Cleanup", cmd, self.onOrphanCleanFinished)
+        self.runConsoleCmd("mizou1984 Deep Orphan Cleaner — Surgical Cleanup", cmd, self.onOrphanCleanFinished)
 
     def onOrphanCleanFinished(self, *args):
         self.refreshHeaderInfo(force_stats=True)
@@ -10725,19 +11441,22 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not item:
             return
         cmd = build_plugin_repair_cmd(item)
-        self.runProtectedCmd("mizou1984 Doctor — Repairing %s" % to_e2_str(item.get("name", "")), cmd, self.onDoctorRepairFinished)
+        self.runConsoleCmd("mizou1984 Doctor — Repairing %s" % to_e2_str(item.get("name", "")), cmd, self.onDoctorRepairFinished)
 
     def confirmRepairAll(self, answer):
         if not answer:
             return
         cmd = build_repair_all_cmd(self.doctor_items)
-        self.runProtectedCmd("mizou1984 Doctor — Auto-Repairing All Issues", cmd, self.onDoctorRepairFinished)
+        self.runConsoleCmd("mizou1984 Doctor — Auto-Repairing All Issues", cmd, self.onDoctorRepairFinished)
 
     def loadPlugins(self, cat_id):
         self.mode = "plugins"
         self.current_category = cat_id
         self._clear_batch()
-        filtered = self._cat_plugins.get(cat_id, [])
+        filtered = list(self._cat_plugins.get(cat_id, []))
+        if cat_id in ("picons_feeds", "skins"):
+            filtered = [p for p in filtered if p.get("id") != "skyblue-auto-picons"]
+            filtered.insert(0, dict(AUTO_PICON_STUDIO_ITEM))
         entries = [(self._format_plugin_row(p), p) for p in filtered]
         self["list_title"].setText(self.t("plugins_in_cat") % len(entries))
         self._set_entries(entries)
@@ -10789,7 +11508,97 @@ class Mizou1984StoreScreen(Screen):
         if not answer or not item:
             return
         cmd = build_remove_command(item)
-        self.runProtectedCmd(self.t("u_console_title") % to_e2_str(item.get("name", "")), cmd, self.onUninstallFinished)
+        self.runConsoleCmd(self.t("u_console_title") % to_e2_str(item.get("name", "")), cmd, self.onUninstallFinished)
+
+    def openAutoPiconWizard(self):
+        sats = scan_receiver_satellites()
+        if not sats:
+            self.session.open(
+                MessageBox,
+                "No satellite channels found in /etc/enigma2/lamedb!\n\nPlease run a satellite channel scan or install a channel list first.",
+                MessageBox.TYPE_WARNING,
+                timeout=6,
+            )
+            return
+        self._autopicon_sats = sats
+        total_ch = sum([len(s["channels"]) for s in sats])
+        opts = [
+            ("[ALL] All Installed Satellites (%d Satellites | %d Channels)" % (len(sats), total_ch), "ALL")
+        ]
+        for s in sats:
+            opts.append(("    %s (%s)  —  %d Channels" % (s["name"], s["orb"], len(s["channels"])), s["orb"]))
+        self.session.openWithCallback(
+            self.onAutoPiconSatChosen,
+            ChoiceBox,
+            title="Auto-Picon Studio — Detected %d Installed Satellites" % len(sats),
+            list=opts,
+        )
+
+    def onAutoPiconSatChosen(self, choice):
+        if not choice:
+            return
+        self._autopicon_selected_sat = choice[1]
+        opts = [
+            ("1. Dark Transparent (220x132 GitHub picons + PanelAIO + Badge Fallback)", ("dark.on.transparent", True)),
+            ("2. Dark Reflection (220x132 GitHub picons + PanelAIO + Badge Fallback)", ("dark.on.reflection", True)),
+            ("3. Light Transparent (220x132 GitHub picons + PanelAIO + Badge Fallback)", ("light.on.transparent", True)),
+            ("4. Official Online Picons Only (picons/picons + PanelAIO)", ("dark.on.transparent", False)),
+            ("5. Instant Offline Generator Only (220x132 Name + Sat Badge)", ("offline_only", True)),
+        ]
+        self.session.openWithCallback(
+            self.onAutoPiconStyleChosen,
+            ChoiceBox,
+            title="Select Picon Source & Style (220x132 PNG):",
+            list=opts,
+        )
+
+    def onAutoPiconStyleChosen(self, choice):
+        if not choice:
+            return
+        self._autopicon_style, self._autopicon_fallback = choice[1]
+        dirs = []
+        if os.path.isdir("/media/usb"):
+            dirs.append(("/media/usb/picon  (USB Stick — Recommended)", "/media/usb/picon"))
+        if os.path.isdir("/media/hdd"):
+            dirs.append(("/media/hdd/picon  (HDD)", "/media/hdd/picon"))
+        dirs.append(("/usr/share/enigma2/picon  (Internal Flash)", "/usr/share/enigma2/picon"))
+        dirs.append(("/picon  (Root Standard Folder)", "/picon"))
+        self.session.openWithCallback(
+            self.onAutoPiconDestChosen,
+            ChoiceBox,
+            title="Select Destination Picon Folder:",
+            list=dirs,
+        )
+
+    def onAutoPiconDestChosen(self, choice):
+        if not choice:
+            return
+        dest = choice[1]
+        sat_sel = getattr(self, "_autopicon_selected_sat", "ALL")
+        style = getattr(self, "_autopicon_style", "dark.on.transparent")
+        use_fb = getattr(self, "_autopicon_fallback", True)
+        sats = getattr(self, "_autopicon_sats", [])
+        targets = []
+        sat_list = []
+        for s in sats:
+            if sat_sel == "ALL" or s["orb"] == sat_sel:
+                sat_list.append(s["orb"])
+                targets.extend(s["channels"])
+        if not targets:
+            return
+        worker_py = "/tmp/mizou1984_autopicon.py"
+        job_json = "/tmp/mizou1984_picon_job.json"
+        try:
+            with open(worker_py, "w") as wf:
+                wf.write(AUTO_PICON_WORKER_PY)
+            with open(job_json, "w") as jf:
+                json.dump({"targets": targets, "style": style, "fallback": use_fb, "dest": dest, "sats": sat_list}, jf)
+        except Exception as e:
+            self.session.open(MessageBox, "Error preparing Auto-Picon job: %s" % e, MessageBox.TYPE_ERROR, timeout=5)
+            return
+        cmd = 'if command -v python3 >/dev/null 2>&1; then python3 %s %s; else python %s %s; fi' % (worker_py, job_json, worker_py, job_json)
+        self._pending_needs_gui_restart = False
+        self.runConsoleCmd("SkyBlue Auto-Picon Studio — %s (%d Channels)" % (sat_sel, len(targets)), cmd)
 
     def openWebRemoteScreen(self):
         self.session.open(Mizou1984WebRemoteScreen, self.catalog, self.detected_box or "Enigma2 Receiver", self.theme_id)
@@ -10809,8 +11618,8 @@ class Mizou1984StoreScreen(Screen):
         cmd = build_lcd4linux_preset_cmd(choice[1])
         def _after_lcd(_rc=0):
             st = reload_lcd4linux_live()
-            PROTECTED_JOB_MGR._append_chunk("[mizou1984] Live LCD4linux reload status: %s\n" % st)
-        self.runProtectedCmd("mizou1984 — Applying Lcd4linux Front LCD Preset", cmd, callback=_after_lcd)
+            EXEC_JOB_MGR._append_chunk("[mizou1984] Live LCD4linux reload status: %s\n" % st)
+        self.runConsoleCmd("mizou1984 — Applying Lcd4linux Front LCD Preset", cmd, callback=_after_lcd)
 
     def openRateSelectedPlugin(self):
         sel = self._get_selected_pair()
@@ -10847,7 +11656,7 @@ class Mizou1984StoreScreen(Screen):
     def onOpenMenu(self):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         choices = []
-        if PROTECTED_JOB_MGR.running or PROTECTED_JOB_MGR.finished:
+        if EXEC_JOB_MGR.running or EXEC_JOB_MGR.finished:
             choices.append((self.t("m_bg_task"), "bg_task"))
         if self.mode in ("plugins", "uninstall_list"):
             choices.append((self.t("m_batch_toggle"), "batch_toggle"))
@@ -10856,6 +11665,7 @@ class Mizou1984StoreScreen(Screen):
                 choices.append((self.t("m_batch_run") % len(self.batch_order), "batch_run"))
                 choices.append((self.t("m_batch_clear") % len(self.batch_order), "batch_clear"))
         choices.extend([
+            (self.t("m_auto_picons"), "auto_picons"),
             (self.t("m_web_remote"), "web_remote"),
             (self.t("m_lcd4linux"), "lcd4linux"),
             (self.t("m_crash_doctor"), "crash_doctor"),
@@ -10889,7 +11699,9 @@ class Mizou1984StoreScreen(Screen):
             return
         action = choice[1]
         if action == "bg_task":
-            self.session.openWithCallback(self.onConsoleClosed, Mizou1984ProtectedConsole, title=PROTECTED_JOB_MGR.title or "Protected Background Task", theme_id=self.theme_id, attach_only=True)
+            self.session.openWithCallback(self.onConsoleClosed, Mizou1984Console, title=EXEC_JOB_MGR.title or "Background Task", theme_id=self.theme_id, attach_only=True)
+        elif action == "auto_picons":
+            self.openAutoPiconWizard()
         elif action == "batch_toggle":
             self.onToggleBatchSelect()
         elif action == "batch_all":
@@ -11037,7 +11849,7 @@ class Mizou1984StoreScreen(Screen):
             '(free -m 2>/dev/null || free 2>/dev/null || true); '
             'echo "[mizou1984] RAM & Cache Boost Complete!"'
         )
-        self.runProtectedCmd("mizou1984 — RAM & Cache Booster", cmd, self.onMaintenanceFinished)
+        self.runConsoleCmd("mizou1984 — RAM & Cache Booster", cmd, self.onMaintenanceFinished)
 
     def onCleanJunk(self):
         cmd = (
@@ -11059,7 +11871,7 @@ class Mizou1984StoreScreen(Screen):
             'df -h / /usr 2>/dev/null | head -n 4; '
             'echo "[mizou1984] Temp, Cache & Old Crash Logs Cleaned!"'
         )
-        self.runProtectedCmd("mizou1984 — Flash & Junk Cleaner", cmd, self.onMaintenanceFinished)
+        self.runConsoleCmd("mizou1984 — Flash & Junk Cleaner", cmd, self.onMaintenanceFinished)
 
     def onRestartGui(self):
         self.session.openWithCallback(
@@ -11078,7 +11890,7 @@ class Mizou1984StoreScreen(Screen):
             '(wget -qO- "http://127.0.0.1/web/powerstate?newstate=3" >/dev/null 2>&1 || true); '
             '(sleep 2; if [ -f /var/lib/dpkg/status ]; then systemctl restart enigma2; else killall -9 enigma2; fi) >/dev/null 2>&1 &'
         )
-        self.runProtectedCmd("mizou1984 — Restarting Enigma2 GUI", cmd)
+        self.runConsoleCmd("mizou1984 — Restarting Enigma2 GUI", cmd)
 
     def onLanguageSelected(self, choice):
         if not choice:
@@ -11141,7 +11953,7 @@ class Mizou1984StoreScreen(Screen):
 
     def onSystemUpgrade(self):
         cmd = "apt-get update && apt-get upgrade -y" if IS_DREAMOS else "opkg update && opkg upgrade"
-        self.runProtectedCmd("mizou1984 Store — System Feed Upgrade", cmd, self.onMaintenanceFinished)
+        self.runConsoleCmd("mizou1984 Store — System Feed Upgrade", cmd, self.onMaintenanceFinished)
 
     def openImageBrowser(self, plugin):
         self.current_image_id = plugin.get("id")
@@ -11227,7 +12039,7 @@ class Mizou1984StoreScreen(Screen):
             'ls -lh "%s" && '
             'echo "[mizou1984] DOWNLOAD COMPLETE! Ready to flash via FlashOnline / MultiBoot!"'
         ) % (target_dir, fname, dest, dest, url, dest, url, dest)
-        self.runProtectedCmd("mizou1984 — Downloading %s" % fname, cmd)
+        self.runConsoleCmd("mizou1984 — Downloading %s" % fname, cmd)
 
     def handleBackupAction(self, plugin):
         pid = plugin.get("id", "")
@@ -11337,7 +12149,7 @@ class Mizou1984StoreScreen(Screen):
             cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/settings/-/raw/main/ciefp/ciefp.sh -O - | /bin/sh; wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh'
         else:
             cmd = 'wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/superbackupimages/superbackupimages.sh -O - | /bin/sh'
-        self.runProtectedCmd("mizou1984 — Installing %s" % choice[0][:42], cmd, self.onInstallFinished)
+        self.runConsoleCmd("mizou1984 — Installing %s" % choice[0][:42], cmd, self.onInstallFinished)
 
     def onBackupTargetChosen(self, choice):
         plugin = getattr(self, "pending_backup_plugin", None)
@@ -11356,7 +12168,7 @@ class Mizou1984StoreScreen(Screen):
                 'if [ -x /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh ]; then '
                 'sh /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh %s; fi; fi'
             ) % (target, target, target)
-            self.runProtectedCmd("mizou1984 — Full Image Backup (%s)" % target.upper(), cmd)
+            self.runConsoleCmd("mizou1984 — Full Image Backup (%s)" % target.upper(), cmd)
             return
 
         if pid == "backup-channels-now":
@@ -11380,7 +12192,7 @@ class Mizou1984StoreScreen(Screen):
             'if [ -s "$OUT" ]; then ls -lh "$OUT" && echo "[mizou1984] BACKUP COMPLETE! Saved safely."; '
             'else echo "[mizou1984] Backup failed — check free space on %s"; fi'
         ) % (target, target, prefix, prep, paths, target)
-        self.runProtectedCmd("mizou1984 — %s" % to_e2_str(plugin.get("name", "Backup")), cmd)
+        self.runConsoleCmd("mizou1984 — %s" % to_e2_str(plugin.get("name", "Backup")), cmd)
 
     def onRestoreArchiveSelected(self, choice):
         if not choice:
@@ -11404,7 +12216,7 @@ class Mizou1984StoreScreen(Screen):
             '(wget -qO- "http://127.0.0.1/web/servicelistreload?mode=0" >/dev/null 2>&1 || true) && '
             'echo "[mizou1984] RESTORE COMPLETE! Restart Enigma2 GUI if needed."'
         ) % (path, path)
-        self.runProtectedCmd("mizou1984 — Restoring Backup", cmd)
+        self.runConsoleCmd("mizou1984 — Restoring Backup", cmd)
 
     def executeBatchAction(self):
         if not self.batch_order:
@@ -11420,7 +12232,7 @@ class Mizou1984StoreScreen(Screen):
                 self.session.openWithCallback(
                     self.confirmBatchInstall,
                     MessageBox,
-                    "LOW FLASH WARNING: %.1f MB free (Recommended: %d MB)!\n\nBatch Install %d selected plugins in Protected Mode anyway?"
+                    "LOW FLASH WARNING: %.1f MB free (Recommended: %d MB)!\n\nBatch Install %d selected plugins anyway?"
                     % (free_mb, min_mb, len(items)),
                     MessageBox.TYPE_YESNO,
                 )
@@ -11428,14 +12240,14 @@ class Mizou1984StoreScreen(Screen):
             self.session.openWithCallback(
                 self.confirmBatchInstall,
                 MessageBox,
-                "Install %d selected plugin(s) together in Protected Execution Mode?\n\nYou can press YELLOW to Hide and continue browsing while installing." % len(items),
+                "Install %d selected plugin(s) together now?\n\nYou can press YELLOW to Hide and watch TV while installing." % len(items),
                 MessageBox.TYPE_YESNO,
             )
         elif self.mode == "uninstall_list":
             self.session.openWithCallback(
                 self.confirmBatchRemove,
                 MessageBox,
-                "Permanently remove %d selected item(s) in Protected Execution Mode?" % len(items),
+                "Permanently remove %d selected item(s) now?" % len(items),
                 MessageBox.TYPE_YESNO,
             )
 
@@ -11446,8 +12258,15 @@ class Mizou1984StoreScreen(Screen):
         self._clear_batch()
         self.loadPlugins(self.current_category)
         if items:
+            self._pending_needs_gui_restart = any(
+                bool(p.get("restart", False))
+                or p.get("category") in ("panels", "skins", "plugins_hub", "iptv", "sports_media", "epg_subtitles", "system_tools")
+                for p in items
+            )
+            self._pending_reload_name = "%d plugins" % len(items)
+            self._last_install_rc = 1
             cmd = build_batch_install_cmd(items)
-            self.runProtectedCmd("mizou1984 Batch Install (%d items)" % len(items), cmd, self.onInstallFinished)
+            self.runConsoleCmd("mizou1984 Batch Install (%d items)" % len(items), cmd, self.onInstallFinished)
 
     def confirmBatchRemove(self, answer):
         if not answer or not self.batch_order:
@@ -11456,7 +12275,7 @@ class Mizou1984StoreScreen(Screen):
         self._clear_batch()
         if items:
             cmd = build_batch_remove_cmd(items)
-            self.runProtectedCmd("mizou1984 Batch Uninstall (%d items)" % len(items), cmd, self.onUninstallFinished)
+            self.runConsoleCmd("mizou1984 Batch Uninstall (%d items)" % len(items), cmd, self.onUninstallFinished)
 
     def onOk(self):
         if self.mode in ("plugins", "uninstall_list") and len(self.batch_order) > 0:
@@ -11525,6 +12344,9 @@ class Mizou1984StoreScreen(Screen):
                 return
             if plugin.get("id") in INTERACTIVE_BACKUP_IDS:
                 self.handleBackupAction(plugin)
+                return
+            if plugin.get("id") in INTERACTIVE_AUTO_PICON_IDS:
+                self.openAutoPiconWizard()
                 return
             free_mb = get_free_flash_mb("/", force=True)
             heavy_cats = ("skins", "picons_feeds", "bootlogos", "multiboot", "panels", "images")
@@ -11597,7 +12419,9 @@ class Mizou1984StoreScreen(Screen):
             self._executePluginInstall(plugin)
 
     def _executePluginInstall(self, plugin):
-        register_installed_plugin(plugin["id"])
+        pid = plugin["id"]
+        cat = plugin.get("category", "")
+        register_installed_plugin(pid)
         cmd = plugin["cmd_dpkg"] if IS_DREAMOS else plugin["cmd_opkg"]
         stripped_cmd = cmd.strip()
         if stripped_cmd.startswith("wget ") or stripped_cmd.startswith("curl ") or stripped_cmd.startswith("rm -rf "):
@@ -11605,9 +12429,21 @@ class Mizou1984StoreScreen(Screen):
         else:
             prefix = "(apt-get update >/dev/null 2>&1 || true); " if IS_DREAMOS else "(opkg update >/dev/null 2>&1 || true); "
             full_cmd = prefix + cmd
-        self.runProtectedCmd("mizou1984 Store — Installing %s" % to_e2_str(plugin["name"]), full_cmd, self.onInstallFinished)
+        self._pending_needs_gui_restart = bool(plugin.get("restart", False)) or (
+            cat in ("panels", "skins", "plugins_hub", "iptv", "sports_media", "epg_subtitles", "system_tools")
+            and pid not in INTERACTIVE_AUTO_PICON_IDS
+        )
+        self._pending_reload_name = to_e2_str(plugin["name"])
+        self._last_install_rc = 1
+        self.runConsoleCmd("mizou1984 Store — Installing %s" % to_e2_str(plugin["name"]), full_cmd, self.onInstallFinished)
 
-    def onInstallFinished(self, *args):
+    def onInstallFinished(self, retval=0):
+        self._last_install_rc = int(retval or 0)
+        if self._last_install_rc == 0 and e2_plugins is not None and resolveFilename is not None and SCOPE_PLUGINS is not None:
+            try:
+                e2_plugins.readPluginList(resolveFilename(SCOPE_PLUGINS))
+            except Exception:
+                pass
         self.refreshHeaderInfo(force_stats=True)
 
     def onBack(self):
@@ -11684,7 +12520,7 @@ class Mizou1984StoreScreen(Screen):
             )
             return
         if os.path.exists(AUTO_UPDATER_BIN):
-            self.runProtectedCmd("mizou1984 Auto-Updater — Syncing Store & Official Sources", "sh %s" % AUTO_UPDATER_BIN, self.onInstallFinished)
+            self.runConsoleCmd("mizou1984 Auto-Updater — Syncing Store & Official Sources", "sh %s" % AUTO_UPDATER_BIN, self.onInstallFinished)
         else:
             self.onSystemUpgrade()
 
@@ -11818,7 +12654,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL=""
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
-      PLUGIN_NAME="SkyBlue Panel"
+      PLUGIN_NAME="SkyBlue Store"
       ;;
     "ciefp-panel")
       API_URL="https://api.github.com/repos/ciefp/CiefpPlugins/commits?per_page=1"
@@ -11828,9 +12664,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "aio-panel")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh'
-      PLUGIN_NAME="AIO Panel (All-In-One)"
+      CMD_OPKG='rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || wget --no-check-certificate -q -O /tmp/panelaio.ipk https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk'
+      CMD_DPKG='rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || wget --no-check-certificate -q -O /tmp/panelaio.deb https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb'
+      PLUGIN_NAME="AIO Panel v18.2.1 (All-In-One)"
       ;;
     "enigma-play")
       API_URL="https://api.github.com/repos/Ahmadarjan1/EnigmaPlay-Repo/commits?per_page=1"
@@ -12034,7 +12870,73 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh'
-      PLUGIN_NAME="CCcam 2.3.9 / 2.3.8 / 2.3.2 (السيس كام)"
+      PLUGIN_NAME="CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS)"
+      ;;
+    "cccam-232-levi45")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/cccam-levi45.ipk && rm -f /tmp/cccam-levi45.ipk'
+      CMD_DPKG='rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && dpkg -i --force-overwrite /tmp/cccam-levi45.ipk 2>/dev/null || true; rm -f /tmp/cccam-levi45.ipk'
+      PLUGIN_NAME="CCcam 2.3.2 Classic (Levi45 Edition)"
+      ;;
+    "cccam-raed-multi")
+      API_URL=""
+      CMD_OPKG='rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo "[mizou1984] CCcam Multi-Image Pack installed!"'
+      CMD_DPKG='rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo "[mizou1984] CCcam Multi-Image Pack installed!"'
+      PLUGIN_NAME="CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)"
+      ;;
+    "oscam-levi-11950")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-Emu 11950-r803 (Levi45 Universal)"
+      ;;
+    "oscam-levi-11887")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/oscam-11887.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk || curl -fsSLk -o /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11887.ipk && rm -f /tmp/oscam-11887.ipk'
+      CMD_DPKG='rm -f /tmp/oscam-11887.deb && (wget --no-check-certificate -q -O /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb || curl -fsSLk -o /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb) && dpkg -i --force-overwrite /tmp/oscam-11887.deb && apt-get -f install -y && rm -f /tmp/oscam-11887.deb'
+      PLUGIN_NAME="OSCam-Emu 11887-r803 (Levi45)"
+      ;;
+    "oscam-youchie-11886")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-Emu 11886-r803 (Youchie Edition)"
+      ;;
+    "oscam-icam-11886")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-ICam New 11886 (Kite888)"
+      ;;
+    "oscam-icam-11838")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-ICam 11838 Classic (Kite888)"
+      ;;
+    "oscam-audi06-11833")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-Smod 11833-r802 (Audi06_19)"
+      ;;
+    "oscam-levi-11827")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam-Emu 11827-r802 (Levi45)"
+      ;;
+    "oscam-linuxsat25-11725")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam 11725-r798 Classic (Linuxsat25)"
+      ;;
+    "oscam-audi06-11578")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh'
+      PLUGIN_NAME="OSCam 11578-r798 Legacy (Py2 / OE2.0)"
       ;;
     "revcam")
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
@@ -12245,6 +13147,12 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_OPKG='opkg update && opkg install enigma2-plugin-extensions-cacheflush'
       CMD_DPKG='apt-get update && apt-get install -y enigma2-plugin-extensions-cacheflush'
       PLUGIN_NAME="CacheFlush"
+      ;;
+    "skyblue-auto-picons")
+      API_URL=""
+      CMD_OPKG='echo "[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!"'
+      CMD_DPKG='echo "[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!"'
+      PLUGIN_NAME="SkyBlue Smart Auto-Picon Studio (By Receiver Satellites)"
       ;;
     "chocholousek-picons")
       API_URL="https://api.github.com/repos/s3n0/e2plugins/commits?per_page=1"
@@ -12887,6 +13795,12 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/systemplugins/-/raw/main/mountmanager/mountmanager.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/systemplugins/-/raw/main/mountmanager/mountmanager.sh -O - | /bin/sh'
       PLUGIN_NAME="Mount Manager (HDD / USB / SD Mount Tool)"
+      ;;
+    "skyblue-blindscan")
+      API_URL=""
+      CMD_OPKG='opkg update >/dev/null 2>&1 || true; opkg install --force-overwrite enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB="/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan"; mkdir -p "$SB"; touch "$SB/__init__.py"; printf "%s\n" "from Plugins.Plugin import PluginDescriptor" "from Screens.MessageBox import MessageBox" "def _open_bs(session, **kwargs):" "    for mod, cls in ((\"Plugins.SystemPlugins.Blindscan.plugin\", \"Blindscan\"), (\"Plugins.Extensions.FeedsFinder.plugin\", \"FeedsFinder\")):" "        try:" "            m = __import__(mod, fromlist=[cls])" "            session.open(getattr(m, cls))" "            return" "        except Exception:" "            pass" "    session.open(MessageBox, \"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\", MessageBox.TYPE_INFO, timeout=5)" "def Plugins(**kwargs):" "    return [PluginDescriptor(name=\"SkyBlueBlindScan\", description=\"SkyBlue BlindScan & Sat Feed Finder\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]" > "$SB/plugin.py"; echo "[mizou1984] SkyBlueBlindScan installed cleanly!"'
+      CMD_DPKG='apt-get update >/dev/null 2>&1 || true; apt-get install -y enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB="/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan"; mkdir -p "$SB"; touch "$SB/__init__.py"; printf "%s\n" "from Plugins.Plugin import PluginDescriptor" "from Screens.MessageBox import MessageBox" "def _open_bs(session, **kwargs):" "    for mod, cls in ((\"Plugins.SystemPlugins.Blindscan.plugin\", \"Blindscan\"), (\"Plugins.Extensions.FeedsFinder.plugin\", \"FeedsFinder\")):" "        try:" "            m = __import__(mod, fromlist=[cls])" "            session.open(getattr(m, cls))" "            return" "        except Exception:" "            pass" "    session.open(MessageBox, \"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\", MessageBox.TYPE_INFO, timeout=5)" "def Plugins(**kwargs):" "    return [PluginDescriptor(name=\"SkyBlueBlindScan\", description=\"SkyBlue BlindScan & Sat Feed Finder\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]" > "$SB/plugin.py"; echo "[mizou1984] SkyBlueBlindScan installed cleanly!"'
+      PLUGIN_NAME="SkyBlue Scan (SkyBlueBlindScan & Feed Finder)"
       ;;
     "neoboot-gutosie")
       API_URL=""

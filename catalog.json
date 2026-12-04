@@ -1,7 +1,7 @@
 {
   "brand": "mizou1984 Exclusive",
   "store_version": "6.1.3",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "changelog": [
     "FIX (v6.1.3): Fixed Session.openWithCallback() TypeError crash when launching Protected Execution Console for plugin installs, LCD4linux presets, or self-updates",
     "FIX (v6.1.2): Live Protected Console log renders real-time command output cleanly on EGAMI/OE-Alliance with scrollable view + Hide-to-TV + [OK] completion; updated LCD4linux presets to authentic Box-Skin-LCD keys",
@@ -251,14 +251,14 @@
     },
     {
       "id": "aio-panel",
-      "name": "AIO Panel (All-In-One)",
-      "developer": "Lululla (Linuxsat)",
+      "name": "AIO Panel v18.2.1 (All-In-One)",
+      "developer": "OliOli2013 (AIO Panel)",
       "category": "panels",
-      "version": "Latest",
-      "size": "1.9 MB",
-      "description": "AIO Panel (All-In-One) by Lululla (Linuxsat) — Auto-updated directly from official developer source.",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh",
-      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/panelaio/panelaio.sh -O - | /bin/sh",
+      "version": "18.2.1",
+      "size": "2.4 MB",
+      "description": "AIO Panel v18.2.1 (All-In-One) by OliOli2013 (AIO Panel) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || wget --no-check-certificate -q -O /tmp/panelaio.ipk https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
+      "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || wget --no-check-certificate -q -O /tmp/panelaio.deb https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
       "restart": true
     },
     {
@@ -466,13 +466,37 @@
       "restart": false
     },
     {
+      "id": "cccam-232-levi45",
+      "name": "CCcam 2.3.2 Classic (Levi45 Edition)",
+      "developer": "Levi45",
+      "category": "softcams",
+      "version": "2.3.2",
+      "size": "955 KB",
+      "description": "CCcam 2.3.2 Classic (Levi45 Edition) by Levi45 — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/cccam-levi45.ipk && rm -f /tmp/cccam-levi45.ipk",
+      "cmd_dpkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && dpkg -i --force-overwrite /tmp/cccam-levi45.ipk 2>/dev/null || true; rm -f /tmp/cccam-levi45.ipk",
+      "restart": false
+    },
+    {
+      "id": "cccam-raed-multi",
+      "name": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)",
+      "developer": "fairbird (رائد)",
+      "category": "softcams",
+      "version": "2.3.9-all",
+      "size": "2.8 MB",
+      "description": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV) by fairbird (رائد) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
+      "cmd_dpkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
+      "restart": false
+    },
+    {
       "id": "cccam-universal",
-      "name": "CCcam 2.3.9 / 2.3.8 / 2.3.2 (السيس كام)",
+      "name": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS)",
       "developer": "MOHAMED_OS",
       "category": "softcams",
       "version": "2.3.9-r6",
       "size": "1.1 MB",
-      "description": "CCcam 2.3.9 / 2.3.8 / 2.3.2 (السيس كام) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "description": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS) by MOHAMED_OS — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
       "restart": false
@@ -1762,6 +1786,30 @@
       "restart": false
     },
     {
+      "id": "oscam-audi06-11578",
+      "name": "OSCam 11578-r798 Legacy (Py2 / OE2.0)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "softcams",
+      "version": "11578-r798",
+      "size": "1.7 MB",
+      "description": "OSCam 11578-r798 Legacy (Py2 / OE2.0) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-linuxsat25-11725",
+      "name": "OSCam 11725-r798 Classic (Linuxsat25)",
+      "developer": "Lululla (Linuxsat)",
+      "category": "softcams",
+      "version": "11725-r798",
+      "size": "1.8 MB",
+      "description": "OSCam 11725-r798 Classic (Linuxsat25) by Lululla (Linuxsat) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
       "id": "oscam-samur",
       "name": "OSCam Samur Edition",
       "developer": "Levi45",
@@ -1786,6 +1834,54 @@
       "restart": true
     },
     {
+      "id": "oscam-levi-11827",
+      "name": "OSCam-Emu 11827-r802 (Levi45)",
+      "developer": "Levi45",
+      "category": "softcams",
+      "version": "11827-r802",
+      "size": "2.0 MB",
+      "description": "OSCam-Emu 11827-r802 (Levi45) by Levi45 — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-youchie-11886",
+      "name": "OSCam-Emu 11886-r803 (Youchie Edition)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "softcams",
+      "version": "11886-r803",
+      "size": "2.1 MB",
+      "description": "OSCam-Emu 11886-r803 (Youchie Edition) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-levi-11887",
+      "name": "OSCam-Emu 11887-r803 (Levi45)",
+      "developer": "Levi45",
+      "category": "softcams",
+      "version": "11887-r803",
+      "size": "4.9 MB",
+      "description": "OSCam-Emu 11887-r803 (Levi45) by Levi45 — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/oscam-11887.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk || curl -fsSLk -o /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11887.ipk && rm -f /tmp/oscam-11887.ipk",
+      "cmd_dpkg": "rm -f /tmp/oscam-11887.deb && (wget --no-check-certificate -q -O /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb || curl -fsSLk -o /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb) && dpkg -i --force-overwrite /tmp/oscam-11887.deb && apt-get -f install -y && rm -f /tmp/oscam-11887.deb",
+      "restart": false
+    },
+    {
+      "id": "oscam-levi-11950",
+      "name": "OSCam-Emu 11950-r803 (Levi45 Universal)",
+      "developer": "Levi45",
+      "category": "softcams",
+      "version": "11950-r803",
+      "size": "2.2 MB",
+      "description": "OSCam-Emu 11950-r803 (Levi45 Universal) by Levi45 — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
       "id": "oscam-emu-mohamed",
       "name": "OSCam-Emu Universal",
       "developer": "MOHAMED_OS",
@@ -1807,6 +1903,42 @@
       "description": "OSCam-ICam (Sky DE/IT/UK) by MOHAMED_OS — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-icam-11838",
+      "name": "OSCam-ICam 11838 Classic (Kite888)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "softcams",
+      "version": "11838-icam",
+      "size": "2.1 MB",
+      "description": "OSCam-ICam 11838 Classic (Kite888) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-icam-11886",
+      "name": "OSCam-ICam New 11886 (Kite888)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "softcams",
+      "version": "11886-icam",
+      "size": "2.2 MB",
+      "description": "OSCam-ICam New 11886 (Kite888) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "oscam-audi06-11833",
+      "name": "OSCam-Smod 11833-r802 (Audi06_19)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "softcams",
+      "version": "11833-r802",
+      "size": "2.0 MB",
+      "description": "OSCam-Smod 11833-r802 (Audi06_19) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
       "restart": false
     },
     {
@@ -2194,18 +2326,6 @@
       "restart": true
     },
     {
-      "id": "skyblue-panel",
-      "name": "SkyBlue Panel",
-      "developer": "Madhouse & DreamSat",
-      "category": "panels",
-      "version": "3.8",
-      "size": "1.6 MB",
-      "description": "SkyBlue Panel by Madhouse & DreamSat — Auto-updated directly from official developer source.",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-      "restart": true
-    },
-    {
       "id": "skyblue-player",
       "name": "SkyBlue Player (IPTV & VOD Media Player)",
       "developer": "Madhouse & DreamSat",
@@ -2215,6 +2335,42 @@
       "description": "SkyBlue Player (IPTV & VOD Media Player) by Madhouse & DreamSat — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "skyblue-blindscan",
+      "name": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder)",
+      "developer": "Madhouse & DreamSat",
+      "category": "system_tools",
+      "version": "2.6",
+      "size": "1.5 MB",
+      "description": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder) by Madhouse & DreamSat — Auto-updated directly from official developer source.",
+      "cmd_opkg": "opkg update >/dev/null 2>&1 || true; opkg install --force-overwrite enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
+      "cmd_dpkg": "apt-get update >/dev/null 2>&1 || true; apt-get install -y enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
+      "restart": true
+    },
+    {
+      "id": "skyblue-auto-picons",
+      "name": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites)",
+      "developer": "Chocholousek & oottppxx",
+      "category": "picons_feeds",
+      "version": "6.2.0",
+      "size": "Auto-Matched",
+      "description": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites) by Chocholousek & oottppxx — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
+      "cmd_dpkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
+      "restart": false
+    },
+    {
+      "id": "skyblue-panel",
+      "name": "SkyBlue Store",
+      "developer": "Madhouse & DreamSat",
+      "category": "panels",
+      "version": "3.8",
+      "size": "1.6 MB",
+      "description": "SkyBlue Store by Madhouse & DreamSat — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
       "restart": true
     },
     {

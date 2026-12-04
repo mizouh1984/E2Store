@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
   "version": "6.1.3",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -690,6 +690,179 @@
       "broken": 0,
       "by_image": {}
     },
+    "cccam-232-levi45": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "cccam-raed-multi": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-levi-11950": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-levi-11887": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-youchie-11886": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-icam-11886": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-icam-11838": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-audi06-11833": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-levi-11827": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-linuxsat25-11725": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-audi06-11578": {
+      "py": [
+        "py2",
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
     "revcam": {
       "py": [
         "py3",
@@ -1364,6 +1537,23 @@
       "by_image": {}
     },
     "cacheflush": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "skyblue-auto-picons": {
       "py": [
         "py3",
         "py2"
@@ -3160,6 +3350,23 @@
       "by_image": {}
     },
     "mount-manager": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "skyblue-blindscan": {
       "py": [
         "py3",
         "py2"
