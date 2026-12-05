@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.2.0",
-  "updated_at": "2026-12-04",
+  "version": "6.3.0",
+  "updated_at": "2026-12-05",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -4025,6 +4025,731 @@
         "dreamos"
       ],
       "badge": "DreamOS Only",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-sfiles": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-xfiles": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "magic-panel-max": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefpsettings-panel": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-e2editor": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "es-iptvplayer-e2i": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "es-translator": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "es-my-translator": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "channel-lingo": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "channel-tint": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "enigma-prayer": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "enigma-translate": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "enigma-tube": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "obsidian-fhd-skin": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "simply-sports": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "simply-sports-bar": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "simply-scores": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "simply-cams": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ultra-stalker": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "global-translate-pro": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "live-channel-posters": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "sub-extractor-lite": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "my-hits": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "open-cam-view": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-satellite-analyzer": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-tmdb-search": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-vibes": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-youtube": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-channel-history": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-rotten-tomatoes": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-kingsat": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-srt-player": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-video-player": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-easy-setup": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-bootlogo": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-signal-info": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-openvision": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-novaler": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-newnigma2": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "dreamos"
+      ],
+      "badge": "DreamOS Only",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-areadeltasat": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-corvoboys": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-nonsolosat": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-cobralibero": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-satlodge": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-defineos": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "image-neutrino": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "aarch64"
+      ],
+      "images": "all",
+      "badge": "Py3 / ARM/ARM64",
       "works": 0,
       "broken": 0,
       "by_image": {}

@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "6.2.0",
-  "updated_at": "2026-12-04",
+  "store_version": "6.3.0",
+  "updated_at": "2026-12-05",
   "changelog": [
-    "NEW (v6.2.0): Removed Mode Protect lockfile — direct execution console + instant Enigma2 plugin registration & one-tap GUI reload prompt so installed panels/plugins work right away",
-    "NEW (v6.2.0): Renamed SkyBlue Panel -> SkyBlue Store, added SkyBlue Scan (SkyBlueBlindScan), updated AIO Panel -> v18.2.1, and added multiple OSCam & CCcam builds",
-    "NEW (v6.2.0): Smart Satellite-Aware Auto-Picon Studio inside BOTH Picons & Skins sections — scans lamedb & satellites.xml and fetches 220x132 picons for your installed satellites",
-    "UI (v6.2.0): Enlarged Full-HD Grid panel icons to 96x96 (64x64 HD) for sharper readability on TV"
+    "NEW (v6.3.0): Added CiefpSfiles, CiefpXfiles, CiefpsettingsPanel v7.4, CiefpE2editor, MagicPanelMax v15.2, ES-IPTVPlayer & ES-Translator",
+    "NEW (v6.3.0): Added ChannelLingo AI Whisper v1.15, ChannelTint (Colorizer Pro), Enigma Prayer, Enigma Translate, EnigmaTube 4K (Py3.9-3.14) & Obsidian-FHD Skin",
+    "NEW (v6.3.0): Added 20+ brand-new plugins (SimplySports, SimplyScores, SimplySportsBar, UltraStalker, GlobalTranslatePro, SubExtractorLite, MyHits, OpenCamView...) & 10 Live Images (OpenVision, Novaler 4K, Newnigma2, AreaDeltaSat, CorvoBoys, NonSoloSat, CobraLibero, SatLodge, Define OS, Neutrino)",
+    "FIX (v6.3.0): Safe GUI-restart guard blocks premature killall/init4 inside third-party scripts so installs complete cleanly to [OK]"
   ],
   "plugins": [
     {
@@ -310,6 +310,18 @@
       "restart": true
     },
     {
+      "id": "image-areadeltasat",
+      "name": "AreaDeltaSat 10.3 (Live Multi-Box ZIP)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "10.3-r22",
+      "size": "Live Mirror",
+      "description": "AreaDeltaSat 10.3 (Live Multi-Box ZIP) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
       "id": "athantimes",
       "name": "AthanTimes",
       "developer": "fairbird (رائد)",
@@ -538,6 +550,30 @@
       "restart": true
     },
     {
+      "id": "channel-lingo",
+      "name": "ChannelLingo (IET5 Live Whisper AI Translator)",
+      "developer": "Saiedf & IET5 Team",
+      "category": "epg_subtitles",
+      "version": "1.15",
+      "size": "4.1 MB",
+      "description": "ChannelLingo (IET5 Live Whisper AI Translator) by Saiedf & IET5 Team — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/ChannelLingo/main/Release/UNIVERSAL/installer_ChannelLingo_auto.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/ChannelLingo/main/Release/UNIVERSAL/installer_ChannelLingo_auto.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "channel-tint",
+      "name": "ChannelTint (Channel Colorizer Pro)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "plugins_hub",
+      "version": "1.3.1",
+      "size": "1.4 MB",
+      "description": "ChannelTint (Channel Colorizer Pro) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/3011/main/Channel_Tint.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/3011/main/Channel_Tint.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "chocholousek-picons",
       "name": "Chocholousek Picons",
       "developer": "Chocholousek & oottppxx",
@@ -614,11 +650,203 @@
       "name": "Ciefp Settings Panel (Auto-Updater)",
       "developer": "Pavel Čief (Ciefp / CIFP)",
       "category": "channels",
-      "version": "5.0",
-      "size": "950 KB",
+      "version": "7.4",
+      "size": "1.1 MB",
       "description": "Ciefp Settings Panel (Auto-Updater) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ciefpsettingspanel/ciefpsettingspanel.sh -O - | /bin/sh",
-      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ciefpsettingspanel/ciefpsettingspanel.sh -O - | /bin/sh",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-bootlogo",
+      "name": "CiefpBootlogo (4K Bootlogo Switcher & Gallery)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "bootlogos",
+      "version": "1.0",
+      "size": "3.4 MB",
+      "description": "CiefpBootlogo (4K Bootlogo Switcher & Gallery) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpBootlogo/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpBootlogo/main/installer.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "ciefp-channel-history",
+      "name": "CiefpChannelHistory v1.1 (Quick Recall & History)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "channels",
+      "version": "1.1",
+      "size": "0.6 MB",
+      "description": "CiefpChannelHistory v1.1 (Quick Recall & History) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-e2editor",
+      "name": "CiefpE2editor (Bouquet & Channel Editor)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "channels",
+      "version": "2.3",
+      "size": "1.3 MB",
+      "description": "CiefpE2editor (Bouquet & Channel Editor) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpE2editor/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpE2editor/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-easy-setup",
+      "name": "CiefpEasySetup v3.4 (One-Click Receiver Configurator)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "system_tools",
+      "version": "3.4",
+      "size": "1.1 MB",
+      "description": "CiefpEasySetup v3.4 (One-Click Receiver Configurator) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpEasySetup/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpEasySetup/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-kingsat",
+      "name": "CiefpKingSat v2.2 (Live KingOfSat Feeds & Updates)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "channels",
+      "version": "2.2",
+      "size": "1.1 MB",
+      "description": "CiefpKingSat v2.2 (Live KingOfSat Feeds & Updates) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpKingSat/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpKingSat/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-rotten-tomatoes",
+      "name": "CiefpRottenTomatoes v1.5 (Movies Ratings & Reviews)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "plugins_hub",
+      "version": "1.5",
+      "size": "0.9 MB",
+      "description": "CiefpRottenTomatoes v1.5 (Movies Ratings & Reviews) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpRottenTomatoes/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpRottenTomatoes/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-satellite-analyzer",
+      "name": "CiefpSatelliteAnalyzer v1.8 (Satellites & lamedb Analyzer)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "system_tools",
+      "version": "1.8",
+      "size": "1.0 MB",
+      "description": "CiefpSatelliteAnalyzer v1.8 (Satellites & lamedb Analyzer) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSatelliteAnalyzer/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSatelliteAnalyzer/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefpsettings-panel",
+      "name": "CiefpsettingsPanel v7.4 (Channels & Panel)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "panels",
+      "version": "7.4",
+      "size": "1.1 MB",
+      "description": "CiefpsettingsPanel v7.4 (Channels & Panel) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-sfiles",
+      "name": "CiefpSfiles (Stalker / Ministra IPTV Player)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "iptv",
+      "version": "2.3.2",
+      "size": "1.6 MB",
+      "description": "CiefpSfiles (Stalker / Ministra IPTV Player) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSfiles/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSfiles/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-signal-info",
+      "name": "CiefpSignalInfo (Precision SNR/AGC/BER Meter)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "system_tools",
+      "version": "1.0",
+      "size": "0.7 MB",
+      "description": "CiefpSignalInfo (Precision SNR/AGC/BER Meter) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSignalInfo/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSignalInfo/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-srt-player",
+      "name": "CiefpSRTplayer v1.2 (External SRT Subtitle Overlay)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "epg_subtitles",
+      "version": "1.2",
+      "size": "0.8 MB",
+      "description": "CiefpSRTplayer v1.2 (External SRT Subtitle Overlay) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSRTplayer/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSRTplayer/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-tmdb-search",
+      "name": "CiefpTMDBSearch v3.0 (Movies, Series & Cast Lookup)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "plugins_hub",
+      "version": "3.0",
+      "size": "1.3 MB",
+      "description": "CiefpTMDBSearch v3.0 (Movies, Series & Cast Lookup) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpTMDBSearch/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpTMDBSearch/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-vibes",
+      "name": "CiefpVibes v2.9 (Web Radio, Music & Video Streams)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "sports_media",
+      "version": "2.9",
+      "size": "1.8 MB",
+      "description": "CiefpVibes v2.9 (Web Radio, Music & Video Streams) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVibes/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVibes/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-video-player",
+      "name": "CiefpVideoPlayer v1.9 (Local & Network Media Player)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "sports_media",
+      "version": "1.9",
+      "size": "1.2 MB",
+      "description": "CiefpVideoPlayer v1.9 (Local & Network Media Player) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVideoPlayer/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVideoPlayer/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-xfiles",
+      "name": "CiefpXfiles (Xtream Codes IPTV Player)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "iptv",
+      "version": "1.0.3",
+      "size": "1.4 MB",
+      "description": "CiefpXfiles (Xtream Codes IPTV Player) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpXfiles/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpXfiles/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-youtube",
+      "name": "CiefpYouTube v2.4 (Clean YouTube Player & Playlists)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "sports_media",
+      "version": "2.4",
+      "size": "2.0 MB",
+      "description": "CiefpYouTube v2.4 (Clean YouTube Player & Playlists) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -631,6 +859,42 @@
       "description": "City Night 4K Bootlogos by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/city/bootlogos-city.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/city/bootlogos-city.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "image-cobralibero",
+      "name": "CobraLiberoSat 9.0 & Backups (Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "9.0-Live",
+      "size": "Live Mirror",
+      "description": "CobraLiberoSat 9.0 & Backups (Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse CobraLiberoSat directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse CobraLiberoSat directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
+      "id": "image-corvoboys",
+      "name": "CorvoBoys 08 & Tested Backups (Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "08-Live",
+      "size": "Live Mirror",
+      "description": "CorvoBoys 08 & Tested Backups (Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse CorvoBoys directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse CorvoBoys directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
+      "id": "image-defineos",
+      "name": "Define OS / Gazal / Densy Linux (Dual-OS Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "2.01-Live",
+      "size": "Live Mirror",
+      "description": "Define OS / Gazal / Densy Linux (Dual-OS Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse Define OS directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse Define OS directly inside mizou1984 Store -> Images\"",
       "restart": false
     },
     {
@@ -814,6 +1078,30 @@
       "restart": false
     },
     {
+      "id": "enigma-prayer",
+      "name": "Enigma Prayer (مواقيت الصلاة والأذان والقبلة)",
+      "developer": "Ahmad Alarjan (EnigmaPlay)",
+      "category": "plugins_hub",
+      "version": "1.1.6",
+      "size": "2.8 MB",
+      "description": "Enigma Prayer (مواقيت الصلاة والأذان والقبلة) by Ahmad Alarjan (EnigmaPlay) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/enigmaprayer.ipk && (wget -q --no-check-certificate -O /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\" || curl -fsSLk -o /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/enigmaprayer.ipk && rm -f /tmp/enigmaprayer.ipk",
+      "cmd_dpkg": "rm -f /tmp/enigmaprayer.ipk && (wget -q --no-check-certificate -O /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\" || curl -fsSLk -o /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\") && (dpkg -i --force-overwrite /tmp/enigmaprayer.ipk || (mkdir -p /tmp/ep_ext && cd /tmp/ep_ext && ar x /tmp/enigmaprayer.ipk && tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null)) && rm -rf /tmp/enigmaprayer.ipk /tmp/ep_ext",
+      "restart": true
+    },
+    {
+      "id": "enigma-translate",
+      "name": "Enigma Translate (Live AI & DVB Arabic Translator)",
+      "developer": "Ahmad Alarjan (EnigmaPlay)",
+      "category": "epg_subtitles",
+      "version": "1.0.64.3",
+      "size": "1.8 MB",
+      "description": "Enigma Translate (Live AI & DVB Arabic Translator) by Ahmad Alarjan (EnigmaPlay) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/enigmatranslate.ipk && (wget -q --no-check-certificate -O /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\" || curl -fsSLk -o /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/enigmatranslate.ipk && rm -f /tmp/enigmatranslate.ipk",
+      "cmd_dpkg": "rm -f /tmp/enigmatranslate.ipk && (wget -q --no-check-certificate -O /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\" || curl -fsSLk -o /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\") && (mkdir -p /tmp/et_ext && cd /tmp/et_ext && ar x /tmp/enigmatranslate.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null)) && rm -rf /tmp/enigmatranslate.ipk /tmp/et_ext",
+      "restart": true
+    },
+    {
       "id": "enigma2-reader-adder",
       "name": "Enigma2 Reader Adder (OSCam / NCam / CCcam)",
       "developer": "ElieSat (إيلي سات)",
@@ -835,6 +1123,18 @@
       "description": "EnigmaPlay by Ahmad Alarjan (EnigmaPlay) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/install.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/install.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "enigma-tube",
+      "name": "EnigmaTube (e2tube v2.30.0 Free 4K YouTube)",
+      "developer": "Ahmad Alarjan (EnigmaPlay)",
+      "category": "sports_media",
+      "version": "2.30.0",
+      "size": "3.9 MB",
+      "description": "EnigmaTube (e2tube v2.30.0 Free 4K YouTube) by Ahmad Alarjan (EnigmaPlay) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "PY=$(python3 -c 'import sys; print(\"%d.%d\" % (sys.version_info[0], sys.version_info[1]))' 2>/dev/null || echo \"3.12\"); case \"$(uname -m)\" in aarch64|arm64) ARCH=\"aarch64\";; mips*) ARCH=\"mipsel\";; *) ARCH=\"arm\";; esac; URL=\"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/e2tube/v2.30.0/python${PY}/${ARCH}/enigma2-plugin-extensions-e2tube_2.30.0_${ARCH}_py${PY}.ipk\"; echo \"[EnigmaTube] Detected Python $PY | Arch $ARCH\"; rm -f /tmp/e2tube.ipk && (wget -q --no-check-certificate -O /tmp/e2tube.ipk \"$URL\" || curl -fsSLk -o /tmp/e2tube.ipk \"$URL\") && opkg install --force-overwrite --force-reinstall /tmp/e2tube.ipk && rm -f /tmp/e2tube.ipk",
+      "cmd_dpkg": "PY=$(python3 -c 'import sys; print(\"%d.%d\" % (sys.version_info[0], sys.version_info[1]))' 2>/dev/null || echo \"3.12\"); case \"$(uname -m)\" in aarch64|arm64) ARCH=\"aarch64\";; mips*) ARCH=\"mipsel\";; *) ARCH=\"arm\";; esac; URL=\"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/e2tube/v2.30.0/python${PY}/${ARCH}/enigma2-plugin-extensions-e2tube_2.30.0_${ARCH}_py${PY}.ipk\"; echo \"[EnigmaTube] Detected Python $PY | Arch $ARCH\"; rm -f /tmp/e2tube.ipk && (wget -q --no-check-certificate -O /tmp/e2tube.ipk \"$URL\" || curl -fsSLk -o /tmp/e2tube.ipk \"$URL\") && mkdir -p /tmp/e2t_ext && cd /tmp/e2t_ext && ar x /tmp/e2tube.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null) && rm -rf /tmp/e2tube.ipk /tmp/e2t_ext",
       "restart": true
     },
     {
@@ -883,6 +1183,30 @@
       "description": "ES IPTV Player (EStalker / ElieSat IPTV) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/estalker/estalker.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/estalker/estalker.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "es-iptvplayer-e2i",
+      "name": "ES-IPTVPlayer (ElieSat E2iPlayer Edition)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "iptv",
+      "version": "Latest",
+      "size": "6.8 MB",
+      "description": "ES-IPTVPlayer (ElieSat E2iPlayer Edition) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "es-translator",
+      "name": "ES-Translator (ElieSat AiTranslateS)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "epg_subtitles",
+      "version": "Latest",
+      "size": "1.7 MB",
+      "description": "ES-Translator (ElieSat AiTranslateS) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aitranslate/aitranslate.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aitranslate/aitranslate.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1027,6 +1351,18 @@
       "description": "Glamour Aura FHD by Lululla (Linuxsat) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/xdreamy/xdreamy.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/xdreamy/xdreamy.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "global-translate-pro",
+      "name": "GlobalTranslatePro v5.2 (AI & Multi-Engine Translator)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "epg_subtitles",
+      "version": "5.2",
+      "size": "2.1 MB",
+      "description": "GlobalTranslatePro v5.2 (AI & Multi-Engine Translator) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/Globalp/main/GlobalTranslatePro.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/Globalp/main/GlobalTranslatePro.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1294,6 +1630,18 @@
       "restart": true
     },
     {
+      "id": "live-channel-posters",
+      "name": "LiveChannelPosters (Real-Time Program Posters)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "plugins_hub",
+      "version": "1.0",
+      "size": "1.1 MB",
+      "description": "LiveChannelPosters (Real-Time Program Posters) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/LCP/main/LiveChannelPosters.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/LCP/main/LiveChannelPosters.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "luka-fhd-skin",
       "name": "Luka-FHD Skin (OpenATV / EGAMI / PurE2 / OpenSPA)",
       "developer": "Madhouse & DreamSat",
@@ -1315,6 +1663,18 @@
       "description": "Luka-FHD Skin (OpenPLi / OpenBH Edition) by Madhouse & DreamSat — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukapli/installer.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukapli/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "magic-panel-max",
+      "name": "MagicPanelMax (Hamdy Ahmed v15.2)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "panels",
+      "version": "15.2",
+      "size": "3.2 MB",
+      "description": "MagicPanelMax (Hamdy Ahmed v15.2) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1474,6 +1834,18 @@
       "restart": true
     },
     {
+      "id": "my-hits",
+      "name": "MyHits (Music, Video Hits & Radio Player)",
+      "developer": "popking159",
+      "category": "sports_media",
+      "version": "1.0",
+      "size": "1.4 MB",
+      "description": "MyHits (Music, Video Hits & Radio Player) by popking159 — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "mymetrix-fhd",
       "name": "MyMetrixFHD / MetrixHD Mod",
       "developer": "Lululla (Linuxsat)",
@@ -1483,6 +1855,18 @@
       "description": "MyMetrixFHD / MetrixHD Mod by Lululla (Linuxsat) — Auto-updated directly from official developer source.",
       "cmd_opkg": "opkg update && opkg install enigma2-plugin-skins-metrixhd",
       "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-skins-metrixhd",
+      "restart": true
+    },
+    {
+      "id": "es-my-translator",
+      "name": "MyTranslator (ElieSat Subtitle Translator)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "epg_subtitles",
+      "version": "Latest",
+      "size": "1.2 MB",
+      "description": "MyTranslator (ElieSat Subtitle Translator) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mytranslator/mytranslator.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mytranslator/mytranslator.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1642,6 +2026,30 @@
       "restart": true
     },
     {
+      "id": "image-neutrino",
+      "name": "Neutrino / Tangos Linux TV OS (Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "Tangos-Live",
+      "size": "Live Mirror",
+      "description": "Neutrino / Tangos Linux TV OS (Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse Neutrino Tangos directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse Neutrino Tangos directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
+      "id": "image-newnigma2",
+      "name": "Newnigma2 Weekly OE2.5 / OE2.6 (Dreambox Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "OE2.6-Live",
+      "size": "Live Mirror",
+      "description": "Newnigma2 Weekly OE2.5 / OE2.6 (Dreambox Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse Newnigma2 directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse Newnigma2 directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
       "id": "nitroadvance-fhd",
       "name": "NitroAdvance FHD",
       "developer": "fairbird (رائد)",
@@ -1652,6 +2060,18 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/nitro/nitro-fhd.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/nitro/nitro-fhd.sh -O - | /bin/sh",
       "restart": true
+    },
+    {
+      "id": "image-nonsolosat",
+      "name": "NonSoloSat 33 Py3 & Backups (Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "33-Py3",
+      "size": "Live Mirror",
+      "description": "NonSoloSat 33 Py3 & Backups (Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse NonSoloSat directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse NonSoloSat directly inside mizou1984 Store -> Images\"",
+      "restart": false
     },
     {
       "id": "channels-novaler-motor",
@@ -1666,6 +2086,18 @@
       "restart": false
     },
     {
+      "id": "image-novaler",
+      "name": "Novaler OS & 4K Multi-Image Hub (Live Builds & Backups)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "2026-Live",
+      "size": "Live Mirror",
+      "description": "Novaler OS & 4K Multi-Image Hub (Live Builds & Backups) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse Novaler OS directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse Novaler OS directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
       "id": "oaweather",
       "name": "OAWeather (Weather Plugin)",
       "developer": "ElieSat (إيلي سات)",
@@ -1675,6 +2107,18 @@
       "description": "OAWeather (Weather Plugin) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oaweather/oaweather.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oaweather/oaweather.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "obsidian-fhd-skin",
+      "name": "Obsidian-FHD Skin (1080p OLED Dark Telemetry)",
+      "developer": "dali44g",
+      "category": "skins",
+      "version": "1.5.2",
+      "size": "4.6 MB",
+      "description": "Obsidian-FHD Skin (1080p OLED Dark Telemetry) by dali44g — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/dali44g/Obsidian-FHD/main/install.sh -O - | sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/dali44g/Obsidian-FHD/main/install.sh -O - | sh",
       "restart": true
     },
     {
@@ -1712,6 +2156,18 @@
       "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenBH Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://images.openbh.net/index.php?open=$BOX | grep -oE \"openbh-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://images.openbh.net/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Image Manager / Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.openbh.net or install Image Downloader plugin from this menu.\"; fi",
       "cmd_dpkg": "echo \"[mizou1984] OpenBH Official Portal: https://images.openbh.net\"",
       "restart": false
+    },
+    {
+      "id": "open-cam-view",
+      "name": "OpenCamView v2.0.3 (IP Cameras RTSP/ONVIF Viewer)",
+      "developer": "OliOli2013 (AIO Panel)",
+      "category": "system_tools",
+      "version": "2.0.3",
+      "size": "1.5 MB",
+      "description": "OpenCamView v2.0.3 (IP Cameras RTSP/ONVIF Viewer) by OliOli2013 (AIO Panel) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/OpenCamView-Plugin/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/OpenCamView-Plugin/main/installer.sh -O - | /bin/sh",
+      "restart": true
     },
     {
       "id": "image-opendroid",
@@ -1771,6 +2227,18 @@
       "description": "OpenSPA Image (Live — All Boxes) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenSPA 8.4 | Box: $BOX | Portal: https://openspa.webhop.info\"; echo \"Install Image Downloader plugin above to flash OpenSPA directly online.\"",
       "cmd_dpkg": "echo \"[mizou1984] OpenSPA Official Portal: https://openspa.webhop.info\"",
+      "restart": false
+    },
+    {
+      "id": "image-openvision",
+      "name": "OpenVision 13.1 / 12.2 (Live — 300+ Boxes)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "13.1-Live",
+      "size": "Live Mirror",
+      "description": "OpenVision 13.1 / 12.2 (Live — 300+ Boxes) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse OpenVision directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse OpenVision directly inside mizou1984 Store -> Images\"",
       "restart": false
     },
     {
@@ -2146,6 +2614,18 @@
       "restart": false
     },
     {
+      "id": "image-satlodge",
+      "name": "SatLodge 9.0 Team Image (Live)",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "images",
+      "version": "9.0-Live",
+      "size": "Live Mirror",
+      "description": "SatLodge 9.0 Team Image (Live) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "cmd_opkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
+      "cmd_dpkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
+      "restart": false
+    },
+    {
       "id": "satvenus-panel",
       "name": "SatVenus Panel",
       "developer": "TunisiaSat & SatVenus Team",
@@ -2239,6 +2719,54 @@
       "description": "Simple Zoom Panel (Free Servers) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/simple-zoom-panel/simple-zoom-panel.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/simple-zoom-panel/simple-zoom-panel.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "simply-cams",
+      "name": "SimplyCams (Multi-Emu & Server Config Manager)",
+      "developer": "reali22 (Ahmed Mohammed Abbas)",
+      "category": "softcams",
+      "version": "1.0",
+      "size": "0.9 MB",
+      "description": "SimplyCams (Multi-Emu & Server Config Manager) by reali22 (Ahmed Mohammed Abbas) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplycams/1.0/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplycams/1.0/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "simply-scores",
+      "name": "SimplyScores (TikTok Goal Highlights & Live Scores)",
+      "developer": "reali22 (Ahmed Mohammed Abbas)",
+      "category": "sports_media",
+      "version": "1.0",
+      "size": "0.8 MB",
+      "description": "SimplyScores (TikTok Goal Highlights & Live Scores) by reali22 (Ahmed Mohammed Abbas) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "simply-sports",
+      "name": "SimplySports v7.4 (Live Matches, Arena & AI Commentary)",
+      "developer": "reali22 (Ahmed Mohammed Abbas)",
+      "category": "sports_media",
+      "version": "7.4",
+      "size": "3.5 MB",
+      "description": "SimplySports v7.4 (Live Matches, Arena & AI Commentary) by reali22 (Ahmed Mohammed Abbas) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysports/7.4/simplysports_7.4.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysports/7.4/simplysports_7.4.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "simply-sports-bar",
+      "name": "SimplySportsBar (Live Football Ticker Over TV)",
+      "developer": "reali22 (Ahmed Mohammed Abbas)",
+      "category": "sports_media",
+      "version": "1.3.1",
+      "size": "0.6 MB",
+      "description": "SimplySportsBar (Live Football Ticker Over TV) by reali22 (Ahmed Mohammed Abbas) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/simplysportsbar.ipk && (wget -q --no-check-certificate -O /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\" || curl -fsSLk -o /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/simplysportsbar.ipk && rm -f /tmp/simplysportsbar.ipk",
+      "cmd_dpkg": "rm -f /tmp/simplysportsbar.ipk && (wget -q --no-check-certificate -O /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\" || curl -fsSLk -o /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\") && mkdir -p /tmp/ssb_ext && cd /tmp/ssb_ext && ar x /tmp/simplysportsbar.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null) && rm -rf /tmp/simplysportsbar.ipk /tmp/ssb_ext",
       "restart": true
     },
     {
@@ -2434,6 +2962,18 @@
       "restart": false
     },
     {
+      "id": "sub-extractor-lite",
+      "name": "SubExtractorLite v2.5.1 (DVB & Media Sub Extractor)",
+      "developer": "Arian7s",
+      "category": "epg_subtitles",
+      "version": "2.5.1",
+      "size": "1.3 MB",
+      "description": "SubExtractorLite v2.5.1 (DVB & Media Sub Extractor) by Arian7s — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "subssupport",
       "name": "Subssupport (MOHAMED_OS Mod)",
       "developer": "MOHAMED_OS",
@@ -2540,6 +3080,18 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
       "restart": false
+    },
+    {
+      "id": "ultra-stalker",
+      "name": "UltraStalker v9.2.2 (Advanced Stalker & VOD Player)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "iptv",
+      "version": "9.2.2",
+      "size": "2.4 MB",
+      "description": "UltraStalker v9.2.2 (Advanced Stalker & VOD Player) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/k3bora/9.2.2/install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/k3bora/9.2.2/install.sh -O - | /bin/sh",
+      "restart": true
     },
     {
       "id": "vavoo-live",
