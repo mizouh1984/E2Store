@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.3.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v6.4.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.3.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v6.4.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.3.0" > "$STATE_DIR/store_version.txt"
+echo "6.4.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.3.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.4.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -362,7 +362,7 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.3.0"
+PLUGIN_VERSION = "6.4.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -708,6 +708,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. View Running Background Task",
         "m_auto_picons": "0G. Auto-Picon Studio (By Receiver Satellites)",
         "post_install_gui_ask": "%s installed successfully!\n\nSome panels and plugins need an Enigma2 GUI reload to appear and run immediately.\n\nReload Enigma2 GUI now (takes ~10 seconds)?",
+        "family_editions": "%d Versions",
+        "family_kicker": "MULTI-VERSION FOLDER  |  PRESS OK TO BROWSE",
+        "family_count_meta": "Grouped Versions: %d Editions",
+        "family_open_hint": "Press OK to view and install any edition inside",
+        "family_batch_msg": "Open this folder with OK first to select individual versions.",
+        "family_list_title": "%s — All Editions (%d)",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -847,6 +853,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. Voir la Tâche en Arrière-plan",
         "m_auto_picons": "0G. Studio Auto-Picon (Selon vos Satellites)",
         "post_install_gui_ask": "%s installé avec succès !\n\nCertains panels et plugins nécessitent un rechargement GUI pour fonctionner immédiatement.\n\nRecharger l'interface Enigma2 (GUI) maintenant (~10 sec) ?",
+        "family_editions": "%d Versions",
+        "family_kicker": "DOSSIER MULTI-VERSIONS  |  OK POUR OUVRIR",
+        "family_count_meta": "Éditions groupées : %d Versions",
+        "family_open_hint": "Appuyez sur OK pour afficher toutes les versions",
+        "family_batch_msg": "Ouvrez ce dossier avec OK pour cocher les versions individuelles.",
+        "family_list_title": "%s — Toutes les versions (%d)",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -986,6 +998,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. Arka Plandaki Görevi Gör",
         "m_auto_picons": "0G. Otomatik Picon Stüdyosu (Uyduya Göre)",
         "post_install_gui_ask": "%s başarıyla yüklendi!\n\nBazı paneller ve eklentilerin hemen görünmesi ve çalışması için Enigma2 arayüzünün (GUI) yeniden yüklenmesi gerekir.\n\nEnigma2 GUI şimdi yeniden başlatılsın mı?",
+        "family_editions": "%d Sürüm",
+        "family_kicker": "ÇOKLU SÜRÜM KLASÖRÜ  |  AÇMAK İÇİN OK",
+        "family_count_meta": "Toplanan Sürümler: %d Adet",
+        "family_open_hint": "İçindeki tüm sürümleri görmek için OK tuşuna basın",
+        "family_batch_msg": "Tek tek sürüm seçmek için önce bu klasörü OK ile açın.",
+        "family_list_title": "%s — Tüm Sürümler (%d)",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -1133,6 +1151,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. عرض المهمة الجارية بالخلفية",
         "m_auto_picons": "0G. استوديو البيكونز التلقائي (حسب أقمار جهازك)",
         "post_install_gui_ask": "تم تثبيت %s بنجاح!\n\nبعض البانلات والبلوجنز تحتاج لإعادة تنشيط واجهة إنيجما2 (Restart GUI) لتظهر وتعمل مباشرة.\n\nهل تريد إعادة تشغيل الواجهة الآن (حوالي 10 ثوانٍ)؟",
+        "family_editions": "%d نسخ",
+        "family_kicker": "مجلد نسخ متعددة  |  اضغط OK لعرض النسخ",
+        "family_count_meta": "عدد النسخ المجمعة: %d نسخة",
+        "family_open_hint": "اضغط OK لفتح واختيار النسخة المطلوبة",
+        "family_batch_msg": "افتح هذا المجلد بالضغط على OK أولاً لتحديد النسخ بداخله.",
+        "family_list_title": "%s — جميع النسخ (%d)",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1272,6 +1296,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. Ver Tarea en Segundo Plano",
         "m_auto_picons": "0G. Estudio Auto-Picon (Según tus Satélites)",
         "post_install_gui_ask": "¡%s instalado con éxito!\n\nAlgunos paneles y plugins necesitan recargar la interfaz GUI para funcionar de inmediato.\n\n¿Recargar Enigma2 GUI ahora (~10 seg)?",
+        "family_editions": "%d Versiones",
+        "family_kicker": "CARPETA MULTI-VERSIÓN  |  PULSA OK",
+        "family_count_meta": "Versiones agrupadas: %d",
+        "family_open_hint": "Pulsa OK para ver e instalar cualquier versión",
+        "family_batch_msg": "Abre primero esta carpeta con OK para seleccionar versiones.",
+        "family_list_title": "%s — Todas las Versiones (%d)",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1411,6 +1441,12 @@ TRANSLATIONS = {
         "m_bg_task": "0F. Laufende Hintergrundaufgabe anzeigen",
         "m_auto_picons": "0G. Auto-Picon Studio (Für Ihre Satelliten)",
         "post_install_gui_ask": "%s erfolgreich installiert!\n\nManche Panels und Plugins benötigen einen Enigma2 GUI-Neustart, um sofort zu erscheinen.\n\nEnigma2 GUI jetzt neu starten (~10 Sek.)?",
+        "family_editions": "%d Versionen",
+        "family_kicker": "MEHRERE VERSIONEN  |  OK ZUM ÖFFNEN",
+        "family_count_meta": "Enthaltene Versionen: %d",
+        "family_open_hint": "OK drücken, um alle Versionen anzuzeigen",
+        "family_batch_msg": "Bitte zuerst diesen Ordner mit OK öffnen, um einzelne Versionen zu wählen.",
+        "family_list_title": "%s — Alle Versionen (%d)",
     },
 }
 
@@ -1444,6 +1480,8 @@ PLUGIN_CATALOG = [
         "name": "[Backup] All-in-One Backup (Channels + Emus + Subs + Settings)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "Built-In",
         "size": "Instant",
         "py": ["py3","py2"],
@@ -1459,6 +1497,8 @@ PLUGIN_CATALOG = [
         "name": "[Backup] Channels & Bouquets Backup (باك اب القنوات)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "Built-In",
         "size": "Instant",
         "py": ["py3","py2"],
@@ -1474,6 +1514,8 @@ PLUGIN_CATALOG = [
         "name": "[Backup] Emus & Subscriptions Backup (الاشتراكات والإيمو)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "Built-In",
         "size": "Instant",
         "py": ["py3","py2"],
@@ -1489,6 +1531,8 @@ PLUGIN_CATALOG = [
         "name": "[Backup] Full Image Backup (الصورة كاملة)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "Built-In",
         "size": "Instant",
         "py": ["py3","py2"],
@@ -1504,6 +1548,8 @@ PLUGIN_CATALOG = [
         "name": "[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2)",
         "developer": "JAKITAKI (Pro E2 Backups)",
         "category": "backup",
+        "family": "jakitaki-backups",
+        "family_title": "JAKITAKI Backups (All Editions)",
         "version": "2026-Pro",
         "size": "Curated Pack",
         "py": ["py3","py2"],
@@ -1519,6 +1565,8 @@ PLUGIN_CATALOG = [
         "name": "[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack",
         "developer": "JAKITAKI (Pro E2 Backups)",
         "category": "backup",
+        "family": "jakitaki-backups",
+        "family_title": "JAKITAKI Backups (All Editions)",
         "version": "7.6-JKT",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1534,6 +1582,8 @@ PLUGIN_CATALOG = [
         "name": "[Pavel Čief Backup] Ciefp Complete Settings, Plugins & MultiSat Pack",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "backup",
+        "family": "ciefp-backups",
+        "family_title": "Pavel Čief (ciefp) Backups",
         "version": "2026-Ciefp",
         "size": "Curated Pack",
         "py": ["py3","py2"],
@@ -1549,6 +1599,8 @@ PLUGIN_CATALOG = [
         "name": "[Pavel Čief Edition] Ciefp OpenPLi / OpenATV Ready Setup & OSCam Pack",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "backup",
+        "family": "ciefp-backups",
+        "family_title": "Pavel Čief (ciefp) Backups",
         "version": "9.2-Ciefp",
         "size": "Ready Pack",
         "py": ["py3","py2"],
@@ -1564,6 +1616,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backup] EGAMI 11.0 Full Tested Backup (ElieSat)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "ready-backups",
+        "family_title": "Ready Tested Backups (ElieSat)",
         "version": "11.0",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1579,6 +1633,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backup] OpenATV 7.5 Complete Settings & Tweaks Pack",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "ready-backups",
+        "family_title": "Ready Tested Backups (ElieSat)",
         "version": "7.5-Pro",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1594,6 +1650,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backup] OpenATV 7.5.1 Full Tested Backup (ElieSat)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "ready-backups",
+        "family_title": "Ready Tested Backups (ElieSat)",
         "version": "7.5.1",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1609,6 +1667,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backup] OpenATV 7.6 Full Tested Backup (ElieSat)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "ready-backups",
+        "family_title": "Ready Tested Backups (ElieSat)",
         "version": "7.6-Alfa",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1624,6 +1684,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backup] PurE2 7.4 Full Tested Backup (ElieSat)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "ready-backups",
+        "family_title": "Ready Tested Backups (ElieSat)",
         "version": "7.4",
         "size": "Ready Pack",
         "py": ["py3"],
@@ -1639,6 +1701,8 @@ PLUGIN_CATALOG = [
         "name": "[Ready Backups Hub] SuperBackupImages (All Images)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "3.0",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -1654,6 +1718,8 @@ PLUGIN_CATALOG = [
         "name": "[Restore] Restore Saved Backup (استعادة نسخة احتياطية)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "Built-In",
         "size": "Instant",
         "py": ["py3","py2"],
@@ -1669,6 +1735,8 @@ PLUGIN_CATALOG = [
         "name": "Acherone Script (Acherone Multi-Tool Script)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.0",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -1684,6 +1752,8 @@ PLUGIN_CATALOG = [
         "name": "Advanced Bootlogo Manager",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -1699,6 +1769,8 @@ PLUGIN_CATALOG = [
         "name": "Aglare-FHD Skin",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "6.8 MB",
         "py": ["py3","py2"],
@@ -1714,6 +1786,8 @@ PLUGIN_CATALOG = [
         "name": "AI Subtitle (AISubtitles)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.2.0",
         "size": "1.9 MB",
         "py": ["py3"],
@@ -1729,6 +1803,8 @@ PLUGIN_CATALOG = [
         "name": "AIFury (AI EPG Translator & Tools)",
         "developer": "Islam Salama (Fury Team)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.5",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -1744,6 +1820,8 @@ PLUGIN_CATALOG = [
         "name": "AIO Panel v18.2.1 (All-In-One)",
         "developer": "OliOli2013 (AIO Panel)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "18.2.1",
         "size": "2.4 MB",
         "py": ["py3","py2"],
@@ -1759,6 +1837,8 @@ PLUGIN_CATALOG = [
         "name": "AJPanel",
         "developer": "biko & A.J. (AJPanel)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "10.8.5",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -1774,6 +1854,8 @@ PLUGIN_CATALOG = [
         "name": "Alayer (Alaire)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.2",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -1785,10 +1867,29 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "alternative-softcam-manager",
+        "name": "Alternative SoftCam Manager",
+        "developer": "Saiedf & IET5 Team",
+        "category": "softcams",
+        "family": "",
+        "family_title": "",
+        "version": "Latest",
+        "size": "410 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Alternative SoftCam Manager by Saiedf & IET5 Team — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "ansite-plugin",
         "name": "Ansite",
         "developer": "MOHAMED_OS",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "980 KB",
         "py": ["py3","py2"],
@@ -1804,6 +1905,8 @@ PLUGIN_CATALOG = [
         "name": "ArabicSavior",
         "developer": "fairbird (رائد)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.5",
         "size": "420 KB",
         "py": ["py3","py2"],
@@ -1819,6 +1922,8 @@ PLUGIN_CATALOG = [
         "name": "AreaDeltaSat 10.3 (Live Multi-Box ZIP)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "10.3-r22",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -1830,10 +1935,80 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "artemis-fhd-vuplus7",
+        "name": "Artemis FHD (Vuplus7 OpenATV)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "skins",
+        "family": "artemis-fhd",
+        "family_title": "Artemis FHD Skin (All Editions)",
+        "version": "1.0",
+        "size": "7.5 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","egami","pure2"],
+        "description": "Artemis FHD (Vuplus7 OpenATV) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/artemis_vu7.ipk && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/artemis_vu7.ipk && rm -f /tmp/artemis_vu7.ipk",
+        "cmd_dpkg": "rm -rf /tmp/artemis_vu7 && mkdir -p /tmp/artemis_vu7 && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && (cd /tmp/artemis_vu7 && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/artemis_vu7",
+        "restart": True,
+    },
+    {
+        "id": "artemis-fhd-dragon",
+        "name": "Artemis FHD Mod Dragon v8.5",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "skins",
+        "family": "artemis-fhd",
+        "family_title": "Artemis FHD Skin (All Editions)",
+        "version": "8.5",
+        "size": "9.4 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","egami","pure2","openbh"],
+        "description": "Artemis FHD Mod Dragon v8.5 by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "artemis-fhd-eliesat",
+        "name": "Artemis FHD v6.3 (ElieSat Universal)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "skins",
+        "family": "artemis-fhd",
+        "family_title": "Artemis FHD Skin (All Editions)",
+        "version": "6.3",
+        "size": "8.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Artemis FHD v6.3 (ElieSat Universal) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "artemis-fhd-pli",
+        "name": "Artemis FHD X-Mod H.Ahmed (OpenPLi)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "artemis-fhd",
+        "family_title": "Artemis FHD Skin (All Editions)",
+        "version": "2.0",
+        "size": "8.0 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openpli","satdreamgr"],
+        "description": "Artemis FHD X-Mod H.Ahmed (OpenPLi) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "athantimes",
         "name": "AthanTimes",
         "developer": "fairbird (رائد)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.9",
         "size": "3.4 MB",
         "py": ["py3","py2"],
@@ -1849,6 +2024,8 @@ PLUGIN_CATALOG = [
         "name": "AutoBouquetsMaker",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.4",
         "size": "890 KB",
         "py": ["py3","py2"],
@@ -1864,6 +2041,8 @@ PLUGIN_CATALOG = [
         "name": "BackupFlash (Full Image & Online Flash)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "9.5",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -1879,6 +2058,8 @@ PLUGIN_CATALOG = [
         "name": "BackupSuite (Full Image Backup)",
         "developer": "ElieSat (إيلي سات)",
         "category": "backup",
+        "family": "",
+        "family_title": "",
         "version": "3.0-r10",
         "size": "890 KB",
         "py": ["py3","py2"],
@@ -1894,6 +2075,8 @@ PLUGIN_CATALOG = [
         "name": "BarryAllen MultiBoot (DreamOS)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "barryallen",
+        "family_title": "BarryAllen MultiBoot (All Editions)",
         "version": "12.91-r1",
         "size": "2.4 MB",
         "py": ["py2","py3"],
@@ -1909,6 +2092,8 @@ PLUGIN_CATALOG = [
         "name": "BarryAllen MultiBoot (Universal EmilNabil Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "barryallen",
+        "family_title": "BarryAllen MultiBoot (All Editions)",
         "version": "12.91-Mod",
         "size": "3.6 MB",
         "py": ["py3","py2"],
@@ -1924,6 +2109,8 @@ PLUGIN_CATALOG = [
         "name": "BissFeedAutoKey (Automatic BISS Feed Finder)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "2.8",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -1939,6 +2126,8 @@ PLUGIN_CATALOG = [
         "name": "BitrateViewer",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.5",
         "size": "320 KB",
         "py": ["py3","py2"],
@@ -1954,6 +2143,8 @@ PLUGIN_CATALOG = [
         "name": "BlackHarmony FHD",
         "developer": "Chocholousek & oottppxx",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "5.9 MB",
         "py": ["py3","py2"],
@@ -1969,6 +2160,8 @@ PLUGIN_CATALOG = [
         "name": "BlackHole / OpenBH Vu+ (Live — All Vu+)",
         "developer": "fairbird (رائد)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "6.0 / 3.1.0",
         "size": "Vu+ Official",
         "py": ["py3","py2"],
@@ -1980,10 +2173,29 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "blackspa-fhd",
+        "name": "BlackSPA FHD 1080 (OpenSPA Official)",
+        "developer": "OpenSPA Team (JR)",
+        "category": "skins",
+        "family": "",
+        "family_title": "",
+        "version": "1.1",
+        "size": "6.5 MB",
+        "py": ["py3"],
+        "arch": ["arm","mips"],
+        "images": ["openspa","openatv"],
+        "description": "BlackSPA FHD 1080 (OpenSPA Official) by OpenSPA Team (JR) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/bspa && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-blackspapanel_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-spametrixjr_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-blackspa1080_1.1+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/bspa/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/bspa/*.ipk && rm -rf /tmp/bspa",
+        "cmd_dpkg": "echo \"[mizou1984] BlackSPA FHD requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
+        "restart": True,
+    },
+    {
         "id": "bootlogo-swapper",
         "name": "BootLogoSwapper",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "4.2 MB",
         "py": ["py3","py2"],
@@ -1999,6 +2211,8 @@ PLUGIN_CATALOG = [
         "name": "BouquetMakerXtream",
         "developer": "KiddaC",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.7 MB",
         "py": ["py3","py2"],
@@ -2014,6 +2228,8 @@ PLUGIN_CATALOG = [
         "name": "CacheFlush",
         "developer": "fairbird (رائد)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "2.1",
         "size": "210 KB",
         "py": ["py3","py2"],
@@ -2029,6 +2245,8 @@ PLUGIN_CATALOG = [
         "name": "CCcam 2.3.2 Classic (Levi45 Edition)",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "cccam",
+        "family_title": "CCcam (All Versions)",
         "version": "2.3.2",
         "size": "955 KB",
         "py": ["py3","py2"],
@@ -2044,6 +2262,8 @@ PLUGIN_CATALOG = [
         "name": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)",
         "developer": "fairbird (رائد)",
         "category": "softcams",
+        "family": "cccam",
+        "family_title": "CCcam (All Versions)",
         "version": "2.3.9-all",
         "size": "2.8 MB",
         "py": ["py3","py2"],
@@ -2059,6 +2279,8 @@ PLUGIN_CATALOG = [
         "name": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "cccam",
+        "family_title": "CCcam (All Versions)",
         "version": "2.3.9-r6",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2074,6 +2296,8 @@ PLUGIN_CATALOG = [
         "name": "CCcam Adder (Easy-CCcam)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "0.2",
         "size": "480 KB",
         "py": ["py3","py2"],
@@ -2089,6 +2313,8 @@ PLUGIN_CATALOG = [
         "name": "CCcam Info",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.9",
         "size": "510 KB",
         "py": ["py3","py2"],
@@ -2104,6 +2330,8 @@ PLUGIN_CATALOG = [
         "name": "Ch Logo Changer",
         "developer": "ElieSat (إيلي سات)",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "1.5.0",
         "size": "950 KB",
         "py": ["py3","py2"],
@@ -2119,6 +2347,8 @@ PLUGIN_CATALOG = [
         "name": "ChannelLingo (IET5 Live Whisper AI Translator)",
         "developer": "Saiedf & IET5 Team",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.15",
         "size": "4.1 MB",
         "py": ["py3"],
@@ -2134,6 +2364,8 @@ PLUGIN_CATALOG = [
         "name": "ChannelTint (Channel Colorizer Pro)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.3.1",
         "size": "1.4 MB",
         "py": ["py3"],
@@ -2149,6 +2381,8 @@ PLUGIN_CATALOG = [
         "name": "Chocholousek Picons",
         "developer": "Chocholousek & oottppxx",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "5.0.261110",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -2164,6 +2398,8 @@ PLUGIN_CATALOG = [
         "name": "Ciefp OpenSubtitles",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.5",
         "size": "890 KB",
         "py": ["py3","py2"],
@@ -2179,6 +2415,8 @@ PLUGIN_CATALOG = [
         "name": "Ciefp OSCam Editor",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "2.0.1",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2194,6 +2432,8 @@ PLUGIN_CATALOG = [
         "name": "Ciefp Panel (CIFP)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "2.9",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -2209,6 +2449,8 @@ PLUGIN_CATALOG = [
         "name": "ciefp Picon Manager",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "2.8.0",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -2224,6 +2466,8 @@ PLUGIN_CATALOG = [
         "name": "Ciefp Settings — All Satellites Motor",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
+        "family": "ciefp-settings",
+        "family_title": "Ciefp Channel Settings (Motor & Panel)",
         "version": "Latest",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -2239,6 +2483,8 @@ PLUGIN_CATALOG = [
         "name": "Ciefp Settings Panel (Auto-Updater)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
+        "family": "ciefp-settings",
+        "family_title": "Ciefp Channel Settings (Motor & Panel)",
         "version": "7.4",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2254,6 +2500,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpBootlogo (4K Bootlogo Switcher & Gallery)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "bootlogos",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "3.4 MB",
         "py": ["py3","py2"],
@@ -2269,6 +2517,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpChannelHistory v1.1 (Quick Recall & History)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "1.1",
         "size": "0.6 MB",
         "py": ["py3"],
@@ -2284,6 +2534,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpE2editor (Bouquet & Channel Editor)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "2.3",
         "size": "1.3 MB",
         "py": ["py3"],
@@ -2299,6 +2551,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpEasySetup v3.4 (One-Click Receiver Configurator)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "3.4",
         "size": "1.1 MB",
         "py": ["py3"],
@@ -2314,6 +2568,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpKingSat v2.2 (Live KingOfSat Feeds & Updates)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "2.2",
         "size": "1.1 MB",
         "py": ["py3"],
@@ -2329,6 +2585,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpRottenTomatoes v1.5 (Movies Ratings & Reviews)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.5",
         "size": "0.9 MB",
         "py": ["py3"],
@@ -2344,6 +2602,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpSatelliteAnalyzer v1.8 (Satellites & lamedb Analyzer)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "1.8",
         "size": "1.0 MB",
         "py": ["py3"],
@@ -2359,6 +2619,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpsettingsPanel v7.4 (Channels & Panel)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "7.4",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2374,6 +2636,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpSfiles (Stalker / Ministra IPTV Player)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "2.3.2",
         "size": "1.6 MB",
         "py": ["py3"],
@@ -2389,6 +2653,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpSignalInfo (Precision SNR/AGC/BER Meter)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "0.7 MB",
         "py": ["py3"],
@@ -2404,6 +2670,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpSRTplayer v1.2 (External SRT Subtitle Overlay)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.2",
         "size": "0.8 MB",
         "py": ["py3"],
@@ -2419,6 +2687,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpTMDBSearch v3.0 (Movies, Series & Cast Lookup)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.0",
         "size": "1.3 MB",
         "py": ["py3"],
@@ -2434,6 +2704,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpVibes v2.9 (Web Radio, Music & Video Streams)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.9",
         "size": "1.8 MB",
         "py": ["py3"],
@@ -2449,6 +2721,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpVideoPlayer v1.9 (Local & Network Media Player)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "1.9",
         "size": "1.2 MB",
         "py": ["py3"],
@@ -2464,6 +2738,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpXfiles (Xtream Codes IPTV Player)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "1.0.3",
         "size": "1.4 MB",
         "py": ["py3"],
@@ -2479,6 +2755,8 @@ PLUGIN_CATALOG = [
         "name": "CiefpYouTube v2.4 (Clean YouTube Player & Playlists)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.4",
         "size": "2.0 MB",
         "py": ["py3"],
@@ -2490,10 +2768,29 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "cineview-fhd",
+        "name": "CinemaView FHD (CineView MLA)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "skins",
+        "family": "",
+        "family_title": "",
+        "version": "1.1.3",
+        "size": "7.8 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openbh","openvix","openpli","egami"],
+        "description": "CinemaView FHD (CineView MLA) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "bootlogo-city",
         "name": "City Night 4K Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "3.9 MB",
         "py": ["py3","py2"],
@@ -2509,6 +2806,8 @@ PLUGIN_CATALOG = [
         "name": "CobraLiberoSat 9.0 & Backups (Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "9.0-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -2524,6 +2823,8 @@ PLUGIN_CATALOG = [
         "name": "CorvoBoys 08 & Tested Backups (Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "08-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -2539,6 +2840,8 @@ PLUGIN_CATALOG = [
         "name": "Define OS / Gazal / Densy Linux (Dual-OS Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "2.01-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -2554,6 +2857,8 @@ PLUGIN_CATALOG = [
         "name": "Dish Pointer (CiefpDishPointer)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "1.1",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2569,6 +2874,8 @@ PLUGIN_CATALOG = [
         "name": "Dream-Elite 7.1 / DEP (Dreambox Official Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "7.1-DEP",
         "size": "Live Mirror",
         "py": ["py3","py2"],
@@ -2584,6 +2891,8 @@ PLUGIN_CATALOG = [
         "name": "DreamExplorer",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "7.5",
         "size": "380 KB",
         "py": ["py3","py2"],
@@ -2599,6 +2908,8 @@ PLUGIN_CATALOG = [
         "name": "DreamOS / GP4.2 (Dreambox Official)",
         "developer": "fairbird (رائد)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "OE2.5 / OE2.6",
         "size": "Dreambox Official",
         "py": ["py2","py3"],
@@ -2614,6 +2925,8 @@ PLUGIN_CATALOG = [
         "name": "DreamOSat XLine (CCcam / OSCam Line Adder)",
         "developer": "Madhouse & DreamSat",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "690 KB",
         "py": ["py3","py2"],
@@ -2629,6 +2942,8 @@ PLUGIN_CATALOG = [
         "name": "DreamSat Panel",
         "developer": "Madhouse & DreamSat",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -2644,6 +2959,8 @@ PLUGIN_CATALOG = [
         "name": "E2 Doctor (System Diagnostic & Auto-Repair)",
         "developer": "ElieSat (إيلي سات)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "2.0",
         "size": "1.2 MB",
         "py": ["py3"],
@@ -2659,6 +2976,8 @@ PLUGIN_CATALOG = [
         "name": "E2BissKeyEditor (BISS Key Editor)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "2.0",
         "size": "0.6 MB",
         "py": ["py3","py2"],
@@ -2670,18 +2989,173 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "e2iplayer-angelheart",
+        "name": "E2iPlayer (AngelHeart Arabic Hosts)",
+        "developer": "MOHAMED_OS",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.7 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (AngelHeart Arabic Hosts) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-biko73",
+        "name": "E2iPlayer (Biko-73 Edition)",
+        "developer": "biko & A.J. (AJPanel)",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.6 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (Biko-73 Edition) by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "e2iplayer",
-        "name": "E2iPlayer (ZadMario / MOHAMED_OS)",
+        "name": "E2iPlayer (ElieSat Main Edition)",
         "developer": "Dorik1972 & ZadMario",
         "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
         "version": "Latest",
         "size": "8.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "E2iPlayer (ZadMario / MOHAMED_OS) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "E2iPlayer (ElieSat Main Edition) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-eliesat-oem",
+        "name": "E2iPlayer (ElieSat OEM Edition)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.1 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (ElieSat OEM Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-maxbambi",
+        "name": "E2iPlayer (MaxBambi Edition)",
+        "developer": "Dorik1972 & ZadMario",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (MaxBambi Edition) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-mohamed19os",
+        "name": "E2iPlayer (MOHAMED19OS Official)",
+        "developer": "MOHAMED_OS",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.5 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (MOHAMED19OS Official) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-oe-mirrors",
+        "name": "E2iPlayer (OE-Mirrors Python 3)",
+        "developer": "Dorik1972 & ZadMario",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest-Py3",
+        "size": "8.2 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (OE-Mirrors Python 3) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-zadmario",
+        "name": "E2iPlayer (ZadMario Official)",
+        "developer": "Dorik1972 & ZadMario",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer (ZadMario Official) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2iplayer-emil237",
+        "name": "E2iPlayer / IPTVPlayer (Emil237)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "sports_media",
+        "family": "e2iplayer",
+        "family_title": "E2iPlayer (All Versions)",
+        "version": "Latest",
+        "size": "8.5 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "E2iPlayer / IPTVPlayer (Emil237) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "e2kodi",
+        "name": "E2Kodi Media Player (j00zek eeRepo)",
+        "developer": "j00zek (eeRepo / E2Kodi)",
+        "category": "sports_media",
+        "family": "",
+        "family_title": "",
+        "version": "26.12",
+        "size": "4.5 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openpli","hyperion","openbh","egami"],
+        "description": "E2Kodi Media Player (j00zek eeRepo) by j00zek (eeRepo / E2Kodi) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "python3 -c \"import re,urllib.request,os,subprocess; tx=urllib.request.urlopen('https://j00zek.github.io/eeRepo/Packages',timeout=15).read().decode('utf-8','ignore'); iv=open('/etc/image-version').read().lower() if os.path.exists('/etc/image-version') else ''; import sys; pv=sys.version_info; k='openpli-scarthgap' if 'openpli' in iv else ('atv8-py314' if (pv[0]==3 and pv[1]>=14) or '8.0' in iv else ('atv76-hyperionx2' if '7.6' in iv or 'hyperion' in iv else 'atv751-atv74')); m=re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-'+k+r'_[^\\\\s]+\\\\.ipk)',tx); fn=m.group(1) if m else re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-[^\\\\s]+\\\\.ipk)',tx).group(1); url='https://j00zek.github.io/eeRepo/'+fn; print('[mizou1984] Downloading:',url); urllib.request.urlretrieve(url,'/tmp/e2kodi.ipk'); rc=subprocess.call(['opkg','install','--force-overwrite','/tmp/e2kodi.ipk']); os.remove('/tmp/e2kodi.ipk'); sys.exit(rc)\"",
+        "cmd_dpkg": "echo \"[mizou1984] E2Kodi eeRepo packages require an opkg Python 3 image (OpenATV / OpenPLi / Hyperion).\" && exit 1",
         "restart": True,
     },
     {
@@ -2689,6 +3163,8 @@ PLUGIN_CATALOG = [
         "name": "E2m3u2bouquet (Dorik Mod)",
         "developer": "Dorik1972 & ZadMario",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "2.0.13",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -2704,6 +3180,8 @@ PLUGIN_CATALOG = [
         "name": "E2Picons (E2Piconizer)",
         "developer": "KiddaC",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "1.22",
         "size": "1.6 MB",
         "py": ["py3","py2"],
@@ -2719,6 +3197,8 @@ PLUGIN_CATALOG = [
         "name": "EGAMI Boot (MultiBoot)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "",
+        "family_title": "",
         "version": "10.6",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -2734,6 +3214,8 @@ PLUGIN_CATALOG = [
         "name": "EGAMI Image (11.0 Live — Select Box)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "11.0",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -2749,6 +3231,8 @@ PLUGIN_CATALOG = [
         "name": "ElieSat Panel",
         "developer": "ElieSat (إيلي سات)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "2.3 MB",
         "py": ["py3","py2"],
@@ -2764,6 +3248,8 @@ PLUGIN_CATALOG = [
         "name": "ElieSat Special Edition 4K Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "4.5 MB",
         "py": ["py3","py2"],
@@ -2775,10 +3261,46 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "emil-panel-pro",
+        "name": "Emil Panel Pro",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "panels",
+        "family": "emil-panel",
+        "family_title": "Emil Panel (Pro & Remove)",
+        "version": "Latest",
+        "size": "1.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Emil Panel Pro by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "emil-remove-panel",
+        "name": "Emil Remove Panel",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "panels",
+        "family": "emil-panel",
+        "family_title": "Emil Panel (Pro & Remove)",
+        "version": "Latest",
+        "size": "620 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Emil Remove Panel by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "enigma-prayer",
         "name": "Enigma Prayer (مواقيت الصلاة والأذان والقبلة)",
         "developer": "Ahmad Alarjan (EnigmaPlay)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.1.6",
         "size": "2.8 MB",
         "py": ["py3","py2"],
@@ -2794,6 +3316,8 @@ PLUGIN_CATALOG = [
         "name": "Enigma Translate (Live AI & DVB Arabic Translator)",
         "developer": "Ahmad Alarjan (EnigmaPlay)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.0.64.3",
         "size": "1.8 MB",
         "py": ["py3"],
@@ -2809,6 +3333,8 @@ PLUGIN_CATALOG = [
         "name": "Enigma2 Reader Adder (OSCam / NCam / CCcam)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.2",
         "size": "540 KB",
         "py": ["py3","py2"],
@@ -2824,6 +3350,8 @@ PLUGIN_CATALOG = [
         "name": "EnigmaPlay",
         "developer": "Ahmad Alarjan (EnigmaPlay)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "2.6.0",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -2839,6 +3367,8 @@ PLUGIN_CATALOG = [
         "name": "EnigmaTube (e2tube v2.30.0 Free 4K YouTube)",
         "developer": "Ahmad Alarjan (EnigmaPlay)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.30.0",
         "size": "3.9 MB",
         "py": ["py3"],
@@ -2854,6 +3384,8 @@ PLUGIN_CATALOG = [
         "name": "EPG Grabber",
         "developer": "ziko",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "25.7",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -2869,6 +3401,8 @@ PLUGIN_CATALOG = [
         "name": "EPGImport (Dorik1972 Mod)",
         "developer": "Dorik1972 & ZadMario",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.9.1",
         "size": "740 KB",
         "py": ["py3","py2"],
@@ -2884,6 +3418,8 @@ PLUGIN_CATALOG = [
         "name": "EPGTranslator",
         "developer": "ElieSat (إيلي سات)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.6",
         "size": "540 KB",
         "py": ["py3","py2"],
@@ -2899,6 +3435,8 @@ PLUGIN_CATALOG = [
         "name": "ES IPTV Player (EStalker / ElieSat IPTV)",
         "developer": "ElieSat (إيلي سات)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "1.8",
         "size": "2.9 MB",
         "py": ["py3","py2"],
@@ -2914,6 +3452,8 @@ PLUGIN_CATALOG = [
         "name": "ES-IPTVPlayer (ElieSat E2iPlayer Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "6.8 MB",
         "py": ["py3"],
@@ -2929,6 +3469,8 @@ PLUGIN_CATALOG = [
         "name": "ES-Translator (ElieSat AiTranslateS)",
         "developer": "ElieSat (إيلي سات)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.7 MB",
         "py": ["py3"],
@@ -2944,6 +3486,8 @@ PLUGIN_CATALOG = [
         "name": "ESChColor (Channel Coloring Plugin)",
         "developer": "Yassin7 & Fury (ServerColoring)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.4",
         "size": "0.9 MB",
         "py": ["py3","py2"],
@@ -2959,6 +3503,8 @@ PLUGIN_CATALOG = [
         "name": "Euro & Football Sports Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "3.8 MB",
         "py": ["py3","py2"],
@@ -2974,6 +3520,8 @@ PLUGIN_CATALOG = [
         "name": "FootOnsat",
         "developer": "ziko",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.2",
         "size": "2.3 MB",
         "py": ["py3","py2"],
@@ -2989,6 +3537,8 @@ PLUGIN_CATALOG = [
         "name": "Foreca Weather",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "1.2.4",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -3004,6 +3554,8 @@ PLUGIN_CATALOG = [
         "name": "FreeServer (Mino60 Free CCcam / OSCam)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "freeserver",
+        "family_title": "FreeServer (All Versions)",
         "version": "8.3.8-r1",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -3019,6 +3571,8 @@ PLUGIN_CATALOG = [
         "name": "FullHDLine Skin",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "3.5 MB",
         "py": ["py3","py2"],
@@ -3034,6 +3588,8 @@ PLUGIN_CATALOG = [
         "name": "Fury-FHD Setup & Control",
         "developer": "Islam Salama (Fury Team)",
         "category": "skins",
+        "family": "fury-fhd",
+        "family_title": "Fury-FHD (Skin + Setup)",
         "version": "9.0",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -3049,6 +3605,8 @@ PLUGIN_CATALOG = [
         "name": "Fury-FHD Skin (Official)",
         "developer": "Islam Salama (Fury Team)",
         "category": "skins",
+        "family": "fury-fhd",
+        "family_title": "Fury-FHD (Skin + Setup)",
         "version": "9.0",
         "size": "9.4 MB",
         "py": ["py3","py2"],
@@ -3064,6 +3622,8 @@ PLUGIN_CATALOG = [
         "name": "FuryBiss (Auto Feed BISS)",
         "developer": "Islam Salama (Fury Team)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.2",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -3079,6 +3639,8 @@ PLUGIN_CATALOG = [
         "name": "FuryPosterX",
         "developer": "Islam Salama (Fury Team)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "3.1",
         "size": "950 KB",
         "py": ["py3","py2"],
@@ -3094,6 +3656,8 @@ PLUGIN_CATALOG = [
         "name": "GioppyGio Settings & Satellites.xml",
         "developer": "Morpheus883 & Vhannibal",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "900 KB",
         "py": ["py3","py2"],
@@ -3109,6 +3673,8 @@ PLUGIN_CATALOG = [
         "name": "Glamour Aura FHD",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "6.4 MB",
         "py": ["py3","py2"],
@@ -3124,6 +3690,8 @@ PLUGIN_CATALOG = [
         "name": "GlobalTranslatePro v5.2 (AI & Multi-Engine Translator)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "5.2",
         "size": "2.1 MB",
         "py": ["py3"],
@@ -3139,6 +3707,8 @@ PLUGIN_CATALOG = [
         "name": "Gosat / GCam Universal (القوسات)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "2.0-11950",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -3154,6 +3724,8 @@ PLUGIN_CATALOG = [
         "name": "HasBahCa IPTV (Live Channels & VOD Updater)",
         "developer": "ElieSat (إيلي سات)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "1.6",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -3169,6 +3741,8 @@ PLUGIN_CATALOG = [
         "name": "HbbTV Browser & Interactive TV (WebKit / OpenHbbTV)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "14.5 MB",
         "py": ["py3","py2"],
@@ -3184,6 +3758,8 @@ PLUGIN_CATALOG = [
         "name": "HD Glass 17 (FullHDGlass17)",
         "developer": "ElieSat (إيلي سات)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "9.50",
         "size": "14.5 MB",
         "py": ["py3","py2"],
@@ -3199,6 +3775,8 @@ PLUGIN_CATALOG = [
         "name": "HDSatelit Image (0.7.8 Live — All Boxes)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "0.7.8",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -3214,6 +3792,8 @@ PLUGIN_CATALOG = [
         "name": "HistoryZap Selector",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.9",
         "size": "410 KB",
         "py": ["py3","py2"],
@@ -3229,6 +3809,8 @@ PLUGIN_CATALOG = [
         "name": "Hyperion zukonMOD (PKTeam X.2 Live — All Boxes)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "X.2",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -3244,6 +3826,8 @@ PLUGIN_CATALOG = [
         "name": "Image Downloader (Flash Online)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "3.0",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -3259,6 +3843,8 @@ PLUGIN_CATALOG = [
         "name": "Internet SpeedTest",
         "developer": "ElieSat (إيلي سات)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "1.7",
         "size": "560 KB",
         "py": ["py3","py2"],
@@ -3271,17 +3857,70 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "ipaudio-plus",
-        "name": "IPAudioPlus / IPAudio Pro",
+        "name": "IPAudio Pro (ElieSat Multi-Arch)",
         "developer": "ziko",
         "category": "plugins_hub",
+        "family": "ipaudiopro",
+        "family_title": "IPAudio Pro (All Versions)",
         "version": "Latest",
         "size": "1.3 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "IPAudioPlus / IPAudio Pro by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "IPAudio Pro (ElieSat Multi-Arch) by ziko — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "ipaudiopro-zkhadiri",
+        "name": "IPAudio Pro Official (zKhadiri Releases)",
+        "developer": "ziko",
+        "category": "plugins_hub",
+        "family": "ipaudiopro",
+        "family_title": "IPAudio Pro (All Versions)",
+        "version": "Latest",
+        "size": "1.6 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "IPAudio Pro Official (zKhadiri Releases) by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "ipaudiopro-meggi",
+        "name": "IPAudio Pro Universal (Meggi444)",
+        "developer": "ziko",
+        "category": "plugins_hub",
+        "family": "ipaudiopro",
+        "family_title": "IPAudio Pro (All Versions)",
+        "version": "Latest",
+        "size": "1.5 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "IPAudio Pro Universal (Meggi444) by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "ipaudiopro-tarek",
+        "name": "IPAudio Pro v2.0 (Tarek Edition)",
+        "developer": "Tarek Hanfy (Mohamed Store)",
+        "category": "plugins_hub",
+        "family": "ipaudiopro",
+        "family_title": "IPAudio Pro (All Versions)",
+        "version": "2.0",
+        "size": "1.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "IPAudio Pro v2.0 (Tarek Edition) by Tarek Hanfy (Mohamed Store) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -3289,6 +3928,8 @@ PLUGIN_CATALOG = [
         "name": "IPtoSAT",
         "developer": "ziko",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.9",
         "size": "420 KB",
         "py": ["py3","py2"],
@@ -3304,6 +3945,8 @@ PLUGIN_CATALOG = [
         "name": "JediMakerXtream",
         "developer": "KiddaC",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "6.40.20250212",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -3319,6 +3962,8 @@ PLUGIN_CATALOG = [
         "name": "KeyAdder",
         "developer": "fairbird (رائد)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "9.6",
         "size": "640 KB",
         "py": ["py3","py2"],
@@ -3334,6 +3979,8 @@ PLUGIN_CATALOG = [
         "name": "Kids & Animation Bootlogos (Stony272)",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "4.2 MB",
         "py": ["py3","py2"],
@@ -3349,6 +3996,8 @@ PLUGIN_CATALOG = [
         "name": "KravenFHD Skin (1080p)",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "kraven-skin",
+        "family_title": "Kraven Skin (HD & FHD)",
         "version": "7.0.3",
         "size": "8.4 MB",
         "py": ["py3","py2"],
@@ -3364,6 +4013,8 @@ PLUGIN_CATALOG = [
         "name": "KravenHD Skin",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "kraven-skin",
+        "family_title": "Kraven Skin (HD & FHD)",
         "version": "7.6.0",
         "size": "7.8 MB",
         "py": ["py3","py2"],
@@ -3379,6 +4030,8 @@ PLUGIN_CATALOG = [
         "name": "Lcd4linux (Color Front-Panel LCD/OLED Controller)",
         "developer": "MOHAMED_OS",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "5.1-r9",
         "size": "2.9 MB",
         "py": ["py3","py2"],
@@ -3394,6 +4047,8 @@ PLUGIN_CATALOG = [
         "name": "Levi45 Addons Panel",
         "developer": "Levi45",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "10.4",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -3409,6 +4064,8 @@ PLUGIN_CATALOG = [
         "name": "Levi45 FreeServer",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "freeserver",
+        "family_title": "FreeServer (All Versions)",
         "version": "2.4",
         "size": "920 KB",
         "py": ["py3","py2"],
@@ -3424,6 +4081,8 @@ PLUGIN_CATALOG = [
         "name": "Levi45 Multicam Manager",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "11950-r803",
         "size": "980 KB",
         "py": ["py3","py2"],
@@ -3439,6 +4098,8 @@ PLUGIN_CATALOG = [
         "name": "Linuxsat-Panel",
         "developer": "Lululla (Linuxsat)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "3.0.9",
         "size": "2.4 MB",
         "py": ["py3","py2"],
@@ -3454,6 +4115,8 @@ PLUGIN_CATALOG = [
         "name": "Live Score (LiveMatch Football Results)",
         "developer": "ElieSat (إيلي سات)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.3",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -3469,6 +4132,8 @@ PLUGIN_CATALOG = [
         "name": "LiveChannelPosters (Real-Time Program Posters)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "1.1 MB",
         "py": ["py3"],
@@ -3484,6 +4149,8 @@ PLUGIN_CATALOG = [
         "name": "Luka-FHD Skin (OpenATV / EGAMI / PurE2 / OpenSPA)",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "luka-fhd",
+        "family_title": "Luka-FHD Skin (All Images)",
         "version": "3.2",
         "size": "6.8 MB",
         "py": ["py3","py2"],
@@ -3499,6 +4166,8 @@ PLUGIN_CATALOG = [
         "name": "Luka-FHD Skin (OpenPLi / OpenBH Edition)",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "luka-fhd",
+        "family_title": "Luka-FHD Skin (All Images)",
         "version": "3.2-PLi",
         "size": "6.6 MB",
         "py": ["py3","py2"],
@@ -3514,6 +4183,8 @@ PLUGIN_CATALOG = [
         "name": "MagicPanelMax (Hamdy Ahmed v15.2)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "15.2",
         "size": "3.2 MB",
         "py": ["py3","py2"],
@@ -3529,6 +4200,8 @@ PLUGIN_CATALOG = [
         "name": "Mawaqit (بلوجن مواقيت)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.1.0",
         "size": "2.3 MB",
         "py": ["py3","py2"],
@@ -3544,6 +4217,8 @@ PLUGIN_CATALOG = [
         "name": "Maxy Pro FHD Skin (OpenATV / EGAMI / PurE2)",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "maxy-pro-fhd",
+        "family_title": "Maxy Pro FHD Skin (All Images)",
         "version": "3.5",
         "size": "7.4 MB",
         "py": ["py3","py2"],
@@ -3559,6 +4234,8 @@ PLUGIN_CATALOG = [
         "name": "Maxy Pro FHD Skin (OpenPLi / OpenBH Edition)",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "maxy-pro-fhd",
+        "family_title": "Maxy Pro FHD Skin (All Images)",
         "version": "3.5-PLi",
         "size": "7.2 MB",
         "py": ["py3","py2"],
@@ -3570,10 +4247,46 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "mizou-screenshot",
+        "name": "MizouScreenShot (Enigma2)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
+        "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
+        "version": "1.0.3",
+        "size": "240 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "MizouScreenShot (Enigma2) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "mohamed-store",
+        "name": "Mohamed Store (Tarek-panel)",
+        "developer": "Tarek Hanfy (Mohamed Store)",
+        "category": "panels",
+        "family": "",
+        "family_title": "",
+        "version": "Latest",
+        "size": "3.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Mohamed Store (Tarek-panel) by Tarek Hanfy (Mohamed Store) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "channels-mohamed-os",
         "name": "MOHAMED_OS Settings (Nilesat + Motor)",
         "developer": "MOHAMED_OS",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -3589,6 +4302,8 @@ PLUGIN_CATALOG = [
         "name": "MOHAMED_OS Universal Feed",
         "developer": "MOHAMED_OS",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "120 KB",
         "py": ["py3","py2"],
@@ -3604,6 +4319,8 @@ PLUGIN_CATALOG = [
         "name": "MohammedSkin FHD",
         "developer": "mido00020 (MohammedSkin)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "2.1.136",
         "size": "6.8 MB",
         "py": ["py3","py2"],
@@ -3619,6 +4336,8 @@ PLUGIN_CATALOG = [
         "name": "Moon & Space 4K Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "3.6 MB",
         "py": ["py3","py2"],
@@ -3634,6 +4353,8 @@ PLUGIN_CATALOG = [
         "name": "Morpheus883 Settings (Pro Motor)",
         "developer": "Morpheus883 & Vhannibal",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -3649,6 +4370,8 @@ PLUGIN_CATALOG = [
         "name": "Mount Manager (HDD / USB / SD Mount Tool)",
         "developer": "ElieSat (إيلي سات)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "3.12",
         "size": "0.8 MB",
         "py": ["py3","py2"],
@@ -3664,6 +4387,8 @@ PLUGIN_CATALOG = [
         "name": "MSN Weather",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "1.3-r3",
         "size": "640 KB",
         "py": ["py3","py2"],
@@ -3679,6 +4404,8 @@ PLUGIN_CATALOG = [
         "name": "MultiBoot FlashOnline",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "",
+        "family_title": "",
         "version": "7.1",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -3694,6 +4421,8 @@ PLUGIN_CATALOG = [
         "name": "MultiCamAdder (CCcam / OSCam / NCam)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "620 KB",
         "py": ["py3","py2"],
@@ -3709,6 +4438,8 @@ PLUGIN_CATALOG = [
         "name": "MultiStalker Pro",
         "developer": "ziko",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.9 MB",
         "py": ["py3"],
@@ -3720,10 +4451,97 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "mx-live-fhd-ham",
+        "name": "MX Live FHD (Hamdy Ahmed Mod)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "mx-live-fhd",
+        "family_title": "MX Live FHD (All Editions)",
+        "version": "Latest",
+        "size": "7.1 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openbh","openatv","openvix","egami"],
+        "description": "MX Live FHD (Hamdy Ahmed Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "mx-live-fhd-obh",
+        "name": "MX Live FHD v2.0 (OpenBH)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "mx-live-fhd",
+        "family_title": "MX Live FHD (All Editions)",
+        "version": "2.0",
+        "size": "7.0 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openbh","openvix"],
+        "description": "MX Live FHD v2.0 (OpenBH) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "mx-prio-fhd",
+        "name": "MX Prio FHD (H.Ahmed Xtra Mod)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "",
+        "family_title": "",
+        "version": "1.0",
+        "size": "7.4 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openbh","openatv","openvix","egami"],
+        "description": "MX Prio FHD (H.Ahmed Xtra Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
+        "cmd_dpkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
+        "restart": True,
+    },
+    {
+        "id": "mx-slim-fhd-ashawky",
+        "name": "MX Slim FHD (A.Shawky Mod)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "skins",
+        "family": "mx-slim-fhd",
+        "family_title": "MX Slim FHD (All Editions)",
+        "version": "1.0",
+        "size": "6.1 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openbh","openatv","openvix"],
+        "description": "MX Slim FHD (A.Shawky Mod) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
+        "cmd_dpkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
+        "restart": True,
+    },
+    {
+        "id": "mx-slim-fhd-obh",
+        "name": "MX Slim Line NP v3.0 FHD",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "skins",
+        "family": "mx-slim-fhd",
+        "family_title": "MX Slim FHD (All Editions)",
+        "version": "3.0",
+        "size": "5.8 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openbh","openatv","openvix"],
+        "description": "MX Slim Line NP v3.0 FHD by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/mxslim.ipk && wget -q \"--no-check-certificate\" -O /tmp/mxslim.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && opkg install --force-overwrite --force-depends /tmp/mxslim.ipk && rm -f /tmp/mxslim.ipk",
+        "cmd_dpkg": "rm -rf /tmp/mxslim_u && mkdir -p /tmp/mxslim_u && wget -q \"--no-check-certificate\" -O /tmp/mxslim_u/s.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && (cd /tmp/mxslim_u && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/mxslim_u",
+        "restart": True,
+    },
+    {
         "id": "my-hits",
         "name": "MyHits (Music, Video Hits & Radio Player)",
         "developer": "popking159",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "1.4 MB",
         "py": ["py3"],
@@ -3739,6 +4557,8 @@ PLUGIN_CATALOG = [
         "name": "MyMetrixFHD / MetrixHD Mod",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "4.2",
         "size": "4.5 MB",
         "py": ["py3","py2"],
@@ -3754,6 +4574,8 @@ PLUGIN_CATALOG = [
         "name": "MyTranslator (ElieSat Subtitle Translator)",
         "developer": "ElieSat (إيلي سات)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.2 MB",
         "py": ["py3"],
@@ -3769,6 +4591,8 @@ PLUGIN_CATALOG = [
         "name": "Nature 4K UHD Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "4.1 MB",
         "py": ["py3","py2"],
@@ -3784,6 +4608,8 @@ PLUGIN_CATALOG = [
         "name": "NCam Fairbird (Raed Edition)",
         "developer": "fairbird (رائد)",
         "category": "softcams",
+        "family": "ncam",
+        "family_title": "NCam Emu (All Versions)",
         "version": "15.7-r0",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -3799,6 +4625,8 @@ PLUGIN_CATALOG = [
         "name": "NCam-Emu Universal",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "ncam",
+        "family_title": "NCam Emu (All Versions)",
         "version": "15.2-r0",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -3814,6 +4642,8 @@ PLUGIN_CATALOG = [
         "name": "NCam-ICam Universal",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "ncam",
+        "family_title": "NCam Emu (All Versions)",
         "version": "15.2-r0",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -3829,6 +4659,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot (MultiBoot)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.65",
         "size": "3.2 MB",
         "py": ["py3","py2"],
@@ -3844,6 +4676,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot (Vu+ Duo 4K / 4K SE Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.65-duo4k",
         "size": "3.3 MB",
         "py": ["py3","py2"],
@@ -3859,6 +4693,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot E2Turk Mod Edition",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "E2Turk-Mod",
         "size": "4.0 MB",
         "py": ["py3","py2"],
@@ -3874,6 +4710,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot LEA Special Edition",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "LEA-Mod",
         "size": "4.0 MB",
         "py": ["py3","py2"],
@@ -3889,6 +4727,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot Official (gutosie Master Live)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.65+",
         "size": "4.1 MB",
         "py": ["py3","py2"],
@@ -3904,6 +4744,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot v9.58-r3 (Legacy Py2 / Py3)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.58-r3",
         "size": "3.7 MB",
         "py": ["py2","py3"],
@@ -3919,6 +4761,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot v9.60 (Classic Stable)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.60",
         "size": "3.8 MB",
         "py": ["py3","py2"],
@@ -3934,6 +4778,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot v9.62 (ElieSat Stable)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.62",
         "size": "3.9 MB",
         "py": ["py3","py2"],
@@ -3949,6 +4795,8 @@ PLUGIN_CATALOG = [
         "name": "NeoBoot v9.65 (Mod ElSafty Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "neoboot",
+        "family_title": "NeoBoot MultiBoot (All Versions)",
         "version": "9.65-Mod",
         "size": "4.3 MB",
         "py": ["py3","py2"],
@@ -3964,6 +4812,8 @@ PLUGIN_CATALOG = [
         "name": "Neutrino / Tangos Linux TV OS (Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "Tangos-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -3979,6 +4829,8 @@ PLUGIN_CATALOG = [
         "name": "Newnigma2 Weekly OE2.5 / OE2.6 (Dreambox Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "OE2.6-Live",
         "size": "Live Mirror",
         "py": ["py3","py2"],
@@ -3994,6 +4846,8 @@ PLUGIN_CATALOG = [
         "name": "NitroAdvance FHD",
         "developer": "fairbird (رائد)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "7.4 MB",
         "py": ["py3","py2"],
@@ -4009,6 +4863,8 @@ PLUGIN_CATALOG = [
         "name": "NonSoloSat 33 Py3 & Backups (Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "33-Py3",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -4024,6 +4880,8 @@ PLUGIN_CATALOG = [
         "name": "Novaler Motor Settings (All Satellites)",
         "developer": "ElieSat (إيلي سات)",
         "category": "channels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -4039,6 +4897,8 @@ PLUGIN_CATALOG = [
         "name": "Novaler OS & 4K Multi-Image Hub (Live Builds & Backups)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "2026-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -4054,6 +4914,8 @@ PLUGIN_CATALOG = [
         "name": "OAWeather (Weather Plugin)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "4.0",
         "size": "920 KB",
         "py": ["py3"],
@@ -4069,6 +4931,8 @@ PLUGIN_CATALOG = [
         "name": "Obsidian-FHD Skin (1080p OLED Dark Telemetry)",
         "developer": "dali44g",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "1.5.2",
         "size": "4.6 MB",
         "py": ["py3"],
@@ -4084,6 +4948,8 @@ PLUGIN_CATALOG = [
         "name": "oDreamy-FHD Skin",
         "developer": "fairbird (رائد)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "7.1 MB",
         "py": ["py3","py2"],
@@ -4099,6 +4965,8 @@ PLUGIN_CATALOG = [
         "name": "OpenATV Image (8.0 / 8.1 Live — 336+ Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "8.0",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4114,6 +4982,8 @@ PLUGIN_CATALOG = [
         "name": "OpenBH Image (6.0 Live — All Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "6.0",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4129,6 +4999,8 @@ PLUGIN_CATALOG = [
         "name": "OpenCamView v2.0.3 (IP Cameras RTSP/ONVIF Viewer)",
         "developer": "OliOli2013 (AIO Panel)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "2.0.3",
         "size": "1.5 MB",
         "py": ["py3"],
@@ -4144,6 +5016,8 @@ PLUGIN_CATALOG = [
         "name": "OpenDroid Image (8.1.2 Live — All Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "8.1.2",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4159,6 +5033,8 @@ PLUGIN_CATALOG = [
         "name": "OpenHDF Image (7.5 Live — 74+ Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "7.5",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4174,6 +5050,8 @@ PLUGIN_CATALOG = [
         "name": "OpenMultiboot",
         "developer": "ElieSat (إيلي سات)",
         "category": "multiboot",
+        "family": "",
+        "family_title": "",
         "version": "2.6",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -4189,6 +5067,8 @@ PLUGIN_CATALOG = [
         "name": "OpenPLi Image (9.2 Live — All Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "9.2",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4200,10 +5080,46 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "openplus-1080-openspa",
+        "name": "OpenPlus 1080 FHD (OpenSPA Official)",
+        "developer": "OpenSPA Team (JR)",
+        "category": "skins",
+        "family": "openplus-fhd",
+        "family_title": "OpenPlus FHD (All Editions)",
+        "version": "1.0",
+        "size": "5.9 MB",
+        "py": ["py3"],
+        "arch": ["arm","mips"],
+        "images": ["openspa","openatv"],
+        "description": "OpenPlus 1080 FHD (OpenSPA Official) by OpenSPA Team (JR) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/op1080 && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-openplusskinpanel_1.0+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-openplus1080_1.0+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/op1080/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/op1080/*.ipk && rm -rf /tmp/op1080",
+        "cmd_dpkg": "echo \"[mizou1984] OpenPlus 1080 requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
+        "restart": True,
+    },
+    {
+        "id": "openplus-hd-raed",
+        "name": "OpenPlus FHD Mod by RAED",
+        "developer": "fairbird (رائد)",
+        "category": "skins",
+        "family": "openplus-fhd",
+        "family_title": "OpenPlus FHD (All Editions)",
+        "version": "2.0",
+        "size": "6.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "OpenPlus FHD Mod by RAED by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/openplus_raed.ipk && wget -q \"--no-check-certificate\" -O /tmp/openplus_raed.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && opkg install --force-overwrite --force-depends /tmp/openplus_raed.ipk && rm -f /tmp/openplus_raed.ipk",
+        "cmd_dpkg": "rm -rf /tmp/op_raed && mkdir -p /tmp/op_raed && wget -q \"--no-check-certificate\" -O /tmp/op_raed/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && (cd /tmp/op_raed && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/op_raed",
+        "restart": True,
+    },
+    {
         "id": "image-openspa",
         "name": "OpenSPA Image (Live — All Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "8.5",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4219,6 +5135,8 @@ PLUGIN_CATALOG = [
         "name": "OpenVision 13.1 / 12.2 (Live — 300+ Boxes)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "13.1-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -4234,6 +5152,8 @@ PLUGIN_CATALOG = [
         "name": "OpenViX Image (6.9 Live — 71+ Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "6.9.007",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4249,6 +5169,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam 11578-r798 Legacy (Py2 / OE2.0)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11578-r798",
         "size": "1.7 MB",
         "py": ["py2","py3"],
@@ -4264,6 +5186,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam 11725-r798 Classic (Linuxsat25)",
         "developer": "Lululla (Linuxsat)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11725-r798",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -4279,6 +5203,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam Samur Edition",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11838-r802",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -4294,6 +5220,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam Status Viewer",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "7.0",
         "size": "580 KB",
         "py": ["py3","py2"],
@@ -4309,6 +5237,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Emu 11827-r802 (Levi45)",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11827-r802",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -4324,6 +5254,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Emu 11886-r803 (Youchie Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11886-r803",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -4339,6 +5271,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Emu 11887-r803 (Levi45)",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11887-r803",
         "size": "4.9 MB",
         "py": ["py3","py2"],
@@ -4354,6 +5288,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Emu 11950-r803 (Levi45 Universal)",
         "developer": "Levi45",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11950-r803",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -4369,6 +5305,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Emu Universal",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11950-r802",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -4384,6 +5322,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-ICam (Sky DE/IT/UK)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "v20-icam",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -4399,6 +5339,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-ICam 11838 Classic (Kite888)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11838-icam",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -4414,6 +5356,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-ICam New 11886 (Kite888)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11886-icam",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -4429,6 +5373,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Smod 11833-r802 (Audi06_19)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11833-r802",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -4444,6 +5390,8 @@ PLUGIN_CATALOG = [
         "name": "OSCam-Smod Universal",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
         "version": "11945-r802",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -4459,6 +5407,8 @@ PLUGIN_CATALOG = [
         "name": "PD1LOI-FullHD Skin",
         "developer": "Lululla (Linuxsat)",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "2.8",
         "size": "3.1 MB",
         "py": ["py3","py2"],
@@ -4474,6 +5424,8 @@ PLUGIN_CATALOG = [
         "name": "PermanentClock",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.1",
         "size": "160 KB",
         "py": ["py3","py2"],
@@ -4489,6 +5441,8 @@ PLUGIN_CATALOG = [
         "name": "Picon Updater",
         "developer": "ElieSat (إيلي سات)",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "1.9.0",
         "size": "1.1 MB",
         "py": ["py3","py2"],
@@ -4504,6 +5458,8 @@ PLUGIN_CATALOG = [
         "name": "Plugins Panel by Lululla",
         "developer": "Lululla (Linuxsat)",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "2.8",
         "size": "2.6 MB",
         "py": ["py3","py2"],
@@ -4515,18 +5471,71 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
-        "id": "powercam",
-        "name": "PowerCam Universal (الباور كام)",
+        "id": "powercam-ncam-mohamed",
+        "name": "PowerCam + NCam Universal (MOHAMED_OS)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "powercam",
+        "family_title": "PowerCam (All Versions)",
+        "version": "Latest",
+        "size": "2.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "PowerCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "powercam-oscam-11991",
+        "name": "PowerCam + OSCam 11991-emu-r802 (Ham-ahmed)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "softcams",
+        "family": "powercam",
+        "family_title": "PowerCam (All Versions)",
+        "version": "11991-r802",
+        "size": "2.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "PowerCam + OSCam 11991-emu-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "powercam",
+        "name": "PowerCam Universal (MOHAMED_OS / ElieSat)",
+        "developer": "MOHAMED_OS",
+        "category": "softcams",
+        "family": "powercam",
+        "family_title": "PowerCam (All Versions)",
         "version": "3.0-11950",
         "size": "2.0 MB",
         "py": ["py3","py2"],
         "arch": ["arm","aarch64","mips"],
         "images": "all",
-        "description": "PowerCam Universal (الباور كام) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "PowerCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "powercam-30-ipk",
+        "name": "PowerCam v3.0 Official Package (IPK/DEB)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "softcams",
+        "family": "powercam",
+        "family_title": "PowerCam (All Versions)",
+        "version": "3.0",
+        "size": "1.8 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "PowerCam v3.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/powercam.ipk && wget -q \"--no-check-certificate\" -O /tmp/powercam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/powercam.ipk && rm -f /tmp/powercam.ipk",
+        "cmd_dpkg": "rm -f /tmp/powercam.deb && wget -q \"--no-check-certificate\" -O /tmp/powercam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.deb && dpkg -i --force-overwrite /tmp/powercam.deb && apt-get -f install -y && rm -f /tmp/powercam.deb",
         "restart": False,
     },
     {
@@ -4534,6 +5543,8 @@ PLUGIN_CATALOG = [
         "name": "Pulse SoftCam Key Updater (Plugin GUI)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "softcam-key",
+        "family_title": "SoftCam.Key Updater (All Editions)",
         "version": "2.1",
         "size": "0.7 MB",
         "py": ["py3","py2"],
@@ -4549,6 +5560,8 @@ PLUGIN_CATALOG = [
         "name": "PurE2 Image (7.6 Live — All Boxes)",
         "developer": "ElieSat (إيلي سات)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "7.6",
         "size": "Auto-Box",
         "py": ["py3"],
@@ -4564,6 +5577,8 @@ PLUGIN_CATALOG = [
         "name": "Quran Karim (القرآن الكريم)",
         "developer": "fairbird (رائد)",
         "category": "plugins_hub",
+        "family": "quran-readers",
+        "family_title": "Quran Readers (القرآن الكريم)",
         "version": "2.2",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -4577,14 +5592,16 @@ PLUGIN_CATALOG = [
     {
         "id": "quran-mizouh",
         "name": "Quran Reader - mizouh (قارئ القرآن)",
-        "developer": "mizouh (قارئ القرآن المتميز)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
         "category": "plugins_hub",
+        "family": "quran-readers",
+        "family_title": "Quran Readers (القرآن الكريم)",
         "version": "3.3.0",
         "size": "2.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh (قارئ القرآن المتميز) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "restart": True,
@@ -4594,6 +5611,8 @@ PLUGIN_CATALOG = [
         "name": "Raed Black Picon (Read Black Picon)",
         "developer": "fairbird (رائد)",
         "category": "picons_feeds",
+        "family": "raed-picons",
+        "family_title": "Raed Picons (Black & White)",
         "version": "2026.11",
         "size": "14.5 MB",
         "py": ["py3","py2"],
@@ -4609,6 +5628,8 @@ PLUGIN_CATALOG = [
         "name": "Raed White Picon (Read White Picon)",
         "developer": "fairbird (رائد)",
         "category": "picons_feeds",
+        "family": "raed-picons",
+        "family_title": "Raed Picons (Black & White)",
         "version": "2026.11",
         "size": "14.2 MB",
         "py": ["py3","py2"],
@@ -4624,6 +5645,8 @@ PLUGIN_CATALOG = [
         "name": "RaedQuickSignal",
         "developer": "fairbird (رائد)",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "19.0",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -4639,6 +5662,8 @@ PLUGIN_CATALOG = [
         "name": "Ramadan & Islamic Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "3.7 MB",
         "py": ["py3","py2"],
@@ -4650,10 +5675,29 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "red-knight-fhd",
+        "name": "Red Knight FHD",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "skins",
+        "family": "",
+        "family_title": "",
+        "version": "Latest",
+        "size": "6.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Red Knight FHD by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "revcam",
         "name": "RevCam V2 Universal (الراف كام)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "11950-sup",
         "size": "1.7 MB",
         "py": ["py3","py2"],
@@ -4669,6 +5713,8 @@ PLUGIN_CATALOG = [
         "name": "Rytec EPG Sources Pack",
         "developer": "Dorik1972 & ZadMario",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "2026.11",
         "size": "240 KB",
         "py": ["py3","py2"],
@@ -4684,6 +5730,8 @@ PLUGIN_CATALOG = [
         "name": "SatDreamGR 8 (OpenPLi-Core Official Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "8.0-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -4699,6 +5747,8 @@ PLUGIN_CATALOG = [
         "name": "SatLodge 9.0 Team Image (Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "9.0-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -4714,6 +5764,8 @@ PLUGIN_CATALOG = [
         "name": "SatVenus Panel",
         "developer": "TunisiaSat & SatVenus Team",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "7.3.3",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -4729,6 +5781,8 @@ PLUGIN_CATALOG = [
         "name": "Screen Grab (CiefpScreenGrab)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "plugins_hub",
+        "family": "screen-grab",
+        "family_title": "Screen Grabbers (التقاط الشاشة)",
         "version": "1.5",
         "size": "780 KB",
         "py": ["py3","py2"],
@@ -4744,6 +5798,8 @@ PLUGIN_CATALOG = [
         "name": "ScreenGrabber",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "screen-grab",
+        "family_title": "Screen Grabbers (التقاط الشاشة)",
         "version": "3.2",
         "size": "640 KB",
         "py": ["py3","py2"],
@@ -4759,6 +5815,8 @@ PLUGIN_CATALOG = [
         "name": "Server EagleSat (Free Servers)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.1",
         "size": "740 KB",
         "py": ["py3","py2"],
@@ -4774,6 +5832,8 @@ PLUGIN_CATALOG = [
         "name": "ServerColoring (Yassin7 / Fury)",
         "developer": "Yassin7 & Fury (ServerColoring)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "520 KB",
         "py": ["py3"],
@@ -4789,6 +5849,8 @@ PLUGIN_CATALOG = [
         "name": "ServiceApp (Exteplayer3 / Gstplayer)",
         "developer": "Dorik1972 & ZadMario",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "0.5+git218",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -4804,6 +5866,8 @@ PLUGIN_CATALOG = [
         "name": "ShootYourScreen",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "screen-grab",
+        "family_title": "Screen Grabbers (التقاط الشاشة)",
         "version": "0.3",
         "size": "420 KB",
         "py": ["py3","py2"],
@@ -4819,6 +5883,8 @@ PLUGIN_CATALOG = [
         "name": "Simple Zoom Panel (Free Servers)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "zoom-freeserver",
+        "family_title": "Zoom FreeServer (All Versions)",
         "version": "2.3.2",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -4834,6 +5900,8 @@ PLUGIN_CATALOG = [
         "name": "SimplyCams (Multi-Emu & Server Config Manager)",
         "developer": "reali22 (Ahmed Mohammed Abbas)",
         "category": "softcams",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "0.9 MB",
         "py": ["py3"],
@@ -4849,6 +5917,8 @@ PLUGIN_CATALOG = [
         "name": "SimplyScores (TikTok Goal Highlights & Live Scores)",
         "developer": "reali22 (Ahmed Mohammed Abbas)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "0.8 MB",
         "py": ["py3"],
@@ -4864,6 +5934,8 @@ PLUGIN_CATALOG = [
         "name": "SimplySports v7.4 (Live Matches, Arena & AI Commentary)",
         "developer": "reali22 (Ahmed Mohammed Abbas)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "7.4",
         "size": "3.5 MB",
         "py": ["py3"],
@@ -4879,6 +5951,8 @@ PLUGIN_CATALOG = [
         "name": "SimplySportsBar (Live Football Ticker Over TV)",
         "developer": "reali22 (Ahmed Mohammed Abbas)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "1.3.1",
         "size": "0.6 MB",
         "py": ["py3"],
@@ -4894,6 +5968,8 @@ PLUGIN_CATALOG = [
         "name": "Sky Blue Display Studio (LCD/VFD Display Skins)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "2.4",
         "size": "4.6 MB",
         "py": ["py3","py2"],
@@ -4909,6 +5985,8 @@ PLUGIN_CATALOG = [
         "name": "Sky Blue Football Events (FootScores)",
         "developer": "ElieSat (إيلي سات)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "2.5",
         "size": "2.4 MB",
         "py": ["py3","py2"],
@@ -4920,10 +5998,29 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "skybluestore-elfatlawi",
+        "name": "Sky Blue Store (محمد الفتلاوي)",
+        "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
+        "category": "panels",
+        "family": "",
+        "family_title": "",
+        "version": "0.9.10",
+        "size": "25.5 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
+        "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "skyblue-subtitle-e2",
         "name": "Sky Blue Subtitle E2 (Hybrid AI & Online Subtitles)",
         "developer": "Madhouse & DreamSat",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "1.0",
         "size": "1.6 MB",
         "py": ["py3"],
@@ -4939,6 +6036,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue — BoxTools & System Optimizer",
         "developer": "Madhouse & DreamSat",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "850 KB",
         "py": ["py3","py2"],
@@ -4954,6 +6053,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue — SmartAddons & Plugins Hub",
         "developer": "Madhouse & DreamSat",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.2 MB",
         "py": ["py3","py2"],
@@ -4969,6 +6070,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue — TVAddon & Stream Suite",
         "developer": "Madhouse & DreamSat",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -4984,6 +6087,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue — TVManager & Softcam Control",
         "developer": "Madhouse & DreamSat",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "980 KB",
         "py": ["py3","py2"],
@@ -4999,6 +6104,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue Player (IPTV & VOD Media Player)",
         "developer": "Madhouse & DreamSat",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "2.5",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -5014,6 +6121,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder)",
         "developer": "Madhouse & DreamSat",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "2.6",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -5029,6 +6138,8 @@ PLUGIN_CATALOG = [
         "name": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites)",
         "developer": "Chocholousek & oottppxx",
         "category": "picons_feeds",
+        "family": "",
+        "family_title": "",
         "version": "6.2.0",
         "size": "Auto-Matched",
         "py": ["py3","py2"],
@@ -5040,25 +6151,12 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
-        "id": "skyblue-panel",
-        "name": "SkyBlue Store",
-        "developer": "Madhouse & DreamSat",
-        "category": "panels",
-        "version": "3.8",
-        "size": "1.6 MB",
-        "py": ["py3","py2"],
-        "arch": ["all","arm","aarch64","mips"],
-        "images": "all",
-        "description": "SkyBlue Store by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-        "restart": True,
-    },
-    {
         "id": "slyk-1080-r19",
         "name": "Slyk 1080 R19",
         "developer": "KiddaC",
         "category": "skins",
+        "family": "slyk-1080",
+        "family_title": "Slyk 1080 Skins (R19 / Q / Onyx)",
         "version": "Latest",
         "size": "4.1 MB",
         "py": ["py3","py2"],
@@ -5074,6 +6172,8 @@ PLUGIN_CATALOG = [
         "name": "Slyk Onyx 1080",
         "developer": "KiddaC",
         "category": "skins",
+        "family": "slyk-1080",
+        "family_title": "Slyk 1080 Skins (R19 / Q / Onyx)",
         "version": "Latest",
         "size": "4.8 MB",
         "py": ["py3","py2"],
@@ -5089,6 +6189,8 @@ PLUGIN_CATALOG = [
         "name": "Slyk Q 1080 (SkyQ)",
         "developer": "KiddaC",
         "category": "skins",
+        "family": "slyk-1080",
+        "family_title": "Slyk 1080 Skins (R19 / Q / Onyx)",
         "version": "Latest",
         "size": "5.2 MB",
         "py": ["py3","py2"],
@@ -5104,6 +6206,8 @@ PLUGIN_CATALOG = [
         "name": "Smart Minimal 4K Bootlogos",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
+        "family": "bootlogo-4k-packs",
+        "family_title": "4K Bootlogo Packs (باقات الشعارات)",
         "version": "1.0",
         "size": "3.4 MB",
         "py": ["py3","py2"],
@@ -5119,6 +6223,8 @@ PLUGIN_CATALOG = [
         "name": "SoftCam.Key Auto Updater (MOHAMED_OS Universal)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "softcam-key",
+        "family_title": "SoftCam.Key Updater (All Editions)",
         "version": "Latest",
         "size": "0.4 MB",
         "py": ["py3","py2"],
@@ -5134,6 +6240,8 @@ PLUGIN_CATALOG = [
         "name": "SubExtractorLite v2.5.1 (DVB & Media Sub Extractor)",
         "developer": "Arian7s",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "2.5.1",
         "size": "1.3 MB",
         "py": ["py3"],
@@ -5149,6 +6257,8 @@ PLUGIN_CATALOG = [
         "name": "Subssupport (MOHAMED_OS Mod)",
         "developer": "MOHAMED_OS",
         "category": "epg_subtitles",
+        "family": "subssupport",
+        "family_title": "SubSupport (All Editions)",
         "version": "Latest",
         "size": "1.6 MB",
         "py": ["py3","py2"],
@@ -5164,6 +6274,8 @@ PLUGIN_CATALOG = [
         "name": "SubSupport",
         "developer": "ElieSat (إيلي سات)",
         "category": "epg_subtitles",
+        "family": "subssupport",
+        "family_title": "SubSupport (All Editions)",
         "version": "1.7.0",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -5179,6 +6291,8 @@ PLUGIN_CATALOG = [
         "name": "SubSupport Pro",
         "developer": "Lululla (Linuxsat)",
         "category": "epg_subtitles",
+        "family": "subssupport",
+        "family_title": "SubSupport (All Editions)",
         "version": "2.4.0",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5190,10 +6304,63 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "supcam-ncam-mohamed",
+        "name": "SupCam + NCam Universal (MOHAMED_OS)",
+        "developer": "MOHAMED_OS",
+        "category": "softcams",
+        "family": "supcam",
+        "family_title": "SupCam (All Versions)",
+        "version": "Latest",
+        "size": "2.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "SupCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "supcam-oscam-11725",
+        "name": "SupCam + OSCam 11725-r798 (Emil IPK)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "softcams",
+        "family": "supcam",
+        "family_title": "SupCam (All Versions)",
+        "version": "11725-r798",
+        "size": "1.9 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "SupCam + OSCam 11725-r798 (Emil IPK) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/supcam.ipk && wget -q \"--no-check-certificate\" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk",
+        "cmd_dpkg": "rm -f /tmp/supcam.deb && wget -q \"--no-check-certificate\" -O /tmp/supcam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.deb && dpkg -i --force-overwrite /tmp/supcam.deb && apt-get -f install -y && rm -f /tmp/supcam.deb",
+        "restart": False,
+    },
+    {
+        "id": "supcam-oscam-11991",
+        "name": "SupCam + OSCam 11991-r802 (Ham-ahmed)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "softcams",
+        "family": "supcam",
+        "family_title": "SupCam (All Versions)",
+        "version": "11991-r802",
+        "size": "2.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "SupCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
         "id": "image-teamblue",
         "name": "TeamBlue 7.6 (GigaBlue Official Live)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "7.6-Live",
         "size": "Live Mirror",
         "py": ["py3"],
@@ -5209,6 +6376,8 @@ PLUGIN_CATALOG = [
         "name": "TheWeather",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "5.5",
         "size": "1.4 MB",
         "py": ["py3"],
@@ -5220,10 +6389,29 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "tivimate-e2",
+        "name": "TiviMateE2 Player v1.0.50",
+        "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+        "category": "iptv",
+        "family": "",
+        "family_title": "",
+        "version": "1.0.50",
+        "size": "2.8 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "TiviMateE2 Player v1.0.50 by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "tmdb-info",
         "name": "TMDB Movie Info",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
         "version": "1.4",
         "size": "620 KB",
         "py": ["py3","py2"],
@@ -5239,6 +6427,8 @@ PLUGIN_CATALOG = [
         "name": "Translate AI",
         "developer": "ElieSat (إيلي سات)",
         "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
         "version": "2.6.0",
         "size": "1.5 MB",
         "py": ["py3"],
@@ -5250,10 +6440,29 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "tsmedia-e2",
+        "name": "TSmedia Media Center (All Images)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "sports_media",
+        "family": "",
+        "family_title": "",
+        "version": "Latest",
+        "size": "6.9 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "TSmedia Media Center (All Images) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/tsmedia_all.ipk && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tsmedia_all.ipk && rm -f /tmp/tsmedia_all.ipk",
+        "cmd_dpkg": "rm -rf /tmp/tsmedia_unpack && mkdir -p /tmp/tsmedia_unpack && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && (cd /tmp/tsmedia_unpack && ar -x p.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/tsmedia_unpack",
+        "restart": True,
+    },
+    {
         "id": "tunisiasat-panel",
         "name": "TunisiaSat Panel (TSpanel)",
         "developer": "TunisiaSat & SatVenus Team",
         "category": "panels",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5265,18 +6474,88 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
-        "id": "ultracam",
-        "name": "UltraCam Universal (الألترا كام)",
+        "id": "tv-garden",
+        "name": "TV Garden v3.0 (World Live TV)",
+        "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+        "category": "iptv",
+        "family": "",
+        "family_title": "",
+        "version": "3.0",
+        "size": "1.3 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "TV Garden v3.0 (World Live TV) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "ultracam-ncam-mohamed",
+        "name": "UltraCam + NCam Universal (MOHAMED_OS)",
         "developer": "MOHAMED_OS",
         "category": "softcams",
+        "family": "ultracam",
+        "family_title": "UltraCam (All Versions)",
+        "version": "Latest",
+        "size": "2.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "UltraCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "ultracam-oscam-11991",
+        "name": "UltraCam + OSCam 11991-r802 (Ham-ahmed)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "softcams",
+        "family": "ultracam",
+        "family_title": "UltraCam (All Versions)",
+        "version": "11991-r802",
+        "size": "2.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "UltraCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "ultracam",
+        "name": "UltraCam Universal (MOHAMED_OS / ElieSat)",
+        "developer": "MOHAMED_OS",
+        "category": "softcams",
+        "family": "ultracam",
+        "family_title": "UltraCam (All Versions)",
         "version": "1.0-11950",
         "size": "1.8 MB",
         "py": ["py3","py2"],
         "arch": ["arm","aarch64","mips"],
         "images": "all",
-        "description": "UltraCam Universal (الألترا كام) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "UltraCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "ultracam-classic-ipk",
+        "name": "UltraCam v1.0 Official Package (IPK/DEB)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "softcams",
+        "family": "ultracam",
+        "family_title": "UltraCam (All Versions)",
+        "version": "1.0",
+        "size": "1.7 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "UltraCam v1.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/ultracam.ipk && wget -q \"--no-check-certificate\" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk",
+        "cmd_dpkg": "rm -f /tmp/ultracam.deb && wget -q \"--no-check-certificate\" -O /tmp/ultracam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.deb && dpkg -i --force-overwrite /tmp/ultracam.deb && apt-get -f install -y && rm -f /tmp/ultracam.deb",
         "restart": False,
     },
     {
@@ -5284,6 +6563,8 @@ PLUGIN_CATALOG = [
         "name": "UltraStalker v9.2.2 (Advanced Stalker & VOD Player)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "9.2.2",
         "size": "2.4 MB",
         "py": ["py3"],
@@ -5299,6 +6580,8 @@ PLUGIN_CATALOG = [
         "name": "Vavoo Stream Live",
         "developer": "Lululla (Linuxsat)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "1.91",
         "size": "820 KB",
         "py": ["py3","py2"],
@@ -5314,6 +6597,8 @@ PLUGIN_CATALOG = [
         "name": "Vhannibal Autosetting Plugin",
         "developer": "Morpheus883 & Vhannibal",
         "category": "channels",
+        "family": "vhannibal-settings",
+        "family_title": "Vhannibal Settings & Autosetting",
         "version": "2.9",
         "size": "680 KB",
         "py": ["py3","py2"],
@@ -5329,6 +6614,8 @@ PLUGIN_CATALOG = [
         "name": "Vhannibal Settings (Italian Motor & Dual)",
         "developer": "Morpheus883 & Vhannibal",
         "category": "channels",
+        "family": "vhannibal-settings",
+        "family_title": "Vhannibal Settings & Autosetting",
         "version": "Latest",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -5344,6 +6631,8 @@ PLUGIN_CATALOG = [
         "name": "VisualWeather",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "1.12",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -5359,6 +6648,8 @@ PLUGIN_CATALOG = [
         "name": "VTi Image (Vu+ Team 15.0.02 Official)",
         "developer": "fairbird (رائد)",
         "category": "images",
+        "family": "",
+        "family_title": "",
         "version": "15.0.02",
         "size": "Vu+ Official",
         "py": ["py2","py3"],
@@ -5374,6 +6665,8 @@ PLUGIN_CATALOG = [
         "name": "WeatherPlugin (Classic)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "weather",
+        "family_title": "Weather Plugins (جميع إضافات الطقس)",
         "version": "2.4",
         "size": "480 KB",
         "py": ["py3","py2"],
@@ -5389,6 +6682,8 @@ PLUGIN_CATALOG = [
         "name": "WireGuard VPN",
         "developer": "Madhouse & DreamSat",
         "category": "system_tools",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -5404,6 +6699,8 @@ PLUGIN_CATALOG = [
         "name": "XCplugin IPTV (XCPlugin Forever)",
         "developer": "Lululla (Linuxsat)",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "5.2",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5419,6 +6716,8 @@ PLUGIN_CATALOG = [
         "name": "XKlass",
         "developer": "KiddaC",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "2.9 MB",
         "py": ["py3"],
@@ -5434,6 +6733,8 @@ PLUGIN_CATALOG = [
         "name": "XStreamity",
         "developer": "KiddaC",
         "category": "iptv",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "3.2 MB",
         "py": ["py3","py2"],
@@ -5449,6 +6750,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent Mod (by M.Nasr)",
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "Mod Latest",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -5464,6 +6767,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v4.2 (Classic Py2/Py3)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "4.2",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -5479,6 +6784,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v4.6 (Py2/Py3)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "4.6",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -5494,6 +6801,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v5.3 (Light Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "5.3",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -5509,6 +6818,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v6.6 (Stable)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "6.6",
         "size": "1.6 MB",
         "py": ["py3","py2"],
@@ -5524,6 +6835,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v6.7 (ElieSat Edition)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "6.7",
         "size": "1.7 MB",
         "py": ["py3","py2"],
@@ -5539,6 +6852,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v6.840 (Python 3 Mod)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "6.840",
         "size": "1.8 MB",
         "py": ["py3"],
@@ -5554,6 +6869,8 @@ PLUGIN_CATALOG = [
         "name": "XtraEvent v6.890 (All-Python Latest)",
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent (All Versions)",
         "version": "6.890",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -5569,6 +6886,8 @@ PLUGIN_CATALOG = [
         "name": "Youchie-PLI-FHD Skin",
         "developer": "Madhouse & DreamSat",
         "category": "skins",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "6.2 MB",
         "py": ["py3"],
@@ -5584,6 +6903,8 @@ PLUGIN_CATALOG = [
         "name": "YouTube-E2 (Taapat Mod)",
         "developer": "fairbird (رائد)",
         "category": "sports_media",
+        "family": "",
+        "family_title": "",
         "version": "Latest",
         "size": "680 KB",
         "py": ["py3","py2"],
@@ -5595,10 +6916,46 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "youvix-px-fhd",
+        "name": "YouViX PX FHD (Hamdy Mod)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "youvix-fhd",
+        "family_title": "YouViX FHD (PX & XE)",
+        "version": "1.0",
+        "size": "6.8 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openvix","openatv","openbh"],
+        "description": "YouViX PX FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "youvix-xe-fhd",
+        "name": "YouViX XE FHD (Hamdy Mod)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "skins",
+        "family": "youvix-fhd",
+        "family_title": "YouViX FHD (PX & XE)",
+        "version": "1.0",
+        "size": "6.9 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openvix","openatv","openbh"],
+        "description": "YouViX XE FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
         "id": "zoom-freeserver",
         "name": "Zoom FreeServer (CFG Zoom Final)",
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
+        "family": "zoom-freeserver",
+        "family_title": "Zoom FreeServer (All Versions)",
         "version": "1.1.2",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -5607,6 +6964,40 @@ PLUGIN_CATALOG = [
         "description": "Zoom FreeServer (CFG Zoom Final) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "azkar-almuslim",
+        "name": "إذكار المسلم (Azkar AlMuslim)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
+        "version": "1.1",
+        "size": "920 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "إذكار المسلم (Azkar AlMuslim) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
+        "cmd_dpkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
+        "restart": True,
+    },
+    {
+        "id": "hisn-almuslim",
+        "name": "حصن المسلم (Hisn AlMuslim)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
+        "version": "Latest",
+        "size": "780 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "حصن المسلم (Hisn AlMuslim) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
         "restart": True,
     },
 ]
@@ -9436,6 +10827,7 @@ def _build_mobile_web_html(pin, box_name):
         'var PIN=' + json.dumps(safe_pin) + ';'
         'var PLUGINS=[];'
         'var BATCH={};'
+        'var ACTIVE_FAM=null;'
         'function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined&&txt!==null)n.textContent=txt;return n;}'
         'function showTab(i){for(var k=0;k<4;k++){document.getElementById("t"+k).style.display=(k===i?"block":"none");}var ts=document.querySelectorAll(".tab");for(var j=0;j<ts.length;j++){ts[j].classList.toggle("active",j===i);}if(i===2)loadCrashes();}'
         'function flash(id,txt,err){var e=document.getElementById(id);e.textContent=txt;e.className="msg"+(err?" err":"");e.style.display="block";}'
@@ -9443,7 +10835,8 @@ def _build_mobile_web_html(pin, box_name):
         'function updateBatchBar(){var cnt=0;for(var k in BATCH){if(BATCH[k])cnt++;}var bar=document.getElementById("batch_bar");bar.style.display=cnt>0?"block":"none";document.getElementById("batch_lbl").textContent="تم تحديد "+cnt+" إضافة للتثبيت الجماعي";}'
         'function populateCats(){var sel=document.getElementById("cat");var seen={};while(sel.options.length>1)sel.remove(1);for(var i=0;i<PLUGINS.length;i++){var c=PLUGINS[i].category||"other";if(!seen[c]){seen[c]=1;var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}}}'
         'function loadPlugins(){api("/api/plugins").then(function(d){PLUGINS=d.plugins||[];populateCats();renderPlugins();}).catch(function(err){var box=document.getElementById("plist");box.innerHTML="";var c=el("div","card");c.appendChild(el("b","","تعذر تحميل القائمة: "+err.message));var rb=el("button","btn","إعادة المحاولة");rb.type="button";rb.onclick=loadPlugins;c.appendChild(document.createElement("br"));c.appendChild(rb);box.appendChild(c);});}'
-        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var cat=document.getElementById("cat").value;var list=PLUGINS.filter(function(p){if(cat!=="all"&&p.category!==cat)return false;if(!q)return true;return (p.name+" "+p.id+" "+p.category+" "+(p.developer||"")).toLowerCase().indexOf(q)>-1;}).slice(0,80);var box=document.getElementById("plist");box.innerHTML="";if(!list.length){box.appendChild(el("div","card","لا توجد نتائج مطابقة."));return;}for(var i=0;i<list.length;i++){(function(p){var checked=!!BATCH[p.id];var card=el("div","card"+(checked?" checked":""));var top=el("div","row");var tw=el("label","title-wrap");var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=function(){if(cb.checked){BATCH[p.id]=true;card.classList.add("checked");}else{delete BATCH[p.id];card.classList.remove("checked");}updateBatchBar();};tw.appendChild(cb);tw.appendChild(el("b","",p.name));var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");top.appendChild(tw);top.appendChild(el("span","badge "+bc,p.compat_badge));card.appendChild(top);card.appendChild(el("div","sub","v"+p.version+" · "+(p.developer||"")+" · "+(p.category||"")+" · يعمل: "+p.works+" | لا يعمل: "+p.broken));var act=el("div","row");var bInst=el("button","btn","تثبيت على الرسيفر");bInst.type="button";bInst.onclick=function(){installP(p.id);};var vg=el("div","btn-group");var bOk=el("button","btn btn-ok","تعمل");bOk.type="button";bOk.onclick=function(){voteP(p.id,true);};var bBad=el("button","btn btn-warn","لا تعمل");bBad.type="button";bBad.onclick=function(){voteP(p.id,false);};vg.appendChild(bOk);vg.appendChild(bBad);act.appendChild(bInst);act.appendChild(vg);card.appendChild(act);box.appendChild(card);})(list[i]);}}'
+        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var cat=document.getElementById("cat").value;if(q)ACTIVE_FAM=null;var base=PLUGINS.filter(function(p){if(cat!=="all"&&p.category!==cat)return false;if(!q)return true;return (p.name+" "+p.id+" "+p.category+" "+(p.developer||"")+" "+(p.family_title||"")).toLowerCase().indexOf(q)>-1;});var box=document.getElementById("plist");box.innerHTML="";if(!base.length){box.appendChild(el("div","card","لا توجد نتائج مطابقة."));return;}if(ACTIVE_FAM){var fItems=base.filter(function(p){return p.family===ACTIVE_FAM;});if(!fItems.length){ACTIVE_FAM=null;}else{var hdr=el("div","card");var hr=el("div","row");hr.appendChild(el("b","", (fItems[0].family_title||ACTIVE_FAM)+" ("+fItems.length+" نسخ)"));var bb=el("button","btn btn-sec","العودة للقائمة");bb.type="button";bb.onclick=function(){ACTIVE_FAM=null;renderPlugins();};hr.appendChild(bb);hdr.appendChild(hr);box.appendChild(hdr);renderLeafCards(fItems,box);return;}}var entries=[];if(!q){var buckets={};for(var i=0;i<base.length;i++){var fk=base[i].family||"";if(fk){if(!buckets[fk])buckets[fk]=[];buckets[fk].push(base[i]);}}var seenF={};for(var j=0;j<base.length;j++){var fp=base[j];var fk2=fp.family||"";if(fk2&&buckets[fk2]&&buckets[fk2].length>=2){if(seenF[fk2])continue;seenF[fk2]=1;entries.push({isFam:true,key:fk2,title:fp.family_title||fk2,items:buckets[fk2]});}else{entries.push({isFam:false,p:fp});}}}else{for(var k=0;k<base.length;k++)entries.push({isFam:false,p:base[k]});}entries=entries.slice(0,80);var leaves=[];for(var m=0;m<entries.length;m++){var ent=entries[m];if(ent.isFam){(function(f){var card=el("div","card");var top=el("div","row");top.appendChild(el("b","",f.title));top.appendChild(el("span","badge",f.items.length+" نسخ"));card.appendChild(top);card.appendChild(el("div","sub",(f.items[0].category||"")+" · مجلد نسخ متعددة"));var bo=el("button","btn","عرض جميع النسخ ("+f.items.length+")");bo.type="button";bo.onclick=function(){ACTIVE_FAM=f.key;renderPlugins();};card.appendChild(bo);box.appendChild(card);})(ent);}else{leaves.push(ent.p);}}if(leaves.length)renderLeafCards(leaves,box);}'
+        'function renderLeafCards(list,box){for(var i=0;i<list.length;i++){(function(p){var checked=!!BATCH[p.id];var card=el("div","card"+(checked?" checked":""));var top=el("div","row");var tw=el("label","title-wrap");var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=function(){if(cb.checked){BATCH[p.id]=true;card.classList.add("checked");}else{delete BATCH[p.id];card.classList.remove("checked");}updateBatchBar();};tw.appendChild(cb);tw.appendChild(el("b","",p.name));var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");top.appendChild(tw);top.appendChild(el("span","badge "+bc,p.compat_badge));card.appendChild(top);card.appendChild(el("div","sub","v"+p.version+" · "+(p.developer||"")+" · "+(p.category||"")+" · يعمل: "+p.works+" | لا يعمل: "+p.broken));var act=el("div","row");var bInst=el("button","btn","تثبيت على الرسيفر");bInst.type="button";bInst.onclick=function(){installP(p.id);};var vg=el("div","btn-group");var bOk=el("button","btn btn-ok","تعمل");bOk.type="button";bOk.onclick=function(){voteP(p.id,true);};var bBad=el("button","btn btn-warn","لا تعمل");bBad.type="button";bBad.onclick=function(){voteP(p.id,false);};vg.appendChild(bOk);vg.appendChild(bBad);act.appendChild(bInst);act.appendChild(vg);card.appendChild(act);box.appendChild(card);})(list[i]);}}'
         'function installP(id){flash("st_msg","جارٍ إرسال أمر التثبيت للرسيفر...");api("/api/install",{plugin_id:id}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت",!d.ok);}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
         'function installBatch(){var ids=[];for(var k in BATCH){if(BATCH[k])ids.push(k);}if(!ids.length)return;flash("st_msg","جارٍ بدء التثبيت الجماعي ("+ids.length+" إضافات)...");api("/api/install_batch",{plugin_ids:ids}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت الجماعي",!d.ok);if(d.ok){BATCH={};updateBatchBar();renderPlugins();}}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
         'function voteP(id,w){api("/api/compat/vote",{plugin_id:id,works:w}).then(function(d){flash("st_msg",d.message||"تم حفظ تقييمك",!d.ok);loadPlugins();}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
@@ -9454,7 +10847,7 @@ def _build_mobile_web_html(pin, box_name):
         'function setLcd(pid){api("/api/lcd4linux/preset",{preset_id:pid}).then(function(d){flash("lcd_msg",d.message,!d.ok);}).catch(function(e){flash("lcd_msg","خطأ: "+e.message,true);});}'
         'var tabs=document.querySelectorAll(".tab");for(var ti=0;ti<tabs.length;ti++){(function(idx){tabs[idx].onclick=function(){showTab(idx);};})(ti);}'
         'document.getElementById("q").addEventListener("input",renderPlugins);'
-        'document.getElementById("cat").addEventListener("change",renderPlugins);'
+        'document.getElementById("cat").addEventListener("change",function(){ACTIVE_FAM=null;renderPlugins();});'
         'document.getElementById("btn_batch_go").addEventListener("click",installBatch);'
         'document.getElementById("btn_batch_clr").addEventListener("click",function(){BATCH={};updateBatchBar();renderPlugins();});'
         'document.getElementById("btn_send_iptv").addEventListener("click",sendIptv);'
@@ -9563,6 +10956,8 @@ class MizouWebRemoteManager(object):
                                     "name": p.get("name", ""),
                                     "developer": p.get("developer", ""),
                                     "category": p.get("category", ""),
+                                    "family": p.get("family", ""),
+                                    "family_title": p.get("family_title", ""),
                                     "version": p.get("version", ""),
                                     "compat_badge": badge,
                                     "compat_state": state,
@@ -11032,6 +12427,8 @@ class Mizou1984StoreScreen(Screen):
         self.mode = "categories"
         self.current_hub = None
         self.current_category = "all"
+        self.current_family = None
+        self.current_family_title = ""
         self.current_uninstall_filter = "all"
         self.pending_remove_item = None
         self.doctor_items = []
@@ -11146,7 +12543,7 @@ class Mizou1984StoreScreen(Screen):
                 "cancel": self.onBack,
                 "back": self.onBack,
                 "red": self.onBack,
-                "green": self.onOk,
+                "green": self.onGreen,
                 "yellow": self.onAutoUpdateAll,
                 "blue": self.onCheckStoreUpdate,
                 "menu": self.onOpenMenu,
@@ -11466,6 +12863,8 @@ class Mizou1984StoreScreen(Screen):
         if not isinstance(data, dict):
             return None
         if self.mode == "plugins":
+            if data.get("_is_family"):
+                return None
             pid = data.get("id", "")
             if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS or pid in INTERACTIVE_AUTO_PICON_IDS:
                 return None
@@ -11477,13 +12876,26 @@ class Mizou1984StoreScreen(Screen):
     def _update_batch_green_btn(self):
         cnt = len(self.batch_order)
         if self.mode == "plugins":
-            self["key_green"].setText((self.t("batch_install") % cnt) if cnt > 0 else self.t("install"))
+            if cnt > 0:
+                self["key_green"].setText(self.t("batch_install") % cnt)
+            else:
+                sel = self._get_selected_pair()
+                if sel and isinstance(sel[1], dict) and sel[1].get("_is_family"):
+                    self["key_green"].setText(self.t("open_cat"))
+                else:
+                    self["key_green"].setText(self.t("install"))
             self["detail_hint"].setText(self.t("hint_batch") % cnt)
         elif self.mode == "uninstall_list":
             self["key_green"].setText((self.t("batch_remove") % cnt) if cnt > 0 else self.t("remove"))
             self["detail_hint"].setText(self.t("hint_batch") % cnt)
 
     def _format_plugin_row(self, p):
+        if p.get("_is_family"):
+            fname = to_e2_str(p.get("name", ""))
+            cnt = int(p.get("count", len(p.get("items", []))))
+            sel_cnt = sum([1 for x in p.get("items", []) if x.get("id") in self.batch_selected])
+            sel_tag = " [v:%d]" % sel_cnt if sel_cnt > 0 else ""
+            return "    [+] %s  (%s)%s" % (fname, self.t("family_editions") % cnt, sel_tag)
         pid = p.get("id", "")
         dev = to_e2_str(p.get("developer", ""))
         live_tag = self.t("ver_live_tag")
@@ -11561,6 +12973,14 @@ class Mizou1984StoreScreen(Screen):
         if raw.startswith("[v] "):
             raw = raw[4:].strip()
         if self.mode == "plugins" and isinstance(payload, dict):
+            if payload.get("_is_family"):
+                title = to_e2_str(payload.get("name", raw))
+                cnt = int(payload.get("count", 0))
+                dev = to_e2_str(payload.get("developer", ""))
+                sel_cnt = sum([1 for x in payload.get("items", []) if x.get("id") in self.batch_selected])
+                chk = "[v:%d] %d" % (sel_cnt, cnt) if sel_cnt > 0 else "[+%d]" % cnt
+                sub = ("%s  |  %s" % (self.t("family_editions") % cnt, dev)) if dev else (self.t("family_editions") % cnt)
+                return (title[:38], sub[:34], chk)
             title = to_e2_str(payload.get("name", raw))
             ver = to_e2_str(payload.get("version", ""))
             dev = to_e2_str(payload.get("developer", ""))
@@ -11679,7 +13099,8 @@ class Mizou1984StoreScreen(Screen):
             return
         key = self._item_batch_key(cur[1])
         if not key:
-            self.session.open(MessageBox, "This interactive item must be opened individually with OK.", MessageBox.TYPE_INFO, timeout=3)
+            msg = self.t("family_batch_msg") if cur[1].get("_is_family") else "This interactive item must be opened individually with OK."
+            self.session.open(MessageBox, msg, MessageBox.TYPE_INFO, timeout=3)
             return
         if key in self.batch_selected:
             del self.batch_selected[key]
@@ -11918,6 +13339,25 @@ class Mizou1984StoreScreen(Screen):
             self["detail_desc"].setText(to_e2_str(item.get("desc", "")))
         elif self.mode == "plugins":
             p = sel[1]
+            self._update_batch_green_btn()
+            if isinstance(p, dict) and p.get("_is_family"):
+                cnt = int(p.get("count", len(p.get("items", []))))
+                ftitle = to_e2_str(p.get("name", ""))
+                self["detail_kicker"].setText(self.t("family_kicker"))
+                self["detail_title"].setText("%s  (%s)" % (ftitle, self.t("family_editions") % cnt))
+                self["detail_meta"].setText(
+                    "%s\n%s\n%s"
+                    % (
+                        self.t("dev_label") % to_e2_str(p.get("developer", "Multiple")),
+                        self.t("family_count_meta") % cnt,
+                        self.t("family_open_hint"),
+                    )
+                )
+                names_preview = "\n".join(["- %s (v%s)" % (to_e2_str(x.get("name", "")), to_e2_str(x.get("version", ""))) for x in p.get("items", [])[:5]])
+                if cnt > 5:
+                    names_preview += "\n+ %d more..." % (cnt - 5)
+                self["detail_desc"].setText(names_preview)
+                return
             dev = to_e2_str(p.get("developer", "Official Developer"))
             pid = p.get("id", "")
             with _LIVE_VER_LOCK:
@@ -12297,16 +13737,70 @@ class Mizou1984StoreScreen(Screen):
         cmd = build_repair_all_cmd(self.doctor_items)
         self.runConsoleCmd("mizou1984 Doctor — Auto-Repairing All Issues", cmd, self.onDoctorRepairFinished)
 
-    def loadPlugins(self, cat_id):
+    def _build_grouped_plugin_entries(self, items, cat_id):
+        fam_buckets = {}
+        for p in items:
+            fk = p.get("family") or ""
+            if fk:
+                fam_buckets.setdefault(fk, []).append(p)
+        seen_fams = set()
+        out = []
+        pinned = []
+        for p in items:
+            if p.get("id") in INTERACTIVE_AUTO_PICON_IDS:
+                pinned.append((self._format_plugin_row(p), p))
+                continue
+            fk = p.get("family") or ""
+            if fk and len(fam_buckets.get(fk, [])) >= 2:
+                if fk in seen_fams:
+                    continue
+                seen_fams.add(fk)
+                f_items = fam_buckets[fk]
+                ftitle = to_e2_str(p.get("family_title") or fk.upper())
+                devs = []
+                for x in f_items:
+                    dn = to_e2_str(x.get("developer", ""))
+                    if dn and dn not in devs:
+                        devs.append(dn)
+                sample_names = ", ".join([to_e2_str(x.get("name", "")) for x in f_items[:5]])
+                fam_obj = {
+                    "_is_family": True,
+                    "family": fk,
+                    "family_title": ftitle,
+                    "name": ftitle,
+                    "category": cat_id if cat_id != "all" else to_e2_str(f_items[0].get("category", "all")),
+                    "developer": ", ".join(devs[:2]) + (" +%d" % (len(devs) - 2) if len(devs) > 2 else ""),
+                    "version": "%d" % len(f_items),
+                    "size": "%d Versions" % len(f_items),
+                    "count": len(f_items),
+                    "items": f_items,
+                    "description": "%s (%d): %s" % (ftitle, len(f_items), sample_names),
+                }
+                out.append((self._format_plugin_row(fam_obj), fam_obj))
+            else:
+                out.append((self._format_plugin_row(p), p))
+        out.sort(key=lambda pair: to_e2_str(pair[1].get("name", "")).lower())
+        return pinned + out
+
+    def loadPlugins(self, cat_id, family_key=None, family_title="", preserve_batch=False):
         self.mode = "plugins"
         self.current_category = cat_id
-        self._clear_batch()
+        self.current_family = family_key
+        self.current_family_title = family_title
+        if not preserve_batch:
+            self._clear_batch()
         filtered = list(self._cat_plugins.get(cat_id, []))
-        if cat_id in ("picons_feeds", "skins"):
-            filtered = [p for p in filtered if p.get("id") != "skyblue-auto-picons"]
-            filtered.insert(0, dict(AUTO_PICON_STUDIO_ITEM))
-        entries = [(self._format_plugin_row(p), p) for p in filtered]
-        self["list_title"].setText(self.t("plugins_in_cat") % len(entries))
+        if family_key:
+            fam_items = [p for p in filtered if (p.get("family") or "") == family_key]
+            entries = [(self._format_plugin_row(p), p) for p in fam_items]
+            ftitle = family_title or (fam_items[0].get("family_title") if fam_items else family_key)
+            self["list_title"].setText(self.t("family_list_title") % (to_e2_str(ftitle), len(entries)))
+        else:
+            if cat_id in ("picons_feeds", "skins"):
+                filtered = [p for p in filtered if p.get("id") != "skyblue-auto-picons"]
+                filtered.insert(0, dict(AUTO_PICON_STUDIO_ITEM))
+            entries = self._build_grouped_plugin_entries(filtered, cat_id)
+            self["list_title"].setText(self.t("plugins_in_cat") % len(entries))
         self._set_entries(entries)
         self["key_red"].setText(self.t("back"))
         self["key_green"].setText(self.t("install"))
@@ -12471,7 +13965,7 @@ class Mizou1984StoreScreen(Screen):
 
     def openRateSelectedPlugin(self):
         sel = self._get_selected_pair()
-        if self.mode != "plugins" or not sel or not isinstance(sel[1], dict):
+        if self.mode != "plugins" or not sel or not isinstance(sel[1], dict) or sel[1].get("_is_family"):
             self.session.open(MessageBox, "Select a plugin inside any category first, then press MENU to rate compatibility.", MessageBox.TYPE_INFO, timeout=4)
             return
         p = sel[1]
@@ -12671,6 +14165,8 @@ class Mizou1984StoreScreen(Screen):
                 items.append(p)
         self.mode = "plugins"
         self.current_category = "all"
+        self.current_family = None
+        self.current_family_title = ""
         self._clear_batch()
         entries = [(self._format_plugin_row(p), p) for p in items]
         self["list_title"].setText(self.t("filter_title") % (label_txt.split("  ")[0], len(entries)))
@@ -12752,7 +14248,7 @@ class Mizou1984StoreScreen(Screen):
             if self.mode == "categories":
                 self.loadCategories()
             elif self.mode == "plugins":
-                self.loadPlugins(self.current_category)
+                self.loadPlugins(self.current_category, family_key=self.current_family, family_title=self.current_family_title, preserve_batch=True)
             elif self.mode == "doctor_list":
                 self.loadDoctorScan()
             elif self.mode == "uninstall_menu":
@@ -13104,7 +14600,7 @@ class Mizou1984StoreScreen(Screen):
             return
         items = [self.batch_selected[k] for k in self.batch_order if k in self.batch_selected]
         self._clear_batch()
-        self.loadPlugins(self.current_category)
+        self.loadPlugins(self.current_category, family_key=self.current_family, family_title=self.current_family_title)
         if items:
             self._pending_needs_gui_restart = any(
                 bool(p.get("restart", False))
@@ -13125,12 +14621,26 @@ class Mizou1984StoreScreen(Screen):
             cmd = build_batch_remove_cmd(items)
             self.runConsoleCmd("mizou1984 Batch Uninstall (%d items)" % len(items), cmd, self.onUninstallFinished)
 
-    def onOk(self):
+    def onGreen(self):
         if self.mode in ("plugins", "uninstall_list") and len(self.batch_order) > 0:
             self.executeBatchAction()
             return
+        self.onOk()
+
+    def onOk(self):
         sel = self._get_selected_pair()
         if not sel:
+            return
+        if self.mode == "plugins" and isinstance(sel[1], dict) and sel[1].get("_is_family"):
+            self.loadPlugins(
+                self.current_category,
+                family_key=sel[1].get("family"),
+                family_title=to_e2_str(sel[1].get("name", "")),
+                preserve_batch=True,
+            )
+            return
+        if self.mode in ("plugins", "uninstall_list") and len(self.batch_order) > 0:
+            self.executeBatchAction()
             return
         if self.mode == "categories":
             if sel[1] == "__crash_doctor__":
@@ -13310,7 +14820,9 @@ class Mizou1984StoreScreen(Screen):
         elif self.mode == "image_brands":
             self.loadPlugins(self.current_category)
         elif self.mode == "plugins":
-            if self.current_hub:
+            if getattr(self, "current_family", None):
+                self.loadPlugins(self.current_category, family_key=None, preserve_batch=True)
+            elif self.current_hub:
                 self.loadHubCategories(self.current_hub)
             else:
                 self.loadCategories()
@@ -13398,7 +14910,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.3.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.4.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -13498,12 +15010,6 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/levi-45/Addon/main/installer.sh -O - | /bin/sh'
       PLUGIN_NAME="Levi45 Addons Panel"
       ;;
-    "skyblue-panel")
-      API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
-      PLUGIN_NAME="SkyBlue Store"
-      ;;
     "ciefp-panel")
       API_URL="https://api.github.com/repos/ciefp/CiefpPlugins/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh'
@@ -13580,7 +15086,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/ziko-ZR1/IPAudio/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh'
-      PLUGIN_NAME="IPAudioPlus / IPAudio Pro"
+      PLUGIN_NAME="IPAudio Pro (ElieSat Multi-Arch)"
       ;;
     "xtraevent")
       API_URL="https://api.github.com/repos/digiteng/xtra/commits?per_page=1"
@@ -13712,7 +15218,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh'
-      PLUGIN_NAME="PowerCam Universal (الباور كام)"
+      PLUGIN_NAME="PowerCam Universal (MOHAMED_OS / ElieSat)"
       ;;
     "cccam-universal")
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
@@ -13796,7 +15302,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh'
-      PLUGIN_NAME="UltraCam Universal (الألترا كام)"
+      PLUGIN_NAME="UltraCam Universal (MOHAMED_OS / ElieSat)"
       ;;
     "xstreamity")
       API_URL="https://api.github.com/repos/kiddac/XStreamity/commits?per_page=1"
@@ -13844,7 +15350,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://gitlab.com/api/v4/projects/zadmario%2Fe2iplayer/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh'
-      PLUGIN_NAME="E2iPlayer (ZadMario / MOHAMED_OS)"
+      PLUGIN_NAME="E2iPlayer (ElieSat Main Edition)"
       ;;
     "youtube-e2")
       API_URL="https://api.github.com/repos/Taapat/enigma2-plugin-youtube/commits?per_page=1"
@@ -15142,6 +16648,294 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='echo "[mizou1984] Browse Neutrino Tangos directly inside mizou1984 Store -> Images"'
       PLUGIN_NAME="Neutrino / Tangos Linux TV OS (Live)"
       ;;
+    "skybluestore-elfatlawi")
+      API_URL="https://api.github.com/repos/tarek1902/SkyBlueStore/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh'
+      PLUGIN_NAME="Sky Blue Store (محمد الفتلاوي)"
+      ;;
+    "mohamed-store")
+      API_URL="https://api.github.com/repos/tarek1902/MohamedStore/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh'
+      PLUGIN_NAME="Mohamed Store (Tarek-panel)"
+      ;;
+    "emil-remove-panel")
+      API_URL="https://api.github.com/repos/emilnabil/download-plugins/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh'
+      PLUGIN_NAME="Emil Remove Panel"
+      ;;
+    "emil-panel-pro")
+      API_URL="https://api.github.com/repos/emilnabil/download-plugins/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh'
+      PLUGIN_NAME="Emil Panel Pro"
+      ;;
+    "mizou-screenshot")
+      API_URL="https://api.github.com/repos/mizouh1984/MizouScreenShot-Enigma2/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh'
+      PLUGIN_NAME="MizouScreenShot (Enigma2)"
+      ;;
+    "alternative-softcam-manager")
+      API_URL="https://api.github.com/repos/Saiedf/alternativesoftcammanager/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh'
+      PLUGIN_NAME="Alternative SoftCam Manager"
+      ;;
+    "azkar-almuslim")
+      API_URL="https://api.github.com/repos/emil237/plugins/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/azkar.tar.gz && (wget -q "--no-check-certificate" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz'
+      CMD_DPKG='rm -f /tmp/azkar.tar.gz && (wget -q "--no-check-certificate" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz'
+      PLUGIN_NAME="إذكار المسلم (Azkar AlMuslim)"
+      ;;
+    "hisn-almuslim")
+      API_URL="https://api.github.com/repos/emilnabil/download-plugins/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh'
+      PLUGIN_NAME="حصن المسلم (Hisn AlMuslim)"
+      ;;
+    "ipaudiopro-tarek")
+      API_URL="https://api.github.com/repos/tarek1902/IPAudioPro/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh'
+      PLUGIN_NAME="IPAudio Pro v2.0 (Tarek Edition)"
+      ;;
+    "ipaudiopro-zkhadiri")
+      API_URL="https://api.github.com/repos/zKhadiri/IPAudioPro-Releases-/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="IPAudio Pro Official (zKhadiri Releases)"
+      ;;
+    "ipaudiopro-meggi")
+      API_URL="https://api.github.com/repos/meggi444/IPAudioPro-Releases-/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="IPAudio Pro Universal (Meggi444)"
+      ;;
+    "supcam-oscam-11991")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh'
+      PLUGIN_NAME="SupCam + OSCam 11991-r802 (Ham-ahmed)"
+      ;;
+    "supcam-oscam-11725")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/supcam.ipk && wget -q "--no-check-certificate" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk'
+      CMD_DPKG='rm -f /tmp/supcam.deb && wget -q "--no-check-certificate" -O /tmp/supcam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.deb && dpkg -i --force-overwrite /tmp/supcam.deb && apt-get -f install -y && rm -f /tmp/supcam.deb'
+      PLUGIN_NAME="SupCam + OSCam 11725-r798 (Emil IPK)"
+      ;;
+    "supcam-ncam-mohamed")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh'
+      PLUGIN_NAME="SupCam + NCam Universal (MOHAMED_OS)"
+      ;;
+    "ultracam-oscam-11991")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh'
+      PLUGIN_NAME="UltraCam + OSCam 11991-r802 (Ham-ahmed)"
+      ;;
+    "ultracam-classic-ipk")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/ultracam.ipk && wget -q "--no-check-certificate" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk'
+      CMD_DPKG='rm -f /tmp/ultracam.deb && wget -q "--no-check-certificate" -O /tmp/ultracam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.deb && dpkg -i --force-overwrite /tmp/ultracam.deb && apt-get -f install -y && rm -f /tmp/ultracam.deb'
+      PLUGIN_NAME="UltraCam v1.0 Official Package (IPK/DEB)"
+      ;;
+    "ultracam-ncam-mohamed")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh'
+      PLUGIN_NAME="UltraCam + NCam Universal (MOHAMED_OS)"
+      ;;
+    "powercam-oscam-11991")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh'
+      PLUGIN_NAME="PowerCam + OSCam 11991-emu-r802 (Ham-ahmed)"
+      ;;
+    "powercam-30-ipk")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/powercam.ipk && wget -q "--no-check-certificate" -O /tmp/powercam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/powercam.ipk && rm -f /tmp/powercam.ipk'
+      CMD_DPKG='rm -f /tmp/powercam.deb && wget -q "--no-check-certificate" -O /tmp/powercam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.deb && dpkg -i --force-overwrite /tmp/powercam.deb && apt-get -f install -y && rm -f /tmp/powercam.deb'
+      PLUGIN_NAME="PowerCam v3.0 Official Package (IPK/DEB)"
+      ;;
+    "powercam-ncam-mohamed")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh'
+      PLUGIN_NAME="PowerCam + NCam Universal (MOHAMED_OS)"
+      ;;
+    "tivimate-e2")
+      API_URL="https://api.github.com/repos/opesboy/TiviMateE2/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh'
+      PLUGIN_NAME="TiviMateE2 Player v1.0.50"
+      ;;
+    "tv-garden")
+      API_URL="https://api.github.com/repos/OwnerPlugins/TVGarden/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="TV Garden v3.0 (World Live TV)"
+      ;;
+    "tsmedia-e2")
+      API_URL="https://api.github.com/repos/emil237/plugins/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/tsmedia_all.ipk && (wget -q "--no-check-certificate" -O /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tsmedia_all.ipk && rm -f /tmp/tsmedia_all.ipk'
+      CMD_DPKG='rm -rf /tmp/tsmedia_unpack && mkdir -p /tmp/tsmedia_unpack && (wget -q "--no-check-certificate" -O /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && (cd /tmp/tsmedia_unpack && ar -x p.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/tsmedia_unpack'
+      PLUGIN_NAME="TSmedia Media Center (All Images)"
+      ;;
+    "e2kodi")
+      API_URL=""
+      CMD_OPKG='python3 -c "import re,urllib.request,os,subprocess; tx=urllib.request.urlopen('\''https://j00zek.github.io/eeRepo/Packages'\'',timeout=15).read().decode('\''utf-8'\'','\''ignore'\''); iv=open('\''/etc/image-version'\'').read().lower() if os.path.exists('\''/etc/image-version'\'') else '\'''\''; import sys; pv=sys.version_info; k='\''openpli-scarthgap'\'' if '\''openpli'\'' in iv else ('\''atv8-py314'\'' if (pv[0]==3 and pv[1]>=14) or '\''8.0'\'' in iv else ('\''atv76-hyperionx2'\'' if '\''7.6'\'' in iv or '\''hyperion'\'' in iv else '\''atv751-atv74'\'')); m=re.search(r'\''Filename:\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-'\''+k+r'\''_[^\\s]+\\.ipk)'\'',tx); fn=m.group(1) if m else re.search(r'\''Filename:\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-[^\\s]+\\.ipk)'\'',tx).group(1); url='\''https://j00zek.github.io/eeRepo/'\''+fn; print('\''[mizou1984] Downloading:'\'',url); urllib.request.urlretrieve(url,'\''/tmp/e2kodi.ipk'\''); rc=subprocess.call(['\''opkg'\'','\''install'\'','\''--force-overwrite'\'','\''/tmp/e2kodi.ipk'\'']); os.remove('\''/tmp/e2kodi.ipk'\''); sys.exit(rc)"'
+      CMD_DPKG='echo "[mizou1984] E2Kodi eeRepo packages require an opkg Python 3 image (OpenATV / OpenPLi / Hyperion)." && exit 1'
+      PLUGIN_NAME="E2Kodi Media Player (j00zek eeRepo)"
+      ;;
+    "e2iplayer-mohamed19os")
+      API_URL="https://api.github.com/repos/MOHAMED19OS/Install_E2I/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (MOHAMED19OS Official)"
+      ;;
+    "e2iplayer-oe-mirrors")
+      API_URL="https://api.github.com/repos/oe-mirrors/e2iplayer/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (OE-Mirrors Python 3)"
+      ;;
+    "e2iplayer-biko73")
+      API_URL="https://api.github.com/repos/biko-73/E2IPlayer/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (Biko-73 Edition)"
+      ;;
+    "e2iplayer-zadmario")
+      API_URL="https://gitlab.com/api/v4/projects/zadmario%2Fe2iplayer/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (ZadMario Official)"
+      ;;
+    "e2iplayer-maxbambi")
+      API_URL="https://gitlab.com/api/v4/projects/maxbambi%2Fe2iplayer/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (MaxBambi Edition)"
+      ;;
+    "e2iplayer-angelheart")
+      API_URL="https://api.github.com/repos/angelheart150/My_e2iplayer_hosts/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (AngelHeart Arabic Hosts)"
+      ;;
+    "e2iplayer-emil237")
+      API_URL="https://api.github.com/repos/emil237/iptvplayer/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer / IPTVPlayer (Emil237)"
+      ;;
+    "e2iplayer-eliesat-oem")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh'
+      PLUGIN_NAME="E2iPlayer (ElieSat OEM Edition)"
+      ;;
+    "cineview-fhd")
+      API_URL="https://api.github.com/repos/emilnabil/download-plugins/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh'
+      PLUGIN_NAME="CinemaView FHD (CineView MLA)"
+      ;;
+    "red-knight-fhd")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fskins/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh'
+      PLUGIN_NAME="Red Knight FHD"
+      ;;
+    "artemis-fhd-eliesat")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fskins/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh'
+      PLUGIN_NAME="Artemis FHD v6.3 (ElieSat Universal)"
+      ;;
+    "artemis-fhd-dragon")
+      API_URL="https://api.github.com/repos/emil237/skins-openatv/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh'
+      PLUGIN_NAME="Artemis FHD Mod Dragon v8.5"
+      ;;
+    "artemis-fhd-vuplus7")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/artemis_vu7.ipk && wget -q "--no-check-certificate" -O /tmp/artemis_vu7.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/artemis_vu7.ipk && rm -f /tmp/artemis_vu7.ipk'
+      CMD_DPKG='rm -rf /tmp/artemis_vu7 && mkdir -p /tmp/artemis_vu7 && wget -q "--no-check-certificate" -O /tmp/artemis_vu7/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && (cd /tmp/artemis_vu7 && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/artemis_vu7'
+      PLUGIN_NAME="Artemis FHD (Vuplus7 OpenATV)"
+      ;;
+    "artemis-fhd-pli")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh'
+      PLUGIN_NAME="Artemis FHD X-Mod H.Ahmed (OpenPLi)"
+      ;;
+    "mx-live-fhd-ham")
+      API_URL="https://api.github.com/repos/Ham-ahmed/mx/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh'
+      PLUGIN_NAME="MX Live FHD (Hamdy Ahmed Mod)"
+      ;;
+    "mx-live-fhd-obh")
+      API_URL=""
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh'
+      PLUGIN_NAME="MX Live FHD v2.0 (OpenBH)"
+      ;;
+    "mx-slim-fhd-obh")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/mxslim.ipk && wget -q "--no-check-certificate" -O /tmp/mxslim.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && opkg install --force-overwrite --force-depends /tmp/mxslim.ipk && rm -f /tmp/mxslim.ipk'
+      CMD_DPKG='rm -rf /tmp/mxslim_u && mkdir -p /tmp/mxslim_u && wget -q "--no-check-certificate" -O /tmp/mxslim_u/s.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && (cd /tmp/mxslim_u && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/mxslim_u'
+      PLUGIN_NAME="MX Slim Line NP v3.0 FHD"
+      ;;
+    "mx-slim-fhd-ashawky")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/mxslim_as.tar.gz && wget -q "--no-check-certificate" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz'
+      CMD_DPKG='rm -f /tmp/mxslim_as.tar.gz && wget -q "--no-check-certificate" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz'
+      PLUGIN_NAME="MX Slim FHD (A.Shawky Mod)"
+      ;;
+    "mx-prio-fhd")
+      API_URL="https://api.github.com/repos/emil237/skins-enigma2/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/mxprio.tar.gz && wget -q "--no-check-certificate" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz'
+      CMD_DPKG='rm -f /tmp/mxprio.tar.gz && wget -q "--no-check-certificate" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz'
+      PLUGIN_NAME="MX Prio FHD (H.Ahmed Xtra Mod)"
+      ;;
+    "youvix-px-fhd")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fskins/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh'
+      PLUGIN_NAME="YouViX PX FHD (Hamdy Mod)"
+      ;;
+    "youvix-xe-fhd")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fskins/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh'
+      PLUGIN_NAME="YouViX XE FHD (Hamdy Mod)"
+      ;;
+    "blackspa-fhd")
+      API_URL=""
+      CMD_OPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "mips"; then BASE="https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el"; SFX="mips32el"; else BASE="https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4"; SFX="cortexa15hf-neon-vfpv4"; fi; mkdir -p /tmp/bspa && for P in "components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk" "openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk" "enigma2-plugin-extensions-blackspapanel_1.1+git0+692385a83b-r0_${SFX}.ipk" "enigma2-plugin-extensions-spametrixjr_1.1+git0+692385a83b-r0_${SFX}.ipk" "enigma2-plugin-skins-blackspa1080_1.1+git0+692385a83b-r0_${SFX}.ipk"; do wget -q "--no-check-certificate" -O "/tmp/bspa/$P" "$BASE/$P"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/bspa/*.ipk && rm -rf /tmp/bspa'
+      CMD_DPKG='echo "[mizou1984] BlackSPA FHD requires an opkg Enigma2 image (OpenSPA recommended)." && exit 1'
+      PLUGIN_NAME="BlackSPA FHD 1080 (OpenSPA Official)"
+      ;;
+    "openplus-hd-raed")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/openplus_raed.ipk && wget -q "--no-check-certificate" -O /tmp/openplus_raed.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && opkg install --force-overwrite --force-depends /tmp/openplus_raed.ipk && rm -f /tmp/openplus_raed.ipk'
+      CMD_DPKG='rm -rf /tmp/op_raed && mkdir -p /tmp/op_raed && wget -q "--no-check-certificate" -O /tmp/op_raed/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && (cd /tmp/op_raed && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/op_raed'
+      PLUGIN_NAME="OpenPlus FHD Mod by RAED"
+      ;;
+    "openplus-1080-openspa")
+      API_URL=""
+      CMD_OPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "mips"; then BASE="https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el"; SFX="mips32el"; else BASE="https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4"; SFX="cortexa15hf-neon-vfpv4"; fi; mkdir -p /tmp/op1080 && for P in "components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk" "openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk" "enigma2-plugin-extensions-openplusskinpanel_1.0+git0+692385a83b-r0_${SFX}.ipk" "enigma2-plugin-skins-openplus1080_1.0+git0+692385a83b-r0_${SFX}.ipk"; do wget -q "--no-check-certificate" -O "/tmp/op1080/$P" "$BASE/$P"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/op1080/*.ipk && rm -rf /tmp/op1080'
+      CMD_DPKG='echo "[mizou1984] OpenPlus 1080 requires an opkg Enigma2 image (OpenSPA recommended)." && exit 1'
+      PLUGIN_NAME="OpenPlus 1080 FHD (OpenSPA Official)"
+      ;;
     *)
       continue
       ;;
@@ -15151,7 +16945,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.3.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.4.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -15216,7 +17010,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.3.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.4.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -15236,7 +17030,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.3.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.4.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -15244,7 +17038,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.3.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.4.0}..."
 sync
 sleep 1
 

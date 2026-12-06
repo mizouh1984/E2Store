@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.3.0",
-  "updated_at": "2026-12-05",
+  "version": "6.4.0",
+  "updated_at": "2026-12-06",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -55,23 +55,6 @@
       "by_image": {}
     },
     "levi45-panel": {
-      "py": [
-        "py3",
-        "py2"
-      ],
-      "arch": [
-        "all",
-        "arm",
-        "aarch64",
-        "mips"
-      ],
-      "images": "all",
-      "badge": "Py3/Py2 / ALL",
-      "works": 0,
-      "broken": 0,
-      "by_image": {}
-    },
-    "skyblue-panel": {
       "py": [
         "py3",
         "py2"
@@ -4750,6 +4733,856 @@
       ],
       "images": "all",
       "badge": "Py3 / ARM/ARM64",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "skybluestore-elfatlawi": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openpli",
+        "openbh",
+        "egami",
+        "pure2",
+        "openspa",
+        "openvix"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mohamed-store": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "emil-remove-panel": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "emil-panel-pro": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mizou-screenshot": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "alternative-softcam-manager": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "azkar-almuslim": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "hisn-almuslim": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ipaudiopro-tarek": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ipaudiopro-zkhadiri": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ipaudiopro-meggi": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "supcam-oscam-11991": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "supcam-oscam-11725": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "supcam-ncam-mohamed": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ultracam-oscam-11991": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ultracam-classic-ipk": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ultracam-ncam-mohamed": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "powercam-oscam-11991": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "powercam-30-ipk": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "powercam-ncam-mohamed": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "tivimate-e2": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "tv-garden": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "tsmedia-e2": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2kodi": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openpli",
+        "hyperion",
+        "openbh",
+        "egami"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-mohamed19os": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-oe-mirrors": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-biko73": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-zadmario": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-maxbambi": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-angelheart": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-emil237": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "e2iplayer-eliesat-oem": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "cineview-fhd": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openbh",
+        "openvix",
+        "openpli",
+        "egami"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "red-knight-fhd": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "artemis-fhd-eliesat": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "artemis-fhd-dragon": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "egami",
+        "pure2",
+        "openbh"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "artemis-fhd-vuplus7": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "egami",
+        "pure2"
+      ],
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "artemis-fhd-pli": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openpli",
+        "satdreamgr"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mx-live-fhd-ham": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openbh",
+        "openatv",
+        "openvix",
+        "egami"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mx-live-fhd-obh": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openbh",
+        "openvix"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mx-slim-fhd-obh": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openbh",
+        "openatv",
+        "openvix"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mx-slim-fhd-ashawky": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openbh",
+        "openatv",
+        "openvix"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mx-prio-fhd": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openbh",
+        "openatv",
+        "openvix",
+        "egami"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "youvix-px-fhd": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openvix",
+        "openatv",
+        "openbh"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "youvix-xe-fhd": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openvix",
+        "openatv",
+        "openbh"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "blackspa-fhd": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "mips"
+      ],
+      "images": [
+        "openspa",
+        "openatv"
+      ],
+      "badge": "Py3 / ARM/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "openplus-hd-raed": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "openplus-1080-openspa": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "arm",
+        "mips"
+      ],
+      "images": [
+        "openspa",
+        "openatv"
+      ],
+      "badge": "Py3 / ARM/MIPS",
       "works": 0,
       "broken": 0,
       "by_image": {}

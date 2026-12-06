@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "6.3.0",
-  "updated_at": "2026-12-05",
+  "store_version": "6.4.0",
+  "updated_at": "2026-12-06",
   "changelog": [
-    "NEW (v6.3.0): Added CiefpSfiles, CiefpXfiles, CiefpsettingsPanel v7.4, CiefpE2editor, MagicPanelMax v15.2, ES-IPTVPlayer & ES-Translator",
-    "NEW (v6.3.0): Added ChannelLingo AI Whisper v1.15, ChannelTint (Colorizer Pro), Enigma Prayer, Enigma Translate, EnigmaTube 4K (Py3.9-3.14) & Obsidian-FHD Skin",
-    "NEW (v6.3.0): Added 20+ brand-new plugins (SimplySports, SimplyScores, SimplySportsBar, UltraStalker, GlobalTranslatePro, SubExtractorLite, MyHits, OpenCamView...) & 10 Live Images (OpenVision, Novaler 4K, Newnigma2, AreaDeltaSat, CorvoBoys, NonSoloSat, CobraLibero, SatLodge, Define OS, Neutrino)",
-    "FIX (v6.3.0): Safe GUI-restart guard blocks premature killall/init4 inside third-party scripts so installs complete cleanly to [OK]"
+    "NEW (v6.4.0): Smart Multi-Version Grouping across ALL categories (OSCam, NCam, CCcam, SupCam, UltraCam, PowerCam, E2iPlayer, IPAudio Pro, XtraEvent, Artemis FHD, NeoBoot, Skins...)",
+    "NEW (v6.4.0): Added Sky Blue Store (Elfatlawi), Mohamed Store, Emil Remove Panel, Emil Panel Pro, MizouScreenShot v1.0.3 & Alternative SoftCam Manager",
+    "NEW (v6.4.0): Added Azkar & Hisn AlMuslim, TiviMateE2 v1.0.50, TV Garden v3.0, TSmedia, E2Kodi, 8 E2iPlayer editions, SupCam/UltraCam/PowerCam packs & 16 new Skins (CinemaView, Red Knight, Artemis, MX Live/Slim/Prio, YouViX, BlackSPA, OpenPlus)",
+    "REMOVE (v6.4.0): Removed broken SkyBlue Store (madhouse_dreamsat)"
   ],
   "plugins": [
     {
@@ -286,6 +286,18 @@
       "restart": true
     },
     {
+      "id": "alternative-softcam-manager",
+      "name": "Alternative SoftCam Manager",
+      "developer": "Saiedf & IET5 Team",
+      "category": "softcams",
+      "version": "Latest",
+      "size": "410 KB",
+      "description": "Alternative SoftCam Manager by Saiedf & IET5 Team — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "ansite-plugin",
       "name": "Ansite",
       "developer": "MOHAMED_OS",
@@ -320,6 +332,54 @@
       "cmd_opkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
       "cmd_dpkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
       "restart": false
+    },
+    {
+      "id": "artemis-fhd-vuplus7",
+      "name": "Artemis FHD (Vuplus7 OpenATV)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "7.5 MB",
+      "description": "Artemis FHD (Vuplus7 OpenATV) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/artemis_vu7.ipk && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/artemis_vu7.ipk && rm -f /tmp/artemis_vu7.ipk",
+      "cmd_dpkg": "rm -rf /tmp/artemis_vu7 && mkdir -p /tmp/artemis_vu7 && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && (cd /tmp/artemis_vu7 && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/artemis_vu7",
+      "restart": true
+    },
+    {
+      "id": "artemis-fhd-dragon",
+      "name": "Artemis FHD Mod Dragon v8.5",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "skins",
+      "version": "8.5",
+      "size": "9.4 MB",
+      "description": "Artemis FHD Mod Dragon v8.5 by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "artemis-fhd-eliesat",
+      "name": "Artemis FHD v6.3 (ElieSat Universal)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "skins",
+      "version": "6.3",
+      "size": "8.2 MB",
+      "description": "Artemis FHD v6.3 (ElieSat Universal) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "artemis-fhd-pli",
+      "name": "Artemis FHD X-Mod H.Ahmed (OpenPLi)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "2.0",
+      "size": "8.0 MB",
+      "description": "Artemis FHD X-Mod H.Ahmed (OpenPLi) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
+      "restart": true
     },
     {
       "id": "athantimes",
@@ -440,6 +500,18 @@
       "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"====================================================\"; echo \"[mizou1984] BlackHole Official Image (Vu+ Receivers)\"; echo \"Detected Box: $BOX | Arch: $(uname -m)\"; echo \"Official Vu+ BlackHole Portal: https://www.vuplus-community.net\"; echo \"OpenBlackHole Modern Py3 Portal: https://images.openbh.net\"; echo \"Tip: For direct TV flashing install Image Downloader plugin above.\"; echo \"====================================================\"",
       "cmd_dpkg": "echo \"[mizou1984] BlackHole Official Portal: https://www.vuplus-community.net (Vu+ receivers only)\"",
       "restart": false
+    },
+    {
+      "id": "blackspa-fhd",
+      "name": "BlackSPA FHD 1080 (OpenSPA Official)",
+      "developer": "OpenSPA Team (JR)",
+      "category": "skins",
+      "version": "1.1",
+      "size": "6.5 MB",
+      "description": "BlackSPA FHD 1080 (OpenSPA Official) by OpenSPA Team (JR) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/bspa && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-blackspapanel_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-spametrixjr_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-blackspa1080_1.1+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/bspa/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/bspa/*.ipk && rm -rf /tmp/bspa",
+      "cmd_dpkg": "echo \"[mizou1984] BlackSPA FHD requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
+      "restart": true
     },
     {
       "id": "bootlogo-swapper",
@@ -850,6 +922,18 @@
       "restart": true
     },
     {
+      "id": "cineview-fhd",
+      "name": "CinemaView FHD (CineView MLA)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "skins",
+      "version": "1.1.3",
+      "size": "7.8 MB",
+      "description": "CinemaView FHD (CineView MLA) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "bootlogo-city",
       "name": "City Night 4K Bootlogos",
       "developer": "ElieSat (إيلي سات)",
@@ -994,15 +1078,123 @@
       "restart": true
     },
     {
+      "id": "e2iplayer-angelheart",
+      "name": "E2iPlayer (AngelHeart Arabic Hosts)",
+      "developer": "MOHAMED_OS",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.7 MB",
+      "description": "E2iPlayer (AngelHeart Arabic Hosts) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-biko73",
+      "name": "E2iPlayer (Biko-73 Edition)",
+      "developer": "biko & A.J. (AJPanel)",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.6 MB",
+      "description": "E2iPlayer (Biko-73 Edition) by biko & A.J. (AJPanel) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "e2iplayer",
-      "name": "E2iPlayer (ZadMario / MOHAMED_OS)",
+      "name": "E2iPlayer (ElieSat Main Edition)",
       "developer": "Dorik1972 & ZadMario",
       "category": "sports_media",
       "version": "Latest",
       "size": "8.4 MB",
-      "description": "E2iPlayer (ZadMario / MOHAMED_OS) by Dorik1972 & ZadMario — Auto-updated directly from official developer source.",
+      "description": "E2iPlayer (ElieSat Main Edition) by Dorik1972 & ZadMario — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-eliesat-oem",
+      "name": "E2iPlayer (ElieSat OEM Edition)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.1 MB",
+      "description": "E2iPlayer (ElieSat OEM Edition) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-maxbambi",
+      "name": "E2iPlayer (MaxBambi Edition)",
+      "developer": "Dorik1972 & ZadMario",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.4 MB",
+      "description": "E2iPlayer (MaxBambi Edition) by Dorik1972 & ZadMario — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-mohamed19os",
+      "name": "E2iPlayer (MOHAMED19OS Official)",
+      "developer": "MOHAMED_OS",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.5 MB",
+      "description": "E2iPlayer (MOHAMED19OS Official) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-oe-mirrors",
+      "name": "E2iPlayer (OE-Mirrors Python 3)",
+      "developer": "Dorik1972 & ZadMario",
+      "category": "sports_media",
+      "version": "Latest-Py3",
+      "size": "8.2 MB",
+      "description": "E2iPlayer (OE-Mirrors Python 3) by Dorik1972 & ZadMario — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-zadmario",
+      "name": "E2iPlayer (ZadMario Official)",
+      "developer": "Dorik1972 & ZadMario",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.4 MB",
+      "description": "E2iPlayer (ZadMario Official) by Dorik1972 & ZadMario — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2iplayer-emil237",
+      "name": "E2iPlayer / IPTVPlayer (Emil237)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "8.5 MB",
+      "description": "E2iPlayer / IPTVPlayer (Emil237) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "e2kodi",
+      "name": "E2Kodi Media Player (j00zek eeRepo)",
+      "developer": "j00zek (eeRepo / E2Kodi)",
+      "category": "sports_media",
+      "version": "26.12",
+      "size": "4.5 MB",
+      "description": "E2Kodi Media Player (j00zek eeRepo) by j00zek (eeRepo / E2Kodi) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "python3 -c \"import re,urllib.request,os,subprocess; tx=urllib.request.urlopen('https://j00zek.github.io/eeRepo/Packages',timeout=15).read().decode('utf-8','ignore'); iv=open('/etc/image-version').read().lower() if os.path.exists('/etc/image-version') else ''; import sys; pv=sys.version_info; k='openpli-scarthgap' if 'openpli' in iv else ('atv8-py314' if (pv[0]==3 and pv[1]>=14) or '8.0' in iv else ('atv76-hyperionx2' if '7.6' in iv or 'hyperion' in iv else 'atv751-atv74')); m=re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-'+k+r'_[^\\\\s]+\\\\.ipk)',tx); fn=m.group(1) if m else re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-[^\\\\s]+\\\\.ipk)',tx).group(1); url='https://j00zek.github.io/eeRepo/'+fn; print('[mizou1984] Downloading:',url); urllib.request.urlretrieve(url,'/tmp/e2kodi.ipk'); rc=subprocess.call(['opkg','install','--force-overwrite','/tmp/e2kodi.ipk']); os.remove('/tmp/e2kodi.ipk'); sys.exit(rc)\"",
+      "cmd_dpkg": "echo \"[mizou1984] E2Kodi eeRepo packages require an opkg Python 3 image (OpenATV / OpenPLi / Hyperion).\" && exit 1",
       "restart": true
     },
     {
@@ -1076,6 +1268,30 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/eliesat/bootlogos-eliesat-special-edition-1.0.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/eliesat/bootlogos-eliesat-special-edition-1.0.sh -O - | /bin/sh",
       "restart": false
+    },
+    {
+      "id": "emil-panel-pro",
+      "name": "Emil Panel Pro",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "panels",
+      "version": "Latest",
+      "size": "1.4 MB",
+      "description": "Emil Panel Pro by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "emil-remove-panel",
+      "name": "Emil Remove Panel",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "panels",
+      "version": "Latest",
+      "size": "620 KB",
+      "description": "Emil Remove Panel by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
+      "restart": true
     },
     {
       "id": "enigma-prayer",
@@ -1475,14 +1691,50 @@
     },
     {
       "id": "ipaudio-plus",
-      "name": "IPAudioPlus / IPAudio Pro",
+      "name": "IPAudio Pro (ElieSat Multi-Arch)",
       "developer": "ziko",
       "category": "plugins_hub",
       "version": "Latest",
       "size": "1.3 MB",
-      "description": "IPAudioPlus / IPAudio Pro by ziko — Auto-updated directly from official developer source.",
+      "description": "IPAudio Pro (ElieSat Multi-Arch) by ziko — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ipaudiopro-zkhadiri",
+      "name": "IPAudio Pro Official (zKhadiri Releases)",
+      "developer": "ziko",
+      "category": "plugins_hub",
+      "version": "Latest",
+      "size": "1.6 MB",
+      "description": "IPAudio Pro Official (zKhadiri Releases) by ziko — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ipaudiopro-meggi",
+      "name": "IPAudio Pro Universal (Meggi444)",
+      "developer": "ziko",
+      "category": "plugins_hub",
+      "version": "Latest",
+      "size": "1.5 MB",
+      "description": "IPAudio Pro Universal (Meggi444) by ziko — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ipaudiopro-tarek",
+      "name": "IPAudio Pro v2.0 (Tarek Edition)",
+      "developer": "Tarek Hanfy (Mohamed Store)",
+      "category": "plugins_hub",
+      "version": "2.0",
+      "size": "1.4 MB",
+      "description": "IPAudio Pro v2.0 (Tarek Edition) by Tarek Hanfy (Mohamed Store) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1714,6 +1966,30 @@
       "restart": true
     },
     {
+      "id": "mizou-screenshot",
+      "name": "MizouScreenShot (Enigma2)",
+      "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
+      "category": "plugins_hub",
+      "version": "1.0.3",
+      "size": "240 KB",
+      "description": "MizouScreenShot (Enigma2) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "mohamed-store",
+      "name": "Mohamed Store (Tarek-panel)",
+      "developer": "Tarek Hanfy (Mohamed Store)",
+      "category": "panels",
+      "version": "Latest",
+      "size": "3.2 MB",
+      "description": "Mohamed Store (Tarek-panel) by Tarek Hanfy (Mohamed Store) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "channels-mohamed-os",
       "name": "MOHAMED_OS Settings (Nilesat + Motor)",
       "developer": "MOHAMED_OS",
@@ -1831,6 +2107,66 @@
       "description": "MultiStalker Pro by ziko — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "mx-live-fhd-ham",
+      "name": "MX Live FHD (Hamdy Ahmed Mod)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "Latest",
+      "size": "7.1 MB",
+      "description": "MX Live FHD (Hamdy Ahmed Mod) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "mx-live-fhd-obh",
+      "name": "MX Live FHD v2.0 (OpenBH)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "2.0",
+      "size": "7.0 MB",
+      "description": "MX Live FHD v2.0 (OpenBH) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "mx-prio-fhd",
+      "name": "MX Prio FHD (H.Ahmed Xtra Mod)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "7.4 MB",
+      "description": "MX Prio FHD (H.Ahmed Xtra Mod) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
+      "cmd_dpkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
+      "restart": true
+    },
+    {
+      "id": "mx-slim-fhd-ashawky",
+      "name": "MX Slim FHD (A.Shawky Mod)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "6.1 MB",
+      "description": "MX Slim FHD (A.Shawky Mod) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
+      "cmd_dpkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
+      "restart": true
+    },
+    {
+      "id": "mx-slim-fhd-obh",
+      "name": "MX Slim Line NP v3.0 FHD",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "skins",
+      "version": "3.0",
+      "size": "5.8 MB",
+      "description": "MX Slim Line NP v3.0 FHD by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/mxslim.ipk && wget -q \"--no-check-certificate\" -O /tmp/mxslim.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && opkg install --force-overwrite --force-depends /tmp/mxslim.ipk && rm -f /tmp/mxslim.ipk",
+      "cmd_dpkg": "rm -rf /tmp/mxslim_u && mkdir -p /tmp/mxslim_u && wget -q \"--no-check-certificate\" -O /tmp/mxslim_u/s.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && (cd /tmp/mxslim_u && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/mxslim_u",
       "restart": true
     },
     {
@@ -2218,6 +2554,30 @@
       "restart": false
     },
     {
+      "id": "openplus-1080-openspa",
+      "name": "OpenPlus 1080 FHD (OpenSPA Official)",
+      "developer": "OpenSPA Team (JR)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "5.9 MB",
+      "description": "OpenPlus 1080 FHD (OpenSPA Official) by OpenSPA Team (JR) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/op1080 && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-openplusskinpanel_1.0+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-openplus1080_1.0+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/op1080/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/op1080/*.ipk && rm -rf /tmp/op1080",
+      "cmd_dpkg": "echo \"[mizou1984] OpenPlus 1080 requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
+      "restart": true
+    },
+    {
+      "id": "openplus-hd-raed",
+      "name": "OpenPlus FHD Mod by RAED",
+      "developer": "fairbird (رائد)",
+      "category": "skins",
+      "version": "2.0",
+      "size": "6.2 MB",
+      "description": "OpenPlus FHD Mod by RAED by fairbird (رائد) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/openplus_raed.ipk && wget -q \"--no-check-certificate\" -O /tmp/openplus_raed.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && opkg install --force-overwrite --force-depends /tmp/openplus_raed.ipk && rm -f /tmp/openplus_raed.ipk",
+      "cmd_dpkg": "rm -rf /tmp/op_raed && mkdir -p /tmp/op_raed && wget -q \"--no-check-certificate\" -O /tmp/op_raed/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && (cd /tmp/op_raed && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/op_raed",
+      "restart": true
+    },
+    {
       "id": "image-openspa",
       "name": "OpenSPA Image (Live — All Boxes)",
       "developer": "ElieSat (إيلي سات)",
@@ -2470,15 +2830,51 @@
       "restart": true
     },
     {
+      "id": "powercam-ncam-mohamed",
+      "name": "PowerCam + NCam Universal (MOHAMED_OS)",
+      "developer": "MOHAMED_OS",
+      "category": "softcams",
+      "version": "Latest",
+      "size": "2.0 MB",
+      "description": "PowerCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "powercam-oscam-11991",
+      "name": "PowerCam + OSCam 11991-emu-r802 (Ham-ahmed)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "softcams",
+      "version": "11991-r802",
+      "size": "2.1 MB",
+      "description": "PowerCam + OSCam 11991-emu-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
       "id": "powercam",
-      "name": "PowerCam Universal (الباور كام)",
+      "name": "PowerCam Universal (MOHAMED_OS / ElieSat)",
       "developer": "MOHAMED_OS",
       "category": "softcams",
       "version": "3.0-11950",
       "size": "2.0 MB",
-      "description": "PowerCam Universal (الباور كام) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "description": "PowerCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "powercam-30-ipk",
+      "name": "PowerCam v3.0 Official Package (IPK/DEB)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "softcams",
+      "version": "3.0",
+      "size": "1.8 MB",
+      "description": "PowerCam v3.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/powercam.ipk && wget -q \"--no-check-certificate\" -O /tmp/powercam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/powercam.ipk && rm -f /tmp/powercam.ipk",
+      "cmd_dpkg": "rm -f /tmp/powercam.deb && wget -q \"--no-check-certificate\" -O /tmp/powercam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.deb && dpkg -i --force-overwrite /tmp/powercam.deb && apt-get -f install -y && rm -f /tmp/powercam.deb",
       "restart": false
     },
     {
@@ -2520,11 +2916,11 @@
     {
       "id": "quran-mizouh",
       "name": "Quran Reader - mizouh (قارئ القرآن)",
-      "developer": "mizouh (قارئ القرآن المتميز)",
+      "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
       "category": "plugins_hub",
       "version": "3.3.0",
       "size": "2.1 MB",
-      "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh (قارئ القرآن المتميز) — Auto-updated directly from official developer source.",
+      "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
       "restart": true
@@ -2576,6 +2972,18 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/ramadan/bootlogos-ramadan.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/ramadan/bootlogos-ramadan.sh -O - | /bin/sh",
       "restart": false
+    },
+    {
+      "id": "red-knight-fhd",
+      "name": "Red Knight FHD",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "skins",
+      "version": "Latest",
+      "size": "6.4 MB",
+      "description": "Red Knight FHD by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
+      "restart": true
     },
     {
       "id": "revcam",
@@ -2794,6 +3202,18 @@
       "restart": true
     },
     {
+      "id": "skybluestore-elfatlawi",
+      "name": "Sky Blue Store (محمد الفتلاوي)",
+      "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
+      "category": "panels",
+      "version": "0.9.10",
+      "size": "25.5 MB",
+      "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "skyblue-subtitle-e2",
       "name": "Sky Blue Subtitle E2 (Hybrid AI & Online Subtitles)",
       "developer": "Madhouse & DreamSat",
@@ -2888,18 +3308,6 @@
       "cmd_opkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
       "cmd_dpkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
       "restart": false
-    },
-    {
-      "id": "skyblue-panel",
-      "name": "SkyBlue Store",
-      "developer": "Madhouse & DreamSat",
-      "category": "panels",
-      "version": "3.8",
-      "size": "1.6 MB",
-      "description": "SkyBlue Store by Madhouse & DreamSat — Auto-updated directly from official developer source.",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
-      "restart": true
     },
     {
       "id": "slyk-1080-r19",
@@ -3010,6 +3418,42 @@
       "restart": true
     },
     {
+      "id": "supcam-ncam-mohamed",
+      "name": "SupCam + NCam Universal (MOHAMED_OS)",
+      "developer": "MOHAMED_OS",
+      "category": "softcams",
+      "version": "Latest",
+      "size": "2.0 MB",
+      "description": "SupCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "supcam-oscam-11725",
+      "name": "SupCam + OSCam 11725-r798 (Emil IPK)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "softcams",
+      "version": "11725-r798",
+      "size": "1.9 MB",
+      "description": "SupCam + OSCam 11725-r798 (Emil IPK) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/supcam.ipk && wget -q \"--no-check-certificate\" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk",
+      "cmd_dpkg": "rm -f /tmp/supcam.deb && wget -q \"--no-check-certificate\" -O /tmp/supcam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.deb && dpkg -i --force-overwrite /tmp/supcam.deb && apt-get -f install -y && rm -f /tmp/supcam.deb",
+      "restart": false
+    },
+    {
+      "id": "supcam-oscam-11991",
+      "name": "SupCam + OSCam 11991-r802 (Ham-ahmed)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "softcams",
+      "version": "11991-r802",
+      "size": "2.1 MB",
+      "description": "SupCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
       "id": "image-teamblue",
       "name": "TeamBlue 7.6 (GigaBlue Official Live)",
       "developer": "HD Satelit & PKTeam zukonMOD",
@@ -3031,6 +3475,18 @@
       "description": "TheWeather by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/theweather/theweather.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/theweather/theweather.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "tivimate-e2",
+      "name": "TiviMateE2 Player v1.0.50",
+      "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+      "category": "iptv",
+      "version": "1.0.50",
+      "size": "2.8 MB",
+      "description": "TiviMateE2 Player v1.0.50 by Opesboy (TiviMateE2 & OwnerPlugins) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -3058,6 +3514,18 @@
       "restart": true
     },
     {
+      "id": "tsmedia-e2",
+      "name": "TSmedia Media Center (All Images)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "sports_media",
+      "version": "Latest",
+      "size": "6.9 MB",
+      "description": "TSmedia Media Center (All Images) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/tsmedia_all.ipk && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tsmedia_all.ipk && rm -f /tmp/tsmedia_all.ipk",
+      "cmd_dpkg": "rm -rf /tmp/tsmedia_unpack && mkdir -p /tmp/tsmedia_unpack && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && (cd /tmp/tsmedia_unpack && ar -x p.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/tsmedia_unpack",
+      "restart": true
+    },
+    {
       "id": "tunisiasat-panel",
       "name": "TunisiaSat Panel (TSpanel)",
       "developer": "TunisiaSat & SatVenus Team",
@@ -3070,15 +3538,63 @@
       "restart": true
     },
     {
+      "id": "tv-garden",
+      "name": "TV Garden v3.0 (World Live TV)",
+      "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+      "category": "iptv",
+      "version": "3.0",
+      "size": "1.3 MB",
+      "description": "TV Garden v3.0 (World Live TV) by Opesboy (TiviMateE2 & OwnerPlugins) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ultracam-ncam-mohamed",
+      "name": "UltraCam + NCam Universal (MOHAMED_OS)",
+      "developer": "MOHAMED_OS",
+      "category": "softcams",
+      "version": "Latest",
+      "size": "2.0 MB",
+      "description": "UltraCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "ultracam-oscam-11991",
+      "name": "UltraCam + OSCam 11991-r802 (Ham-ahmed)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "softcams",
+      "version": "11991-r802",
+      "size": "2.1 MB",
+      "description": "UltraCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
       "id": "ultracam",
-      "name": "UltraCam Universal (الألترا كام)",
+      "name": "UltraCam Universal (MOHAMED_OS / ElieSat)",
       "developer": "MOHAMED_OS",
       "category": "softcams",
       "version": "1.0-11950",
       "size": "1.8 MB",
-      "description": "UltraCam Universal (الألترا كام) by MOHAMED_OS — Auto-updated directly from official developer source.",
+      "description": "UltraCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
+      "restart": false
+    },
+    {
+      "id": "ultracam-classic-ipk",
+      "name": "UltraCam v1.0 Official Package (IPK/DEB)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "softcams",
+      "version": "1.0",
+      "size": "1.7 MB",
+      "description": "UltraCam v1.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/ultracam.ipk && wget -q \"--no-check-certificate\" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk",
+      "cmd_dpkg": "rm -f /tmp/ultracam.deb && wget -q \"--no-check-certificate\" -O /tmp/ultracam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.deb && dpkg -i --force-overwrite /tmp/ultracam.deb && apt-get -f install -y && rm -f /tmp/ultracam.deb",
       "restart": false
     },
     {
@@ -3334,6 +3850,30 @@
       "restart": true
     },
     {
+      "id": "youvix-px-fhd",
+      "name": "YouViX PX FHD (Hamdy Mod)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "6.8 MB",
+      "description": "YouViX PX FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "youvix-xe-fhd",
+      "name": "YouViX XE FHD (Hamdy Mod)",
+      "developer": "Hamdy Ahmed (Ham-ahmed)",
+      "category": "skins",
+      "version": "1.0",
+      "size": "6.9 MB",
+      "description": "YouViX XE FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
       "id": "zoom-freeserver",
       "name": "Zoom FreeServer (CFG Zoom Final)",
       "developer": "ElieSat (إيلي سات)",
@@ -3343,6 +3883,30 @@
       "description": "Zoom FreeServer (CFG Zoom Final) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "azkar-almuslim",
+      "name": "إذكار المسلم (Azkar AlMuslim)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "plugins_hub",
+      "version": "1.1",
+      "size": "920 KB",
+      "description": "إذكار المسلم (Azkar AlMuslim) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
+      "cmd_dpkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
+      "restart": true
+    },
+    {
+      "id": "hisn-almuslim",
+      "name": "حصن المسلم (Hisn AlMuslim)",
+      "developer": "Emil Nabil (Emil237)",
+      "category": "plugins_hub",
+      "version": "Latest",
+      "size": "780 KB",
+      "description": "حصن المسلم (Hisn AlMuslim) by Emil Nabil (Emil237) — Auto-updated directly from official developer source.",
+      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
+      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
       "restart": true
     }
   ]
