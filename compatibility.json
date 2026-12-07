@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.4.0",
-  "updated_at": "2026-12-06",
+  "version": "6.5.0",
+  "updated_at": "2026-12-07",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -37,7 +37,7 @@
       "broken": 0,
       "by_image": {}
     },
-    "dreamsat-panel": {
+    "epanel-addon": {
       "py": [
         "py3",
         "py2"
@@ -625,6 +625,38 @@
       "broken": 0,
       "by_image": {}
     },
+    "ncam-raed-161": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ncam-biko-158": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
     "gosat-gcam": {
       "py": [
         "py3",
@@ -689,6 +721,70 @@
       "by_image": {}
     },
     "cccam-raed-multi": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-levi-12034": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-ham-11991": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-ham-11975": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ARM/ARM64/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "oscam-levi-11968": {
       "py": [
         "py3",
         "py2"
@@ -1336,16 +1432,7 @@
         "aarch64",
         "mips"
       ],
-      "images": [
-        "openatv",
-        "openpli",
-        "openbh",
-        "egami",
-        "pure2",
-        "openspa",
-        "openvix",
-        "vti"
-      ],
+      "images": "all",
       "badge": "Py3/Py2 / ALL",
       "works": 0,
       "broken": 0,
@@ -2334,8 +2421,7 @@
     },
     "advanced-bootlogo": {
       "py": [
-        "py3",
-        "py2"
+        "py3"
       ],
       "arch": [
         "all",
@@ -2343,7 +2429,40 @@
         "aarch64",
         "mips"
       ],
-      "images": "all",
+      "images": [
+        "openatv",
+        "openpli",
+        "openbh",
+        "egami",
+        "pure2",
+        "openspa",
+        "openvix",
+        "satdreamgr"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "bootlogoswap-merlin": {
+      "py": [
+        "py2",
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "dreamos",
+        "openatv",
+        "openpli",
+        "openbh",
+        "egami",
+        "pure2"
+      ],
       "badge": "Py3/Py2 / ALL",
       "works": 0,
       "broken": 0,
@@ -5085,6 +5204,48 @@
       ],
       "images": "all",
       "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "tivimate-manager": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "gtplayer-v130": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openpli",
+        "openbh",
+        "egami",
+        "pure2",
+        "openspa",
+        "openvix",
+        "satdreamgr"
+      ],
+      "badge": "Py3 / ALL",
       "works": 0,
       "broken": 0,
       "by_image": {}

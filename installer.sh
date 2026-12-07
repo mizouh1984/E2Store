@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.4.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v6.5.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.4.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v6.5.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.4.0" > "$STATE_DIR/store_version.txt"
+echo "6.5.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.4.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.5.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -362,7 +362,7 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.4.0"
+PLUGIN_VERSION = "6.5.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -1556,8 +1556,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2) by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -1573,8 +1573,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","egami","pure2","openspa"],
         "description": "[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -1709,8 +1709,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Ready Backups Hub] SuperBackupImages (All Images) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo \"[mizou1984] SuperBackupImages installed!\"",
+        "cmd_dpkg": "rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo \"[mizou1984] SuperBackupImages installed!\"",
         "restart": True,
     },
     {
@@ -1749,19 +1749,19 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "advanced-bootlogo",
-        "name": "Advanced Bootlogo Manager",
+        "name": "Advanced Bootlogo Manager (Python 3 / OE2.0)",
         "developer": "ElieSat (إيلي سات)",
         "category": "bootlogos",
         "family": "",
         "family_title": "",
         "version": "1.0",
         "size": "2.1 MB",
-        "py": ["py3","py2"],
+        "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
-        "images": "all",
-        "description": "Advanced Bootlogo Manager by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.sh -O - | /bin/sh",
+        "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
+        "description": "Advanced Bootlogo Manager (Python 3 / OE2.0) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/advbootlogo.tar.gz && (wget --no-check-certificate -q -O /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz || curl -fsSLk -o /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz) && tar -xzf /tmp/advbootlogo.tar.gz -C / && rm -f /tmp/advbootlogo.tar.gz && echo \"[mizou1984] Advanced Bootlogo Manager installed!\"",
+        "cmd_dpkg": "echo \"[mizou1984] Advanced Bootlogo Manager requires Python 3 (OE2.0) and has no DreamOS .deb package. Please install BootlogoSwap Merlin or BootLogoSwapper instead.\" && exit 1",
         "restart": True,
     },
     {
@@ -1839,14 +1839,14 @@ PLUGIN_CATALOG = [
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "10.8.5",
+        "version": "10.8.6",
         "size": "1.8 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AJPanel by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ajpanel/ajpanel.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ajpanel/ajpanel.sh -O - | /bin/sh",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -2140,19 +2140,19 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "blackharmony-fhd",
-        "name": "BlackHarmony FHD",
-        "developer": "Chocholousek & oottppxx",
+        "name": "Black-Neon XP FHD / BlackHarmony Style",
+        "developer": "ElieSat (إيلي سات)",
         "category": "skins",
         "family": "",
         "family_title": "",
-        "version": "Latest",
+        "version": "1.0",
         "size": "5.9 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
-        "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","vti"],
-        "description": "BlackHarmony FHD by Chocholousek & oottppxx — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon.sh -O - | /bin/sh",
+        "images": "all",
+        "description": "Black-Neon XP FHD / BlackHarmony Style by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -2187,6 +2187,23 @@ PLUGIN_CATALOG = [
         "description": "BlackSPA FHD 1080 (OpenSPA Official) by OpenSPA Team (JR) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/bspa && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-blackspapanel_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-spametrixjr_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-blackspa1080_1.1+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/bspa/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/bspa/*.ipk && rm -rf /tmp/bspa",
         "cmd_dpkg": "echo \"[mizou1984] BlackSPA FHD requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
+        "restart": True,
+    },
+    {
+        "id": "bootlogoswap-merlin",
+        "name": "BootlogoSwap Merlin (DreamOS & OE2.0)",
+        "developer": "Emil Nabil (Emil237)",
+        "category": "bootlogos",
+        "family": "",
+        "family_title": "",
+        "version": "1.0",
+        "size": "1.6 MB",
+        "py": ["py2","py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["dreamos","openatv","openpli","openbh","egami","pure2"],
+        "description": "BootlogoSwap Merlin (DreamOS & OE2.0) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo \"[mizou1984] BootlogoSwap Merlin installed!\"",
+        "cmd_dpkg": "rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo \"[mizou1984] BootlogoSwap Merlin installed on DreamOS!\"",
         "restart": True,
     },
     {
@@ -2938,23 +2955,6 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
-        "id": "dreamsat-panel",
-        "name": "DreamSat Panel",
-        "developer": "Madhouse & DreamSat",
-        "category": "panels",
-        "family": "",
-        "family_title": "",
-        "version": "Latest",
-        "size": "1.5 MB",
-        "py": ["py3","py2"],
-        "arch": ["all","arm","aarch64","mips"],
-        "images": "all",
-        "description": "DreamSat Panel by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.sh -O - | /bin/sh",
-        "restart": True,
-    },
-    {
         "id": "e2-doctor",
         "name": "E2 Doctor (System Diagnostic & Auto-Repair)",
         "developer": "ElieSat (إيلي سات)",
@@ -3380,6 +3380,23 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
+        "id": "epanel-addon",
+        "name": "ePanel (Addons & SoftCam Manager)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "panels",
+        "family": "",
+        "family_title": "",
+        "version": "5.8-r2",
+        "size": "1.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "ePanel (Addons & SoftCam Manager) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz\"; else URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz \"$URL\" || curl -fsSLk -o /tmp/epanel.tar.gz \"$URL\") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo \"[mizou1984] ePanel 5.8-r2 installed!\"",
+        "cmd_dpkg": "rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz\"; else URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz \"$URL\" || curl -fsSLk -o /tmp/epanel.tar.gz \"$URL\") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo \"[mizou1984] ePanel 5.8-r2 installed!\"",
+        "restart": True,
+    },
+    {
         "id": "epg-grabber-ziko",
         "name": "EPG Grabber",
         "developer": "ziko",
@@ -3720,6 +3737,23 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "gtplayer-v130",
+        "name": "GTPlayer v1.3.0 (GT IPTV Player Pro)",
+        "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+        "category": "iptv",
+        "family": "",
+        "family_title": "",
+        "version": "1.3.0-r0",
+        "size": "2.4 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
+        "description": "GTPlayer v1.3.0 (GT IPTV Player Pro) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/gtplayer130.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer130.ipk && rm -f /tmp/gtplayer130.ipk",
+        "cmd_dpkg": "rm -rf /tmp/gt130_d && mkdir -p /tmp/gt130_d && (wget --no-check-certificate -q -O /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && (cd /tmp/gt130_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt130_d && echo \"[mizou1984] GTPlayer v1.3.0 installed!\"",
+        "restart": True,
+    },
+    {
         "id": "hasbahca-iptv",
         "name": "HasBahCa IPTV (Live Channels & VOD Updater)",
         "developer": "ElieSat (إيلي سات)",
@@ -4038,7 +4072,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Lcd4linux (Color Front-Panel LCD/OLED Controller) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install \"$_d\" >/dev/null 2>&1 || true; done) && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo \"[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
+        "cmd_opkg": "opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install \"$_d\" >/dev/null 2>&1 || true; done) && opkg install enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
         "cmd_dpkg": "apt-get update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson; do apt-get install -y \"$_d\" >/dev/null 2>&1 || true; done) && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux + dependencies installed on DreamOS!\"",
         "restart": True,
     },
@@ -4106,8 +4140,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Linuxsat-Panel by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/linuxsat-panel/linuxsat-panel.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/linuxsat-panel/linuxsat-panel.sh -O - | /bin/sh",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -4429,8 +4463,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MultiCamAdder (CCcam / OSCam / NCam) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiCamAdder/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiCamAdder/installer.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/MultiCamAdder.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py3.tar.gz\"; else URL=\"https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz \"$URL\" || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz \"$URL\") && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo \"[mizou1984] MultiCamAdder installed!\"",
+        "cmd_dpkg": "rm -f /tmp/MultiCamAdder.tar.gz && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz) && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo \"[mizou1984] MultiCamAdder installed on DreamOS!\"",
         "restart": True,
     },
     {
@@ -4621,6 +4655,23 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
+        "id": "ncam-raed-161",
+        "name": "NCam v16.1 Latest (Fairbird / RAED)",
+        "developer": "fairbird (رائد)",
+        "category": "softcams",
+        "family": "ncam",
+        "family_title": "NCam Emu (All Versions)",
+        "version": "16.1",
+        "size": "2.2 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "NCam v16.1 Latest (Fairbird / RAED) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -f /tmp/ncam161.ipk && (wget --no-check-certificate -q -O /tmp/ncam161.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\" || curl -fsSLk -o /tmp/ncam161.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/ncam161.ipk && rm -f /tmp/ncam161.ipk",
+        "cmd_dpkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -rf /tmp/ncam161_d && mkdir -p /tmp/ncam161_d && (wget --no-check-certificate -q -O /tmp/ncam161_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\" || curl -fsSLk -o /tmp/ncam161_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\") && (cd /tmp/ncam161_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam161_d && echo \"[mizou1984] NCam v16.1 installed!\"",
+        "restart": False,
+    },
+    {
         "id": "ncam-emu-mohamed",
         "name": "NCam-Emu Universal",
         "developer": "MOHAMED_OS",
@@ -4635,6 +4686,23 @@ PLUGIN_CATALOG = [
         "description": "NCam-Emu Universal by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "ncam-biko-158",
+        "name": "NCam-Emu V15.8-r0 (Biko-73 Universal)",
+        "developer": "biko & A.J. (AJPanel)",
+        "category": "softcams",
+        "family": "ncam",
+        "family_title": "NCam Emu (All Versions)",
+        "version": "15.8-r0",
+        "size": "2.4 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "NCam-Emu V15.8-r0 (Biko-73 Universal) by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/ncam158.ipk && (wget --no-check-certificate -q -O /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk || curl -fsSLk -o /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ncam158.ipk && rm -f /tmp/ncam158.ipk",
+        "cmd_dpkg": "rm -f /tmp/ncam158.deb && (wget --no-check-certificate -q -O /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb || curl -fsSLk -o /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb) && dpkg -i --force-overwrite /tmp/ncam158.deb && apt-get -f install -y && rm -f /tmp/ncam158.deb",
         "restart": False,
     },
     {
@@ -4956,8 +5024,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "oDreamy-FHD Skin by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy.sh -O - | /bin/sh",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -5298,6 +5366,74 @@ PLUGIN_CATALOG = [
         "description": "OSCam-Emu 11950-r803 (Levi45 Universal) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
+        "restart": False,
+    },
+    {
+        "id": "oscam-levi-11968",
+        "name": "OSCam-Emu 11968-r803 (Levi45 PCSC)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
+        "version": "11968-r803",
+        "size": "5.0 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11968-r803 (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-11968.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11968.ipk && rm -f /tmp/oscam-11968.ipk",
+        "cmd_dpkg": "rm -rf /tmp/o11968 && mkdir -p /tmp/o11968 && (wget --no-check-certificate -q -O /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && (cd /tmp/o11968 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11968 && echo \"[mizou1984] OSCam 11968-r803 installed!\"",
+        "restart": False,
+    },
+    {
+        "id": "oscam-ham-11975",
+        "name": "OSCam-Emu 11975-r802 (Ham-ahmed)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
+        "version": "11975-r802",
+        "size": "2.3 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11975-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-11975.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11975.ipk && rm -f /tmp/oscam-11975.ipk",
+        "cmd_dpkg": "rm -rf /tmp/o11975 && mkdir -p /tmp/o11975 && (wget --no-check-certificate -q -O /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && (cd /tmp/o11975 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11975 && echo \"[mizou1984] OSCam 11975-r802 installed!\"",
+        "restart": False,
+    },
+    {
+        "id": "oscam-ham-11991",
+        "name": "OSCam-Emu 11991-r802 (Ham-ahmed)",
+        "developer": "Hamdy Ahmed (Ham-ahmed)",
+        "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
+        "version": "11991-r802",
+        "size": "2.3 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-11991.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11991.ipk && rm -f /tmp/oscam-11991.ipk",
+        "cmd_dpkg": "rm -rf /tmp/o11991 && mkdir -p /tmp/o11991 && (wget --no-check-certificate -q -O /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && (cd /tmp/o11991 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11991 && echo \"[mizou1984] OSCam 11991-r802 installed!\"",
+        "restart": False,
+    },
+    {
+        "id": "oscam-levi-12034",
+        "name": "OSCam-Emu 12034-r803 Latest (Levi45 PCSC)",
+        "developer": "Levi45",
+        "category": "softcams",
+        "family": "oscam",
+        "family_title": "OSCam Emu (All Versions)",
+        "version": "12034-r803",
+        "size": "5.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["arm","aarch64","mips"],
+        "images": "all",
+        "description": "OSCam-Emu 12034-r803 Latest (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-12034.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk || curl -fsSLk -o /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12034.ipk && rm -f /tmp/oscam-12034.ipk",
+        "cmd_dpkg": "rm -f /tmp/oscam-12034.deb && (wget --no-check-certificate -q -O /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb || curl -fsSLk -o /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12034.deb && apt-get -f install -y && rm -f /tmp/oscam-12034.deb",
         "restart": False,
     },
     {
@@ -5772,8 +5908,8 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SatVenus Panel by TunisiaSat & SatVenus Team — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else (wget --no-check-certificate -q -O /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satvenus.ipk; fi && rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && echo \"[mizou1984] SatVenus Panel installed!\"",
+        "cmd_dpkg": "rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else mkdir -p /tmp/sv_deb && (wget --no-check-certificate -q -O /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && (cd /tmp/sv_deb && ar -x sv.ipk && tar -xzf data.tar.gz -C /); fi && rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && echo \"[mizou1984] SatVenus Panel installed!\"",
         "restart": True,
     },
     {
@@ -5977,7 +6113,7 @@ PLUGIN_CATALOG = [
         "images": "all",
         "description": "Sky Blue Display Studio (LCD/VFD Display Skins) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "rm -f /tmp/enigma2-display-skins.ipk && (wget --no-check-certificate -q -O /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk || curl -fsSLk -o /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk) && opkg install --force-overwrite /tmp/enigma2-display-skins.ipk && rm -f /tmp/enigma2-display-skins.ipk",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/lcdskin/display-oe-a-lcdskin-1.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/lcdskin/lcdskin-1.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -6004,14 +6140,14 @@ PLUGIN_CATALOG = [
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "0.9.10",
+        "version": "0.9.10+",
         "size": "25.5 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
         "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ) && [ -n \"$SB_URL\" ] && echo \"[mizou1984] Fetching $SB_URL\" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
+        "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg).\" && exit 1",
         "restart": True,
     },
     {
@@ -6333,8 +6469,8 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "SupCam + OSCam 11725-r798 (Emil IPK) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/supcam.ipk && wget -q \"--no-check-certificate\" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk",
-        "cmd_dpkg": "rm -f /tmp/supcam.deb && wget -q \"--no-check-certificate\" -O /tmp/supcam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.deb && dpkg -i --force-overwrite /tmp/supcam.deb && apt-get -f install -y && rm -f /tmp/supcam.deb",
+        "cmd_opkg": "rm -f /tmp/supcam.ipk && (wget -q \"--no-check-certificate\" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk",
+        "cmd_dpkg": "rm -rf /tmp/supcam_d && mkdir -p /tmp/supcam_d && (wget -q \"--no-check-certificate\" -O /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && (cd /tmp/supcam_d && ar -x s.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/supcam_d && echo \"[mizou1984] SupCam 11725 installed!\"",
         "restart": False,
     },
     {
@@ -6389,18 +6525,35 @@ PLUGIN_CATALOG = [
         "restart": True,
     },
     {
-        "id": "tivimate-e2",
-        "name": "TiviMateE2 Player v1.0.50",
+        "id": "tivimate-manager",
+        "name": "TiviMate Manager (Companion E2)",
         "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
         "category": "iptv",
-        "family": "",
-        "family_title": "",
-        "version": "1.0.50",
-        "size": "2.8 MB",
+        "family": "tivimate",
+        "family_title": "TiviMate E2 & TiviMate Manager",
+        "version": "1.0.0-beta9",
+        "size": "1.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "TiviMateE2 Player v1.0.50 by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "TiviMate Manager (Companion E2) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "tivimate-e2",
+        "name": "TiviMateE2 Player v1.0.51",
+        "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
+        "category": "iptv",
+        "family": "tivimate",
+        "family_title": "TiviMate E2 & TiviMate Manager",
+        "version": "1.0.51",
+        "size": "2.9 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "TiviMateE2 Player v1.0.51 by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -6463,14 +6616,14 @@ PLUGIN_CATALOG = [
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "Latest",
+        "version": "8.1",
         "size": "2.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TunisiaSat Panel (TSpanel) by TunisiaSat & SatVenus Team — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/tspanel.ipk && (wget --no-check-certificate -q -O /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tspanel.ipk && rm -f /tmp/tspanel.ipk",
+        "cmd_dpkg": "rm -rf /tmp/tspanel_deb && mkdir -p /tmp/tspanel_deb && (wget --no-check-certificate -q -O /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && (cd /tmp/tspanel_deb && ar -x ts.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/tspanel_deb && echo \"[mizou1984] TSpanel v8.1 installed!\"",
         "restart": True,
     },
     {
@@ -6554,8 +6707,8 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "UltraCam v1.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/ultracam.ipk && wget -q \"--no-check-certificate\" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk",
-        "cmd_dpkg": "rm -f /tmp/ultracam.deb && wget -q \"--no-check-certificate\" -O /tmp/ultracam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.deb && dpkg -i --force-overwrite /tmp/ultracam.deb && apt-get -f install -y && rm -f /tmp/ultracam.deb",
+        "cmd_opkg": "rm -f /tmp/ultracam.ipk && (wget -q \"--no-check-certificate\" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk",
+        "cmd_dpkg": "rm -rf /tmp/ultracam_d && mkdir -p /tmp/ultracam_d && (wget -q \"--no-check-certificate\" -O /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && (cd /tmp/ultracam_d && ar -x u.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/ultracam_d && echo \"[mizou1984] UltraCam 1.0 installed!\"",
         "restart": False,
     },
     {
@@ -7004,13 +7157,63 @@ PLUGIN_CATALOG = [
 
 
 def to_e2_str(val):
+    if val is None:
+        return ""
     if sys.version_info[0] < 3:
         try:
             if isinstance(val, unicode):
                 return val.encode("utf-8", "ignore")
+            if isinstance(val, str):
+                return val
+            return str(val)
         except Exception:
-            pass
-    return str(val)
+            try:
+                return val.encode("utf-8", "ignore")
+            except Exception:
+                return ""
+    else:
+        if isinstance(val, bytes):
+            return val.decode("utf-8", "ignore")
+        return str(val)
+
+
+def _to_py2_bytes_tree(obj):
+    if sys.version_info[0] >= 3:
+        return obj
+    if isinstance(obj, dict):
+        res = {}
+        for k, v in obj.items():
+            res[to_e2_str(k)] = _to_py2_bytes_tree(v)
+        return res
+    if isinstance(obj, list):
+        return [_to_py2_bytes_tree(x) for x in obj]
+    if isinstance(obj, tuple):
+        return tuple([_to_py2_bytes_tree(x) for x in obj])
+    try:
+        if isinstance(obj, unicode):
+            return obj.encode("utf-8", "ignore")
+    except Exception:
+        pass
+    return obj
+
+
+def json_loads_safe(raw_txt):
+    if sys.version_info[0] < 3:
+        raw_txt = to_e2_str(raw_txt)
+    return _to_py2_bytes_tree(json.loads(raw_txt))
+
+
+def json_load_safe(fp):
+    return _to_py2_bytes_tree(json.load(fp))
+
+
+def _py2_clean_env():
+    if sys.version_info[0] >= 3:
+        return None
+    env = {}
+    for k, v in os.environ.items():
+        env[to_e2_str(k)] = to_e2_str(v)
+    return env
 
 
 def load_panel_settings():
@@ -7022,7 +7225,7 @@ def load_panel_settings():
     try:
         if os.path.exists(SETTINGS_FILE):
             with open(SETTINGS_FILE, "r") as f:
-                raw = json.load(f)
+                raw = json_load_safe(f)
             if isinstance(raw, dict):
                 lang = to_e2_str(raw.get("lang", DEFAULT_LANG))
                 theme = to_e2_str(raw.get("theme", DEFAULT_THEME))
@@ -7628,11 +7831,19 @@ def is_safe_remove_path(path):
 
 def run_cmd_capture(args):
     try:
-        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if isinstance(args, (list, tuple)):
+            safe_args = [to_e2_str(a) for a in args]
+        else:
+            safe_args = to_e2_str(args)
+        env = _py2_clean_env()
+        if env is not None:
+            proc = subprocess.Popen(safe_args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        else:
+            proc = subprocess.Popen(safe_args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         out, _err = proc.communicate()
         if isinstance(out, bytes):
             return out.decode("utf-8", "ignore")
-        return str(out)
+        return to_e2_str(out)
     except Exception:
         return ""
 
@@ -9113,7 +9324,7 @@ AUTO_PICON_STUDIO_ITEM = {
     "name": "SkyBlue Auto-Picon Studio (By Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "6.3.0",
+    "version": "6.5.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],
@@ -9143,7 +9354,7 @@ def _load_live_ver_disk_cache():
         try:
             if os.path.exists(LIVE_VER_CACHE_FILE):
                 with open(LIVE_VER_CACHE_FILE, "r") as f:
-                    data = json.load(f)
+                    data = json_load_safe(f)
                 if isinstance(data, dict):
                     now = time.time()
                     if (now - float(data.get("ts", 0))) < LIVE_VER_CACHE_TTL:
@@ -9268,7 +9479,7 @@ def fetch_image_step1(image_id):
             raw = fetch_url_raw("https://openspa.webhop.info/scan.php", timeout=12)
             if raw:
                 try:
-                    _OPENSPA_TREE_CACHE = json.loads(raw)
+                    _OPENSPA_TREE_CACHE = json_loads_safe(raw)
                 except Exception:
                     _OPENSPA_TREE_CACHE = None
         brands = []
@@ -9486,7 +9697,7 @@ def fetch_image_builds(image_id, box_item):
         raw = fetch_url_raw("https://images.mynonpublic.com/openatv/json/%s" % bkey, timeout=10)
         if raw:
             try:
-                data = json.loads(raw)
+                data = json_loads_safe(raw)
                 ver_keys = sorted(data.keys(), key=lambda k: (0 if "EOL" in k else 1, _ver_sort_key(k)), reverse=True)
                 for vk in ver_keys:
                     entry_map = data.get(vk)
@@ -9672,7 +9883,7 @@ def fetch_image_builds(image_id, box_item):
         raw = fetch_url_raw("https://images.openvision.dedyn.io/json/%s" % bkey, timeout=10)
         if raw:
             try:
-                data = json.loads(raw)
+                data = json_loads_safe(raw)
                 for cat, entry_map in data.items():
                     if not isinstance(entry_map, dict):
                         continue
@@ -9709,7 +9920,7 @@ def fetch_image_builds(image_id, box_item):
         wanted = cat_filter_map.get(image_id)
         if raw:
             try:
-                data = json.loads(raw)
+                data = json_loads_safe(raw)
                 for cat, entry_map in sorted(data.items()):
                     if not isinstance(entry_map, dict):
                         continue
@@ -9892,7 +10103,7 @@ def fetch_live_plugin_version(plugin):
                     break
         elif kind == "json":
             try:
-                parsed = json.loads(txt)
+                parsed = json_loads_safe(txt)
                 if isinstance(parsed, dict):
                     cleaned = _clean_live_version(parsed.get("version") or parsed.get("ver"))
                     if cleaned:
@@ -9982,14 +10193,14 @@ def load_compat_matrix():
     global _COMPAT_MATRIX_CACHE, _LOCAL_VOTES_CACHE
     try:
         if os.path.exists(COMPAT_CACHE_FILE):
-            data = json.loads(open(COMPAT_CACHE_FILE, "r").read())
+            data = json_loads_safe(open(COMPAT_CACHE_FILE, "r").read())
             if isinstance(data, dict) and isinstance(data.get("plugins"), dict):
                 _COMPAT_MATRIX_CACHE = data["plugins"]
     except Exception:
         pass
     try:
         if os.path.exists(LOCAL_VOTES_FILE):
-            v = json.loads(open(LOCAL_VOTES_FILE, "r").read())
+            v = json_loads_safe(open(LOCAL_VOTES_FILE, "r").read())
             if isinstance(v, dict):
                 _LOCAL_VOTES_CACHE = v
     except Exception:
@@ -9999,7 +10210,7 @@ def load_compat_matrix():
 def save_compat_matrix_raw(raw_json_text):
     global _COMPAT_MATRIX_CACHE
     try:
-        data = json.loads(raw_json_text)
+        data = json_loads_safe(raw_json_text)
         if isinstance(data, dict) and isinstance(data.get("plugins"), dict):
             _COMPAT_MATRIX_CACHE = data["plugins"]
             ensure_state_dir()
@@ -10919,7 +11130,7 @@ class MizouWebRemoteManager(object):
                         raw = req.content.read()
                         if isinstance(raw, bytes):
                             raw = raw.decode("utf-8", "ignore")
-                        return json.loads(raw) if raw else {}
+                        return json_loads_safe(raw) if raw else {}
                     except Exception:
                         return {}
 
@@ -10989,7 +11200,11 @@ class MizouWebRemoteManager(object):
                             cmd = wrap_exec_command(p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"])
                             def _run_bg(c):
                                 try:
-                                    subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
+                                    env = _py2_clean_env()
+                                    if env is not None:
+                                        subprocess.Popen([to_e2_str("/bin/sh"), to_e2_str("-c"), to_e2_str(c)], stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT, env=env)
+                                    else:
+                                        subprocess.Popen(to_e2_str(c), shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
                                 except Exception:
                                     pass
                             th = threading.Thread(target=_run_bg, args=(cmd,))
@@ -11007,7 +11222,11 @@ class MizouWebRemoteManager(object):
                             cmd = wrap_exec_command(build_batch_install_cmd(selected))
                             def _run_batch(c):
                                 try:
-                                    subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
+                                    env = _py2_clean_env()
+                                    if env is not None:
+                                        subprocess.Popen([to_e2_str("/bin/sh"), to_e2_str("-c"), to_e2_str(c)], stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT, env=env)
+                                    else:
+                                        subprocess.Popen(to_e2_str(c), shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
                                 except Exception:
                                     pass
                             th = threading.Thread(target=_run_batch, args=(cmd,))
@@ -11032,9 +11251,13 @@ class MizouWebRemoteManager(object):
                             tgt = to_e2_str(body.get("target", ""))
                             if act not in ("reset_skin", "disable_plugin", "clean_pyc", "install_module", "repair_pkg"):
                                 return self._json(req, {"ok": False, "message": "Unsupported fix action."}, 400)
-                            cmd = build_crash_fix_cmd(act, tgt)
+                            cmd = to_e2_str(build_crash_fix_cmd(act, tgt))
                             try:
-                                subprocess.Popen(cmd, shell=True, stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT)
+                                env = _py2_clean_env()
+                                if env is not None:
+                                    subprocess.Popen([to_e2_str("/bin/sh"), to_e2_str("-c"), cmd], stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT, env=env)
+                                else:
+                                    subprocess.Popen(cmd, shell=True, stdout=open("/tmp/mizou1984_web_fix.log", "w"), stderr=subprocess.STDOUT)
                                 return self._json(req, {"ok": True, "message": "Executed repair action (%s) on receiver!" % act})
                             except Exception as e:
                                 return self._json(req, {"ok": False, "message": str(e)}, 500)
@@ -11045,7 +11268,11 @@ class MizouWebRemoteManager(object):
                                 lcmd = wrap_exec_command(build_lcd4linux_preset_cmd(preset_id), "Lcd4linux Dependencies")
                                 def _run_lcd_deps(c):
                                     try:
-                                        subprocess.Popen(c, shell=True, stdout=open("/tmp/mizou1984_web_lcd.log", "w"), stderr=subprocess.STDOUT)
+                                        env = _py2_clean_env()
+                                        if env is not None:
+                                            subprocess.Popen([to_e2_str("/bin/sh"), to_e2_str("-c"), to_e2_str(c)], stdout=open("/tmp/mizou1984_web_lcd.log", "w"), stderr=subprocess.STDOUT, env=env)
+                                        else:
+                                            subprocess.Popen(to_e2_str(c), shell=True, stdout=open("/tmp/mizou1984_web_lcd.log", "w"), stderr=subprocess.STDOUT)
                                     except Exception:
                                         pass
                                 th = threading.Thread(target=_run_lcd_deps, args=(lcmd,))
@@ -11489,6 +11716,7 @@ def get_internet_status_label():
 
 def wrap_exec_command(raw_cmd, title="Execution Task", allow_restart=False):
     safe_title = to_e2_str(title).replace('"', "'")
+    safe_cmd = to_e2_str(raw_cmd)
     if IS_DREAMOS:
         prep = "dpkg --configure -a >/dev/null 2>&1 || true"
     else:
@@ -11508,7 +11736,7 @@ def wrap_exec_command(raw_cmd, title="Execution Task", allow_restart=False):
             'chmod 755 "$SB/killall" "$SB/init" "$SB/telinit" "$SB/systemctl" "$SB/reboot" "$SB/poweroff" "$SB/shutdown"; '
             'export PATH="$SB:$REAL_P"; '
         )
-    return (
+    return to_e2_str(
         'exec 2>&1; '
         'echo "============================================================"; '
         'echo "[mizou1984] %s"; '
@@ -11520,7 +11748,7 @@ def wrap_exec_command(raw_cmd, title="Execution Task", allow_restart=False):
         'echo "------------------------------------------------------------"; '
         'echo "[mizou1984] Finished with exit code: $RES"; '
         'exit $RES'
-    ) % (safe_title, guard, prep, raw_cmd)
+    ) % (safe_title, guard, prep, safe_cmd)
 
 
 def _snp_norm_name(name):
@@ -11672,14 +11900,38 @@ FONT5X7 = {
     " ":[0x00,0x00,0x00,0x00,0x00,0x00,0x00],
 }
 
+def _py2_s(v):
+    if sys.version_info[0] >= 3:
+        return v
+    try:
+        if isinstance(v, unicode):
+            return v.encode("utf-8", "ignore")
+    except Exception:
+        pass
+    return v if isinstance(v, str) else str(v)
+
+def _py2_tree(o):
+    if sys.version_info[0] >= 3:
+        return o
+    if isinstance(o, dict):
+        return dict([(_py2_s(k), _py2_tree(v)) for k, v in o.items()])
+    if isinstance(o, list):
+        return [_py2_tree(x) for x in o]
+    try:
+        if isinstance(o, unicode):
+            return o.encode("utf-8", "ignore")
+    except Exception:
+        pass
+    return o
+
 def _http_get_json(url):
     ctx = ssl._create_unverified_context() if hasattr(ssl, "_create_unverified_context") else None
-    req = Request(url, headers={"User-Agent": "mizou1984-E2Store/6.2"})
+    req = Request(_py2_s(url), headers={"User-Agent": "mizou1984-E2Store/6.5"})
     resp = urlopen(req, timeout=18, context=ctx) if ctx else urlopen(req, timeout=18)
     raw = resp.read()
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8", "ignore")
-    return json.loads(raw)
+    return _py2_tree(json.loads(_py2_s(raw)))
 
 def _free_mb(path):
     try:
@@ -11711,12 +11963,14 @@ def _pick_tmp_dir(dest):
     return td
 
 def _download_file(url, out_path):
+    url = _py2_s(url)
+    out_path = _py2_s(out_path)
     for args in (
         ["curl", "-fsSLk", "--connect-timeout", "25", "-o", out_path, url],
         ["wget", "--no-check-certificate", "-q", "-O", out_path, url],
     ):
         try:
-            rc = subprocess.call(args)
+            rc = subprocess.call([_py2_s(a) for a in args])
             if rc == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
                 return True
         except Exception:
@@ -11834,7 +12088,7 @@ def _render_fallback_picon(ch_name, orb, out_path):
 def main():
     job_path = sys.argv[1] if len(sys.argv) > 1 else "/tmp/mizou1984_picon_job.json"
     with open(job_path, "r") as f:
-        job = json.load(f)
+        job = _py2_tree(json.load(f))
     targets = job.get("targets", [])
     style = job.get("style", "dark.on.transparent")
     use_fallback = bool(job.get("fallback", True))
@@ -12000,7 +12254,7 @@ def build_batch_install_cmd(plugins):
     for idx, p in enumerate(plugins):
         register_installed_plugin(p["id"])
         pname = to_e2_str(p.get("name", p.get("id", ""))).replace('"', "'")
-        pcmd = p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"]
+        pcmd = to_e2_str(p.get("cmd_dpkg") if IS_DREAMOS else p.get("cmd_opkg"))
         cmds.append('echo "============================================================"')
         cmds.append('echo "[BATCH %d/%d] Installing: %s"' % (idx + 1, total, pname))
         cmds.append('echo "============================================================"')
@@ -12139,7 +12393,7 @@ class MizouExecJobManager(object):
         ]
         self.version += 1
         self.callback = callback
-        wrapped = wrap_exec_command(raw_cmd, title, allow_restart=allow_restart)
+        wrapped = to_e2_str(wrap_exec_command(raw_cmd, title, allow_restart=allow_restart))
         if eConsoleAppContainer is not None:
             try:
                 self.container = eConsoleAppContainer()
@@ -12160,7 +12414,12 @@ class MizouExecJobManager(object):
         def _sub_worker():
             rc = 0
             try:
-                proc = subprocess.Popen(["/bin/sh", "-c", wrapped], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                cmd_args = [to_e2_str("/bin/sh"), to_e2_str("-c"), wrapped]
+                env = _py2_clean_env()
+                if env is not None:
+                    proc = subprocess.Popen(cmd_args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+                else:
+                    proc = subprocess.Popen(cmd_args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 if proc.stdout is not None:
                     while True:
                         line = proc.stdout.readline()
@@ -12170,7 +12429,7 @@ class MizouExecJobManager(object):
                             self._append_chunk(line)
                 rc = proc.wait()
             except Exception as e:
-                self._append_chunk(str(e) + "\n")
+                self._append_chunk(to_e2_str(e) + "\n")
                 rc = 1
             self._on_done(rc)
         th = threading.Thread(target=_sub_worker)
@@ -12664,7 +12923,7 @@ class Mizou1984StoreScreen(Screen):
         try:
             raw_cat = fetch_remote_text(UPDATE_FEED_BASE + "/catalog.json", timeout=4)
             if raw_cat:
-                parsed = json.loads(raw_cat)
+                parsed = json_loads_safe(raw_cat)
                 if isinstance(parsed.get("changelog"), list):
                     res["changelog"] = parsed.get("changelog")
                 plugins = parsed.get("plugins")
@@ -12758,7 +13017,7 @@ class Mizou1984StoreScreen(Screen):
             raw_cat = fetch_remote_text(UPDATE_FEED_BASE + "/catalog.json", timeout=4)
             if raw_cat:
                 try:
-                    parsed = json.loads(raw_cat)
+                    parsed = json_loads_safe(raw_cat)
                     if isinstance(parsed.get("changelog"), list):
                         notes = parsed.get("changelog")
                         self.remote_changelog = notes
@@ -14780,7 +15039,7 @@ class Mizou1984StoreScreen(Screen):
         pid = plugin["id"]
         cat = plugin.get("category", "")
         register_installed_plugin(pid)
-        cmd = plugin["cmd_dpkg"] if IS_DREAMOS else plugin["cmd_opkg"]
+        cmd = to_e2_str(plugin["cmd_dpkg"] if IS_DREAMOS else plugin["cmd_opkg"])
         stripped_cmd = cmd.strip()
         if stripped_cmd.startswith("wget ") or stripped_cmd.startswith("curl ") or stripped_cmd.startswith("rm -rf "):
             full_cmd = cmd
@@ -14910,7 +15169,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.4.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.5.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -14988,21 +15247,21 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
   case "$PLUGIN_ID" in
     "ajpanel")
       API_URL="https://api.github.com/repos/AMAJamry/AJPanel/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ajpanel/ajpanel.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ajpanel/ajpanel.sh -O - | /bin/sh'
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh'
       PLUGIN_NAME="AJPanel"
       ;;
     "linuxsat-panel")
-      API_URL="https://api.github.com/repos/Belfagor2005/LinuxsatPanel/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/linuxsat-panel/linuxsat-panel.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/linuxsat-panel/linuxsat-panel.sh -O - | /bin/sh'
+      API_URL="https://api.github.com/repos/OwnerPlugins/LinuxsatPanel/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh'
       PLUGIN_NAME="Linuxsat-Panel"
       ;;
-    "dreamsat-panel")
-      API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.sh -O - | /bin/sh'
-      PLUGIN_NAME="DreamSat Panel"
+    "epanel-addon")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL="https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz"; else URL="https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz "$URL" || curl -fsSLk -o /tmp/epanel.tar.gz "$URL") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo "[mizou1984] ePanel 5.8-r2 installed!"'
+      CMD_DPKG='rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL="https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz"; else URL="https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz "$URL" || curl -fsSLk -o /tmp/epanel.tar.gz "$URL") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo "[mizou1984] ePanel 5.8-r2 installed!"'
+      PLUGIN_NAME="ePanel (Addons & SoftCam Manager)"
       ;;
     "levi45-panel")
       API_URL="https://api.github.com/repos/levi-45/Addon/commits?per_page=1"
@@ -15030,14 +15289,14 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "tunisiasat-panel")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh'
+      CMD_OPKG='rm -f /tmp/tspanel.ipk && (wget --no-check-certificate -q -O /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tspanel.ipk && rm -f /tmp/tspanel.ipk'
+      CMD_DPKG='rm -rf /tmp/tspanel_deb && mkdir -p /tmp/tspanel_deb && (wget --no-check-certificate -q -O /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && (cd /tmp/tspanel_deb && ar -x ts.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/tspanel_deb && echo "[mizou1984] TSpanel v8.1 installed!"'
       PLUGIN_NAME="TunisiaSat Panel (TSpanel)"
       ;;
     "satvenus-panel")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel.sh -O - | /bin/sh'
+      CMD_OPKG='rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else (wget --no-check-certificate -q -O /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satvenus.ipk; fi && rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && echo "[mizou1984] SatVenus Panel installed!"'
+      CMD_DPKG='rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else mkdir -p /tmp/sv_deb && (wget --no-check-certificate -q -O /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && (cd /tmp/sv_deb && ar -x sv.ipk && tar -xzf data.tar.gz -C /); fi && rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && echo "[mizou1984] SatVenus Panel installed!"'
       PLUGIN_NAME="SatVenus Panel"
       ;;
     "eliesat-panel")
@@ -15208,6 +15467,18 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/raed/ncam.sh -O - | /bin/sh'
       PLUGIN_NAME="NCam Fairbird (Raed Edition)"
       ;;
+    "ncam-raed-161")
+      API_URL="https://api.github.com/repos/fairbird/TSipanel-pyhon3/commits?per_page=1"
+      CMD_OPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -f /tmp/ncam161.ipk && (wget --no-check-certificate -q -O /tmp/ncam161.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk" || curl -fsSLk -o /tmp/ncam161.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk") && opkg install --force-overwrite --force-reinstall /tmp/ncam161.ipk && rm -f /tmp/ncam161.ipk'
+      CMD_DPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -rf /tmp/ncam161_d && mkdir -p /tmp/ncam161_d && (wget --no-check-certificate -q -O /tmp/ncam161_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk" || curl -fsSLk -o /tmp/ncam161_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk") && (cd /tmp/ncam161_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam161_d && echo "[mizou1984] NCam v16.1 installed!"'
+      PLUGIN_NAME="NCam v16.1 Latest (Fairbird / RAED)"
+      ;;
+    "ncam-biko-158")
+      API_URL="https://api.github.com/repos/biko-73/Ncam_EMU/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/ncam158.ipk && (wget --no-check-certificate -q -O /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk || curl -fsSLk -o /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ncam158.ipk && rm -f /tmp/ncam158.ipk'
+      CMD_DPKG='rm -f /tmp/ncam158.deb && (wget --no-check-certificate -q -O /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb || curl -fsSLk -o /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb) && dpkg -i --force-overwrite /tmp/ncam158.deb && apt-get -f install -y && rm -f /tmp/ncam158.deb'
+      PLUGIN_NAME="NCam-Emu V15.8-r0 (Biko-73 Universal)"
+      ;;
     "gosat-gcam")
       API_URL="https://api.github.com/repos/MOHAMED19OS/Enigma2_Store/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/gosatplus.sh -O - | /bin/sh'
@@ -15237,6 +15508,30 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_OPKG='rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo "[mizou1984] CCcam Multi-Image Pack installed!"'
       CMD_DPKG='rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo "[mizou1984] CCcam Multi-Image Pack installed!"'
       PLUGIN_NAME="CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)"
+      ;;
+    "oscam-levi-12034")
+      API_URL="https://api.github.com/repos/levi-45/Multicam/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/oscam-12034.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk || curl -fsSLk -o /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12034.ipk && rm -f /tmp/oscam-12034.ipk'
+      CMD_DPKG='rm -f /tmp/oscam-12034.deb && (wget --no-check-certificate -q -O /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb || curl -fsSLk -o /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12034.deb && apt-get -f install -y && rm -f /tmp/oscam-12034.deb'
+      PLUGIN_NAME="OSCam-Emu 12034-r803 Latest (Levi45 PCSC)"
+      ;;
+    "oscam-ham-11991")
+      API_URL="https://api.github.com/repos/Ham-ahmed/2711/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/oscam-11991.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11991.ipk && rm -f /tmp/oscam-11991.ipk'
+      CMD_DPKG='rm -rf /tmp/o11991 && mkdir -p /tmp/o11991 && (wget --no-check-certificate -q -O /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && (cd /tmp/o11991 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11991 && echo "[mizou1984] OSCam 11991-r802 installed!"'
+      PLUGIN_NAME="OSCam-Emu 11991-r802 (Ham-ahmed)"
+      ;;
+    "oscam-ham-11975")
+      API_URL="https://api.github.com/repos/Ham-ahmed/13N/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/oscam-11975.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11975.ipk && rm -f /tmp/oscam-11975.ipk'
+      CMD_DPKG='rm -rf /tmp/o11975 && mkdir -p /tmp/o11975 && (wget --no-check-certificate -q -O /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && (cd /tmp/o11975 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11975 && echo "[mizou1984] OSCam 11975-r802 installed!"'
+      PLUGIN_NAME="OSCam-Emu 11975-r802 (Ham-ahmed)"
+      ;;
+    "oscam-levi-11968")
+      API_URL="https://api.github.com/repos/levi-45/Multicam/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/oscam-11968.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11968.ipk && rm -f /tmp/oscam-11968.ipk'
+      CMD_DPKG='rm -rf /tmp/o11968 && mkdir -p /tmp/o11968 && (wget --no-check-certificate -q -O /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && (cd /tmp/o11968 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11968 && echo "[mizou1984] OSCam 11968-r803 installed!"'
+      PLUGIN_NAME="OSCam-Emu 11968-r803 (Levi45 PCSC)"
       ;;
     "oscam-levi-11950")
       API_URL=""
@@ -15432,8 +15727,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "odreamy-fhd")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy.sh -O - | /bin/sh'
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh'
       PLUGIN_NAME="oDreamy-FHD Skin"
       ;;
     "youchie-pli-fhd")
@@ -15443,10 +15738,10 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="Youchie-PLI-FHD Skin"
       ;;
     "blackharmony-fhd")
-      API_URL="https://api.github.com/repos/j00zek/BlackHarmony/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon.sh -O - | /bin/sh'
-      PLUGIN_NAME="BlackHarmony FHD"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fskins/repository/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh'
+      PLUGIN_NAME="Black-Neon XP FHD / BlackHarmony Style"
       ;;
     "mymetrix-fhd")
       API_URL=""
@@ -15792,9 +16087,15 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "advanced-bootlogo")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.sh -O - | /bin/sh'
-      PLUGIN_NAME="Advanced Bootlogo Manager"
+      CMD_OPKG='rm -f /tmp/advbootlogo.tar.gz && (wget --no-check-certificate -q -O /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz || curl -fsSLk -o /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz) && tar -xzf /tmp/advbootlogo.tar.gz -C / && rm -f /tmp/advbootlogo.tar.gz && echo "[mizou1984] Advanced Bootlogo Manager installed!"'
+      CMD_DPKG='echo "[mizou1984] Advanced Bootlogo Manager requires Python 3 (OE2.0) and has no DreamOS .deb package. Please install BootlogoSwap Merlin or BootLogoSwapper instead." && exit 1'
+      PLUGIN_NAME="Advanced Bootlogo Manager (Python 3 / OE2.0)"
+      ;;
+    "bootlogoswap-merlin")
+      API_URL="https://api.github.com/repos/emilnabil/dreambox/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo "[mizou1984] BootlogoSwap Merlin installed!"'
+      CMD_DPKG='rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo "[mizou1984] BootlogoSwap Merlin installed on DreamOS!"'
+      PLUGIN_NAME="BootlogoSwap Merlin (DreamOS & OE2.0)"
       ;;
     "bootlogo-eliesat")
       API_URL=""
@@ -15936,8 +16237,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "multicam-adder")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiCamAdder/installer.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiCamAdder/installer.sh -O - | /bin/sh'
+      CMD_OPKG='rm -f /tmp/MultiCamAdder.tar.gz && if command -v python3 >/dev/null 2>&1; then URL="https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py3.tar.gz"; else URL="https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py2.tar.gz"; fi && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz "$URL" || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz "$URL") && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo "[mizou1984] MultiCamAdder installed!"'
+      CMD_DPKG='rm -f /tmp/MultiCamAdder.tar.gz && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz) && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo "[mizou1984] MultiCamAdder installed on DreamOS!"'
       PLUGIN_NAME="MultiCamAdder (CCcam / OSCam / NCam)"
       ;;
     "enigma2-reader-adder")
@@ -16123,12 +16424,12 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     "skyblue-display-studio")
       API_URL=""
       CMD_OPKG='rm -f /tmp/enigma2-display-skins.ipk && (wget --no-check-certificate -q -O /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk || curl -fsSLk -o /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk) && opkg install --force-overwrite /tmp/enigma2-display-skins.ipk && rm -f /tmp/enigma2-display-skins.ipk'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/display/-/raw/main/lcdskin/display-oe-a-lcdskin-1.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/display/-/raw/main/lcdskin/lcdskin-1.sh -O - | /bin/sh'
       PLUGIN_NAME="Sky Blue Display Studio (LCD/VFD Display Skins)"
       ;;
     "lcd4linux")
       API_URL=""
-      CMD_OPKG='opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install "$_d" >/dev/null 2>&1 || true; done) && (opkg install enigma2-plugin-extensions-lcd4linux || (rm -f /tmp/lcd4linux.ipk && (wget --no-check-certificate -q -O /tmp/lcd4linux.ipk https://raw.githubusercontent.com/oe-mirrors/enigma2-plugin-extensions-lcd4linux/master/lcd4linux.ipk || true) && [ -s /tmp/lcd4linux.ipk ] && opkg install --force-overwrite /tmp/lcd4linux.ipk; rm -f /tmp/lcd4linux.ipk)) && echo "[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio."'
+      CMD_OPKG='opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install "$_d" >/dev/null 2>&1 || true; done) && opkg install enigma2-plugin-extensions-lcd4linux && echo "[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio."'
       CMD_DPKG='apt-get update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson; do apt-get install -y "$_d" >/dev/null 2>&1 || true; done) && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo "[mizou1984] Lcd4linux + dependencies installed on DreamOS!"'
       PLUGIN_NAME="Lcd4linux (Color Front-Panel LCD/OLED Controller)"
       ;;
@@ -16206,8 +16507,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "super-backup-images")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.sh -O - | /bin/sh'
+      CMD_OPKG='rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo "[mizou1984] SuperBackupImages installed!"'
+      CMD_DPKG='rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo "[mizou1984] SuperBackupImages installed!"'
       PLUGIN_NAME="[Ready Backups Hub] SuperBackupImages (All Images)"
       ;;
     "backup-ready-openatv-76")
@@ -16242,14 +16543,14 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "backup-jakitaki-pack-hub")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/MOHAMED19OS/Enigma2_Store/main/SoftCam/installer.sh -O - | /bin/sh'
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh'
       PLUGIN_NAME="[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2)"
       ;;
     "backup-jakitaki-openatv-openbh")
       API_URL=""
-      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh'
+      CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh'
       PLUGIN_NAME="[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack"
       ;;
     "backup-pavel-ciefp-hub")
@@ -16649,9 +16950,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="Neutrino / Tangos Linux TV OS (Live)"
       ;;
     "skybluestore-elfatlawi")
-      API_URL="https://api.github.com/repos/tarek1902/SkyBlueStore/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/tarek1902/SkyBlueStore/main/install-skybluestore.sh -O - | /bin/sh'
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE "https://[^\"[:space:]]+\.ipk" | head -n 1 ) && [ -n "$SB_URL" ] && echo "[mizou1984] Fetching $SB_URL" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk "$SB_URL" || curl -fsSLk -o /tmp/skybluestore.ipk "$SB_URL") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk'
+      CMD_DPKG='echo "[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg)." && exit 1'
       PLUGIN_NAME="Sky Blue Store (محمد الفتلاوي)"
       ;;
     "mohamed-store")
@@ -16722,8 +17023,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "supcam-oscam-11725")
       API_URL=""
-      CMD_OPKG='rm -f /tmp/supcam.ipk && wget -q "--no-check-certificate" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk'
-      CMD_DPKG='rm -f /tmp/supcam.deb && wget -q "--no-check-certificate" -O /tmp/supcam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.deb && dpkg -i --force-overwrite /tmp/supcam.deb && apt-get -f install -y && rm -f /tmp/supcam.deb'
+      CMD_OPKG='rm -f /tmp/supcam.ipk && (wget -q "--no-check-certificate" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk'
+      CMD_DPKG='rm -rf /tmp/supcam_d && mkdir -p /tmp/supcam_d && (wget -q "--no-check-certificate" -O /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && (cd /tmp/supcam_d && ar -x s.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/supcam_d && echo "[mizou1984] SupCam 11725 installed!"'
       PLUGIN_NAME="SupCam + OSCam 11725-r798 (Emil IPK)"
       ;;
     "supcam-ncam-mohamed")
@@ -16740,8 +17041,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "ultracam-classic-ipk")
       API_URL=""
-      CMD_OPKG='rm -f /tmp/ultracam.ipk && wget -q "--no-check-certificate" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk'
-      CMD_DPKG='rm -f /tmp/ultracam.deb && wget -q "--no-check-certificate" -O /tmp/ultracam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.deb && dpkg -i --force-overwrite /tmp/ultracam.deb && apt-get -f install -y && rm -f /tmp/ultracam.deb'
+      CMD_OPKG='rm -f /tmp/ultracam.ipk && (wget -q "--no-check-certificate" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk'
+      CMD_DPKG='rm -rf /tmp/ultracam_d && mkdir -p /tmp/ultracam_d && (wget -q "--no-check-certificate" -O /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && (cd /tmp/ultracam_d && ar -x u.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/ultracam_d && echo "[mizou1984] UltraCam 1.0 installed!"'
       PLUGIN_NAME="UltraCam v1.0 Official Package (IPK/DEB)"
       ;;
     "ultracam-ncam-mohamed")
@@ -16772,7 +17073,19 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/opesboy/TiviMateE2/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh'
-      PLUGIN_NAME="TiviMateE2 Player v1.0.50"
+      PLUGIN_NAME="TiviMateE2 Player v1.0.51"
+      ;;
+    "tivimate-manager")
+      API_URL="https://api.github.com/repos/opesboy/TiviMateManager/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh'
+      PLUGIN_NAME="TiviMate Manager (Companion E2)"
+      ;;
+    "gtplayer-v130")
+      API_URL="https://api.github.com/repos/VicTuS59/GT-IPTV-Player-Pro/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/gtplayer130.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer130.ipk && rm -f /tmp/gtplayer130.ipk'
+      CMD_DPKG='rm -rf /tmp/gt130_d && mkdir -p /tmp/gt130_d && (wget --no-check-certificate -q -O /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && (cd /tmp/gt130_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt130_d && echo "[mizou1984] GTPlayer v1.3.0 installed!"'
+      PLUGIN_NAME="GTPlayer v1.3.0 (GT IPTV Player Pro)"
       ;;
     "tv-garden")
       API_URL="https://api.github.com/repos/OwnerPlugins/TVGarden/commits?per_page=1"
@@ -16945,7 +17258,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.4.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.5.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -17010,7 +17323,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.4.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.5.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -17030,7 +17343,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.4.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.5.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -17038,7 +17351,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.4.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.5.0}..."
 sync
 sleep 1
 
