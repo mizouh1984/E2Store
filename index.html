@@ -1,141 +1,915 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mizou1984 E2Store | البانل الشامل لأجهزة Enigma2</title>
-  <meta name="description" content="Mizou1984 E2Store - البانل الشامل لأجهزة Enigma2 بواجهة Aurora Studio Dock، التنظيف العميق، طبيب الأعطال AI، تحميل الصور المباشرة، السيرفرات، الإضافات، والبيكونات لأجهزة Vu+ و Novaler و Dreambox.">
-  <meta name="keywords" content="enigma2, plugin, vuplus, novaler, dreambox, openpli, openatv, egami, openbh, teamblue, satdreamgr, dream-elite, oscam, cccam, picons, multiboot, neoboot, e2store, mizou1984">
-  <meta name="author" content="Mizou1984">
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 0; line-height: 1.6; }
-    .hero { background: linear-gradient(180deg, #161b22 0%, #0d1117 100%); border-bottom: 1px solid #30363d; padding: 50px 20px 40px; text-align: center; }
-    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-    h1 { color: #58a6ff; font-size: 2.3rem; margin: 0 0 10px; }
-    .subtitle { color: #8b949e; font-size: 1.1rem; max-width: 650px; margin: 0 auto 25px; }
-    .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .cmd-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 22px; margin: 25px 0; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-    .cmd-label { color: #8b949e; font-size: 0.9rem; margin-bottom: 10px; display: block; }
-    .cmd-code { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 14px; color: #7ee787; font-family: monospace; font-size: 0.95rem; direction: ltr; text-align: left; word-break: break-all; margin-bottom: 16px; }
-    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; background: #238636; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; font-size: 0.98rem; transition: 0.2s; }
-    .btn:hover { background: #2ea043; }
-    .btn-blue { background: #1f6feb; }
-    .btn-blue:hover { background: #388bfd; }
-    .btn-purple { background: #8957e5; }
-    .btn-purple:hover { background: #a371f7; }
-    .btn-gray { background: #21262d; border: 1px solid #30363d; }
-    .btn-gray:hover { background: #30363d; }
-    .section-title { color: #f0f6fc; font-size: 1.4rem; margin: 35px 0 18px; border-right: 4px solid #58a6ff; padding-right: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; transition: transform 0.2s, border-color 0.2s; }
-    .card:hover { transform: translateY(-3px); border-color: #58a6ff; }
-    .card h3 { color: #58a6ff; margin: 0 0 10px; font-size: 1.15rem; }
-    .card p { color: #8b949e; font-size: 0.93rem; margin: 0; }
-    .devices { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; margin-top: 30px; text-align: center; }
-    .tag { display: inline-block; background: #21262d; color: #c9d1d9; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 4px; border: 1px solid #30363d; }
-    footer { text-align: center; color: #8b949e; font-size: 0.88rem; padding: 30px 20px; border-top: 1px solid #21262d; margin-top: 40px; }
-  </style>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-sport store (E2Store) | المتجر الشامل لأجهزة Enigma2</title>
+    <meta name="description" content="متجر E-sport store (E2Store / mizou1984store) الشامل لأجهزة Enigma2 - بلوجينات، سكينات FHD، سوفتكام، ملفات قنوات، بيكون، متصفح الصور الحية، وصيانة النظام.">
 
-  <div class="hero">
-    <h1>🛰️ Mizou1984 E2Store — Enigma2 All-in-One Panel</h1>
-    <p class="subtitle">البانل الشامل لأجهزة Enigma2 — تحميل الصور الرسمية، الإضافات، السيرفرات، القنوات، التنظيف العميق، وصيانة النظام مباشرة من التلفاز</p>
-    <div class="badges">
-      <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/total?style=for-the-badge&logo=github&label=Total%20Downloads&color=007ec6" alt="Total Downloads">
-      <img src="https://img.shields.io/github/v/release/mizouh1984/E2Store?style=for-the-badge&label=Latest%20Version&color=2ea44f" alt="Latest Version">
-      <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/latest/total?style=for-the-badge&label=Latest%20Downloads&color=orange" alt="Latest Downloads">
-    </div>
-  </div>
+    <!-- خط Cairo العربي الاحترافي وخط JetBrains Mono للأوامر البرمجية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <div class="container">
-    <div class="cmd-box">
-      <span class="cmd-label">🚀 للتثبيت أو التحديث المباشر (IPK & DEB) عبر برنامج <b>Telnet / PuTTY</b> انسخ الأمر التالي:</span>
-      <div class="cmd-code" id="telnet-cmd">wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh -O - | /bin/sh</div>
-      <div class="actions">
-        <button class="btn" id="copy-btn" onclick="copyCmd()">📋 نسخ أمر التثبيت</button>
-        <a class="btn btn-blue" id="btn-ipk" href="https://github.com/mizouh1984/E2Store/releases/latest">📥 تحميل ملف IPK</a>
-        <a class="btn btn-purple" id="btn-deb" href="https://github.com/mizouh1984/E2Store/releases/latest">📥 تحميل ملف DEB (Dreambox)</a>
-        <a class="btn btn-gray" href="https://github.com/mizouh1984/E2Store">💻 صفحة المشروع على GitHub</a>
-      </div>
-    </div>
+    <!-- مكتبة الأيقونات FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <h2 class="section-title">✨ مميزات البانل الرئيسية</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>🎨 واجهة Aurora Studio Dock و 10 ثيمات</h3>
-        <p>تصميم عصري فائق السلاسة (FHD/HD) مقسم إلى 7 أقسام احترافية، مع 10 ثيمات لونية قابلة للتغيير الفوري بزر MENU دون إعادة تشغيل الرسيفر.</p>
-      </div>
-      <div class="card">
-        <h3>🧹 التنظيف العميق وطبيب الأعطال (AI)</h3>
-        <p>أداة Deep Orphan Cleaner لمسح البيكونات اليتيمة، صور XtraEvent القديمة، وبقايا البلوجينات واللغات الزائدة (مع الإبقاء على العربية والإنجليزية والفرنسية)، إضافة إلى AI Crash Log Doctor لتحليل وإصلاح الأعطال.</p>
-      </div>
-      <div class="card">
-        <h3>🖼️ متصفح الصور المباشر والملتي بوت</h3>
-        <p>تحميل أحدث صور OpenPLi, OpenATV, EGAMI, OpenBH, TeamBlue, SatDreamGR, Dream-Elite و Hyperion مباشرة مع دعم MultiBoot و 7 نسخ من NeoBoot و BarryAllen.</p>
-      </div>
-      <div class="card">
-        <h3>📦 أضخم مكتبة بلوجينات وسكينات (+214)</h3>
-        <p>أكثر من 214 بلوجين وسكين وباك أب مجرب، أدوات CCcam و OSCam، سيرفرات مجانية محدثة، وأهم إضافات IPTV والترجمة والطقس بنقرة زر واحدة.</p>
-      </div>
-      <div class="card">
-        <h3>📡 القنوات، البيكونات، وشعارات 4K</h3>
-        <p>تحديث ملفات القنوات المرتبة لكل الأقمار، وتحميل البيكونات (Picons) وشعارات الإقلاع (4K Bootlogos) بسهولة تامة.</p>
-      </div>
-      <div class="card">
-        <h3>⚡ محرك أداء فائق وحماية النظام</h3>
-        <p>محرك متعدد الخيوط (Multi-Threaded) لسرعة تصفح وتحميل فائقة، مع حماية مساحة الفلاش (Flash Space Guard)، إصلاح البلوجينات المعطوبة تلقائياً، والنسخ الاحتياطي.</p>
-      </div>
-    </div>
-
-    <div class="devices">
-      <h3 style="margin-top:0; color:#f0f6fc;">📺 الأجهزة والصور المدعومة</h3>
-      <span class="tag">Vu+ 4K / HD</span>
-      <span class="tag">Novaler Multibox</span>
-      <span class="tag">Dreambox (DreamOS .deb)</span>
-      <span class="tag">Octagon / Zgemma</span>
-      <span class="tag">OpenATV</span>
-      <span class="tag">OpenPLi</span>
-      <span class="tag">EGAMI</span>
-      <span class="tag">OpenBH</span>
-      <span class="tag">TeamBlue</span>
-      <span class="tag">SatDreamGR</span>
-      <span class="tag">Dream-Elite</span>
-      <span class="tag">Python 2.7 & 3.x</span>
-    </div>
-  </div>
-
-  <footer>
-    تم التطوير بواسطة <b>Mizou1984</b> &copy; 2026 — جميع الحقوق محفوظة لمشروع E2Store
-  </footer>
-
-  <script>
-    function copyCmd() {
-      const cmdText = document.getElementById('telnet-cmd').innerText;
-      navigator.clipboard.writeText(cmdText).then(() => {
-        const btn = document.getElementById('copy-btn');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '✅ تم نسخ الأمر!';
-        setTimeout(() => { btn.innerHTML = originalText; }, 2500);
-      });
-    }
-
-    fetch('https://api.github.com/repos/mizouh1984/E2Store/releases/latest')
-      .then(response => response.json())
-      .then(data => {
-        if (data && data.assets) {
-          data.assets.forEach(asset => {
-            if (asset.name.endsWith('.ipk')) {
-              document.getElementById('btn-ipk').href = asset.browser_download_url;
-            } else if (asset.name.endsWith('.deb')) {
-              document.getElementById('btn-deb').href = asset.browser_download_url;
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darkbg: '#050811',
+                        cyanbrand: '#00d4ff',
+                        purplebrand: '#7c3aed',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
             }
-          });
         }
-      })
-      .catch(err => console.error('Error fetching latest release:', err));
-  </script>
+    </script>
+</head>
+<body class="bg-[#050811] text-slate-100 font-sans antialiased selection:bg-[#00d4ff]/30 selection:text-cyan-200 overflow-x-hidden relative">
+
+    <!-- خلفية ضوئية متوهجة بأسلوب Enigma2 Dark Glassmorphism -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-44 -right-32 w-[480px] h-[480px] bg-[#00d4ff]/20 rounded-full blur-[140px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -left-40 w-[520px] h-[520px] bg-[#7c3aed]/20 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-0 right-1/3 w-96 h-96 bg-sky-500/10 rounded-full blur-[130px]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_65%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20"></div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) لنسخ الأوامر -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900/95 border border-[#00d4ff]/40 shadow-2xl shadow-[#00d4ff]/20 backdrop-blur-xl text-white transition-all duration-300 opacity-0 translate-y-8 pointer-events-none">
+        <div class="w-8 h-8 rounded-full bg-[#00d4ff]/20 flex items-center justify-center text-[#00d4ff]">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p id="toast-title" class="font-bold text-sm text-[#00d4ff]">تم نسخ الأمر بنجاح!</p>
+            <p id="toast-desc" class="text-xs text-slate-400">الصقه الآن في نافذة Telnet / SSH واضغط Enter</p>
+        </div>
+    </div>
+
+    <!-- 1. الشريط العلوي المثبت (Sticky Glass Navbar) -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-[#050811]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار واسم المتجر -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] p-[1px] shadow-lg shadow-[#00d4ff]/20 group-hover:shadow-[#00d4ff]/40 transition-all">
+                        <div class="w-full h-full bg-slate-950 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-store text-xl bg-gradient-to-tr from-[#00d4ff] to-[#7c3aed] bg-clip-text text-transparent"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-xl tracking-tight text-white">E-sport store</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#7c3aed]/20 text-purple-300 border border-[#7c3aed]/40">PRO</span>
+                        </div>
+                        <p class="text-xs font-mono text-slate-400">E2Store • mizou1984store</p>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                    <a href="#features" class="hover:text-[#00d4ff] transition-colors">المميزات</a>
+                    <a href="#categories" class="hover:text-[#00d4ff] transition-colors">الأقسام</a>
+                    <a href="#install" class="hover:text-[#00d4ff] transition-colors">التثبيت</a>
+                    <a href="#changelog" class="hover:text-[#00d4ff] transition-colors">سجل التحديثات</a>
+                    <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener" class="hover:text-[#00d4ff] transition-colors">GitHub</a>
+                </nav>
+
+                <!-- شارة الإصدار المباشر وزر GitHub -->
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/mizouh1984/E2Store/releases/latest" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-[#00d4ff]/10 text-[#00d4ff] border border-[#00d4ff]/30 hover:bg-[#00d4ff]/20 transition-all">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00d4ff]"></span>
+                        </span>
+                        <span id="nav-version-pill">v6.5.0</span>
+                    </a>
+                    <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 transition-all">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span class="hidden sm:inline">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي (Hero Section + Interactive TV OSD Mockup) -->
+    <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- العمود الأيمن: العنوان، الوصف، أمر التثبيت السريع، وأزرار التحميل -->
+                <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+                    <!-- شارة المنظومة -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/80 border border-[#7c3aed]/40 backdrop-blur-md">
+                        <i class="fa-solid fa-bolt text-[#00d4ff] text-xs"></i>
+                        <span class="text-xs font-bold text-slate-200">متوافق مع Python 2 & Python 3 • OE2.0 & DreamOS</span>
+                    </div>
+
+                    <!-- العنوان الرئيسي -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight leading-[1.18]">
+                        <span class="block text-white">متجر</span>
+                        <span class="bg-gradient-to-l from-[#00d4ff] via-sky-300 to-[#7c3aed] bg-clip-text text-transparent">E-sport store</span>
+                        <span class="block text-white text-3xl sm:text-4xl mt-1">الشامل لأجهزة Enigma2</span>
+                    </h1>
+
+                    <!-- الوصف -->
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        منصة متكاملة في لوحة واحدة (<span class="text-[#00d4ff] font-semibold">E2Store / mizou1984store</span>) لتحميل وتحديث البلوجينات، سكينات <span class="text-white font-semibold">Full-HD</span>، السوفتكام، ملفات القنوات والبيكون، خلفيات الإقلاع <span class="text-purple-300 font-semibold">4K</span>، متصفح الصور الحية، وصيانة النظام بأمان تام.
+                    </p>
+
+                    <!-- صندوق التثبيت السريع بضغطة واحدة (One-Click Copy Telnet/SSH) -->
+                    <div class="rounded-2xl bg-slate-900/85 border border-[#00d4ff]/35 p-4 backdrop-blur-xl shadow-lg shadow-[#00d4ff]/5 text-right">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-[#00d4ff] flex items-center gap-1.5">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>التثبيت التلقائي السريع عبر Telnet / SSH:</span>
+                            </span>
+                            <button onclick="copyCommand('hero-wget-cmd', this)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#00d4ff] hover:bg-cyan-300 text-slate-950 transition-all cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ الأمر</span>
+                            </button>
+                        </div>
+                        <div class="rounded-xl bg-[#04060d] border border-slate-800 px-3.5 py-2.5 overflow-x-auto" dir="ltr">
+                            <code id="hero-wget-cmd" class="font-mono text-xs sm:text-[13px] text-cyan-300 whitespace-nowrap select-all">wget -qO- https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh | sh</code>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحميل المباشر للحزم (.ipk / .deb / .tar.gz) -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a id="btn-download-ipk" href="https://github.com/mizouh1984/E2Store/releases/latest" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl font-bold text-sm bg-gradient-to-l from-[#00d4ff] to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 shadow-lg shadow-[#00d4ff]/25 hover:shadow-[#00d4ff]/40 transition-all">
+                            <i class="fa-solid fa-box-archive text-lg"></i>
+                            <div class="text-right">
+                                <span class="block leading-tight">تحميل حزمة IPK</span>
+                                <span id="label-ipk-name" class="block text-[10px] font-mono opacity-85">OE2.0 / Python 2 & 3</span>
+                            </div>
+                        </a>
+
+                        <a id="btn-download-deb" href="https://github.com/mizouh1984/E2Store/releases/latest" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl font-bold text-sm bg-[#7c3aed]/20 hover:bg-[#7c3aed]/30 text-purple-200 border border-[#7c3aed]/45 backdrop-blur-md transition-all">
+                            <i class="fa-brands fa-debian text-lg text-purple-400"></i>
+                            <div class="text-right">
+                                <span class="block leading-tight">تحميل حزمة DEB</span>
+                                <span id="label-deb-name" class="block text-[10px] font-mono text-purple-300/80">DreamOS OE2.5/2.6</span>
+                            </div>
+                        </a>
+
+                        <a id="btn-download-tar" href="https://github.com/mizouh1984/E2Store/releases/latest" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl font-bold text-sm bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-all">
+                            <i class="fa-solid fa-file-zipper text-[#00d4ff]"></i>
+                            <span>.tar.gz</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: معاينة شاشة Enigma2 OSD التفاعلية للمتجر -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl bg-slate-900/85 border border-slate-700/80 p-4 sm:p-6 shadow-2xl shadow-[#7c3aed]/25 backdrop-blur-xl animate-float">
+                        <!-- شريط عنوان التلفاز / OSD -->
+                        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-tv text-[#00d4ff] text-xs"></i>
+                                <span class="font-mono text-xs text-white font-bold">E-sport store (E2Store) • FHD OSD</span>
+                            </div>
+                            <span id="osd-clock" class="font-mono text-xs text-cyan-400">20:45</span>
+                        </div>
+
+                        <!-- تبويبات الأقسام التفاعلية داخل شاشة التلفاز -->
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-4" id="osd-tabs">
+                            <button onclick="switchOsdTab('plugins', this)" class="osd-tab-btn active-osd px-2 py-2 rounded-xl text-[11px] font-bold bg-[#00d4ff] text-slate-950 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                                <span>البلوجينات</span>
+                            </button>
+                            <button onclick="switchOsdTab('skins', this)" class="osd-tab-btn px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-palette"></i>
+                                <span>السكينات</span>
+                            </button>
+                            <button onclick="switchOsdTab('softcams', this)" class="osd-tab-btn px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-key"></i>
+                                <span>السوفتكام</span>
+                            </button>
+                            <button onclick="switchOsdTab('channels', this)" class="osd-tab-btn px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-satellite"></i>
+                                <span>القنوات</span>
+                            </button>
+                            <button onclick="switchOsdTab('images', this)" class="osd-tab-btn px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-compact-disc"></i>
+                                <span>الصور الحية</span>
+                            </button>
+                            <button onclick="switchOsdTab('system', this)" class="osd-tab-btn px-2 py-2 rounded-xl text-[11px] font-bold bg-slate-950/90 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>الصيانة</span>
+                            </button>
+                        </div>
+
+                        <!-- قائمة العناصر الديناميكية داخل شاشة OSD -->
+                        <div id="osd-content-list" class="space-y-2.5 min-h-[225px]">
+                            <!-- يتم تعبئتها تلقائياً عبر JS -->
+                        </div>
+
+                        <!-- شريط الحالة السفلي وأزرار الريموت كنترول -->
+                        <div class="mt-4 pt-3 border-t border-slate-800/80">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5">
+                                <span id="osd-status-text"><i class="fa-solid fa-circle-info text-[#00d4ff] ml-1"></i> اضغط على أي قسم بالأعلى لاستعراض محتويات المتجر</span>
+                                <span class="font-mono text-emerald-400">Safe-Guard: ON</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
+                                <div class="py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">إغلاق</div>
+                                <div class="py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">تثبيت / تحديث</div>
+                                <div class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">فحص النظام</div>
+                                <div class="py-1.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">تحديث المتجر</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. شريط الإحصائيات الحية من GitHub API (Live GitHub Stats Bar) -->
+    <section class="py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-3xl bg-slate-900/75 border border-slate-800/90 hover:border-[#00d4ff]/40 p-5 backdrop-blur-xl flex items-center gap-4 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-[#00d4ff]/15 text-[#00d4ff] flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-tag"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">أحدث إصدار (Latest)</p>
+                        <p id="stat-latest-version" class="font-mono font-black text-xl sm:text-2xl text-white mt-0.5">v6.5.0</p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/75 border border-slate-800/90 hover:border-[#7c3aed]/40 p-5 backdrop-blur-xl flex items-center gap-4 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-[#7c3aed]/15 text-purple-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">إجمالي التحميلات</p>
+                        <p id="stat-total-downloads" class="font-mono font-black text-xl sm:text-2xl text-white mt-0.5">--</p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/75 border border-slate-800/90 hover:border-emerald-500/40 p-5 backdrop-blur-xl flex items-center gap-4 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">تحميلات آخر إصدار</p>
+                        <p id="stat-latest-downloads" class="font-mono font-black text-xl sm:text-2xl text-white mt-0.5">--</p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/75 border border-slate-800/90 hover:border-amber-500/40 p-5 backdrop-blur-xl flex items-center gap-4 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">نجوم GitHub</p>
+                        <p id="stat-stars" class="font-mono font-black text-xl sm:text-2xl text-white mt-0.5">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. أقسام ومميزات المتجر (Store Categories & Features Grid - 6 Cards) -->
+    <section id="features" class="py-20 relative">
+        <div id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#7c3aed]/20 text-purple-300 border border-[#7c3aed]/40">كل ما يحتاجه جهازك في مكان واحد</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">أقسام ومميزات متجر E-sport store</h2>
+                <p class="text-slate-400 text-sm sm:text-base">تم تصميم المتجر ليجمع أهم الأدوات، السكينات، والباقات الرياضية مع نظام حماية ذكي يمنع تجمد الواجهة أو تلف الملفات.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- البطاقة 1: متصفح الصور الحية -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-[#00d4ff]/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-[#00d4ff]/15 border border-[#00d4ff]/30 text-[#00d4ff] flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">متصفح الصور الحية <span class="text-xs font-mono text-[#00d4ff] block sm:inline">(Live Images Browser)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        تصفح وحمّل أحدث إصدارات صور Enigma2 الرسمية مباشرة لجهازك، بما في ذلك <span class="text-cyan-300 font-semibold">OpenATV, OpenPLi, EGAMI, Pure2, OpenBH</span> مع فحص التوافق التلقائي.
+                    </p>
+                </div>
+
+                <!-- البطاقة 2: البلوجينات والرياضة -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-[#7c3aed]/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-[#7c3aed]/15 border border-[#7c3aed]/30 text-purple-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">البلوجينات والرياضة <span class="text-xs font-mono text-purple-300 block sm:inline">(Plugins & Sports)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        مكتبة تضم أكثر من <span class="text-purple-300 font-semibold">+20 إضافة</span> محدثة باستمرار مثل <span class="text-white font-semibold">EPG Pro, SatMaster Pro, EnigmaTube 4K, SimplySports</span> وإضافات الترجمة الفورية بالذكاء الاصطناعي.
+                    </p>
+                </div>
+
+                <!-- البطاقة 3: السكينات والواجهة -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-sky-500/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">السكينات والواجهة <span class="text-xs font-mono text-sky-300 block sm:inline">(FHD Skins & Bootlogos)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        تشكيلة مختارة من السكينات عالية الدقة 1080p مثل <span class="text-sky-300 font-semibold">Obsidian-FHD</span> و <span class="text-sky-300 font-semibold">ChannelTint</span> بالإضافة إلى خلفيات إقلاع <span class="text-white font-semibold">4K Bootlogos</span> عصرية.
+                    </p>
+                </div>
+
+                <!-- البطاقة 4: السوفتكام والإيموهات -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-amber-500/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">السوفتكام والإيموهات <span class="text-xs font-mono text-amber-300 block sm:inline">(Softcams & Emus)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        تثبيت وتحديث أحدث نسخ <span class="text-amber-300 font-semibold">OSCam, NCam, CCcam</span> بضغطة زر واحدة مع إعداد ملفات التشغيل التلقائية لجميع المعماريات (ARM / MIPS / AArch64).
+                    </p>
+                </div>
+
+                <!-- البطاقة 5: القنوات والبيكون -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-[#00d4ff]/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-[#00d4ff]/15 border border-[#00d4ff]/30 text-[#00d4ff] flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">القنوات والبيكون <span class="text-xs font-mono text-[#00d4ff] block sm:inline">(Channels & Picons)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ملفات قنوات مرتبة ومحدثة باستمرار (<span class="text-cyan-300 font-semibold">CiefpSettings</span> وغيرها) مع حزم أيقونات القنوات (<span class="text-white font-semibold">Picons</span>) عالية الجودة لكل الأقمار.
+                    </p>
+                </div>
+
+                <!-- البطاقة 6: الفحص والصيانة -->
+                <div class="group rounded-3xl bg-slate-900/65 border border-slate-800/90 hover:border-emerald-500/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">الفحص والصيانة <span class="text-xs font-mono text-emerald-300 block sm:inline">(System Check & Safe Guard)</span></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        نظام حماية ذكي ضد التوقف المفاجئ (<span class="text-emerald-300 font-semibold">Safe GUI-restart guard</span>) يمنع إعادة تشغيل الواجهة أثناء التسجيل، مع أدوات تنظيف الذاكرة وفحص النظام.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم التثبيت والتوافق (Installation & Compatibility Section) -->
+    <section id="install" class="py-16 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#00d4ff]/15 text-[#00d4ff] border border-[#00d4ff]/30">سهولة التثبيت على أي صورة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">طرق التثبيت والتحديث المباشر</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">اختر الطريقة المناسبة لجهازك وانسخ الأمر بضغطة واحدة لتشغيله عبر Telnet أو SSH.</p>
+            </div>
+
+            <!-- تبويبات طرق التثبيت -->
+            <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-7 backdrop-blur-xl shadow-2xl">
+                <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-slate-800">
+                    <button onclick="switchInstallTab('auto', this)" class="install-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#00d4ff] text-slate-950 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>1. التثبيت التلقائي (موصى به)</span>
+                    </button>
+                    <button onclick="switchInstallTab('ipk', this)" class="install-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-box-archive text-[#00d4ff]"></i>
+                        <span>2. حزم IPK (OE2.0)</span>
+                    </button>
+                    <button onclick="switchInstallTab('deb', this)" class="install-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-brands fa-debian text-purple-400"></i>
+                        <span>3. حزم DEB (DreamOS)</span>
+                    </button>
+                </div>
+
+                <!-- محتوى التبويب 1: Auto Installer -->
+                <div id="install-panel-auto" class="install-panel space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-white">أمر التثبيت التلقائي عبر <code class="font-mono text-[#00d4ff]">wget</code> (يكتشف IPK أو DEB تلقائياً):</span>
+                            <button onclick="copyCommand('cmd-auto-wget', this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#00d4ff] hover:bg-cyan-300 text-slate-950 transition-all cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ الأمر</span>
+                            </button>
+                        </div>
+                        <div class="rounded-2xl bg-[#04060d] border border-slate-800 p-4 overflow-x-auto" dir="ltr">
+                            <code id="cmd-auto-wget" class="font-mono text-xs sm:text-sm text-cyan-300 whitespace-nowrap select-all">wget -qO- https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh | sh</code>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-slate-300">أو باستخدام <code class="font-mono text-purple-400">curl</code>:</span>
+                            <button onclick="copyCommand('cmd-auto-curl', this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 transition-all cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ الأمر</span>
+                            </button>
+                        </div>
+                        <div class="rounded-2xl bg-[#04060d] border border-slate-800 p-4 overflow-x-auto" dir="ltr">
+                            <code id="cmd-auto-curl" class="font-mono text-xs sm:text-sm text-purple-300 whitespace-nowrap select-all">curl -sL https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh | sh</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 2: Manual IPK -->
+                <div id="install-panel-ipk" class="install-panel hidden space-y-4">
+                    <p class="text-sm text-slate-300">مخصص لصور <strong class="text-white">OpenATV, OpenPLi, EGAMI, VTi, Pure2, OpenBH</strong> بعد نقل ملف <code class="font-mono text-[#00d4ff]">.ipk</code> إلى مجلد <code class="font-mono text-slate-200">/tmp</code>:</p>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-mono text-slate-400">Terminal / PuTTY Command:</span>
+                        <button onclick="copyCommand('cmd-manual-ipk', this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#00d4ff] hover:bg-cyan-300 text-slate-950 transition-all cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ الأمر</span>
+                        </button>
+                    </div>
+                    <div class="rounded-2xl bg-[#04060d] border border-slate-800 p-4 overflow-x-auto" dir="ltr">
+                        <code id="cmd-manual-ipk" class="font-mono text-xs sm:text-sm text-cyan-300 whitespace-nowrap select-all">opkg update && opkg install --force-overwrite /tmp/*.ipk</code>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 3: DreamOS DEB -->
+                <div id="install-panel-deb" class="install-panel hidden space-y-4">
+                    <p class="text-sm text-slate-300">مخصص لأجهزة <strong class="text-white">Dreambox (DreamOS OE2.5 / OE2.6)</strong> بعد نقل ملف <code class="font-mono text-purple-400">.deb</code> إلى مجلد <code class="font-mono text-slate-200">/tmp</code>:</p>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-mono text-slate-400">Terminal / PuTTY Command:</span>
+                        <button onclick="copyCommand('cmd-manual-deb', this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#7c3aed] hover:bg-purple-500 text-white transition-all cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ الأمر</span>
+                        </button>
+                    </div>
+                    <div class="rounded-2xl bg-[#04060d] border border-slate-800 p-4 overflow-x-auto" dir="ltr">
+                        <code id="cmd-manual-deb" class="font-mono text-xs sm:text-sm text-purple-300 whitespace-nowrap select-all">dpkg -i --force-overwrite /tmp/*.deb && apt-get update && apt-get install -f -y</code>
+                    </div>
+                </div>
+
+                <!-- شريط الصور المدعومة -->
+                <div class="mt-8 pt-6 border-t border-slate-800/80 text-center">
+                    <p class="text-xs font-bold text-slate-400 mb-4">الصور المدعومة والمختبرة بالكامل (Python 2 & Python 3):</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-[#00d4ff]">OpenATV</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-white">OpenPLi</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-purple-300">EGAMI</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-white">VTi</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-sky-300">Pure2</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-white">OpenBH</span>
+                        <span class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono font-bold text-xs sm:text-sm text-amber-300">DreamOS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم سجل التحديثات الديناميكي (Dynamic Changelog from GitHub Releases) -->
+    <section id="changelog" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#00d4ff]/15 text-[#00d4ff] border border-[#00d4ff]/30 mb-2">مباشر من GitHub Releases</span>
+                    <h2 class="text-3xl font-black text-white">سجل التحديثات والإصدارات</h2>
+                </div>
+                <a href="https://github.com/mizouh1984/E2Store/releases" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-[#00d4ff] hover:text-cyan-300 transition-colors">
+                    <span>جميع الإصدارات على GitHub</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <!-- حاوية سجل التحديثات -->
+            <div id="releases-container" class="space-y-6">
+                <div class="rounded-3xl bg-slate-900/70 border border-slate-800 p-6 animate-pulse">
+                    <div class="h-6 w-44 bg-slate-800 rounded-lg mb-4"></div>
+                    <div class="space-y-2.5">
+                        <div class="h-4 w-full bg-slate-800/70 rounded"></div>
+                        <div class="h-4 w-3/4 bg-slate-800/70 rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. التذييل (Footer) وروابط مشاريع mizouh1984 -->
+    <footer class="border-t border-slate-800/80 bg-[#03050c] pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+                <!-- نبذة عن المتجر -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center text-white">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div>
+                            <span class="font-black text-xl text-white block leading-none">E-sport store</span>
+                            <span class="font-mono text-xs text-[#00d4ff]">E2Store • mizou1984store</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        المتجر الشامل والأكثر تكاملاً لأجهزة Enigma2. صُمم ليمنحك وصولاً سريعاً وآمناً لأحدث البلوجينات، السكينات، السوفتكام، والصور الحية بضغطة زر واحدة.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://github.com/mizouh1984" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white transition-all" title="حساب المطور mizouh1984 على GitHub">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-[#00d4ff] hover:text-cyan-300 transition-all" title="مستودع E2Store">
+                            <i class="fa-solid fa-code-branch text-base"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مشاريع mizouh1984 الأخرى -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-bold text-white text-base">مشاريع المطور mizouh1984</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>
+                            <a href="https://github.com/mizouh1984/epg-pro-mizouh1984" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-[#00d4ff] transition-colors">
+                                <i class="fa-solid fa-tv text-[#00d4ff] w-4"></i>
+                                <span>epg-pro-mizouh1984 — دليل البرامج الإلكتروني الذكي</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/mizouh1984/SatMaster-Pro-mizouh1984" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-[#00d4ff] transition-colors">
+                                <i class="fa-solid fa-satellite text-purple-400 w-4"></i>
+                                <span>SatMaster-Pro-mizouh1984 — إدارة الأقمار والترددات</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/mizouh1984/MizouScreenShot" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-[#00d4ff] transition-colors">
+                                <i class="fa-solid fa-camera text-sky-400 w-4"></i>
+                                <span>MizouScreenShot — التقاط صور الشاشة OSD</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- روابط المستودع -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="font-bold text-white text-base">روابط سريعة</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>
+                            <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener" class="hover:text-[#00d4ff] transition-colors">المستودع الرئيسي (Repository)</a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/mizouh1984/E2Store/releases" target="_blank" rel="noopener" class="hover:text-[#00d4ff] transition-colors">التحميلات والإصدارات (Releases)</a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/mizouh1984/E2Store/issues" target="_blank" rel="noopener" class="hover:text-[#00d4ff] transition-colors">الدعم الفني والاقتراحات (Issues)</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>تم التطوير بواسطة <a href="https://github.com/mizouh1984" target="_blank" rel="noopener" class="text-[#00d4ff] font-bold hover:underline">mizouh1984</a> &copy; <span id="current-year">2026</span> — جميع الحقوق محفوظة</p>
+                <p class="font-mono">Repository: mizouh1984/E2Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- السكربت البرمجي للتفاعل، معاينة OSD، والاتصال الحي مع GitHub API -->
+    <script>
+        // تحديث السنة الحالية وساعة شاشة OSD
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        function updateOsdClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const el = document.getElementById('osd-clock');
+            if (el) el.textContent = `${h}:${m}`;
+        }
+        updateOsdClock();
+        setInterval(updateOsdClock, 30000);
+
+        // بيانات الأقسام التفاعلية داخل معاينة شاشة Enigma2 OSD
+        const OSD_CATEGORIES = {
+            plugins: {
+                status: 'قسم البلوجينات والرياضة (+20 إضافة محدثة)',
+                items: [
+                    { name: 'EPG Pro mizouh1984', desc: 'دليل البرامج الذكي للأقمار مع الجلب التلقائي', ver: 'v2.7.0', badge: 'موصى به', color: 'text-[#00d4ff]' },
+                    { name: 'SatMaster Pro', desc: 'إدارة الأقمار والترددات وتوليد الباقات', ver: 'Pro', badge: 'جديد', color: 'text-purple-400' },
+                    { name: 'EnigmaTube 4K & SimplySports', desc: 'مشاهدة الفيديوهات ونتائج المباريات الحية', ver: '4K', badge: 'رياضة', color: 'text-emerald-400' }
+                ]
+            },
+            skins: {
+                status: 'قسم السكينات عالية الدقة وخلفيات الإقلاع 4K',
+                items: [
+                    { name: 'Obsidian-FHD Skin', desc: 'واجهة داكنة عصرية بدقة 1920x1080 Full-HD', ver: 'FHD', badge: 'الأكثر تحميلاً', color: 'text-[#00d4ff]' },
+                    { name: 'ChannelTint FHD', desc: 'تصميم أنيق لقائمة القنوات والـ InfoBar', ver: 'FHD', badge: 'سريع', color: 'text-sky-400' },
+                    { name: '4K Ultra Bootlogos Pack', desc: 'مجموعة خلفيات إقلاع فائقة الوضوح 4K', ver: '4K', badge: 'حزمة', color: 'text-purple-400' }
+                ]
+            },
+            softcams: {
+                status: 'قسم السوفتكام والإيموهات (ARM / MIPS / AArch64)',
+                items: [
+                    { name: 'OSCam EMU Latest', desc: 'أحدث إصدار مع دعم ICam و BISS و PowerVu', ver: 'r11784', badge: 'مستقر', color: 'text-amber-400' },
+                    { name: 'NCam Official Build', desc: 'إيمو سريع وخفيف مع ملفات إعداد جاهزة', ver: 'v14.9', badge: 'محدث', color: 'text-[#00d4ff]' },
+                    { name: 'CCcam 2.3.9 Pure', desc: 'نسخة مستقرة لأجهزة ARM و MIPS', ver: '2.3.9', badge: 'كلاسيك', color: 'text-emerald-400' }
+                ]
+            },
+            channels: {
+                status: 'قسم ملفات القنوات المرتبة والبيكون (Picons)',
+                items: [
+                    { name: 'CiefpSettings Motor / MultiSat', desc: 'ملف قنوات شامل ومرتب لجميع الأقمار', ver: '2026', badge: 'يومي', color: 'text-[#00d4ff]' },
+                    { name: 'MENA & European Transparent Picons', desc: 'أيقونات شفافة عالية الدقة 220x132', ver: 'XPicon', badge: 'HD', color: 'text-purple-400' },
+                    { name: 'Satellites.xml Generator', desc: 'تحديث ترددات الأقمار تلقائياً من الإنترنت', ver: 'Live', badge: 'أداة', color: 'text-sky-400' }
+                ]
+            },
+            images: {
+                status: 'متصفح الصور الحية المباشر (Flash Online)',
+                items: [
+                    { name: 'OpenATV 7.5.1 / 7.6 Devel', desc: 'تحميل مباشر لأحدث صورة حسب موديل جهازك', ver: 'Py3', badge: 'رسمي', color: 'text-[#00d4ff]' },
+                    { name: 'EGAMI 11 & OpenBH 5.4', desc: 'صور احترافية بأداء فائق ودعم كامل للمتجر', ver: 'Py3', badge: 'مميز', color: 'text-purple-400' },
+                    { name: 'OpenPLi 9.1 & PurE2 7.4', desc: 'صور خفيفة وسريعة الإقلاع لجميع الأجهزة', ver: 'Py3', badge: 'مستقر', color: 'text-emerald-400' }
+                ]
+            },
+            system: {
+                status: 'أدوات الفحص والصيانة والحماية الذكية',
+                items: [
+                    { name: 'Safe GUI-Restart Guard', desc: 'حماية تمنع إعادة تشغيل الواجهة أثناء التسجيل', ver: 'Active', badge: 'حماية', color: 'text-emerald-400' },
+                    { name: 'RAM & Cache Cleaner', desc: 'تحرير الذاكرة العشوائية وحذف الملفات المؤقتة', ver: 'Auto', badge: 'صيانة', color: 'text-[#00d4ff]' },
+                    { name: 'System & Tuner Diagnostics', desc: 'فحص مساحة الفلاش، الحرارة، وإصلاح الحزم', ver: 'Tool', badge: 'فحص', color: 'text-amber-400' }
+                ]
+            }
+        };
+
+        // التبديل بين أقسام شاشة التلفاز التفاعلية
+        function switchOsdTab(categoryKey, btnEl) {
+            // تحديث أزرار التبويب
+            document.querySelectorAll('.osd-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#00d4ff]', 'text-slate-950');
+                btn.classList.add('bg-slate-950/90', 'text-slate-300', 'border', 'border-slate-800');
+            });
+            btnEl.classList.remove('bg-slate-950/90', 'text-slate-300', 'border', 'border-slate-800');
+            btnEl.classList.add('bg-[#00d4ff]', 'text-slate-950');
+
+            // تحديث القائمة وشريط الحالة
+            const data = OSD_CATEGORIES[categoryKey];
+            const container = document.getElementById('osd-content-list');
+            document.getElementById('osd-status-text').innerHTML = `<i class="fa-solid fa-circle-info text-[#00d4ff] ml-1"></i> ${data.status}`;
+
+            container.innerHTML = data.items.map(item => `
+                <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800/90 hover:border-[#00d4ff]/40 flex items-center justify-between gap-3 transition-all">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-white text-xs sm:text-sm truncate">${item.name}</span>
+                            <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-900 border border-slate-700 ${item.color}">${item.badge}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${item.desc}</p>
+                    </div>
+                    <span class="font-mono text-xs font-bold text-slate-300 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800 shrink-0">${item.ver}</span>
+                </div>
+            `).join('');
+        }
+
+        // التبديل بين تبويبات طرق التثبيت (Auto / IPK / DEB)
+        function switchInstallTab(tabKey, btnEl) {
+            document.querySelectorAll('.install-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#00d4ff]', 'text-slate-950');
+                btn.classList.add('bg-slate-950', 'text-slate-300', 'border', 'border-slate-800');
+            });
+            btnEl.classList.remove('bg-slate-950', 'text-slate-300', 'border', 'border-slate-800');
+            btnEl.classList.add('bg-[#00d4ff]', 'text-slate-950');
+
+            document.querySelectorAll('.install-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`install-panel-${tabKey}`).classList.remove('hidden');
+        }
+
+        // نظام الإشعارات (Toast) بدون استخدام alert()
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+
+            toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3500);
+        }
+
+        // دالة نسخ الأوامر إلى الحافظة
+        function copyCommand(elementId, buttonEl) {
+            const codeText = document.getElementById(elementId).innerText.trim();
+            const textArea = document.createElement('textarea');
+            textArea.value = codeText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الأمر بنجاح!', 'الصقه الآن في نافذة Telnet / SSH واضغط Enter');
+                const originalHTML = buttonEl.innerHTML;
+                buttonEl.innerHTML = '<i class="fa-solid fa-check"></i> <span>تم النسخ</span>';
+                setTimeout(() => { buttonEl.innerHTML = originalHTML; }, 2000);
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي', 'يرجى تحديد الأمر ونسخه يدوياً');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function formatNumber(num) {
+            if (num === null || num === undefined) return '0';
+            return new Intl.NumberFormat('en-US').format(num);
+        }
+
+        function parseReleaseNotes(body) {
+            if (!body || !body.trim()) {
+                return '<p class="text-slate-400 text-sm">تحديث جديد لتحسين أداء المتجر وإضافة حزم وبلوجينات جديدة.</p>';
+            }
+            const lines = body.split('\n').filter(line => line.trim() !== '');
+            let html = '<ul class="space-y-2 text-sm text-slate-300">';
+            lines.forEach(line => {
+                let clean = line
+                    .replace(/^#+\s*/, '')
+                    .replace(/^[-*•]\s*/, '')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+                    .replace(/`(.*?)`/g, '<code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-[#00d4ff]">$1</code>');
+                html += `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#00d4ff] text-xs mt-1.5 shrink-0"></i><span>${clean}</span></li>`;
+            });
+            html += '</ul>';
+            return html;
+        }
+
+        // سجل تحديثات احتياطي في حال عدم توفر الاتصال أو تجاوز حد GitHub API
+        function renderFallbackChangelog() {
+            const container = document.getElementById('releases-container');
+            document.getElementById('nav-version-pill').textContent = 'v6.5.0';
+            document.getElementById('stat-latest-version').textContent = 'v6.5.0';
+            if (document.getElementById('stat-total-downloads').textContent === '--') {
+                document.getElementById('stat-total-downloads').textContent = 'Active';
+            }
+            if (document.getElementById('stat-latest-downloads').textContent === '--') {
+                document.getElementById('stat-latest-downloads').textContent = 'v6.5.0';
+            }
+
+            container.innerHTML = `
+                <div class="rounded-3xl bg-slate-900/75 border border-[#00d4ff]/40 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-[#00d4ff]/5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3 py-1 rounded-xl font-mono font-bold text-sm bg-[#00d4ff]/20 text-[#00d4ff] border border-[#00d4ff]/30">v6.5.0</span>
+                            <h3 class="font-bold text-lg text-white">E-sport store (E2Store) — الإصدار الاحترافي</h3>
+                            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">الأحدث</span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+                            mizouh1984/E2Store
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#00d4ff] text-xs mt-1.5"></i><span>تحديث <strong class="text-white">متصفح الصور الحية (Live Images Browser)</strong> لدعم أحدث إصدارات OpenATV, OpenPLi, EGAMI, Pure2 و OpenBH.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#00d4ff] text-xs mt-1.5"></i><span>إضافة وتحديث أكثر من <strong class="text-white">+20 بلوجين</strong> بما في ذلك <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-[#00d4ff]">EPG Pro</code> و <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-purple-300">SatMaster Pro</code> و <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-sky-300">EnigmaTube 4K</code>.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#00d4ff] text-xs mt-1.5"></i><span>تفعيل ميزة <strong class="text-white">Safe GUI-restart guard</strong> لحماية الجهاز من إعادة تشغيل الواجهة أثناء التسجيل أو المهام الحساسة.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#00d4ff] text-xs mt-1.5"></i><span>توافق شامل مع بيئات <strong class="text-white">Python 2 & Python 3</strong> وحزم <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-[#00d4ff]">.ipk</code> و <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-purple-300">.deb</code>.</span></li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // جلب الإحصائيات والإصدارات الحية من GitHub API لمستودع mizouh1984/E2Store
+        const REPO_OWNER = 'mizouh1984';
+        const REPO_NAME = 'E2Store';
+        const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
+
+        async function fetchE2StoreGitHubData() {
+            try {
+                const repoRes = await fetch(API_BASE);
+                if (repoRes.ok) {
+                    const repoData = await repoRes.json();
+                    document.getElementById('stat-stars').textContent = formatNumber(repoData.stargazers_count || 0);
+                } else {
+                    document.getElementById('stat-stars').textContent = '★';
+                }
+
+                const releasesRes = await fetch(`${API_BASE}/releases`);
+                if (!releasesRes.ok) {
+                    renderFallbackChangelog();
+                    return;
+                }
+
+                const releases = await releasesRes.json();
+                if (!Array.isArray(releases) || releases.length === 0) {
+                    renderFallbackChangelog();
+                    return;
+                }
+
+                let totalDownloads = 0;
+                releases.forEach(rel => {
+                    if (Array.isArray(rel.assets)) {
+                        rel.assets.forEach(asset => {
+                            totalDownloads += (asset.download_count || 0);
+                        });
+                    }
+                });
+
+                const latestRelease = releases[0];
+                let latestDownloads = 0;
+                let ipkAsset = null;
+                let debAsset = null;
+                let tarAsset = null;
+
+                if (Array.isArray(latestRelease.assets)) {
+                    latestRelease.assets.forEach(asset => {
+                        latestDownloads += (asset.download_count || 0);
+                        const name = asset.name.toLowerCase();
+                        if (name.endsWith('.ipk')) ipkAsset = asset;
+                        if (name.endsWith('.deb')) debAsset = asset;
+                        if (name.endsWith('.tar.gz') || name.endsWith('.tgz')) tarAsset = asset;
+                    });
+                }
+
+                const tagName = latestRelease.tag_name || 'v6.5.0';
+                document.getElementById('nav-version-pill').textContent = tagName;
+                document.getElementById('stat-latest-version').textContent = tagName;
+                document.getElementById('stat-total-downloads').textContent = formatNumber(totalDownloads);
+                document.getElementById('stat-latest-downloads').textContent = formatNumber(latestDownloads);
+
+                if (ipkAsset) {
+                    document.getElementById('btn-download-ipk').href = ipkAsset.browser_download_url;
+                    document.getElementById('label-ipk-name').textContent = ipkAsset.name;
+                }
+                if (debAsset) {
+                    document.getElementById('btn-download-deb').href = debAsset.browser_download_url;
+                    document.getElementById('label-deb-name').textContent = debAsset.name;
+                }
+                if (tarAsset) {
+                    document.getElementById('btn-download-tar').href = tarAsset.browser_download_url;
+                } else if (latestRelease.tarball_url) {
+                    document.getElementById('btn-download-tar').href = latestRelease.tarball_url;
+                }
+
+                const container = document.getElementById('releases-container');
+                container.innerHTML = '';
+
+                releases.slice(0, 5).forEach((rel, index) => {
+                    const pubDate = rel.published_at ? new Date(rel.published_at).toLocaleDateString('ar-DZ', {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    }) : '';
+
+                    let relDownloads = 0;
+                    if (Array.isArray(rel.assets)) {
+                        rel.assets.forEach(a => relDownloads += (a.download_count || 0));
+                    }
+
+                    const isLatest = index === 0;
+                    const cardBorder = isLatest ? 'border-[#00d4ff]/45 shadow-lg shadow-[#00d4ff]/10' : 'border-slate-800';
+
+                    const cardHTML = `
+                        <div class="rounded-3xl bg-slate-900/75 border ${cardBorder} p-6 sm:p-8 backdrop-blur-xl transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <span class="px-3 py-1 rounded-xl font-mono font-bold text-sm ${isLatest ? 'bg-[#00d4ff]/20 text-[#00d4ff] border border-[#00d4ff]/30' : 'bg-slate-800 text-slate-300'}">
+                                        ${rel.tag_name}
+                                    </span>
+                                    <h3 class="font-bold text-lg text-white">${rel.name || rel.tag_name}</h3>
+                                    ${isLatest ? '<span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">الأحدث</span>' : ''}
+                                </div>
+                                <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                                    <span><i class="fa-solid fa-download text-purple-400 ml-1"></i>${formatNumber(relDownloads)}</span>
+                                    <span>•</span>
+                                    <span>${pubDate}</span>
+                                </div>
+                            </div>
+                            ${parseReleaseNotes(rel.body)}
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', cardHTML);
+                });
+
+            } catch (error) {
+                console.warn('GitHub API fallback triggered:', error);
+                document.getElementById('stat-stars').textContent = '★';
+                renderFallbackChangelog();
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstTabBtn = document.querySelector('.osd-tab-btn');
+            if (firstTabBtn) switchOsdTab('plugins', firstTabBtn);
+            fetchE2StoreGitHubData();
+        });
+    </script>
 </body>
 </html>
