@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.5.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v6.6.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.5.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v6.6.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.5.0" > "$STATE_DIR/store_version.txt"
+echo "6.6.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.5.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.6.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -362,7 +362,7 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.5.0"
+PLUGIN_VERSION = "6.6.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -1817,19 +1817,19 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "aio-panel",
-        "name": "AIO Panel v18.2.1 (All-In-One)",
+        "name": "AIO Panel v18.2.3 (All-In-One)",
         "developer": "OliOli2013 (AIO Panel)",
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "18.2.1",
-        "size": "2.4 MB",
+        "version": "18.2.3",
+        "size": "9.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "AIO Panel v18.2.1 (All-In-One) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || wget --no-check-certificate -q -O /tmp/panelaio.ipk https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
-        "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || wget --no-check-certificate -q -O /tmp/panelaio.deb https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
+        "description": "AIO Panel v18.2.3 (All-In-One) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
+        "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
         "restart": True,
     },
     {
@@ -2417,7 +2417,7 @@ PLUGIN_CATALOG = [
         "category": "epg_subtitles",
         "family": "",
         "family_title": "",
-        "version": "1.5",
+        "version": "1.6",
         "size": "890 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
@@ -2451,8 +2451,8 @@ PLUGIN_CATALOG = [
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "2.9",
-        "size": "1.4 MB",
+        "version": "4.8",
+        "size": "1.6 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
@@ -2531,17 +2531,17 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "ciefp-channel-history",
-        "name": "CiefpChannelHistory v1.1 (Quick Recall & History)",
+        "name": "CiefpChannelHistory v1.2 (Quick Recall & History)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "channels",
         "family": "",
         "family_title": "",
-        "version": "1.1",
+        "version": "1.2",
         "size": "0.6 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "CiefpChannelHistory v1.1 (Quick Recall & History) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "CiefpChannelHistory v1.2 (Quick Recall & History) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2655,7 +2655,7 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "2.3.2",
+        "version": "2.4.1",
         "size": "1.6 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
@@ -2757,7 +2757,7 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "1.0.3",
+        "version": "1.4.0",
         "size": "1.4 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
@@ -2769,17 +2769,17 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "ciefp-youtube",
-        "name": "CiefpYouTube v2.4 (Clean YouTube Player & Playlists)",
+        "name": "CiefpYouTube v2.9 (Clean YouTube Player & Playlists)",
         "developer": "Pavel Čief (Ciefp / CIFP)",
         "category": "sports_media",
         "family": "",
         "family_title": "",
-        "version": "2.4",
+        "version": "2.9",
         "size": "2.0 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "CiefpYouTube v2.4 (Clean YouTube Player & Playlists) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "CiefpYouTube v2.9 (Clean YouTube Player & Playlists) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3182,7 +3182,7 @@ PLUGIN_CATALOG = [
         "category": "picons_feeds",
         "family": "",
         "family_title": "",
-        "version": "1.22",
+        "version": "1.29",
         "size": "1.6 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
@@ -3262,19 +3262,19 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "emil-panel-pro",
-        "name": "Emil Panel Pro",
+        "name": "Emil Panel Pro (v1.6)",
         "developer": "Emil Nabil (Emil237)",
         "category": "panels",
         "family": "emil-panel",
         "family_title": "Emil Panel (Pro & Remove)",
-        "version": "Latest",
-        "size": "1.4 MB",
+        "version": "1.6",
+        "size": "1.8 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Emil Panel Pro by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh",
+        "description": "Emil Panel Pro (v1.6) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo \"[mizou1984] Emil Panel v1.6 installed!\"",
+        "cmd_dpkg": "rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo \"[mizou1984] Emil Panel v1.6 installed!\"",
         "restart": True,
     },
     {
@@ -3411,6 +3411,40 @@ PLUGIN_CATALOG = [
         "description": "EPG Grabber by ziko — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/Epg-plugin/master/Download/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/Epg-plugin/master/Download/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "epg-pro-mizouh1984",
+        "name": "EPG PRO mizou1984 v12.11",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
+        "version": "12.11",
+        "size": "85 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "EPG PRO mizou1984 v12.11 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
+        "cmd_dpkg": "rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
+        "restart": True,
+    },
+    {
+        "id": "epg-translator-ai-mizouh1984",
+        "name": "Epg Translator AI mizouh1984 v1.0.8",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "category": "epg_subtitles",
+        "family": "",
+        "family_title": "",
+        "version": "1.0.8",
+        "size": "40 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "Epg Translator AI mizouh1984 v1.0.8 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/epgtrans-ai.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk || curl -fsSLk -o /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-ai.ipk && rm -f /tmp/epgtrans-ai.ipk",
+        "cmd_dpkg": "rm -f /tmp/epgtrans-ai.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb || curl -fsSLk -o /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-ai.deb && apt-get -f install -y && rm -f /tmp/epgtrans-ai.deb",
         "restart": True,
     },
     {
@@ -3641,7 +3675,7 @@ PLUGIN_CATALOG = [
         "category": "plugins_hub",
         "family": "",
         "family_title": "",
-        "version": "3.2",
+        "version": "7.2",
         "size": "1.1 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
@@ -3738,19 +3772,19 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "gtplayer-v130",
-        "name": "GTPlayer v1.3.0 (GT IPTV Player Pro)",
+        "name": "GTPlayer v1.9.9-r0 (GT IPTV Player Pro)",
         "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "1.3.0-r0",
-        "size": "2.4 MB",
+        "version": "1.9.9-r0",
+        "size": "11.0 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
-        "description": "GTPlayer v1.3.0 (GT IPTV Player Pro) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/gtplayer130.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer130.ipk && rm -f /tmp/gtplayer130.ipk",
-        "cmd_dpkg": "rm -rf /tmp/gt130_d && mkdir -p /tmp/gt130_d && (wget --no-check-certificate -q -O /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && (cd /tmp/gt130_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt130_d && echo \"[mizou1984] GTPlayer v1.3.0 installed!\"",
+        "description": "GTPlayer v1.9.9-r0 (GT IPTV Player Pro) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/gtplayer199.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer199.ipk && rm -f /tmp/gtplayer199.ipk",
+        "cmd_dpkg": "rm -rf /tmp/gt199_d && mkdir -p /tmp/gt199_d && (wget --no-check-certificate -q -O /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && (cd /tmp/gt199_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt199_d && echo \"[mizou1984] GTPlayer v1.9.9-r0 installed!\"",
         "restart": True,
     },
     {
@@ -4214,17 +4248,17 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "magic-panel-max",
-        "name": "MagicPanelMax (Hamdy Ahmed v15.2)",
+        "name": "MagicPanelMax (Hamdy Ahmed v15.3)",
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "15.2",
+        "version": "15.3",
         "size": "3.2 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "MagicPanelMax (Hamdy Ahmed v15.2) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "MagicPanelMax (Hamdy Ahmed v15.3) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
         "restart": True,
@@ -4282,17 +4316,17 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "mizou-screenshot",
-        "name": "MizouScreenShot (Enigma2)",
-        "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
+        "name": "MizouScreenShot v1.0.5 (Enigma2)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
         "category": "plugins_hub",
         "family": "",
         "family_title": "",
-        "version": "1.0.3",
+        "version": "1.0.5",
         "size": "240 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "MizouScreenShot (Enigma2) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "MizouScreenShot v1.0.5 (Enigma2) by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -4576,7 +4610,7 @@ PLUGIN_CATALOG = [
         "category": "sports_media",
         "family": "",
         "family_title": "",
-        "version": "1.0",
+        "version": "1.5.0",
         "size": "1.4 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
@@ -4643,7 +4677,7 @@ PLUGIN_CATALOG = [
         "developer": "fairbird (رائد)",
         "category": "softcams",
         "family": "ncam",
-        "family_title": "NCam Emu (All Versions)",
+        "family_title": "ncam",
         "version": "15.7-r0",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -4655,20 +4689,20 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
-        "id": "ncam-raed-161",
-        "name": "NCam v16.1 Latest (Fairbird / RAED)",
+        "id": "ncam-raed-162",
+        "name": "NCam v16.2 Latest (Fairbird / RAED)",
         "developer": "fairbird (رائد)",
         "category": "softcams",
         "family": "ncam",
-        "family_title": "NCam Emu (All Versions)",
-        "version": "16.1",
+        "family_title": "ncam",
+        "version": "16.2",
         "size": "2.2 MB",
         "py": ["py3","py2"],
         "arch": ["arm","aarch64","mips"],
         "images": "all",
-        "description": "NCam v16.1 Latest (Fairbird / RAED) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -f /tmp/ncam161.ipk && (wget --no-check-certificate -q -O /tmp/ncam161.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\" || curl -fsSLk -o /tmp/ncam161.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/ncam161.ipk && rm -f /tmp/ncam161.ipk",
-        "cmd_dpkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -rf /tmp/ncam161_d && mkdir -p /tmp/ncam161_d && (wget --no-check-certificate -q -O /tmp/ncam161_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\" || curl -fsSLk -o /tmp/ncam161_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk\") && (cd /tmp/ncam161_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam161_d && echo \"[mizou1984] NCam v16.1 installed!\"",
+        "description": "NCam v16.2 Latest (Fairbird / RAED) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -f /tmp/ncam162.ipk && (wget --no-check-certificate -q -O /tmp/ncam162.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\" || curl -fsSLk -o /tmp/ncam162.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/ncam162.ipk && rm -f /tmp/ncam162.ipk",
+        "cmd_dpkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -rf /tmp/ncam162_d && mkdir -p /tmp/ncam162_d && (wget --no-check-certificate -q -O /tmp/ncam162_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\" || curl -fsSLk -o /tmp/ncam162_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\") && (cd /tmp/ncam162_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam162_d && echo \"[mizou1984] NCam v16.2 installed!\"",
         "restart": False,
     },
     {
@@ -4677,7 +4711,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "ncam",
-        "family_title": "NCam Emu (All Versions)",
+        "family_title": "ncam",
         "version": "15.2-r0",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -4694,7 +4728,7 @@ PLUGIN_CATALOG = [
         "developer": "biko & A.J. (AJPanel)",
         "category": "softcams",
         "family": "ncam",
-        "family_title": "NCam Emu (All Versions)",
+        "family_title": "ncam",
         "version": "15.8-r0",
         "size": "2.4 MB",
         "py": ["py3","py2"],
@@ -4711,7 +4745,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "ncam",
-        "family_title": "NCam Emu (All Versions)",
+        "family_title": "ncam",
         "version": "15.2-r0",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5001,8 +5035,8 @@ PLUGIN_CATALOG = [
         "category": "skins",
         "family": "",
         "family_title": "",
-        "version": "1.5.2",
-        "size": "4.6 MB",
+        "version": "1.8.1",
+        "size": "4.8 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
@@ -5238,7 +5272,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11578-r798",
         "size": "1.7 MB",
         "py": ["py2","py3"],
@@ -5255,7 +5289,7 @@ PLUGIN_CATALOG = [
         "developer": "Lululla (Linuxsat)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11725-r798",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -5272,7 +5306,7 @@ PLUGIN_CATALOG = [
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11838-r802",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5306,7 +5340,7 @@ PLUGIN_CATALOG = [
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11827-r802",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -5323,7 +5357,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11886-r803",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5340,7 +5374,7 @@ PLUGIN_CATALOG = [
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11887-r803",
         "size": "4.9 MB",
         "py": ["py3","py2"],
@@ -5357,7 +5391,7 @@ PLUGIN_CATALOG = [
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11950-r803",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -5374,7 +5408,7 @@ PLUGIN_CATALOG = [
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11968-r803",
         "size": "5.0 MB",
         "py": ["py3","py2"],
@@ -5391,7 +5425,7 @@ PLUGIN_CATALOG = [
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11975-r802",
         "size": "2.3 MB",
         "py": ["py3","py2"],
@@ -5408,7 +5442,7 @@ PLUGIN_CATALOG = [
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11991-r802",
         "size": "2.3 MB",
         "py": ["py3","py2"],
@@ -5420,20 +5454,20 @@ PLUGIN_CATALOG = [
         "restart": False,
     },
     {
-        "id": "oscam-levi-12034",
-        "name": "OSCam-Emu 12034-r803 Latest (Levi45 PCSC)",
+        "id": "oscam-levi-12073",
+        "name": "OSCam-Emu 12073-r803 Latest (Levi45 PCSC)",
         "developer": "Levi45",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
-        "version": "12034-r803",
-        "size": "5.1 MB",
+        "family_title": "oscam",
+        "version": "12073-r803",
+        "size": "5.2 MB",
         "py": ["py3","py2"],
         "arch": ["arm","aarch64","mips"],
         "images": "all",
-        "description": "OSCam-Emu 12034-r803 Latest (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/oscam-12034.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk || curl -fsSLk -o /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12034.ipk && rm -f /tmp/oscam-12034.ipk",
-        "cmd_dpkg": "rm -f /tmp/oscam-12034.deb && (wget --no-check-certificate -q -O /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb || curl -fsSLk -o /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12034.deb && apt-get -f install -y && rm -f /tmp/oscam-12034.deb",
+        "description": "OSCam-Emu 12073-r803 Latest (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/oscam-12073.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk || curl -fsSLk -o /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12073.ipk && rm -f /tmp/oscam-12073.ipk",
+        "cmd_dpkg": "rm -f /tmp/oscam-12073.deb && (wget --no-check-certificate -q -O /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb || curl -fsSLk -o /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12073.deb && apt-get -f install -y && rm -f /tmp/oscam-12073.deb",
         "restart": False,
     },
     {
@@ -5442,7 +5476,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11950-r802",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5459,7 +5493,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "v20-icam",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -5476,7 +5510,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11838-icam",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -5493,7 +5527,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11886-icam",
         "size": "2.2 MB",
         "py": ["py3","py2"],
@@ -5510,7 +5544,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11833-r802",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -5527,7 +5561,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "oscam",
-        "family_title": "OSCam Emu (All Versions)",
+        "family_title": "oscam",
         "version": "11945-r802",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -5728,16 +5762,16 @@ PLUGIN_CATALOG = [
     {
         "id": "quran-mizouh",
         "name": "Quran Reader - mizouh (قارئ القرآن)",
-        "developer": "mizouh / mizou1984 (قارئ القرآن و MizouScreenShot)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
         "category": "plugins_hub",
         "family": "quran-readers",
         "family_title": "Quran Readers (القرآن الكريم)",
-        "version": "3.3.0",
-        "size": "2.1 MB",
+        "version": "3.5.3",
+        "size": "2.2 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن و MizouScreenShot) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "restart": True,
@@ -5894,6 +5928,23 @@ PLUGIN_CATALOG = [
         "cmd_opkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
         "restart": False,
+    },
+    {
+        "id": "satmaster-pro",
+        "name": "SatMaster Pro mizou1984 v3.5.0",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "category": "system_tools",
+        "family": "",
+        "family_title": "",
+        "version": "3.5.0",
+        "size": "85 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SatMaster Pro mizou1984 v3.5.0 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
+        "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.0 installed!\"",
+        "restart": True,
     },
     {
         "id": "satvenus-panel",
@@ -6233,6 +6284,23 @@ PLUGIN_CATALOG = [
         "description": "SkyBlue — TVManager & Softcam Control by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "skyblue-iptv",
+        "name": "SkyBlue IPTV v13.2.2 (Cinematic 60fps IPTV)",
+        "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
+        "category": "iptv",
+        "family": "",
+        "family_title": "",
+        "version": "13.2.2",
+        "size": "720 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SkyBlue IPTV v13.2.2 (Cinematic 60fps IPTV) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/skyblueiptv.ipk && (wget --no-check-certificate -q -O /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk || curl -fsSLk -o /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblueiptv.ipk && rm -f /tmp/skyblueiptv.ipk",
+        "cmd_dpkg": "rm -f /tmp/skyblueiptv.deb && (wget --no-check-certificate -q -O /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb || curl -fsSLk -o /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb) && dpkg -i --force-overwrite /tmp/skyblueiptv.deb && apt-get -f install -y && rm -f /tmp/skyblueiptv.deb",
         "restart": True,
     },
     {
@@ -6649,7 +6717,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "ultracam",
-        "family_title": "UltraCam (All Versions)",
+        "family_title": "ultracam",
         "version": "Latest",
         "size": "2.0 MB",
         "py": ["py3","py2"],
@@ -6666,7 +6734,7 @@ PLUGIN_CATALOG = [
         "developer": "Hamdy Ahmed (Ham-ahmed)",
         "category": "softcams",
         "family": "ultracam",
-        "family_title": "UltraCam (All Versions)",
+        "family_title": "ultracam",
         "version": "11991-r802",
         "size": "2.1 MB",
         "py": ["py3","py2"],
@@ -6683,7 +6751,7 @@ PLUGIN_CATALOG = [
         "developer": "MOHAMED_OS",
         "category": "softcams",
         "family": "ultracam",
-        "family_title": "UltraCam (All Versions)",
+        "family_title": "ultracam",
         "version": "1.0-11950",
         "size": "1.8 MB",
         "py": ["py3","py2"],
@@ -6700,7 +6768,7 @@ PLUGIN_CATALOG = [
         "developer": "Emil Nabil (Emil237)",
         "category": "softcams",
         "family": "ultracam",
-        "family_title": "UltraCam (All Versions)",
+        "family_title": "ultracam",
         "version": "1.0",
         "size": "1.7 MB",
         "py": ["py3","py2"],
@@ -6735,8 +6803,8 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "1.91",
-        "size": "820 KB",
+        "version": "1.94",
+        "size": "840 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
@@ -6871,7 +6939,7 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "Latest",
+        "version": "1.80",
         "size": "2.9 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
@@ -6888,7 +6956,7 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "Latest",
+        "version": "5.76",
         "size": "3.2 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
@@ -6904,7 +6972,7 @@ PLUGIN_CATALOG = [
         "developer": "Lululla (Linuxsat)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "Mod Latest",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -6921,7 +6989,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "4.2",
         "size": "1.5 MB",
         "py": ["py3","py2"],
@@ -6938,7 +7006,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "4.6",
         "size": "1.3 MB",
         "py": ["py3","py2"],
@@ -6955,7 +7023,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "5.3",
         "size": "1.4 MB",
         "py": ["py3","py2"],
@@ -6972,7 +7040,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "6.6",
         "size": "1.6 MB",
         "py": ["py3","py2"],
@@ -6989,7 +7057,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "6.7",
         "size": "1.7 MB",
         "py": ["py3","py2"],
@@ -7006,7 +7074,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "6.840",
         "size": "1.8 MB",
         "py": ["py3"],
@@ -7023,7 +7091,7 @@ PLUGIN_CATALOG = [
         "developer": "ElieSat (إيلي سات)",
         "category": "plugins_hub",
         "family": "xtraevent",
-        "family_title": "XtraEvent (All Versions)",
+        "family_title": "XtraEvent",
         "version": "6.890",
         "size": "1.9 MB",
         "py": ["py3","py2"],
@@ -7032,6 +7100,23 @@ PLUGIN_CATALOG = [
         "description": "XtraEvent v6.890 (All-Python Latest) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent-6.890.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent-6.890.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "xtraevent-7-1",
+        "name": "XtraEvent v7.1 (ElieSat Latest Py3)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "plugins_hub",
+        "family": "xtraevent",
+        "family_title": "XtraEvent",
+        "version": "7.1",
+        "size": "2.7 MB",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "XtraEvent v7.1 (ElieSat Latest Py3) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "cmd_opkg": "rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo \"[mizou1984] XtraEvent v7.1 installed!\"",
+        "cmd_dpkg": "rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo \"[mizou1984] XtraEvent v7.1 installed!\"",
         "restart": True,
     },
     {
@@ -7058,7 +7143,7 @@ PLUGIN_CATALOG = [
         "category": "sports_media",
         "family": "",
         "family_title": "",
-        "version": "Latest",
+        "version": "git1294",
         "size": "680 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
@@ -9324,7 +9409,7 @@ AUTO_PICON_STUDIO_ITEM = {
     "name": "SkyBlue Auto-Picon Studio (By Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "6.5.0",
+    "version": "6.6.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],
@@ -15169,7 +15254,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.5.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.6.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -15277,9 +15362,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "aio-panel")
       API_URL=""
-      CMD_OPKG='rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk || wget --no-check-certificate -q -O /tmp/panelaio.ipk https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk'
-      CMD_DPKG='rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.1/enigma2-plugin-extensions-panelaio_18.2.1_all.deb || wget --no-check-certificate -q -O /tmp/panelaio.deb https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/release/enigma2-plugin-extensions-panelaio_18.2.1_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb'
-      PLUGIN_NAME="AIO Panel v18.2.1 (All-In-One)"
+      CMD_OPKG='rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk'
+      CMD_DPKG='rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb'
+      PLUGIN_NAME="AIO Panel v18.2.3 (All-In-One)"
       ;;
     "enigma-play")
       API_URL="https://api.github.com/repos/Ahmadarjan1/EnigmaPlay-Repo/commits?per_page=1"
@@ -15467,11 +15552,11 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/softcams/-/raw/main/raed/ncam.sh -O - | /bin/sh'
       PLUGIN_NAME="NCam Fairbird (Raed Edition)"
       ;;
-    "ncam-raed-161")
+    "ncam-raed-162")
       API_URL="https://api.github.com/repos/fairbird/TSipanel-pyhon3/commits?per_page=1"
-      CMD_OPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -f /tmp/ncam161.ipk && (wget --no-check-certificate -q -O /tmp/ncam161.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk" || curl -fsSLk -o /tmp/ncam161.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk") && opkg install --force-overwrite --force-reinstall /tmp/ncam161.ipk && rm -f /tmp/ncam161.ipk'
-      CMD_DPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -rf /tmp/ncam161_d && mkdir -p /tmp/ncam161_d && (wget --no-check-certificate -q -O /tmp/ncam161_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk" || curl -fsSLk -o /tmp/ncam161_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.1_all.ipk") && (cd /tmp/ncam161_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam161_d && echo "[mizou1984] NCam v16.1 installed!"'
-      PLUGIN_NAME="NCam v16.1 Latest (Fairbird / RAED)"
+      CMD_OPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -f /tmp/ncam162.ipk && (wget --no-check-certificate -q -O /tmp/ncam162.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk" || curl -fsSLk -o /tmp/ncam162.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk") && opkg install --force-overwrite --force-reinstall /tmp/ncam162.ipk && rm -f /tmp/ncam162.ipk'
+      CMD_DPKG='ARCH=$(uname -m); if echo "$ARCH" | grep -qiE "aarch64|arm64"; then F="Cams-arm64"; elif echo "$ARCH" | grep -qiE "mips"; then F="Cams-mips"; else F="Cams-arm"; fi; rm -rf /tmp/ncam162_d && mkdir -p /tmp/ncam162_d && (wget --no-check-certificate -q -O /tmp/ncam162_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk" || curl -fsSLk -o /tmp/ncam162_d/nc.ipk "https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk") && (cd /tmp/ncam162_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam162_d && echo "[mizou1984] NCam v16.2 installed!"'
+      PLUGIN_NAME="NCam v16.2 Latest (Fairbird / RAED)"
       ;;
     "ncam-biko-158")
       API_URL="https://api.github.com/repos/biko-73/Ncam_EMU/commits?per_page=1"
@@ -15509,11 +15594,11 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo "[mizou1984] CCcam Multi-Image Pack installed!"'
       PLUGIN_NAME="CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV)"
       ;;
-    "oscam-levi-12034")
+    "oscam-levi-12073")
       API_URL="https://api.github.com/repos/levi-45/Multicam/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/oscam-12034.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk || curl -fsSLk -o /tmp/oscam-12034.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12034.ipk && rm -f /tmp/oscam-12034.ipk'
-      CMD_DPKG='rm -f /tmp/oscam-12034.deb && (wget --no-check-certificate -q -O /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb || curl -fsSLk -o /tmp/oscam-12034.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12034-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12034.deb && apt-get -f install -y && rm -f /tmp/oscam-12034.deb'
-      PLUGIN_NAME="OSCam-Emu 12034-r803 Latest (Levi45 PCSC)"
+      CMD_OPKG='rm -f /tmp/oscam-12073.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk || curl -fsSLk -o /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12073.ipk && rm -f /tmp/oscam-12073.ipk'
+      CMD_DPKG='rm -f /tmp/oscam-12073.deb && (wget --no-check-certificate -q -O /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb || curl -fsSLk -o /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12073.deb && apt-get -f install -y && rm -f /tmp/oscam-12073.deb'
+      PLUGIN_NAME="OSCam-Emu 12073-r803 Latest (Levi45 PCSC)"
       ;;
     "oscam-ham-11991")
       API_URL="https://api.github.com/repos/Ham-ahmed/2711/commits?per_page=1"
@@ -16355,6 +16440,12 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/xcplugin-forever/xcplugin-forever.sh -O - | /bin/sh'
       PLUGIN_NAME="XCplugin IPTV (XCPlugin Forever)"
       ;;
+    "xtraevent-7-1")
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo "[mizou1984] XtraEvent v7.1 installed!"'
+      CMD_DPKG='rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo "[mizou1984] XtraEvent v7.1 installed!"'
+      PLUGIN_NAME="XtraEvent v7.1 (ElieSat Latest Py3)"
+      ;;
     "xtraevent-6-890")
       API_URL=""
       CMD_OPKG='wget -q "--no-check-certificate" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent-6.890.sh -O - | /bin/sh'
@@ -16689,7 +16780,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/Ham-ahmed/M15/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh'
-      PLUGIN_NAME="MagicPanelMax (Hamdy Ahmed v15.2)"
+      PLUGIN_NAME="MagicPanelMax (Hamdy Ahmed v15.3)"
       ;;
     "ciefpsettings-panel")
       API_URL="https://api.github.com/repos/ciefp/CiefpsettingsPanel/commits?per_page=1"
@@ -16839,13 +16930,13 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       API_URL="https://api.github.com/repos/ciefp/CiefpYouTube/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh'
-      PLUGIN_NAME="CiefpYouTube v2.4 (Clean YouTube Player & Playlists)"
+      PLUGIN_NAME="CiefpYouTube v2.9 (Clean YouTube Player & Playlists)"
       ;;
     "ciefp-channel-history")
       API_URL="https://api.github.com/repos/ciefp/CiefpChannelHistory/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh'
-      PLUGIN_NAME="CiefpChannelHistory v1.1 (Quick Recall & History)"
+      PLUGIN_NAME="CiefpChannelHistory v1.2 (Quick Recall & History)"
       ;;
     "ciefp-rotten-tomatoes")
       API_URL="https://api.github.com/repos/ciefp/CiefpRottenTomatoes/commits?per_page=1"
@@ -16968,16 +17059,16 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="Emil Remove Panel"
       ;;
     "emil-panel-pro")
-      API_URL="https://api.github.com/repos/emilnabil/download-plugins/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh'
-      PLUGIN_NAME="Emil Panel Pro"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo "[mizou1984] Emil Panel v1.6 installed!"'
+      CMD_DPKG='rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo "[mizou1984] Emil Panel v1.6 installed!"'
+      PLUGIN_NAME="Emil Panel Pro (v1.6)"
       ;;
     "mizou-screenshot")
       API_URL="https://api.github.com/repos/mizouh1984/MizouScreenShot-Enigma2/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh'
-      PLUGIN_NAME="MizouScreenShot (Enigma2)"
+      PLUGIN_NAME="MizouScreenShot v1.0.5 (Enigma2)"
       ;;
     "alternative-softcam-manager")
       API_URL="https://api.github.com/repos/Saiedf/alternativesoftcammanager/commits?per_page=1"
@@ -17083,9 +17174,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "gtplayer-v130")
       API_URL="https://api.github.com/repos/VicTuS59/GT-IPTV-Player-Pro/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/gtplayer130.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer130.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer130.ipk && rm -f /tmp/gtplayer130.ipk'
-      CMD_DPKG='rm -rf /tmp/gt130_d && mkdir -p /tmp/gt130_d && (wget --no-check-certificate -q -O /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk || curl -fsSLk -o /tmp/gt130_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.3.0/enigma2-plugin-extensions-gtiptvplayerpro_1.3.0-r0_all.ipk) && (cd /tmp/gt130_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt130_d && echo "[mizou1984] GTPlayer v1.3.0 installed!"'
-      PLUGIN_NAME="GTPlayer v1.3.0 (GT IPTV Player Pro)"
+      CMD_OPKG='rm -f /tmp/gtplayer199.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer199.ipk && rm -f /tmp/gtplayer199.ipk'
+      CMD_DPKG='rm -rf /tmp/gt199_d && mkdir -p /tmp/gt199_d && (wget --no-check-certificate -q -O /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && (cd /tmp/gt199_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt199_d && echo "[mizou1984] GTPlayer v1.9.9-r0 installed!"'
+      PLUGIN_NAME="GTPlayer v1.9.9-r0 (GT IPTV Player Pro)"
       ;;
     "tv-garden")
       API_URL="https://api.github.com/repos/OwnerPlugins/TVGarden/commits?per_page=1"
@@ -17249,6 +17340,30 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_DPKG='echo "[mizou1984] OpenPlus 1080 requires an opkg Enigma2 image (OpenSPA recommended)." && exit 1'
       PLUGIN_NAME="OpenPlus 1080 FHD (OpenSPA Official)"
       ;;
+    "satmaster-pro")
+      API_URL="https://api.github.com/repos/mizouh1984/SatMaster-Pro-mizou1984/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk'
+      CMD_DPKG='rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo "[mizou1984] SatMaster Pro v3.5.0 installed!"'
+      PLUGIN_NAME="SatMaster Pro mizou1984 v3.5.0"
+      ;;
+    "epg-translator-ai-mizouh1984")
+      API_URL="https://api.github.com/repos/mizouh1984/epg-translator-ai-mizouh1984/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/epgtrans-ai.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk || curl -fsSLk -o /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-ai.ipk && rm -f /tmp/epgtrans-ai.ipk'
+      CMD_DPKG='rm -f /tmp/epgtrans-ai.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb || curl -fsSLk -o /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-ai.deb && apt-get -f install -y && rm -f /tmp/epgtrans-ai.deb'
+      PLUGIN_NAME="Epg Translator AI mizouh1984 v1.0.8"
+      ;;
+    "epg-pro-mizouh1984")
+      API_URL="https://api.github.com/repos/mizouh1984/epg-pro-mizouh1984/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk'
+      CMD_DPKG='rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb'
+      PLUGIN_NAME="EPG PRO mizou1984 v12.11"
+      ;;
+    "skyblue-iptv")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/skyblueiptv.ipk && (wget --no-check-certificate -q -O /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk || curl -fsSLk -o /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblueiptv.ipk && rm -f /tmp/skyblueiptv.ipk'
+      CMD_DPKG='rm -f /tmp/skyblueiptv.deb && (wget --no-check-certificate -q -O /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb || curl -fsSLk -o /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb) && dpkg -i --force-overwrite /tmp/skyblueiptv.deb && apt-get -f install -y && rm -f /tmp/skyblueiptv.deb'
+      PLUGIN_NAME="SkyBlue IPTV v13.2.2 (Cinematic 60fps IPTV)"
+      ;;
     *)
       continue
       ;;
@@ -17258,7 +17373,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.5.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.6.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -17323,7 +17438,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.5.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.6.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -17343,7 +17458,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.5.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.6.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -17351,7 +17466,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.5.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.6.0}..."
 sync
 sleep 1
 

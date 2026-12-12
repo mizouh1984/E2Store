@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.5.0",
-  "updated_at": "2026-12-07",
+  "version": "6.6.0",
+  "updated_at": "2026-12-12",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -625,7 +625,7 @@
       "broken": 0,
       "by_image": {}
     },
-    "ncam-raed-161": {
+    "ncam-raed-162": {
       "py": [
         "py3",
         "py2"
@@ -736,7 +736,7 @@
       "broken": 0,
       "by_image": {}
     },
-    "oscam-levi-12034": {
+    "oscam-levi-12073": {
       "py": [
         "py3",
         "py2"
@@ -3193,6 +3193,22 @@
       ],
       "images": "all",
       "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "xtraevent-7-1": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
       "works": 0,
       "broken": 0,
       "by_image": {}
@@ -5744,6 +5760,74 @@
         "openatv"
       ],
       "badge": "Py3 / ARM/MIPS",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "satmaster-pro": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "epg-translator-ai-mizouh1984": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "epg-pro-mizouh1984": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "skyblue-iptv": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
       "works": 0,
       "broken": 0,
       "by_image": {}
