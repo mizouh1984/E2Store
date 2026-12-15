@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v6.6.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v7.0.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v6.6.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v7.0.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "6.6.0" > "$STATE_DIR/store_version.txt"
+echo "7.0.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v6.6.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.0.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -349,6 +349,10 @@ try:
 except Exception:
     ScrollLabel = Label
 try:
+    from Tools import Notifications
+except Exception:
+    Notifications = None
+try:
     from Components.Pixmap import Pixmap
 except Exception:
     Pixmap = Label
@@ -362,9 +366,9 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "6.6.0"
+PLUGIN_VERSION = "7.0.0"
 BRAND_MARK = "mizou1984 Exclusive"
-UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
+UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizou1984-store/e2-store/main"
 
 DEFAULT_LANG = "en"
 DEFAULT_THEME = "midnight_cyan"
@@ -378,6 +382,8 @@ INSTALLED_FILE = os.path.join(STATE_DIR, "installed.list")
 SETTINGS_FILE = os.path.join(STATE_DIR, "settings.json")
 COMPAT_CACHE_FILE = os.path.join(STATE_DIR, "compatibility.json")
 LOCAL_VOTES_FILE = os.path.join(STATE_DIR, "local_votes.json")
+LAST_CRASH_ALERT_FILE = os.path.join(STATE_DIR, "last_crash_alert.txt")
+FAVORITE_PLUGINS_FILE = os.path.join(STATE_DIR, "favorite_plugins.json")
 WEB_QR_PNG_PATH = "/tmp/mizou1984_web_qr.png"
 WEB_REMOTE_PORT = 8899
 AUTO_UPDATER_BIN = os.path.join(PLUGIN_DIR, "auto_updater.sh")
@@ -714,6 +720,11 @@ TRANSLATIONS = {
         "family_open_hint": "Press OK to view and install any edition inside",
         "family_batch_msg": "Open this folder with OK first to select individual versions.",
         "family_list_title": "%s — All Editions (%d)",
+        "care_live_cam": "Live Cam Monitor & 1-Click Softcam Restart (ECM / Ping)",
+        "care_swap": "Smart Swap Creator (512MB / 1GB on HDD or USB)",
+        "care_batch_stack": "1-Click Batch Profiles & Favorite Sync Stack",
+        "care_smart_updates": "Smart Update Notifier (Check Upstream Repos Now)",
+        "boot_crash_alert": "mizou1984 Crash Guard detected a new Enigma2 crash log:\n%s\n\nCulprit: %s\nOpen AI Crash Doctor to fix this issue now?",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -859,6 +870,11 @@ TRANSLATIONS = {
         "family_open_hint": "Appuyez sur OK pour afficher toutes les versions",
         "family_batch_msg": "Ouvrez ce dossier avec OK pour cocher les versions individuelles.",
         "family_list_title": "%s — Toutes les versions (%d)",
+        "care_live_cam": "Moniteur Softcam en Direct & Redémarrage 1-Clic (ECM / Ping)",
+        "care_swap": "Créateur Swap Intelligent (512Mo / 1Go sur HDD ou USB)",
+        "care_batch_stack": "Profils Batch 1-Clic & Favoris Synchronisés",
+        "care_smart_updates": "Notifieur de Mises à Jour (Vérifier Dépôts Officiels)",
+        "boot_crash_alert": "mizou1984 Crash Guard a détecté un nouveau crash Enigma2 :\n%s\n\nCause : %s\nOuvrir AI Crash Doctor pour réparer maintenant ?",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -1004,6 +1020,11 @@ TRANSLATIONS = {
         "family_open_hint": "İçindeki tüm sürümleri görmek için OK tuşuna basın",
         "family_batch_msg": "Tek tek sürüm seçmek için önce bu klasörü OK ile açın.",
         "family_list_title": "%s — Tüm Sürümler (%d)",
+        "care_live_cam": "Canlı Softcam Monitörü & Tek Tıkla Yeniden Başlat (ECM / Ping)",
+        "care_swap": "Akıllı Swap Oluşturucu (HDD / USB üzerine 512MB / 1GB)",
+        "care_batch_stack": "Tek Tıkla Toplu Kurulum Profilleri & Favori Paketi",
+        "care_smart_updates": "Akıllı Güncelleme Denetleyicisi (Resmi Kaynaklar)",
+        "boot_crash_alert": "mizou1984 Crash Guard yeni bir Enigma2 çökmesi algıladı:\n%s\n\nSebep: %s\nSorunu şimdi onarmak için AI Crash Doctor açılsın mı?",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -1157,6 +1178,11 @@ TRANSLATIONS = {
         "family_open_hint": "اضغط OK لفتح واختيار النسخة المطلوبة",
         "family_batch_msg": "افتح هذا المجلد بالضغط على OK أولاً لتحديد النسخ بداخله.",
         "family_list_title": "%s — جميع النسخ (%d)",
+        "care_live_cam": "مراقب حالة السيرفرات وإعادة تشغيل الإيمو بضغطة زر (ECM / Ping)",
+        "care_swap": "منشئ ذاكرة Swap الذكية (512MB أو 1GB على الهارد/USB)",
+        "care_batch_stack": "التثبيت المجمع ومزامنة حزم المفضلة بضغطة زر",
+        "care_smart_updates": "إشعارات التحديثات الذكية (فحص مستودعات المطورين الآن)",
+        "boot_crash_alert": "التنبيه الاستباقي mizou1984 رصد انهياراً جديداً للنظام:\n%s\n\nالمسبب: %s\nهل تريد فتح طبيب الأعطال لإصلاح المشكلة الآن؟",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1302,6 +1328,11 @@ TRANSLATIONS = {
         "family_open_hint": "Pulsa OK para ver e instalar cualquier versión",
         "family_batch_msg": "Abre primero esta carpeta con OK para seleccionar versiones.",
         "family_list_title": "%s — Todas las Versiones (%d)",
+        "care_live_cam": "Monitor Softcam en Vivo y Reinicio 1-Clic (ECM / Ping)",
+        "care_swap": "Creador Swap Inteligente (512MB / 1GB en HDD o USB)",
+        "care_batch_stack": "Perfiles Batch 1-Clic y Favoritos Sincronizados",
+        "care_smart_updates": "Notificador de Actualizaciones (Repos Oficiales)",
+        "boot_crash_alert": "mizou1984 Crash Guard detectó un nuevo fallo en Enigma2:\n%s\n\nCausa: %s\n¿Abrir AI Crash Doctor para repararlo ahora?",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1447,6 +1478,11 @@ TRANSLATIONS = {
         "family_open_hint": "OK drücken, um alle Versionen anzuzeigen",
         "family_batch_msg": "Bitte zuerst diesen Ordner mit OK öffnen, um einzelne Versionen zu wählen.",
         "family_list_title": "%s — Alle Versionen (%d)",
+        "care_live_cam": "Live-Softcam-Monitor & 1-Klick-Neustart (ECM / Ping)",
+        "care_swap": "Smarter Swap-Ersteller (512MB / 1GB auf HDD oder USB)",
+        "care_batch_stack": "1-Klick-Stapelprofile & Favoriten-Sync",
+        "care_smart_updates": "Smarter Update-Melder (Offizielle Repos prüfen)",
+        "boot_crash_alert": "mizou1984 Crash Guard hat ein neues Enigma2-Crash-Log gefunden:\n%s\n\nUrsache: %s\nAI Crash Doctor jetzt öffnen, um das Problem zu beheben?",
     },
 }
 
@@ -1488,6 +1524,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Backup] All-in-One Backup (Channels + Emus + Subs + Settings) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_all_backup_$TS.tar.gz\"; opkg list-installed > /etc/enigma2/installed_packages.txt 2>/dev/null || true; tar -czf \"$OUT\" /etc/enigma2 /etc/tuxbox/config /usr/keys /var/keys /etc/CCcam.cfg /etc/mizou1984_store 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] ALL-IN-ONE BACKUP SAVED TO $OUT\"",
         "cmd_dpkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_all_backup_$TS.tar.gz\"; tar -czf \"$OUT\" /etc/enigma2 /etc/tuxbox/config /usr/keys /var/keys /etc/CCcam.cfg /etc/mizou1984_store 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] ALL-IN-ONE BACKUP SAVED TO $OUT\"",
         "restart": False,
@@ -1505,6 +1542,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Backup] Channels & Bouquets Backup (باك اب القنوات) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_channels_$TS.tar.gz\"; tar -czf \"$OUT\" /etc/enigma2/lamedb* /etc/enigma2/*.tv /etc/enigma2/*.radio /etc/enigma2/bouquets.* /etc/enigma2/blacklist /etc/enigma2/whitelist /etc/tuxbox/satellites.xml 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] CHANNELS BACKUP SAVED TO $OUT\"",
         "cmd_dpkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_channels_$TS.tar.gz\"; tar -czf \"$OUT\" /etc/enigma2/lamedb* /etc/enigma2/*.tv /etc/enigma2/*.radio /etc/enigma2/bouquets.* /etc/enigma2/blacklist /etc/enigma2/whitelist /etc/tuxbox/satellites.xml 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] CHANNELS BACKUP SAVED TO $OUT\"",
         "restart": False,
@@ -1522,6 +1560,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Backup] Emus & Subscriptions Backup (الاشتراكات والإيمو) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_emus_subs_$TS.tar.gz\"; tar -czf \"$OUT\" /etc/tuxbox/config /usr/keys /var/keys /etc/CCcam.cfg /etc/enigma2/xstreamity /etc/enigma2/jediplaylists /etc/enigma2/MultiStalkerPro.json /etc/enigma2/iptosat.json /etc/enigma2/e2m3u2bouquet 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] EMUS & SUBSCRIPTIONS BACKUP SAVED TO $OUT\"",
         "cmd_dpkg": "DIR=/media/hdd/mizou1984_backups; [ -d /media/hdd ] || DIR=/media/usb/mizou1984_backups; [ -d /media/hdd ] || [ -d /media/usb ] || DIR=/tmp/mizou1984_backups; mkdir -p \"$DIR\"; TS=$(date +%Y%m%d_%H%M); OUT=\"$DIR/mizou_emus_subs_$TS.tar.gz\"; tar -czf \"$OUT\" /etc/tuxbox/config /usr/keys /var/keys /etc/CCcam.cfg /etc/enigma2/xstreamity /etc/enigma2/jediplaylists /etc/enigma2/MultiStalkerPro.json /etc/enigma2/iptosat.json /etc/enigma2/e2m3u2bouquet 2>/dev/null || true; ls -lh \"$OUT\" && echo \"[mizou1984] EMUS & SUBSCRIPTIONS BACKUP SAVED TO $OUT\"",
         "restart": False,
@@ -1539,6 +1578,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Backup] Full Image Backup (الصورة كاملة) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "if [ -x /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh ]; then sh /usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/backup.sh hdd; else echo \"[mizou1984] Installing BackupSuite for Full Image Backup...\"; wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh; fi",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh",
         "restart": False,
@@ -1556,6 +1596,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[JAKITAKI Backup] Full Tested Image Pack (OpenATV / OpenBH / OpenPLi / PurE2) by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.linuxsat-support.com/",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "restart": True,
@@ -1573,6 +1614,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","egami","pure2","openspa"],
         "description": "[JAKITAKI Edition] OpenATV / OpenBH Ready Multimedia & ICam Pack by JAKITAKI (Pro E2 Backups) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.linuxsat-support.com/",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
         "restart": True,
@@ -1590,6 +1632,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Pavel Čief Backup] Ciefp Complete Settings, Plugins & MultiSat Pack by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSettingsDownloader/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1607,6 +1650,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openpli","openatv","egami","openbh","openvix"],
         "description": "[Pavel Čief Edition] Ciefp OpenPLi / OpenATV Ready Setup & OSCam Pack by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsMotor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh && wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1624,6 +1668,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["egami"],
         "description": "[Ready Backup] EGAMI 11.0 Full Tested Backup (ElieSat) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/images/-/tree/main/egami-11",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
         "restart": True,
@@ -1641,6 +1686,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv"],
         "description": "[Ready Backup] OpenATV 7.5 Complete Settings & Tweaks Pack by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/images/-/tree/main/openatv",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/openatv/openatv-7.5-settings.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/openatv/openatv-7.5-settings.sh -O - | /bin/sh",
         "restart": True,
@@ -1658,6 +1704,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv"],
         "description": "[Ready Backup] OpenATV 7.5.1 Full Tested Backup (ElieSat) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/images/-/tree/main/atv-alfa7.6",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.5.1.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.5.1.sh -O - | /bin/sh",
         "restart": True,
@@ -1675,6 +1722,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv"],
         "description": "[Ready Backup] OpenATV 7.6 Full Tested Backup (ElieSat) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/images/-/tree/main/atv-alfa7.6",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/atv-alfa7.6/backup-7.6.sh -O - | /bin/sh",
         "restart": True,
@@ -1692,6 +1740,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["pure2"],
         "description": "[Ready Backup] PurE2 7.4 Full Tested Backup (ElieSat) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/images/-/tree/main/pure-7.4",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/pure-7.4/backup.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/pure-7.4/backup.sh -O - | /bin/sh",
         "restart": True,
@@ -1709,6 +1758,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Ready Backups Hub] SuperBackupImages (All Images) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo \"[mizou1984] SuperBackupImages installed!\"",
         "cmd_dpkg": "rm -f /tmp/SuperBackupImages.tar.gz && (wget --no-check-certificate -q -O /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz || curl -fsSLk -o /tmp/SuperBackupImages.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/SuperBackupImages/SuperBackupImages.tar.gz) && tar -xzf /tmp/SuperBackupImages.tar.gz -C / && rm -f /tmp/SuperBackupImages.tar.gz && echo \"[mizou1984] SuperBackupImages installed!\"",
         "restart": True,
@@ -1726,6 +1776,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "[Restore] Restore Saved Backup (استعادة نسخة احتياطية) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "LATEST=$(ls -t /media/hdd/mizou1984_backups/*.tar.gz /media/usb/mizou1984_backups/*.tar.gz /tmp/mizou1984_backups/*.tar.gz 2>/dev/null | head -n 1); if [ -n \"$LATEST\" ]; then echo \"[mizou1984] Restoring $LATEST ...\"; tar -xzf \"$LATEST\" -C / && echo \"[mizou1984] RESTORE COMPLETE! Restart Enigma2 GUI.\"; else echo \"[mizou1984] No backup archives found yet.\"; fi",
         "cmd_dpkg": "LATEST=$(ls -t /media/hdd/mizou1984_backups/*.tar.gz /media/usb/mizou1984_backups/*.tar.gz /tmp/mizou1984_backups/*.tar.gz 2>/dev/null | head -n 1); if [ -n \"$LATEST\" ]; then echo \"[mizou1984] Restoring $LATEST ...\"; tar -xzf \"$LATEST\" -C / && echo \"[mizou1984] RESTORE COMPLETE! Restart Enigma2 GUI.\"; else echo \"[mizou1984] No backup archives found yet.\"; fi",
         "restart": True,
@@ -1743,6 +1794,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Acherone Script (Acherone Multi-Tool Script) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/acherone",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/acherone/acherone.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/acherone/acherone.sh -O - | /bin/sh",
         "restart": True,
@@ -1760,6 +1812,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
         "description": "Advanced Bootlogo Manager (Python 3 / OE2.0) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/advancedbootlogo",
         "cmd_opkg": "rm -f /tmp/advbootlogo.tar.gz && (wget --no-check-certificate -q -O /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz || curl -fsSLk -o /tmp/advbootlogo.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/advancedbootlogo/advancedbootlogo.tar.gz) && tar -xzf /tmp/advbootlogo.tar.gz -C / && rm -f /tmp/advbootlogo.tar.gz && echo \"[mizou1984] Advanced Bootlogo Manager installed!\"",
         "cmd_dpkg": "echo \"[mizou1984] Advanced Bootlogo Manager requires Python 3 (OE2.0) and has no DreamOS .deb package. Please install BootlogoSwap Merlin or BootLogoSwapper instead.\" && exit 1",
         "restart": True,
@@ -1777,6 +1830,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
         "description": "Aglare-FHD Skin by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/aglare-fhd/aglare-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/aglare-fhd/aglare-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -1794,6 +1848,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AI Subtitle (AISubtitles) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aisubtitles/aisubtitles.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aisubtitles/aisubtitles.sh -O - | /bin/sh",
         "restart": True,
@@ -1811,25 +1866,27 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AIFury (AI EPG Translator & Tools) by Islam Salama (Fury Team) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/IPKS",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
         "id": "aio-panel",
-        "name": "AIO Panel v18.2.3 (All-In-One)",
+        "name": "AIO Panel v18.2.4 (All-In-One)",
         "developer": "OliOli2013 (AIO Panel)",
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "18.2.3",
+        "version": "18.2.4",
         "size": "9.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "AIO Panel v18.2.3 (All-In-One) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
-        "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
+        "description": "AIO Panel v18.2.4 (All-In-One) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OliOli2013/PanelAIO-Plugin",
+        "cmd_opkg": "rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk",
+        "cmd_dpkg": "rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb",
         "restart": True,
     },
     {
@@ -1845,6 +1902,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AJPanel by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/AMAJamry/AJPanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1862,6 +1920,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Alayer (Alaire) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/eliesatpanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/alajre/alajre.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/alajre/alajre.sh -O - | /bin/sh",
         "restart": True,
@@ -1879,6 +1938,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Alternative SoftCam Manager by Saiedf & IET5 Team — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Saiedf/alternativesoftcammanager",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh -O - | /bin/sh",
         "restart": True,
@@ -1896,6 +1956,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ansite by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ansite/ansite.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ansite/ansite.sh -O - | /bin/sh",
         "restart": True,
@@ -1913,6 +1974,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ArabicSavior by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/ArabicSavior/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/ArabicSavior/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -1930,6 +1992,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "AreaDeltaSat 10.3 (Live Multi-Box ZIP) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://areadeltasat.net/",
         "cmd_opkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse AreaDeltaSat directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -1947,6 +2010,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","egami","pure2"],
         "description": "Artemis FHD (Vuplus7 OpenATV) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/skins-openatv",
         "cmd_opkg": "rm -f /tmp/artemis_vu7.ipk && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/artemis_vu7.ipk && rm -f /tmp/artemis_vu7.ipk",
         "cmd_dpkg": "rm -rf /tmp/artemis_vu7 && mkdir -p /tmp/artemis_vu7 && wget -q \"--no-check-certificate\" -O /tmp/artemis_vu7/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/skin-artemis_By-Vuplus7_all.ipk && (cd /tmp/artemis_vu7 && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/artemis_vu7",
         "restart": True,
@@ -1964,6 +2028,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","egami","pure2","openbh"],
         "description": "Artemis FHD Mod Dragon v8.5 by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/skins-openatv",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/skins-openatv/main/skins-artemis-mod-dragon_8.5.poster.backdrop.sh -O - | /bin/sh",
         "restart": True,
@@ -1981,6 +2046,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Artemis FHD v6.3 (ElieSat Universal) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/artemis/artemis.sh -O - | /bin/sh",
         "restart": True,
@@ -1998,6 +2064,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openpli","satdreamgr"],
         "description": "Artemis FHD X-Mod H.Ahmed (OpenPLi) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/pli/artemisfhd-x-mod-h.ahmed-2.0.sh -O - | /bin/sh",
         "restart": True,
@@ -2015,6 +2082,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AthanTimes by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/AthanTimes/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/AthanTimes/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2032,6 +2100,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "AutoBouquetsMaker by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance/AutoBouquetsMaker",
         "cmd_opkg": "opkg install enigma2-plugin-systemplugins-autobouquetsmaker",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-systemplugins-autobouquetsmaker",
         "restart": True,
@@ -2049,6 +2118,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BackupFlash (Full Image & Online Flash) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupflashe/backupflashe.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupflashe/backupflashe.sh -O - | /bin/sh",
         "restart": True,
@@ -2066,6 +2136,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BackupSuite (Full Image Backup) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/backupsuite/backupsuite.sh -O - | /bin/sh",
         "restart": True,
@@ -2083,6 +2154,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": ["dreamos"],
         "description": "BarryAllen MultiBoot (DreamOS) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/barryallen/barryallen.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/barryallen/barryallen.sh -O - | /bin/sh",
         "restart": True,
@@ -2100,6 +2172,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BarryAllen MultiBoot (Universal EmilNabil Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/barryallen/barryallen.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/barryallen/barryallen.sh -O - | /bin/sh",
         "restart": True,
@@ -2117,6 +2190,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BissFeedAutoKey (Automatic BISS Feed Finder) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/bissfeedautokey",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bissfeedautokey/bissfeedautokey.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bissfeedautokey/bissfeedautokey.sh -O - | /bin/sh",
         "restart": True,
@@ -2134,6 +2208,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BitrateViewer by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-bitrate || opkg install enigma2-plugin-extensions-bitrateviewer",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-bitrateviewer",
         "restart": True,
@@ -2151,6 +2226,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Black-Neon XP FHD / BlackHarmony Style by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins/-/tree/main/all/black-neon",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/black-neon/black-neon-xp-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -2168,6 +2244,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","mips"],
         "images": "all",
         "description": "BlackHole / OpenBH Vu+ (Live — All Vu+) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.vuplus-community.net",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"====================================================\"; echo \"[mizou1984] BlackHole Official Image (Vu+ Receivers)\"; echo \"Detected Box: $BOX | Arch: $(uname -m)\"; echo \"Official Vu+ BlackHole Portal: https://www.vuplus-community.net\"; echo \"OpenBlackHole Modern Py3 Portal: https://images.openbh.net\"; echo \"Tip: For direct TV flashing install Image Downloader plugin above.\"; echo \"====================================================\"",
         "cmd_dpkg": "echo \"[mizou1984] BlackHole Official Portal: https://www.vuplus-community.net (Vu+ receivers only)\"",
         "restart": False,
@@ -2185,6 +2262,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","mips"],
         "images": ["openspa","openatv"],
         "description": "BlackSPA FHD 1080 (OpenSPA Official) by OpenSPA Team (JR) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://openspa.webhop.info/",
         "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/bspa && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-blackspapanel_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-spametrixjr_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-blackspa1080_1.1+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/bspa/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/bspa/*.ipk && rm -rf /tmp/bspa",
         "cmd_dpkg": "echo \"[mizou1984] BlackSPA FHD requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
         "restart": True,
@@ -2202,6 +2280,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["dreamos","openatv","openpli","openbh","egami","pure2"],
         "description": "BootlogoSwap Merlin (DreamOS & OE2.0) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/dreambox",
         "cmd_opkg": "rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo \"[mizou1984] BootlogoSwap Merlin installed!\"",
         "cmd_dpkg": "rm -f /tmp/BootlogoSwap-Merlin.tar.gz && (wget --no-check-certificate -q -O /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz || curl -fsSLk -o /tmp/BootlogoSwap-Merlin.tar.gz https://raw.githubusercontent.com/emilnabil/dreambox/main/BootlogoSwap-Merlin.tar.gz) && tar -xzf /tmp/BootlogoSwap-Merlin.tar.gz -C / && rm -f /tmp/BootlogoSwap-Merlin.tar.gz && echo \"[mizou1984] BootlogoSwap Merlin installed on DreamOS!\"",
         "restart": True,
@@ -2219,6 +2298,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BootLogoSwapper by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/eliesatpanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogoswapper/bootlogoswapper-eliesat-special-edition.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogoswapper/bootlogoswapper-eliesat-special-edition.sh -O - | /bin/sh",
         "restart": True,
@@ -2236,6 +2316,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "BouquetMakerXtream by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bouquetmakerxtream/bouquetmakerxtream.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bouquetmakerxtream/bouquetmakerxtream.sh -O - | /bin/sh",
         "restart": True,
@@ -2253,6 +2334,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CacheFlush by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "opkg update && opkg install enigma2-plugin-extensions-cacheflush",
         "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-extensions-cacheflush",
         "restart": False,
@@ -2270,6 +2352,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","mips"],
         "images": "all",
         "description": "CCcam 2.3.2 Classic (Levi45 Edition) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/levi",
         "cmd_opkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/cccam-levi45.ipk && rm -f /tmp/cccam-levi45.ipk",
         "cmd_dpkg": "rm -f /tmp/cccam-levi45.ipk && (wget --no-check-certificate -q -O /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk || curl -fsSLk -o /tmp/cccam-levi45.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/enigma2-plugin-softcams-cccam-levi45_232_all.ipk) && dpkg -i --force-overwrite /tmp/cccam-levi45.ipk 2>/dev/null || true; rm -f /tmp/cccam-levi45.ipk",
         "restart": False,
@@ -2287,6 +2370,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "CCcam 2.3.9 Multi-Image Pack (RAED — OpenSPA / Merlin / GP / VTi / ATV) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
         "cmd_dpkg": "rm -rf /tmp/cccam_all.tar.gz /tmp/cccam_ext && (wget --no-check-certificate -q -O /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz || curl -fsSLk -o /tmp/cccam_all.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/cccam_all.tar.gz) && tar -xzf /tmp/cccam_all.tar.gz -C / && rm -f /tmp/cccam_all.tar.gz && echo \"[mizou1984] CCcam Multi-Image Pack installed!\"",
         "restart": False,
@@ -2304,6 +2388,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "CCcam 2.3.9-r6 Official (ARM / AArch64 / MIPS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/cccam",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/cccam/cccam.sh -O - | /bin/sh",
         "restart": False,
@@ -2321,6 +2406,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CCcam Adder (Easy-CCcam) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/plugins/refs/heads/main/easy-cccam/easy-cccam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/plugins/refs/heads/main/easy-cccam/easy-cccam.sh -O - | /bin/sh",
         "restart": True,
@@ -2338,6 +2424,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CCcam Info by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/cccaminfo/cccaminfo.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/cccaminfo/cccaminfo.sh -O - | /bin/sh",
         "restart": True,
@@ -2355,6 +2442,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ch Logo Changer by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/chlogochanger/chlogochanger.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/chlogochanger/chlogochanger.sh -O - | /bin/sh",
         "restart": True,
@@ -2372,6 +2460,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ChannelLingo (IET5 Live Whisper AI Translator) by Saiedf & IET5 Team — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Saiedf/ChannelLingo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/ChannelLingo/main/Release/UNIVERSAL/installer_ChannelLingo_auto.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Saiedf/ChannelLingo/main/Release/UNIVERSAL/installer_ChannelLingo_auto.sh -O - | /bin/sh",
         "restart": True,
@@ -2389,6 +2478,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ChannelTint (Channel Colorizer Pro) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/3011",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/3011/main/Channel_Tint.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/3011/main/Channel_Tint.sh -O - | /bin/sh",
         "restart": True,
@@ -2406,6 +2496,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Chocholousek Picons by Chocholousek & oottppxx — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/s3n0/e2plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setup -O - | bash -s install",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setup -O - | bash -s install",
         "restart": True,
@@ -2423,6 +2514,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ciefp OpenSubtitles by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpOpenSubtitles",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOpenSubtitles/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOpenSubtitles/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2440,6 +2532,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ciefp OSCam Editor by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpOscamEditor",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2457,6 +2550,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ciefp Panel (CIFP) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpPlugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2474,6 +2568,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ciefp Picon Manager by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpPiconManager",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2491,6 +2586,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ciefp Settings — All Satellites Motor by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/ciefpsettings-enigma2",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/ciefp-motor/ciefp-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/ciefp-motor/ciefp-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -2508,6 +2604,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ciefp Settings Panel (Auto-Updater) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpsettingsPanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2525,6 +2622,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpBootlogo (4K Bootlogo Switcher & Gallery) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpBootlogo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpBootlogo/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpBootlogo/main/installer.sh -O - | /bin/sh",
         "restart": False,
@@ -2542,6 +2640,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpChannelHistory v1.2 (Quick Recall & History) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpChannelHistory",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpChannelHistory/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2559,6 +2658,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpE2editor (Bouquet & Channel Editor) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpE2editor",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpE2editor/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpE2editor/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2576,6 +2676,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpEasySetup v3.4 (One-Click Receiver Configurator) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpEasySetup",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpEasySetup/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpEasySetup/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2593,6 +2694,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpKingSat v2.2 (Live KingOfSat Feeds & Updates) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpKingSat",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpKingSat/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpKingSat/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2610,6 +2712,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpRottenTomatoes v1.5 (Movies Ratings & Reviews) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpRottenTomatoes",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpRottenTomatoes/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpRottenTomatoes/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2627,6 +2730,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpSatelliteAnalyzer v1.8 (Satellites & lamedb Analyzer) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpSatelliteAnalyzer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSatelliteAnalyzer/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSatelliteAnalyzer/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2644,6 +2748,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpsettingsPanel v7.4 (Channels & Panel) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpsettingsPanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2661,6 +2766,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpSfiles (Stalker / Ministra IPTV Player) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpSfiles",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSfiles/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSfiles/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2678,6 +2784,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpSignalInfo (Precision SNR/AGC/BER Meter) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpSignalInfo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSignalInfo/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSignalInfo/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2695,6 +2802,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpSRTplayer v1.2 (External SRT Subtitle Overlay) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpSRTplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSRTplayer/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpSRTplayer/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2712,6 +2820,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpTMDBSearch v3.0 (Movies, Series & Cast Lookup) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpTMDBSearch",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpTMDBSearch/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpTMDBSearch/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2729,6 +2838,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpVibes v2.9 (Web Radio, Music & Video Streams) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpVibes",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVibes/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVibes/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2746,6 +2856,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpVideoPlayer v1.9 (Local & Network Media Player) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpVideoPlayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVideoPlayer/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpVideoPlayer/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2763,6 +2874,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpXfiles (Xtream Codes IPTV Player) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpXfiles",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpXfiles/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpXfiles/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2780,6 +2892,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "CiefpYouTube v2.9 (Clean YouTube Player & Playlists) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpYouTube",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpYouTube/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2797,6 +2910,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","openvix","openpli","egami"],
         "description": "CinemaView FHD (CineView MLA) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/skin-cineview/CineView.sh -O - | /bin/sh",
         "restart": True,
@@ -2814,6 +2928,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "City Night 4K Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/city/bootlogos-city.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/city/bootlogos-city.sh -O - | /bin/sh",
         "restart": False,
@@ -2831,6 +2946,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "CobraLiberoSat 9.0 & Backups (Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.novaler.com/",
         "cmd_opkg": "echo \"[mizou1984] Browse CobraLiberoSat directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse CobraLiberoSat directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -2848,6 +2964,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "CorvoBoys 08 & Tested Backups (Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://corvoboys.org/",
         "cmd_opkg": "echo \"[mizou1984] Browse CorvoBoys directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse CorvoBoys directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -2865,6 +2982,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "Define OS / Gazal / Densy Linux (Dual-OS Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.novaler.com/",
         "cmd_opkg": "echo \"[mizou1984] Browse Define OS directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse Define OS directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -2882,6 +3000,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Dish Pointer (CiefpDishPointer) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpDishPointer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2899,6 +3018,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": ["dreamos"],
         "description": "Dream-Elite 7.1 / DEP (Dreambox Official Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://images.dream-elite.net/DEP/",
         "cmd_opkg": "echo \"[mizou1984] Browse Dream-Elite 7.1 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse Dream-Elite 7.1 directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -2916,6 +3036,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "DreamExplorer by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-dreamexplorer",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-dreamexplorer",
         "restart": True,
@@ -2933,6 +3054,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "DreamOS / GP4.2 (Dreambox Official) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://dreamboxupdate.com",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] DreamOS / GP4.2 | Box: $BOX | Portal: https://dreamboxupdate.com\"",
         "cmd_dpkg": "BOX=$(cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] DreamOS / GP4.2 | Box: $BOX | Portal: https://dreamboxupdate.com\"",
         "restart": False,
@@ -2950,6 +3072,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "DreamOSat XLine (CCcam / OSCam Line Adder) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/dreamosatxline/dreamosatxline.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/dreamosatxline/dreamosatxline.sh -O - | /bin/sh",
         "restart": True,
@@ -2967,6 +3090,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2 Doctor (System Diagnostic & Auto-Repair) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OliOli2013/E2-Doctor-Plugin",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/E2-Doctor-Plugin/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/E2-Doctor-Plugin/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -2984,6 +3108,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2BissKeyEditor (BISS Key Editor) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/e2Bisskeyseditor",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2Bisskeyseditor/e2Bisskeyseditor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2Bisskeyseditor/e2Bisskeyseditor.sh -O - | /bin/sh",
         "restart": True,
@@ -3001,6 +3126,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (AngelHeart Arabic Hosts) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/angelheart150/My_e2iplayer_hosts",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/angelheart150/My_e2iplayer_hosts/raw/main/install-e2iplayer-update-hosts.sh -O - | /bin/sh",
         "restart": True,
@@ -3018,6 +3144,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (Biko-73 Edition) by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/biko-73/E2IPlayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/biko-73/E2IPlayer/main/installer_E2.sh -O - | /bin/sh",
         "restart": True,
@@ -3035,6 +3162,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (ElieSat Main Edition) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/zadmario/e2iplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
         "restart": True,
@@ -3052,6 +3180,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (ElieSat OEM Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/eliesatpanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer-oem/e2iplayer.sh -O - | /bin/sh",
         "restart": True,
@@ -3069,6 +3198,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (MaxBambi Edition) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/maxbambi/e2iplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/maxbambi/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
         "restart": True,
@@ -3086,6 +3216,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (MOHAMED19OS Official) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Install_E2I",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/MOHAMED19OS/Install_E2I/main/online-setup.sh -O - | /bin/sh",
         "restart": True,
@@ -3103,6 +3234,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (OE-Mirrors Python 3) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-mirrors/e2iplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/oe-mirrors/e2iplayer/python3/e2iplayer_install.sh -O - | /bin/sh",
         "restart": True,
@@ -3120,6 +3252,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer (ZadMario Official) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/zadmario/e2iplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/zadmario/e2iplayer/-/raw/master/install-e2iplayer.sh -O - | /bin/sh",
         "restart": True,
@@ -3137,6 +3270,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2iPlayer / IPTVPlayer (Emil237) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/iptvplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/iptvplayer/main/iptvinstaller.sh -O - | /bin/sh",
         "restart": True,
@@ -3154,6 +3288,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","hyperion","openbh","egami"],
         "description": "E2Kodi Media Player (j00zek eeRepo) by j00zek (eeRepo / E2Kodi) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://j00zek.github.io/eeRepo/",
         "cmd_opkg": "python3 -c \"import re,urllib.request,os,subprocess; tx=urllib.request.urlopen('https://j00zek.github.io/eeRepo/Packages',timeout=15).read().decode('utf-8','ignore'); iv=open('/etc/image-version').read().lower() if os.path.exists('/etc/image-version') else ''; import sys; pv=sys.version_info; k='openpli-scarthgap' if 'openpli' in iv else ('atv8-py314' if (pv[0]==3 and pv[1]>=14) or '8.0' in iv else ('atv76-hyperionx2' if '7.6' in iv or 'hyperion' in iv else 'atv751-atv74')); m=re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-'+k+r'_[^\\\\s]+\\\\.ipk)',tx); fn=m.group(1) if m else re.search(r'Filename:\\\\s*(enigma2-plugin-extensions--j00zeks-e2kodi-[^\\\\s]+\\\\.ipk)',tx).group(1); url='https://j00zek.github.io/eeRepo/'+fn; print('[mizou1984] Downloading:',url); urllib.request.urlretrieve(url,'/tmp/e2kodi.ipk'); rc=subprocess.call(['opkg','install','--force-overwrite','/tmp/e2kodi.ipk']); os.remove('/tmp/e2kodi.ipk'); sys.exit(rc)\"",
         "cmd_dpkg": "echo \"[mizou1984] E2Kodi eeRepo packages require an opkg Python 3 image (OpenATV / OpenPLi / Hyperion).\" && exit 1",
         "restart": True,
@@ -3171,6 +3306,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2m3u2bouquet (Dorik Mod) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/pepsik-kiev",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2m3u2bouquet/e2m3u2bouquet.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2m3u2bouquet/e2m3u2bouquet.sh -O - | /bin/sh",
         "restart": True,
@@ -3188,6 +3324,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "E2Picons (E2Piconizer) by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/E2_Piconizer",
         "cmd_opkg": "rm -rf /tmp/e2piconizer.tar.gz /tmp/E2_Piconizer-master && wget -q \"--no-check-certificate\" https://github.com/kiddac/E2_Piconizer/archive/refs/heads/master.tar.gz -O /tmp/e2piconizer.tar.gz && tar -xzf /tmp/e2piconizer.tar.gz -C /tmp && cp -rf /tmp/E2_Piconizer-master/E2Piconizer/usr/* /usr/ && rm -rf /tmp/e2piconizer.tar.gz /tmp/E2_Piconizer-master",
         "cmd_dpkg": "rm -rf /tmp/e2piconizer.tar.gz /tmp/E2_Piconizer-master && wget -q \"--no-check-certificate\" https://github.com/kiddac/E2_Piconizer/archive/refs/heads/master.tar.gz -O /tmp/e2piconizer.tar.gz && tar -xzf /tmp/e2piconizer.tar.gz -C /tmp && cp -rf /tmp/E2_Piconizer-master/E2Piconizer/usr/* /usr/ && rm -rf /tmp/e2piconizer.tar.gz /tmp/E2_Piconizer-master",
         "restart": True,
@@ -3205,6 +3342,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EGAMI Boot (MultiBoot) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/egamiboot/egamiboot.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/egamiboot/egamiboot.sh -O - | /bin/sh",
         "restart": True,
@@ -3222,6 +3360,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EGAMI Image (11.0 Live — Select Box) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://egami-image.com",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] EGAMI Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://image.egami-image.com/index.php?open=$BOX | grep -oE \"egami-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://image.egami-image.com/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Image Manager / Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://egami-image.com or install Image Downloader plugin from this Images menu.\"; fi",
         "cmd_dpkg": "echo \"[mizou1984] EGAMI Official Portal: https://egami-image.com — Install Image Downloader plugin from this menu for online flashing.\"",
         "restart": False,
@@ -3239,6 +3378,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ElieSat Panel by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/eliesatpanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/eliesatpanel/-/raw/main/eliesatpanel.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/eliesatpanel/-/raw/main/eliesatpanel.sh -O - | /bin/sh",
         "restart": True,
@@ -3256,6 +3396,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ElieSat Special Edition 4K Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/eliesat/bootlogos-eliesat-special-edition-1.0.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/eliesat/bootlogos-eliesat-special-edition-1.0.sh -O - | /bin/sh",
         "restart": False,
@@ -3273,6 +3414,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Emil Panel Pro (v1.6) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/emilpanel",
         "cmd_opkg": "rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo \"[mizou1984] Emil Panel v1.6 installed!\"",
         "cmd_dpkg": "rm -f /tmp/emilpanel.tar.gz && (wget --no-check-certificate -q -O /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz || curl -fsSLk -o /tmp/emilpanel.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/emilpanel/emilpanel.tar.gz) && tar -xzf /tmp/emilpanel.tar.gz -C / && rm -f /tmp/emilpanel.tar.gz && echo \"[mizou1984] Emil Panel v1.6 installed!\"",
         "restart": True,
@@ -3290,6 +3432,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Emil Remove Panel by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/EmilRemovePackage/EmilRemovePackage.sh -O - | /bin/sh",
         "restart": True,
@@ -3307,6 +3450,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Enigma Prayer (مواقيت الصلاة والأذان والقبلة) by Ahmad Alarjan (EnigmaPlay) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "rm -f /tmp/enigmaprayer.ipk && (wget -q --no-check-certificate -O /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\" || curl -fsSLk -o /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/enigmaprayer.ipk && rm -f /tmp/enigmaprayer.ipk",
         "cmd_dpkg": "rm -f /tmp/enigmaprayer.ipk && (wget -q --no-check-certificate -O /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\" || curl -fsSLk -o /tmp/enigmaprayer.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmaprayer/v1.1.6/enigma2-plugin-extensions-enigmaprayer_1.1.6_all.ipk\") && (dpkg -i --force-overwrite /tmp/enigmaprayer.ipk || (mkdir -p /tmp/ep_ext && cd /tmp/ep_ext && ar x /tmp/enigmaprayer.ipk && tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null)) && rm -rf /tmp/enigmaprayer.ipk /tmp/ep_ext",
         "restart": True,
@@ -3324,6 +3468,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Enigma Translate (Live AI & DVB Arabic Translator) by Ahmad Alarjan (EnigmaPlay) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "rm -f /tmp/enigmatranslate.ipk && (wget -q --no-check-certificate -O /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\" || curl -fsSLk -o /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/enigmatranslate.ipk && rm -f /tmp/enigmatranslate.ipk",
         "cmd_dpkg": "rm -f /tmp/enigmatranslate.ipk && (wget -q --no-check-certificate -O /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\" || curl -fsSLk -o /tmp/enigmatranslate.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/enigmatranslate/1.0.64.3/enigma2-plugin-extensions-enigmatranslate_1.0.64.3_all.ipk\") && (mkdir -p /tmp/et_ext && cd /tmp/et_ext && ar x /tmp/enigmatranslate.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null)) && rm -rf /tmp/enigmatranslate.ipk /tmp/et_ext",
         "restart": True,
@@ -3341,6 +3486,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Enigma2 Reader Adder (OSCam / NCam / CCcam) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/enigma2readeradder/enigma2readeradder.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/enigma2readeradder/enigma2readeradder.sh -O - | /bin/sh",
         "restart": True,
@@ -3358,6 +3504,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EnigmaPlay by Ahmad Alarjan (EnigmaPlay) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -3375,6 +3522,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EnigmaTube (e2tube v2.30.0 Free 4K YouTube) by Ahmad Alarjan (EnigmaPlay) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "PY=$(python3 -c 'import sys; print(\"%d.%d\" % (sys.version_info[0], sys.version_info[1]))' 2>/dev/null || echo \"3.12\"); case \"$(uname -m)\" in aarch64|arm64) ARCH=\"aarch64\";; mips*) ARCH=\"mipsel\";; *) ARCH=\"arm\";; esac; URL=\"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/e2tube/v2.30.0/python${PY}/${ARCH}/enigma2-plugin-extensions-e2tube_2.30.0_${ARCH}_py${PY}.ipk\"; echo \"[EnigmaTube] Detected Python $PY | Arch $ARCH\"; rm -f /tmp/e2tube.ipk && (wget -q --no-check-certificate -O /tmp/e2tube.ipk \"$URL\" || curl -fsSLk -o /tmp/e2tube.ipk \"$URL\") && opkg install --force-overwrite --force-reinstall /tmp/e2tube.ipk && rm -f /tmp/e2tube.ipk",
         "cmd_dpkg": "PY=$(python3 -c 'import sys; print(\"%d.%d\" % (sys.version_info[0], sys.version_info[1]))' 2>/dev/null || echo \"3.12\"); case \"$(uname -m)\" in aarch64|arm64) ARCH=\"aarch64\";; mips*) ARCH=\"mipsel\";; *) ARCH=\"arm\";; esac; URL=\"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/e2tube/v2.30.0/python${PY}/${ARCH}/enigma2-plugin-extensions-e2tube_2.30.0_${ARCH}_py${PY}.ipk\"; echo \"[EnigmaTube] Detected Python $PY | Arch $ARCH\"; rm -f /tmp/e2tube.ipk && (wget -q --no-check-certificate -O /tmp/e2tube.ipk \"$URL\" || curl -fsSLk -o /tmp/e2tube.ipk \"$URL\") && mkdir -p /tmp/e2t_ext && cd /tmp/e2t_ext && ar x /tmp/e2tube.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null) && rm -rf /tmp/e2tube.ipk /tmp/e2t_ext",
         "restart": True,
@@ -3392,6 +3540,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ePanel (Addons & SoftCam Manager) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/epanel",
         "cmd_opkg": "rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz\"; else URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz \"$URL\" || curl -fsSLk -o /tmp/epanel.tar.gz \"$URL\") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo \"[mizou1984] ePanel 5.8-r2 installed!\"",
         "cmd_dpkg": "rm -f /tmp/epanel.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py3-5.8-r2.tar.gz\"; else URL=\"https://gitlab.com/eliesat/extensions/-/raw/main/epanel/epanel-py2-5.8-r2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/epanel.tar.gz \"$URL\" || curl -fsSLk -o /tmp/epanel.tar.gz \"$URL\") && tar -xzf /tmp/epanel.tar.gz -C / && rm -f /tmp/epanel.tar.gz && echo \"[mizou1984] ePanel 5.8-r2 installed!\"",
         "restart": True,
@@ -3409,6 +3558,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EPG Grabber by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ziko-ZR1/Epg-plugin",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/Epg-plugin/master/Download/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/Epg-plugin/master/Download/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3416,7 +3566,7 @@ PLUGIN_CATALOG = [
     {
         "id": "epg-pro-mizouh1984",
         "name": "EPG PRO mizou1984 v12.11",
-        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "epg_subtitles",
         "family": "",
         "family_title": "",
@@ -3425,26 +3575,28 @@ PLUGIN_CATALOG = [
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "EPG PRO mizou1984 v12.11 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
-        "cmd_dpkg": "rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
+        "description": "EPG PRO mizou1984 v12.11 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/epg-pro-mizouh1984",
+        "cmd_opkg": "rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
+        "cmd_dpkg": "rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
         "restart": True,
     },
     {
         "id": "epg-translator-ai-mizouh1984",
-        "name": "Epg Translator AI mizouh1984 v1.0.8",
-        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "name": "Epg Translator AI mizouh1984 v1.1.7",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "epg_subtitles",
         "family": "",
         "family_title": "",
-        "version": "1.0.8",
-        "size": "40 KB",
+        "version": "1.1.7",
+        "size": "48 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Epg Translator AI mizouh1984 v1.0.8 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/epgtrans-ai.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk || curl -fsSLk -o /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-ai.ipk && rm -f /tmp/epgtrans-ai.ipk",
-        "cmd_dpkg": "rm -f /tmp/epgtrans-ai.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb || curl -fsSLk -o /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-ai.deb && apt-get -f install -y && rm -f /tmp/epgtrans-ai.deb",
+        "description": "Epg Translator AI mizouh1984 v1.1.7 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/epg-translator-ai-mizouh1984",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -3460,6 +3612,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EPGImport (Dorik1972 Mod) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/pepsik-kiev",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/epgimport-mod-dorik1972/epgimport-mod-dorik1972.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/epgimport-mod-dorik1972/epgimport-mod-dorik1972.sh -O - | /bin/sh",
         "restart": True,
@@ -3477,6 +3630,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "EPGTranslator by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-epgtranslator || opkg install enigma2-plugin-extensions-translator",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-epgtranslator",
         "restart": True,
@@ -3494,6 +3648,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ES IPTV Player (EStalker / ElieSat IPTV) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/estalker",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/estalker/estalker.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/estalker/estalker.sh -O - | /bin/sh",
         "restart": True,
@@ -3511,6 +3666,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ES-IPTVPlayer (ElieSat E2iPlayer Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/e2iplayer",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/e2iplayer/e2iplayer-main.sh -O - | /bin/sh",
         "restart": True,
@@ -3528,6 +3684,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ES-Translator (ElieSat AiTranslateS) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/aitranslate",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aitranslate/aitranslate.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aitranslate/aitranslate.sh -O - | /bin/sh",
         "restart": True,
@@ -3545,6 +3702,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ESChColor (Channel Coloring Plugin) by Yassin7 & Fury (ServerColoring) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/ServerColoring",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/ServerColoring/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/ServerColoring/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3562,6 +3720,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Euro & Football Sports Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/euro2024/bootlogos-euro2024.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/euro2024/bootlogos-euro2024.sh -O - | /bin/sh",
         "restart": False,
@@ -3579,6 +3738,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "FootOnsat by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ziko-ZR1/FootOnsat",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/FootOnsat/main/Download/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ziko-ZR1/FootOnsat/main/Download/install.sh -O - | /bin/sh",
         "restart": True,
@@ -3596,6 +3756,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Foreca Weather by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/foreca/foreca.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/foreca/foreca.sh -O - | /bin/sh",
         "restart": True,
@@ -3613,6 +3774,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "FreeServer (Mino60 Free CCcam / OSCam) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/freeserver/freeserver.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/freeserver/freeserver.sh -O - | /bin/sh",
         "restart": True,
@@ -3630,6 +3792,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "FullHDLine Skin by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Belfagor2005",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/fullhdglass17/fullhdglass17.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/fullhdglass17/fullhdglass17.sh -O - | /bin/sh",
         "restart": True,
@@ -3647,6 +3810,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Fury-FHD Setup & Control by Islam Salama (Fury Team) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/IPKS",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3664,6 +3828,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
         "description": "Fury-FHD Skin (Official) by Islam Salama (Fury Team) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/IPKS",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3681,6 +3846,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "FuryBiss (Auto Feed BISS) by Islam Salama (Fury Team) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/FuryBiss",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/FuryBiss/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/FuryBiss/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3698,6 +3864,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "FuryPosterX by Islam Salama (Fury Team) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/IPKS",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/IPKS/refs/heads/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3715,6 +3882,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "GioppyGio Settings & Satellites.xml by Morpheus883 & Vhannibal — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/settings",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/gioppygio/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/gioppygio/installer.sh -O - | /bin/sh",
         "restart": False,
@@ -3732,6 +3900,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Glamour Aura FHD by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Belfagor2005",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/xdreamy/xdreamy.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/xdreamy/xdreamy.sh -O - | /bin/sh",
         "restart": True,
@@ -3749,6 +3918,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "GlobalTranslatePro v5.2 (AI & Multi-Engine Translator) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/Globalp",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/Globalp/main/GlobalTranslatePro.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/Globalp/main/GlobalTranslatePro.sh -O - | /bin/sh",
         "restart": True,
@@ -3766,25 +3936,27 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "Gosat / GCam Universal (القوسات) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/gosatplus.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/gosatplus.sh -O - | /bin/sh",
         "restart": False,
     },
     {
         "id": "gtplayer-v130",
-        "name": "GTPlayer v1.9.9-r0 (GT IPTV Player Pro)",
+        "name": "GTPlayer v2.0.1-r0 (GT IPTV Player Pro)",
         "developer": "Opesboy (TiviMateE2 & OwnerPlugins)",
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "1.9.9-r0",
-        "size": "11.0 MB",
+        "version": "2.0.1-r0",
+        "size": "11.4 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
-        "description": "GTPlayer v1.9.9-r0 (GT IPTV Player Pro) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
-        "cmd_opkg": "rm -f /tmp/gtplayer199.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer199.ipk && rm -f /tmp/gtplayer199.ipk",
-        "cmd_dpkg": "rm -rf /tmp/gt199_d && mkdir -p /tmp/gt199_d && (wget --no-check-certificate -q -O /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && (cd /tmp/gt199_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt199_d && echo \"[mizou1984] GTPlayer v1.9.9-r0 installed!\"",
+        "description": "GTPlayer v2.0.1-r0 (GT IPTV Player Pro) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/VicTuS59/GT-IPTV-Player-Pro",
+        "cmd_opkg": "rm -f /tmp/gtplayer.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer.ipk && rm -f /tmp/gtplayer.ipk",
+        "cmd_dpkg": "rm -rf /tmp/gt201_d && mkdir -p /tmp/gt201_d && (wget --no-check-certificate -q -O /tmp/gt201_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk || curl -fsSLk -o /tmp/gt201_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk) && (cd /tmp/gt201_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt201_d && echo \"[mizou1984] GTPlayer v2.0.1-r0 installed!\"",
         "restart": True,
     },
     {
@@ -3800,6 +3972,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "HasBahCa IPTV (Live Channels & VOD Updater) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/hasbahca",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/hasbahca/hasbahca.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/hasbahca/hasbahca.sh -O - | /bin/sh",
         "restart": True,
@@ -3817,6 +3990,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "HbbTV Browser & Interactive TV (WebKit / OpenHbbTV) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance/oe-alliance-core",
         "cmd_opkg": "opkg update && (opkg install enigma2-plugin-extensions-hbbtv-webkit || opkg install enigma2-plugin-extensions-hbbtv || opkg install enigma2-plugin-extensions-openhbbtvbrowser)",
         "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-extensions-hbbtv",
         "restart": True,
@@ -3834,6 +4008,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "HD Glass 17 (FullHDGlass17) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins/-/tree/main/all/fullhdglass17",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/fullhdglass17/fullhdglass17.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/fullhdglass17/fullhdglass17.sh -O - | /bin/sh",
         "restart": True,
@@ -3851,6 +4026,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "HDSatelit Image (0.7.8 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://stb.hdsatelit.com/en/receptoare/",
         "cmd_opkg": "echo \"[mizou1984] Open HDSatelit inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/\"",
         "cmd_dpkg": "echo \"[mizou1984] HDSatelit Official Portal: https://stb.hdsatelit.com/en/receptoare/\"",
         "restart": False,
@@ -3868,6 +4044,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "HistoryZap Selector by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-historyzapselector",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-historyzapselector",
         "restart": True,
@@ -3885,6 +4062,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Hyperion zukonMOD (PKTeam X.2 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://zukon.pl/app.php/downloadsystem",
         "cmd_opkg": "echo \"[mizou1984] Open Hyperion zukonMOD inside mizou1984 TV Store to browse all boxes & download latest .zip from https://zukon.pl/app.php/downloadsystem\"",
         "cmd_dpkg": "echo \"[mizou1984] Hyperion zukonMOD Portal: https://zukon.pl/app.php/downloadsystem\"",
         "restart": False,
@@ -3902,6 +4080,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Image Downloader (Flash Online) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/image-downloader/image-downloader.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/image-downloader/image-downloader.sh -O - | /bin/sh",
         "restart": True,
@@ -3919,6 +4098,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Internet SpeedTest by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/internetspeedtest/internet-speed-test.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/internetspeedtest/internet-speed-test.sh -O - | /bin/sh",
         "restart": True,
@@ -3936,6 +4116,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "IPAudio Pro (ElieSat Multi-Arch) by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ziko-ZR1",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh",
         "restart": True,
@@ -3953,6 +4134,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "IPAudio Pro Official (zKhadiri Releases) by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/zKhadiri/IPAudioPro-Releases-",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3970,6 +4152,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "IPAudio Pro Universal (Meggi444) by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/meggi444/IPAudioPro-Releases-",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/meggi444/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -3987,6 +4170,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "IPAudio Pro v2.0 (Tarek Edition) by Tarek Hanfy (Mohamed Store) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/tarek1902/IPAudioPro",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/IPAudioPro/main/IPAudioPro-v2.0.sh -O - | /bin/sh",
         "restart": True,
@@ -4004,6 +4188,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "IPtoSAT by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/zKhadiri/IPtoSAT",
         "cmd_opkg": "wget -q --no-check-certificate -O /tmp/iptosat.tar.gz https://github.com/zKhadiri/IPtoSAT/archive/refs/heads/main.tar.gz && tar -xzf /tmp/iptosat.tar.gz -C /tmp && mkdir -p /usr/lib/enigma2/python/Plugins/Extensions/IPtoSAT && cp -rf /tmp/IPtoSAT-main/src/IPtoSAT/* /usr/lib/enigma2/python/Plugins/Extensions/IPtoSAT/ && [ -f /etc/enigma2/iptosat.json ] || cp -f /tmp/IPtoSAT-main/src/etc/enigma2/iptosat.json /etc/enigma2/iptosat.json 2>/dev/null; rm -rf /tmp/iptosat.tar.gz /tmp/IPtoSAT-main && echo \"[mizou1984] IPtoSAT installed! Restart Enigma2 GUI.\"",
         "cmd_dpkg": "wget -q --no-check-certificate -O /tmp/iptosat.tar.gz https://github.com/zKhadiri/IPtoSAT/archive/refs/heads/main.tar.gz && tar -xzf /tmp/iptosat.tar.gz -C /tmp && mkdir -p /usr/lib/enigma2/python/Plugins/Extensions/IPtoSAT && cp -rf /tmp/IPtoSAT-main/src/IPtoSAT/* /usr/lib/enigma2/python/Plugins/Extensions/IPtoSAT/ && [ -f /etc/enigma2/iptosat.json ] || cp -f /tmp/IPtoSAT-main/src/etc/enigma2/iptosat.json /etc/enigma2/iptosat.json 2>/dev/null; rm -rf /tmp/iptosat.tar.gz /tmp/IPtoSAT-main && echo \"[mizou1984] IPtoSAT installed! Restart Enigma2 GUI.\"",
         "restart": True,
@@ -4021,6 +4206,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "JediMakerXtream by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/JediMakerXtream",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/jedimakerxtream/jedimakerxtream.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/jedimakerxtream/jedimakerxtream.sh -O - | /bin/sh",
         "restart": True,
@@ -4038,6 +4224,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "KeyAdder by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird/KeyAdder",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/KeyAdder/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/KeyAdder/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4055,6 +4242,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Kids & Animation Bootlogos (Stony272) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogokids/bootlogokids-stony272.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogokids/bootlogokids-stony272.sh -O - | /bin/sh",
         "restart": False,
@@ -4072,6 +4260,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "KravenFHD Skin (1080p) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/KravenHD/KravenFHD",
         "cmd_opkg": "rm -rf /tmp/kravenfhd.tar.gz /tmp/kravenfhd_extract && mkdir -p /tmp/kravenfhd_extract && (wget --no-check-certificate -q -O /tmp/kravenfhd.tar.gz https://codeload.github.com/KravenHD/KravenFHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenfhd.tar.gz https://codeload.github.com/KravenHD/KravenFHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenfhd.tar.gz -C /tmp/kravenfhd_extract && cp -rf /tmp/kravenfhd_extract/KravenFHD-master/usr / && ([ -d /tmp/kravenfhd_extract/KravenFHD-master/etc ] && cp -rf /tmp/kravenfhd_extract/KravenFHD-master/etc / || true) && rm -rf /tmp/kravenfhd.tar.gz /tmp/kravenfhd_extract && echo \"[mizou1984] KravenFHD installed! Open KravenFHD plugin & press GREEN to activate.\"",
         "cmd_dpkg": "rm -rf /tmp/kravenfhd.tar.gz /tmp/kravenfhd_extract && mkdir -p /tmp/kravenfhd_extract && (wget --no-check-certificate -q -O /tmp/kravenfhd.tar.gz https://codeload.github.com/KravenHD/KravenFHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenfhd.tar.gz https://codeload.github.com/KravenHD/KravenFHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenfhd.tar.gz -C /tmp/kravenfhd_extract && cp -rf /tmp/kravenfhd_extract/KravenFHD-master/usr / && ([ -d /tmp/kravenfhd_extract/KravenFHD-master/etc ] && cp -rf /tmp/kravenfhd_extract/KravenFHD-master/etc / || true) && rm -rf /tmp/kravenfhd.tar.gz /tmp/kravenfhd_extract && echo \"[mizou1984] KravenFHD installed! Open KravenFHD plugin & press GREEN to activate.\"",
         "restart": True,
@@ -4089,6 +4278,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "KravenHD Skin by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/KravenHD/KravenHD",
         "cmd_opkg": "rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && mkdir -p /tmp/kravenhd_extract && (wget --no-check-certificate -q -O /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenhd.tar.gz -C /tmp/kravenhd_extract && cp -rf /tmp/kravenhd_extract/KravenHD-master/usr / && ([ -d /tmp/kravenhd_extract/KravenHD-master/etc ] && cp -rf /tmp/kravenhd_extract/KravenHD-master/etc / || true) && rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && echo \"[mizou1984] KravenHD installed! Open KravenHD plugin & press GREEN to activate.\"",
         "cmd_dpkg": "rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && mkdir -p /tmp/kravenhd_extract && (wget --no-check-certificate -q -O /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master || curl -fsSLk -o /tmp/kravenhd.tar.gz https://codeload.github.com/KravenHD/KravenHD/tar.gz/refs/heads/master) && tar -xzf /tmp/kravenhd.tar.gz -C /tmp/kravenhd_extract && cp -rf /tmp/kravenhd_extract/KravenHD-master/usr / && ([ -d /tmp/kravenhd_extract/KravenHD-master/etc ] && cp -rf /tmp/kravenhd_extract/KravenHD-master/etc / || true) && rm -rf /tmp/kravenhd.tar.gz /tmp/kravenhd_extract && echo \"[mizou1984] KravenHD installed! Open KravenHD plugin & press GREEN to activate.\"",
         "restart": True,
@@ -4106,6 +4296,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Lcd4linux (Color Front-Panel LCD/OLED Controller) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance/oe-alliance-plugins",
         "cmd_opkg": "opkg update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson python-dateutil; do opkg install \"$_d\" >/dev/null 2>&1 || true; done) && opkg install enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux + python3-dateutil ready! Configure via Menu -> Plugins -> Lcd4linux or mizou1984 LCD Studio.\"",
         "cmd_dpkg": "apt-get update && (for _d in python3-dateutil python3-pillow python3-six python3-simplejson; do apt-get install -y \"$_d\" >/dev/null 2>&1 || true; done) && apt-get install -y enigma2-plugin-extensions-lcd4linux && echo \"[mizou1984] Lcd4linux + dependencies installed on DreamOS!\"",
         "restart": True,
@@ -4123,6 +4314,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Levi45 Addons Panel by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/levi-45/Addon/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/levi-45/Addon/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4140,6 +4332,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Levi45 FreeServer by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/levi45-freeserver/levi45-freeserver.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/levi45-freeserver/levi45-freeserver.sh -O - | /bin/sh",
         "restart": True,
@@ -4157,6 +4350,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Levi45 Multicam Manager by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
         "restart": True,
@@ -4174,6 +4368,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Linuxsat-Panel by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OwnerPlugins/LinuxsatPanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/LinuxsatPanel/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4191,6 +4386,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Live Score (LiveMatch Football Results) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/livematch/livematch.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/livematch/livematch.sh -O - | /bin/sh",
         "restart": True,
@@ -4208,6 +4404,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "LiveChannelPosters (Real-Time Program Posters) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/LCP",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/LCP/main/LiveChannelPosters.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/LCP/main/LiveChannelPosters.sh -O - | /bin/sh",
         "restart": True,
@@ -4225,6 +4422,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","egami","pure2","openspa","openvix","openhdf","opendroid"],
         "description": "Luka-FHD Skin (OpenATV / EGAMI / PurE2 / OpenSPA) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukaatv/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukaatv/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4242,6 +4440,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openpli","openbh"],
         "description": "Luka-FHD Skin (OpenPLi / OpenBH Edition) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukapli/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/lukapli/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4259,6 +4458,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MagicPanelMax (Hamdy Ahmed v15.3) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/M15",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh",
         "restart": True,
@@ -4276,6 +4476,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Mawaqit (بلوجن مواقيت) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mawaqit/mawaqit.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mawaqit/mawaqit.sh -O - | /bin/sh",
         "restart": True,
@@ -4293,6 +4494,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","egami","pure2","openspa","openvix","openhdf","opendroid"],
         "description": "Maxy Pro FHD Skin (OpenATV / EGAMI / PurE2) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/maxyatv/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/skins/refs/heads/main/maxyatv/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4310,14 +4512,33 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openpli","openbh"],
         "description": "Maxy Pro FHD Skin (OpenPLi / OpenBH Edition) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins/-/tree/main/all/maxy-fhd",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/maxy-fhd/maxy-fhd-pli.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/maxy-fhd/maxy-fhd-pli.sh -O - | /bin/sh",
         "restart": True,
     },
     {
+        "id": "mizou1984backup",
+        "name": "mizou1984backup v1.2.0 (Full Backup & Restore)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
+        "category": "backup",
+        "family": "",
+        "family_title": "",
+        "version": "1.2.0",
+        "size": "185 KB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "mizou1984backup v1.2.0 (Full Backup & Restore) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/mizou1984backup",
+        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/install.sh -O - | /bin/sh",
+        "cmd_dpkg": "rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb",
+        "restart": True,
+    },
+    {
         "id": "mizou-screenshot",
         "name": "MizouScreenShot v1.0.5 (Enigma2)",
-        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "plugins_hub",
         "family": "",
         "family_title": "",
@@ -4326,7 +4547,8 @@ PLUGIN_CATALOG = [
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "MizouScreenShot v1.0.5 (Enigma2) by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "MizouScreenShot v1.0.5 (Enigma2) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -4344,6 +4566,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Mohamed Store (Tarek-panel) by Tarek Hanfy (Mohamed Store) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/tarek1902/MohamedStore",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/tarek1902/MohamedStore/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -4361,6 +4584,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MOHAMED_OS Settings (Nilesat + Motor) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/settings",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/mohamed-os/mohamed-os-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/mohamed-os/mohamed-os-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -4378,6 +4602,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MOHAMED_OS Universal Feed by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/scripts/-/raw/main/feed/eliesat-feed.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/scripts/-/raw/main/feed/eliesat-feed.sh -O - | /bin/sh",
         "restart": False,
@@ -4395,6 +4620,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MohammedSkin FHD by mido00020 (MohammedSkin) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mido00020/MohammedSkin",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mido00020/MohammedSkin/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mido00020/MohammedSkin/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -4412,6 +4638,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Moon & Space 4K Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/moon/bootlogos-moon.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/moon/bootlogos-moon.sh -O - | /bin/sh",
         "restart": False,
@@ -4429,6 +4656,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Morpheus883 Settings (Pro Motor) by Morpheus883 & Vhannibal — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/settings",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/morpheus883/morpheus883-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/morpheus883/morpheus883-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -4446,6 +4674,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Mount Manager (HDD / USB / SD Mount Tool) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/systemplugins/-/tree/main/mountmanager",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/systemplugins/-/raw/main/mountmanager/mountmanager.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/systemplugins/-/raw/main/mountmanager/mountmanager.sh -O - | /bin/sh",
         "restart": True,
@@ -4463,6 +4692,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MSN Weather by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/weathermsn/weathermsn.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/weathermsn/weathermsn.sh -O - | /bin/sh",
         "restart": True,
@@ -4480,6 +4710,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MultiBoot FlashOnline by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multiboot-flashonline/multiboot-flashonline.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multiboot-flashonline/multiboot-flashonline.sh -O - | /bin/sh",
         "restart": True,
@@ -4497,6 +4728,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MultiCamAdder (CCcam / OSCam / NCam) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "rm -f /tmp/MultiCamAdder.tar.gz && if command -v python3 >/dev/null 2>&1; then URL=\"https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py3.tar.gz\"; else URL=\"https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_py2.tar.gz\"; fi && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz \"$URL\" || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz \"$URL\") && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo \"[mizou1984] MultiCamAdder installed!\"",
         "cmd_dpkg": "rm -f /tmp/MultiCamAdder.tar.gz && (wget --no-check-certificate -q -O /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz || curl -fsSLk -o /tmp/MultiCamAdder.tar.gz https://raw.githubusercontent.com/emilnabil/download-plugins/main/MultiCamAdder/MultiCamAdder_Dreambox.tar.gz) && tar -xzf /tmp/MultiCamAdder.tar.gz -C / && rm -f /tmp/MultiCamAdder.tar.gz && echo \"[mizou1984] MultiCamAdder installed on DreamOS!\"",
         "restart": True,
@@ -4514,6 +4746,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
         "description": "MultiStalker Pro by ziko — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh",
         "restart": True,
@@ -4531,6 +4764,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openbh","openatv","openvix","egami"],
         "description": "MX Live FHD (Hamdy Ahmed Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/mx",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/mx/main/Mxlive.sh -O - | /bin/sh",
         "restart": True,
@@ -4548,6 +4782,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openbh","openvix"],
         "description": "MX Live FHD v2.0 (OpenBH) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/obh/obh-mx-livefhd-2.0.sh -O - | /bin/sh",
         "restart": True,
@@ -4565,6 +4800,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openbh","openatv","openvix","egami"],
         "description": "MX Prio FHD (H.Ahmed Xtra Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/skins-enigma2",
         "cmd_opkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
         "cmd_dpkg": "rm -f /tmp/mxprio.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxprio.tar.gz https://raw.githubusercontent.com/emil237/skins-enigma2/main/oph/Mx-PrioFHD-xtra_mod-HAhmed.tar.gz && tar -xzf /tmp/mxprio.tar.gz -C / && rm -f /tmp/mxprio.tar.gz",
         "restart": True,
@@ -4582,6 +4818,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openbh","openatv","openvix"],
         "description": "MX Slim FHD (A.Shawky Mod) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
         "cmd_dpkg": "rm -f /tmp/mxslim_as.tar.gz && wget -q \"--no-check-certificate\" -O /tmp/mxslim_as.tar.gz https://gitlab.com/eliesat/skins/-/raw/main/obh/mx-slim-ashawky-1.0.tar.gz && tar -xzf /tmp/mxslim_as.tar.gz -C / && rm -f /tmp/mxslim_as.tar.gz",
         "restart": True,
@@ -4599,6 +4836,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openbh","openatv","openvix"],
         "description": "MX Slim Line NP v3.0 FHD by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://feeds.openbh.net/",
         "cmd_opkg": "rm -f /tmp/mxslim.ipk && wget -q \"--no-check-certificate\" -O /tmp/mxslim.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && opkg install --force-overwrite --force-depends /tmp/mxslim.ipk && rm -f /tmp/mxslim.ipk",
         "cmd_dpkg": "rm -rf /tmp/mxslim_u && mkdir -p /tmp/mxslim_u && wget -q \"--no-check-certificate\" -O /tmp/mxslim_u/s.ipk https://feeds.openbh.net/5.6/sf8008/all/enigma2-plugin-skins-mxslimlinenp_3.0+git529+26cb3cf6+26cb3cf41c-r3.7_all.ipk && (cd /tmp/mxslim_u && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/mxslim_u",
         "restart": True,
@@ -4616,6 +4854,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MyHits (Music, Video Hits & Radio Player) by popking159 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/myhits",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh -O - | /bin/sh",
         "restart": True,
@@ -4633,6 +4872,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
         "description": "MyMetrixFHD / MetrixHD Mod by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/openatv",
         "cmd_opkg": "opkg update && opkg install enigma2-plugin-skins-metrixhd",
         "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-skins-metrixhd",
         "restart": True,
@@ -4650,6 +4890,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "MyTranslator (ElieSat Subtitle Translator) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/mytranslator",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mytranslator/mytranslator.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/mytranslator/mytranslator.sh -O - | /bin/sh",
         "restart": True,
@@ -4667,6 +4908,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Nature 4K UHD Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/nature/bootlogos-nature.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/nature/bootlogos-nature.sh -O - | /bin/sh",
         "restart": False,
@@ -4684,6 +4926,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "NCam Fairbird (Raed Edition) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/raed/ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/raed/ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -4701,6 +4944,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "NCam v16.2 Latest (Fairbird / RAED) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird/TSipanel-pyhon3",
         "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -f /tmp/ncam162.ipk && (wget --no-check-certificate -q -O /tmp/ncam162.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\" || curl -fsSLk -o /tmp/ncam162.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/ncam162.ipk && rm -f /tmp/ncam162.ipk",
         "cmd_dpkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"aarch64|arm64\"; then F=\"Cams-arm64\"; elif echo \"$ARCH\" | grep -qiE \"mips\"; then F=\"Cams-mips\"; else F=\"Cams-arm\"; fi; rm -rf /tmp/ncam162_d && mkdir -p /tmp/ncam162_d && (wget --no-check-certificate -q -O /tmp/ncam162_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\" || curl -fsSLk -o /tmp/ncam162_d/nc.ipk \"https://raw.githubusercontent.com/fairbird/TSipanel-pyhon3/main/$F/enigma2-cams-ncam_16.2_all.ipk\") && (cd /tmp/ncam162_d && ar -x nc.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/ncam162_d && echo \"[mizou1984] NCam v16.2 installed!\"",
         "restart": False,
@@ -4718,6 +4962,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "NCam-Emu Universal by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -4735,6 +4980,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "NCam-Emu V15.8-r0 (Biko-73 Universal) by biko & A.J. (AJPanel) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/biko-73/Ncam_EMU",
         "cmd_opkg": "rm -f /tmp/ncam158.ipk && (wget --no-check-certificate -q -O /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk || curl -fsSLk -o /tmp/ncam158.ipk https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam_V15.8-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ncam158.ipk && rm -f /tmp/ncam158.ipk",
         "cmd_dpkg": "rm -f /tmp/ncam158.deb && (wget --no-check-certificate -q -O /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb || curl -fsSLk -o /tmp/ncam158.deb https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/enigma2-plugin-softcams-ncam-osdreambox_V15.8-r0.deb) && dpkg -i --force-overwrite /tmp/ncam158.deb && apt-get -f install -y && rm -f /tmp/ncam158.deb",
         "restart": False,
@@ -4752,6 +4998,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "NCam-ICam Universal by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -4769,6 +5016,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot (MultiBoot) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.65.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.65.sh -O - | /bin/sh",
         "restart": True,
@@ -4786,6 +5034,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm"],
         "images": "all",
         "description": "NeoBoot (Vu+ Duo 4K / 4K SE Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-duo4k.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-duo4k.sh -O - | /bin/sh",
         "restart": True,
@@ -4803,6 +5052,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot E2Turk Mod Edition by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-e2turk.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-e2turk.sh -O - | /bin/sh",
         "restart": True,
@@ -4820,6 +5070,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot LEA Special Edition by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-lea.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-lea.sh -O - | /bin/sh",
         "restart": True,
@@ -4837,6 +5088,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot Official (gutosie Master Live) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/gutosie/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/gutosie/neoboot/master/iNB.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/gutosie/neoboot/master/iNB.sh -O - | /bin/sh",
         "restart": True,
@@ -4854,6 +5106,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","mips"],
         "images": "all",
         "description": "NeoBoot v9.58-r3 (Legacy Py2 / Py3) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.58-r3.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.58-r3.sh -O - | /bin/sh",
         "restart": True,
@@ -4871,6 +5124,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot v9.60 (Classic Stable) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.60.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.60.sh -O - | /bin/sh",
         "restart": True,
@@ -4888,6 +5142,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot v9.62 (ElieSat Stable) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/neoboot",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.62.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/neoboot/neoboot-9.62.sh -O - | /bin/sh",
         "restart": True,
@@ -4905,6 +5160,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NeoBoot v9.65 (Mod ElSafty Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/neoboot_v9.65",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/neoboot_v9.65/main/iNB_9.65_mod-elsafty.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emil237/neoboot_v9.65/main/iNB_9.65_mod-elsafty.sh -O - | /bin/sh",
         "restart": True,
@@ -4922,6 +5178,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "Neutrino / Tangos Linux TV OS (Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.novaler.com/",
         "cmd_opkg": "echo \"[mizou1984] Browse Neutrino Tangos directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse Neutrino Tangos directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -4939,6 +5196,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": ["dreamos"],
         "description": "Newnigma2 Weekly OE2.5 / OE2.6 (Dreambox Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "http://feed.newnigma2.to/weekly/images/",
         "cmd_opkg": "echo \"[mizou1984] Browse Newnigma2 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse Newnigma2 directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -4956,6 +5214,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "NitroAdvance FHD by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/nitro/nitro-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/nitro/nitro-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -4973,6 +5232,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "NonSoloSat 33 Py3 & Backups (Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.nonsolosat.net/",
         "cmd_opkg": "echo \"[mizou1984] Browse NonSoloSat directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse NonSoloSat directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -4990,6 +5250,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Novaler Motor Settings (All Satellites) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/settings",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/novaler-motor/novaler-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/novaler-motor/novaler-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -5007,6 +5268,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "Novaler OS & 4K Multi-Image Hub (Live Builds & Backups) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.novaler.com/",
         "cmd_opkg": "echo \"[mizou1984] Browse Novaler OS directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse Novaler OS directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -5024,6 +5286,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OAWeather (Weather Plugin) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oaweather/oaweather.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oaweather/oaweather.sh -O - | /bin/sh",
         "restart": True,
@@ -5041,6 +5304,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Obsidian-FHD Skin (1080p OLED Dark Telemetry) by dali44g — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/dali44g/Obsidian-FHD",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/dali44g/Obsidian-FHD/main/install.sh -O - | sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/dali44g/Obsidian-FHD/main/install.sh -O - | sh",
         "restart": True,
@@ -5058,6 +5322,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "oDreamy-FHD Skin by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/odreamy/odreamy-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -5075,6 +5340,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenATV Image (8.0 / 8.1 Live — 336+ Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://images.mynonpublic.com/openatv/7.5.1/",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenATV Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX | grep -oE \"openatv-7\\.5\\.1-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://images.mynonpublic.com/openatv/7.5.1/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX\"; fi",
         "cmd_dpkg": "echo \"[mizou1984] OpenATV Official Portal: https://images.mynonpublic.com/openatv/7.5.1/\"",
         "restart": False,
@@ -5092,6 +5358,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenBH Image (6.0 Live — All Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://images.openbh.net",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenBH Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://images.openbh.net/index.php?open=$BOX | grep -oE \"openbh-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://images.openbh.net/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Image Manager / Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.openbh.net or install Image Downloader plugin from this menu.\"; fi",
         "cmd_dpkg": "echo \"[mizou1984] OpenBH Official Portal: https://images.openbh.net\"",
         "restart": False,
@@ -5109,6 +5376,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenCamView v2.0.3 (IP Cameras RTSP/ONVIF Viewer) by OliOli2013 (AIO Panel) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OliOli2013/OpenCamView-Plugin",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/OpenCamView-Plugin/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/OpenCamView-Plugin/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -5126,6 +5394,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenDroid Image (8.1.2 Live — All Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://opendroid.org",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] OpenDroid 7.5 | Box: $BOX | Official Portal: https://opendroid.org\"; echo \"Install Image Downloader plugin above for direct TV flashing.\"",
         "cmd_dpkg": "echo \"[mizou1984] OpenDroid Official Portal: https://opendroid.org\"",
         "restart": False,
@@ -5143,6 +5412,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenHDF Image (7.5 Live — 74+ Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://v73.hdfreaks.cc/",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenHDF Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://v73.hdfreaks.cc/$BOX/ | grep -oE \"openhdf-[0-9A-Za-z._-]+\\.zip\" | tail -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://v73.hdfreaks.cc/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE!\"; else echo \"[mizou1984] Box $BOX: Visit https://v73.hdfreaks.cc/$BOX/\"; fi",
         "cmd_dpkg": "echo \"[mizou1984] OpenHDF Official Portal: https://v73.hdfreaks.cc/\"",
         "restart": False,
@@ -5160,6 +5430,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenMultiboot by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/openmultiboot/openmultiboot-2.6.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/openmultiboot/openmultiboot-2.6.sh -O - | /bin/sh",
         "restart": True,
@@ -5177,6 +5448,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenPLi Image (9.2 Live — All Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://openpli.org/download",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenPLi Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://downloads.openpli.org/builds/$BOX/ | grep -oE \"openpli-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://downloads.openpli.org/builds/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Image Manager / ofgwrite!\"; else echo \"[mizou1984] Box $BOX: Visit https://openpli.org/download or use Image Downloader plugin in this menu.\"; fi",
         "cmd_dpkg": "echo \"[mizou1984] OpenPLi Official Portal: https://openpli.org/download\"",
         "restart": False,
@@ -5194,6 +5466,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","mips"],
         "images": ["openspa","openatv"],
         "description": "OpenPlus 1080 FHD (OpenSPA Official) by OpenSPA Team (JR) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://openspa.webhop.info/",
         "cmd_opkg": "ARCH=$(uname -m); if echo \"$ARCH\" | grep -qiE \"mips\"; then BASE=\"https://openspa.webhop.info/feeds/8.6/vuduo2/mips32el\"; SFX=\"mips32el\"; else BASE=\"https://openspa.webhop.info/feeds/8.6/sf8008/cortexa15hf-neon-vfpv4\"; SFX=\"cortexa15hf-neon-vfpv4\"; fi; mkdir -p /tmp/op1080 && for P in \"components-jrlg_1.1+git0+692385a83b-r0_${SFX}.ipk\" \"openspa-components_1.2+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-extensions-openplusskinpanel_1.0+git0+692385a83b-r0_${SFX}.ipk\" \"enigma2-plugin-skins-openplus1080_1.0+git0+692385a83b-r0_${SFX}.ipk\"; do wget -q \"--no-check-certificate\" -O \"/tmp/op1080/$P\" \"$BASE/$P\"; done && opkg install --force-overwrite --force-depends --force-architecture /tmp/op1080/*.ipk && rm -rf /tmp/op1080",
         "cmd_dpkg": "echo \"[mizou1984] OpenPlus 1080 requires an opkg Enigma2 image (OpenSPA recommended).\" && exit 1",
         "restart": True,
@@ -5211,6 +5484,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenPlus FHD Mod by RAED by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/skins-openatv",
         "cmd_opkg": "rm -f /tmp/openplus_raed.ipk && wget -q \"--no-check-certificate\" -O /tmp/openplus_raed.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && opkg install --force-overwrite --force-depends /tmp/openplus_raed.ipk && rm -f /tmp/openplus_raed.ipk",
         "cmd_dpkg": "rm -rf /tmp/op_raed && mkdir -p /tmp/op_raed && wget -q \"--no-check-certificate\" -O /tmp/op_raed/s.ipk https://raw.githubusercontent.com/emil237/skins-openatv/main/Skin-OpenPlusHD-MOD-By-RAED.ipk && (cd /tmp/op_raed && ar -x s.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/op_raed",
         "restart": True,
@@ -5228,6 +5502,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenSPA Image (Live — All Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://openspa.webhop.info",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenSPA 8.4 | Box: $BOX | Portal: https://openspa.webhop.info\"; echo \"Install Image Downloader plugin above to flash OpenSPA directly online.\"",
         "cmd_dpkg": "echo \"[mizou1984] OpenSPA Official Portal: https://openspa.webhop.info\"",
         "restart": False,
@@ -5245,6 +5520,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OpenVision 13.1 / 12.2 (Live — 300+ Boxes) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://images.openvision.dedyn.io/",
         "cmd_opkg": "echo \"[mizou1984] Browse OpenVision directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse OpenVision directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -5262,6 +5538,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenViX Image (6.9 Live — 71+ Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.openvix.co.uk/index.php/downloads/",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] OpenViX 6.7 | Box: $BOX | Official Downloads: https://www.openvix.co.uk/index.php/downloads/\"; echo \"Install Image Downloader plugin in this menu for one-click online flashing.\"",
         "cmd_dpkg": "echo \"[mizou1984] OpenViX Official Portal: https://www.openvix.co.uk/index.php/downloads/\"",
         "restart": False,
@@ -5279,6 +5556,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","mips"],
         "images": "all",
         "description": "OSCam 11578-r798 Legacy (Py2 / OE2.0) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/audi06_19",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11578.sh -O - | /bin/sh",
         "restart": False,
@@ -5296,6 +5574,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","mips"],
         "images": "all",
         "description": "OSCam 11725-r798 Classic (Linuxsat25) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/linuxsat25",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/linuxsat25/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5313,6 +5592,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam Samur Edition by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/samur/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/samur/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5330,6 +5610,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam Status Viewer by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oscam-status/oscam-status.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/oscam-status/oscam-status.sh -O - | /bin/sh",
         "restart": True,
@@ -5347,6 +5628,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11827-r802 (Levi45) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/levi",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11827.sh -O - | /bin/sh",
         "restart": False,
@@ -5364,6 +5646,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11886-r803 (Youchie Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/youchie",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/youchie/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5381,6 +5664,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11887-r803 (Levi45) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/levi",
         "cmd_opkg": "rm -f /tmp/oscam-11887.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk || curl -fsSLk -o /tmp/oscam-11887.ipk https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11887.ipk && rm -f /tmp/oscam-11887.ipk",
         "cmd_dpkg": "rm -f /tmp/oscam-11887.deb && (wget --no-check-certificate -q -O /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb || curl -fsSLk -o /tmp/oscam-11887.deb https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam-11887-emu-803.deb) && dpkg -i --force-overwrite /tmp/oscam-11887.deb && apt-get -f install -y && rm -f /tmp/oscam-11887.deb",
         "restart": False,
@@ -5398,6 +5682,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11950-r803 (Levi45 Universal) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/levi",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/levi/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5415,6 +5700,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11968-r803 (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45/Multicam",
         "cmd_opkg": "rm -f /tmp/oscam-11968.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/oscam-11968.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11968.ipk && rm -f /tmp/oscam-11968.ipk",
         "cmd_dpkg": "rm -rf /tmp/o11968 && mkdir -p /tmp/o11968 && (wget --no-check-certificate -q -O /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk || curl -fsSLk -o /tmp/o11968/o.ipk https://raw.githubusercontent.com/Ham-ahmed/0610/main/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_11968-803_all.ipk) && (cd /tmp/o11968 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11968 && echo \"[mizou1984] OSCam 11968-r803 installed!\"",
         "restart": False,
@@ -5432,6 +5718,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11975-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/13N",
         "cmd_opkg": "rm -f /tmp/oscam-11975.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11975.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11975.ipk && rm -f /tmp/oscam-11975.ipk",
         "cmd_dpkg": "rm -rf /tmp/o11975 && mkdir -p /tmp/o11975 && (wget --no-check-certificate -q -O /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11975/o.ipk https://raw.githubusercontent.com/Ham-ahmed/13N/main/enigma2-plugin-softcams-oscam_11975-emu-r802_all.ipk) && (cd /tmp/o11975 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11975 && echo \"[mizou1984] OSCam 11975-r802 installed!\"",
         "restart": False,
@@ -5449,6 +5736,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/2711",
         "cmd_opkg": "rm -f /tmp/oscam-11991.ipk && (wget --no-check-certificate -q -O /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/oscam-11991.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-11991.ipk && rm -f /tmp/oscam-11991.ipk",
         "cmd_dpkg": "rm -rf /tmp/o11991 && mkdir -p /tmp/o11991 && (wget --no-check-certificate -q -O /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk || curl -fsSLk -o /tmp/o11991/o.ipk https://raw.githubusercontent.com/Ham-ahmed/2711/main/enigma2-plugin-softcams-oscam_11991-emu-r802_all.ipk) && (cd /tmp/o11991 && ar -x o.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/o11991 && echo \"[mizou1984] OSCam 11991-r802 installed!\"",
         "restart": False,
@@ -5466,6 +5754,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu 12073-r803 Latest (Levi45 PCSC) by Levi45 — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/levi-45/Multicam",
         "cmd_opkg": "rm -f /tmp/oscam-12073.ipk && (wget --no-check-certificate -q -O /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk || curl -fsSLk -o /tmp/oscam-12073.ipk https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_ipk/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/oscam-12073.ipk && rm -f /tmp/oscam-12073.ipk",
         "cmd_dpkg": "rm -f /tmp/oscam-12073.deb && (wget --no-check-certificate -q -O /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb || curl -fsSLk -o /tmp/oscam-12073.deb https://raw.githubusercontent.com/levi-45/Multicam/main/Cams_deb/All/enigma2-plugin-softcams-oscam-emu-pcsc-levi45_12073-803_all.deb) && dpkg -i --force-overwrite /tmp/oscam-12073.deb && apt-get -f install -y && rm -f /tmp/oscam-12073.deb",
         "restart": False,
@@ -5483,6 +5772,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Emu Universal by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5500,6 +5790,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-ICam (Sky DE/IT/UK) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamall-kite888.sh -O - | /bin/sh",
         "restart": False,
@@ -5517,6 +5808,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-ICam 11838 Classic (Kite888) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/kite888",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-11838.sh -O - | /bin/sh",
         "restart": False,
@@ -5534,6 +5826,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-ICam New 11886 (Kite888) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/kite888",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/kite888/oscamicamnew-kite888.sh -O - | /bin/sh",
         "restart": False,
@@ -5551,6 +5844,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Smod 11833-r802 (Audi06_19) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/audi06_19",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam-11833.sh -O - | /bin/sh",
         "restart": False,
@@ -5568,6 +5862,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "OSCam-Smod Universal by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/audi06_19/oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5585,6 +5880,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openpli","openatv","openbh","egami","pure2","openspa","satdreamgr"],
         "description": "PD1LOI-FullHD Skin by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OpenPLi",
         "cmd_opkg": "opkg update && opkg install enigma2-plugin-skins-pd1loi-hd-night",
         "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-skins-pd1loi-hd-night",
         "restart": True,
@@ -5602,6 +5898,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "PermanentClock by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-permanentclock",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-permanentclock",
         "restart": True,
@@ -5619,6 +5916,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Picon Updater by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-piconsupdater || wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/piconinstaller/piconinstaller.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/piconinstaller/piconinstaller.sh -O - | /bin/sh",
         "restart": True,
@@ -5636,6 +5934,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Plugins Panel by Lululla by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/pluginspanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pluginspanel/pluginspanel.sh -O - | /bin/sh",
         "restart": True,
@@ -5653,6 +5952,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "PowerCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam-ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -5670,6 +5970,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "PowerCam + OSCam 11991-emu-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/2711",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/powercam-oscam_11991-emu-r802.sh -O - | /bin/sh",
         "restart": False,
@@ -5687,6 +5988,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "PowerCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/powercam.sh -O - | /bin/sh",
         "restart": False,
@@ -5704,6 +6006,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "PowerCam v3.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/Cam_Emulator",
         "cmd_opkg": "rm -f /tmp/powercam.ipk && wget -q \"--no-check-certificate\" -O /tmp/powercam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.ipk && opkg install --force-overwrite --force-reinstall /tmp/powercam.ipk && rm -f /tmp/powercam.ipk",
         "cmd_dpkg": "rm -f /tmp/powercam.deb && wget -q \"--no-check-certificate\" -O /tmp/powercam.deb https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-powercam_3.0_all.deb && dpkg -i --force-overwrite /tmp/powercam.deb && apt-get -f install -y && rm -f /tmp/powercam.deb",
         "restart": False,
@@ -5721,6 +6024,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Pulse SoftCam Key Updater (Plugin GUI) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/pulsesoftcamupdater",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pulsesoftcamupdater/pulsesoftcamupdater.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/pulsesoftcamupdater/pulsesoftcamupdater.sh -O - | /bin/sh",
         "restart": True,
@@ -5738,6 +6042,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "PurE2 Image (7.6 Live — All Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.pur-e2.club/OU/images/7.4/",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] PurE2 7.4 | Box: $BOX | Official Portal: https://www.pur-e2.club/OU/images/7.4/\"; echo \"Tip: Use Image Downloader plugin above to flash PurE2 directly from TV.\"",
         "cmd_dpkg": "echo \"[mizou1984] PurE2 Official Portal: https://www.pur-e2.club/OU/images/7.4/\"",
         "restart": False,
@@ -5755,6 +6060,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Quran Karim (القرآن الكريم) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/quran-karim/quran-karim.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/quran-karim/quran-karim.sh -O - | /bin/sh",
         "restart": True,
@@ -5762,16 +6068,17 @@ PLUGIN_CATALOG = [
     {
         "id": "quran-mizouh",
         "name": "Quran Reader - mizouh (قارئ القرآن)",
-        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "plugins_hub",
         "family": "quran-readers",
         "family_title": "Quran Readers (القرآن الكريم)",
-        "version": "3.5.3",
-        "size": "2.2 MB",
+        "version": "3.5.4",
+        "size": "2.4 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Quran Reader - mizouh (قارئ القرآن) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/quran_mizouh",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh",
         "restart": True,
@@ -5789,6 +6096,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Raed Black Picon (Read Black Picon) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird/RaedQuickSignal",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerBlackPicons.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerBlackPicons.sh -O - | /bin/sh",
         "restart": False,
@@ -5806,6 +6114,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Raed White Picon (Read White Picon) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird/RaedQuickSignal",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerWhitePicons.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerWhitePicons.sh -O - | /bin/sh",
         "restart": False,
@@ -5817,12 +6126,13 @@ PLUGIN_CATALOG = [
         "category": "system_tools",
         "family": "",
         "family_title": "",
-        "version": "19.0",
+        "version": "19.1",
         "size": "1.9 MB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "RaedQuickSignal by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/fairbird/RaedQuickSignal",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -5840,6 +6150,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Ramadan & Islamic Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/ramadan/bootlogos-ramadan.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/ramadan/bootlogos-ramadan.sh -O - | /bin/sh",
         "restart": False,
@@ -5857,6 +6168,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Red Knight FHD by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/red-knight-fhd/red-knight-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -5874,6 +6186,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "RevCam V2 Universal (الراف كام) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-oscam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-oscam.sh -O - | /bin/sh",
         "restart": False,
@@ -5891,6 +6204,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Rytec EPG Sources Pack by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/doglover3920/EPGimport-Sources",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-epgimport-rytec",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-epgimport-rytec",
         "restart": False,
@@ -5908,6 +6222,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "SatDreamGR 8 (OpenPLi-Core Official Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://sgcpm.com/satdreamgr-images-8/",
         "cmd_opkg": "echo \"[mizou1984] Browse SatDreamGR 8 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse SatDreamGR 8 directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -5925,6 +6240,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64"],
         "images": "all",
         "description": "SatLodge 9.0 Team Image (Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.novaler.com/",
         "cmd_opkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse SatLodge 9.0 directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -5932,7 +6248,7 @@ PLUGIN_CATALOG = [
     {
         "id": "satmaster-pro",
         "name": "SatMaster Pro mizou1984 v3.5.0",
-        "developer": "mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI)",
+        "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "system_tools",
         "family": "",
         "family_title": "",
@@ -5941,7 +6257,8 @@ PLUGIN_CATALOG = [
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "SatMaster Pro mizou1984 v3.5.0 by mizouh / mizou1984 (قارئ القرآن · SatMaster Pro · EPG PRO · EPG AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "SatMaster Pro mizou1984 v3.5.0 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mizouh1984/SatMaster-Pro-mizou1984",
         "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
         "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.0 installed!\"",
         "restart": True,
@@ -5959,6 +6276,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SatVenus Panel by TunisiaSat & SatVenus Team — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/satvenuspanel",
         "cmd_opkg": "rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else (wget --no-check-certificate -q -O /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/satvenus.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satvenus.ipk; fi && rm -f /tmp/satvenus.tar.gz /tmp/satvenus.ipk && echo \"[mizou1984] SatVenus Panel installed!\"",
         "cmd_dpkg": "rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && if (wget --no-check-certificate -q -O /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz || curl -fsSLk -o /tmp/satvenus.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/satvenuspanel/satvenuspanel-7.3.3.tar.gz) && [ -s /tmp/satvenus.tar.gz ]; then tar -xzf /tmp/satvenus.tar.gz -C /; else mkdir -p /tmp/sv_deb && (wget --no-check-certificate -q -O /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk || curl -fsSLk -o /tmp/sv_deb/sv.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-satvenus-panel_7.3.2_all.ipk) && (cd /tmp/sv_deb && ar -x sv.ipk && tar -xzf data.tar.gz -C /); fi && rm -rf /tmp/satvenus.tar.gz /tmp/sv_deb && echo \"[mizou1984] SatVenus Panel installed!\"",
         "restart": True,
@@ -5976,6 +6294,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Screen Grab (CiefpScreenGrab) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpScreenGrab",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpScreenGrab/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpScreenGrab/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -5993,6 +6312,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ScreenGrabber by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/screengrabber/screengrabber.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/screengrabber/screengrabber.sh -O - | /bin/sh",
         "restart": True,
@@ -6010,6 +6330,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Server EagleSat (Free Servers) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/servereaglesat/servereaglesat.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/servereaglesat/servereaglesat.sh -O - | /bin/sh",
         "restart": True,
@@ -6027,6 +6348,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ServerColoring (Yassin7 / Fury) by Yassin7 & Fury (ServerColoring) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/islam-2412/ServerColoring",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/ServerColoring/main/fury/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/islam-2412/ServerColoring/main/fury/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6044,6 +6366,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","vti","satdreamgr"],
         "description": "ServiceApp (Exteplayer3 / Gstplayer) by Dorik1972 & ZadMario — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/mx3L/serviceapp",
         "cmd_opkg": "opkg update && opkg install enigma2-plugin-systemplugins-serviceapp exteplayer3 gstplayer",
         "cmd_dpkg": "apt-get update && apt-get install -y enigma2-plugin-systemplugins-serviceapp exteplayer3",
         "restart": True,
@@ -6061,6 +6384,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "ShootYourScreen by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/shootyourscreen/shootyourscreen.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/shootyourscreen/shootyourscreen.sh -O - | /bin/sh",
         "restart": True,
@@ -6078,6 +6402,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Simple Zoom Panel (Free Servers) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/simple-zoom-panel/simple-zoom-panel.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/simple-zoom-panel/simple-zoom-panel.sh -O - | /bin/sh",
         "restart": True,
@@ -6095,6 +6420,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SimplyCams (Multi-Emu & Server Config Manager) by reali22 (Ahmed Mohammed Abbas) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplycams/1.0/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplycams/1.0/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6112,6 +6438,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SimplyScores (TikTok Goal Highlights & Live Scores) by reali22 (Ahmed Mohammed Abbas) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmed-Mohammed-Abbas/SimplyScores",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6129,6 +6456,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SimplySports v7.4 (Live Matches, Arena & AI Commentary) by reali22 (Ahmed Mohammed Abbas) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmed-Mohammed-Abbas/SimplySports",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysports/7.4/simplysports_7.4.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysports/7.4/simplysports_7.4.sh -O - | /bin/sh",
         "restart": True,
@@ -6146,6 +6474,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SimplySportsBar (Live Football Ticker Over TV) by reali22 (Ahmed Mohammed Abbas) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "rm -f /tmp/simplysportsbar.ipk && (wget -q --no-check-certificate -O /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\" || curl -fsSLk -o /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\") && opkg install --force-overwrite --force-reinstall /tmp/simplysportsbar.ipk && rm -f /tmp/simplysportsbar.ipk",
         "cmd_dpkg": "rm -f /tmp/simplysportsbar.ipk && (wget -q --no-check-certificate -O /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\" || curl -fsSLk -o /tmp/simplysportsbar.ipk \"https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/simplysportsbar/1.3.1/enigma2-plugin-extensions-simplysportsbar_1.3.1_all.ipk\") && mkdir -p /tmp/ssb_ext && cd /tmp/ssb_ext && ar x /tmp/simplysportsbar.ipk && (tar -xzf data.tar.* -C / 2>/dev/null || tar -xJf data.tar.* -C / 2>/dev/null) && rm -rf /tmp/simplysportsbar.ipk /tmp/ssb_ext",
         "restart": True,
@@ -6163,6 +6492,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Sky Blue Display Studio (LCD/VFD Display Skins) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "rm -f /tmp/enigma2-display-skins.ipk && (wget --no-check-certificate -q -O /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk || curl -fsSLk -o /tmp/enigma2-display-skins.ipk https://raw.githubusercontent.com/emilnabil/download-plugins/main/enigma2-display-skins.ipk) && opkg install --force-overwrite /tmp/enigma2-display-skins.ipk && rm -f /tmp/enigma2-display-skins.ipk",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/lcdskin/lcdskin-1.sh -O - | /bin/sh",
         "restart": True,
@@ -6180,6 +6510,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Sky Blue Football Events (FootScores) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/footscores",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/footscores/footscores.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/footscores/footscores.sh -O - | /bin/sh",
         "restart": True,
@@ -6197,6 +6528,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
         "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://updates.skyblue1.us/e2/",
         "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ) && [ -n \"$SB_URL\" ] && echo \"[mizou1984] Fetching $SB_URL\" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
         "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg).\" && exit 1",
         "restart": True,
@@ -6214,6 +6546,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Sky Blue Subtitle E2 (Hybrid AI & Online Subtitles) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aisubtitle-hybrid/aisubtitle-hybrid.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/aisubtitle-hybrid/aisubtitle-hybrid.sh -O - | /bin/sh",
         "restart": True,
@@ -6231,6 +6564,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue — BoxTools & System Optimizer by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/boxtools/boxtools.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/boxtools/boxtools.sh -O - | /bin/sh",
         "restart": True,
@@ -6248,6 +6582,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue — SmartAddons & Plugins Hub by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/smartaddonspanel/smartaddonspanel.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/smartaddonspanel/smartaddonspanel.sh -O - | /bin/sh",
         "restart": True,
@@ -6265,6 +6600,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue — TVAddon & Stream Suite by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvaddon/tvaddon.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvaddon/tvaddon.sh -O - | /bin/sh",
         "restart": True,
@@ -6282,6 +6618,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue — TVManager & Softcam Control by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
         "restart": True,
@@ -6299,6 +6636,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue IPTV v13.2.2 (Cinematic 60fps IPTV) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://updates.skyblue1.us/",
         "cmd_opkg": "rm -f /tmp/skyblueiptv.ipk && (wget --no-check-certificate -q -O /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk || curl -fsSLk -o /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblueiptv.ipk && rm -f /tmp/skyblueiptv.ipk",
         "cmd_dpkg": "rm -f /tmp/skyblueiptv.deb && (wget --no-check-certificate -q -O /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb || curl -fsSLk -o /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb) && dpkg -i --force-overwrite /tmp/skyblueiptv.deb && apt-get -f install -y && rm -f /tmp/skyblueiptv.deb",
         "restart": True,
@@ -6316,6 +6654,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue Player (IPTV & VOD Media Player) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zouplayer/zouplayer.sh -O - | /bin/sh",
         "restart": True,
@@ -6333,6 +6672,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue Scan (SkyBlueBlindScan & Feed Finder) by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance/oe-alliance-plugins/tree/master/Blindscan",
         "cmd_opkg": "opkg update >/dev/null 2>&1 || true; opkg install --force-overwrite enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
         "cmd_dpkg": "apt-get update >/dev/null 2>&1 || true; apt-get install -y enigma2-plugin-systemplugins-blindscan >/dev/null 2>&1 || true; (wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/feedsfinder/feedsfinder.sh -O - | /bin/sh) || true; SB=\"/usr/lib/enigma2/python/Plugins/Extensions/SkyBlueBlindScan\"; mkdir -p \"$SB\"; touch \"$SB/__init__.py\"; printf \"%s\\n\" \"from Plugins.Plugin import PluginDescriptor\" \"from Screens.MessageBox import MessageBox\" \"def _open_bs(session, **kwargs):\" \"    for mod, cls in ((\\\"Plugins.SystemPlugins.Blindscan.plugin\\\", \\\"Blindscan\\\"), (\\\"Plugins.Extensions.FeedsFinder.plugin\\\", \\\"FeedsFinder\\\")):\" \"        try:\" \"            m = __import__(mod, fromlist=[cls])\" \"            session.open(getattr(m, cls))\" \"            return\" \"        except Exception:\" \"            pass\" \"    session.open(MessageBox, \\\"SkyBlueBlindScan: Blindscan tuner module not loaded for this tuner.\\\", MessageBox.TYPE_INFO, timeout=5)\" \"def Plugins(**kwargs):\" \"    return [PluginDescriptor(name=\\\"SkyBlueBlindScan\\\", description=\\\"SkyBlue BlindScan & Sat Feed Finder\\\", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=_open_bs)]\" > \"$SB/plugin.py\"; echo \"[mizou1984] SkyBlueBlindScan installed cleanly!\"",
         "restart": True,
@@ -6350,6 +6690,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SkyBlue Smart Auto-Picon Studio (By Receiver Satellites) by Chocholousek & oottppxx — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/picons/picons",
         "cmd_opkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
         "cmd_dpkg": "echo \"[mizou1984] Open SkyBlue Auto-Picon Studio directly inside Picons or Skins section on your receiver!\"",
         "restart": False,
@@ -6367,6 +6708,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","openvix","egami","pure2","openspa","openpli"],
         "description": "Slyk 1080 R19 by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/slyk-q-1080/slyk-q-1080.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/slyk-q-1080/slyk-q-1080.sh -O - | /bin/sh",
         "restart": True,
@@ -6384,6 +6726,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","openvix","egami","pure2","openspa","openpli"],
         "description": "Slyk Onyx 1080 by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/Slyk_Onyx_1080",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/kiddac/Slyk_Onyx_1080/archive/refs/heads/master.tar.gz -O /tmp/slyk_onyx.tar.gz && tar -xzf /tmp/slyk_onyx.tar.gz -C /tmp && cp -rf /tmp/Slyk_Onyx_1080-master/Slyk_Onyx_1080/usr/* /usr/ && rm -rf /tmp/slyk_onyx.tar.gz /tmp/Slyk_Onyx_1080-master",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/kiddac/Slyk_Onyx_1080/archive/refs/heads/master.tar.gz -O /tmp/slyk_onyx.tar.gz && tar -xzf /tmp/slyk_onyx.tar.gz -C /tmp && cp -rf /tmp/Slyk_Onyx_1080-master/Slyk_Onyx_1080/usr/* /usr/ && rm -rf /tmp/slyk_onyx.tar.gz /tmp/Slyk_Onyx_1080-master",
         "restart": True,
@@ -6401,6 +6744,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openbh","openvix","egami","pure2","openspa","openpli"],
         "description": "Slyk Q 1080 (SkyQ) by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/Slyk_Q_1080",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/slyk-q-1080/slyk-q-1080.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/slyk-q-1080/slyk-q-1080.sh -O - | /bin/sh",
         "restart": True,
@@ -6418,6 +6762,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Smart Minimal 4K Bootlogos by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/display",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/smart/bootlogos-smart.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/display/-/raw/main/smart/bootlogos-smart.sh -O - | /bin/sh",
         "restart": False,
@@ -6435,6 +6780,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SoftCam.Key Auto Updater (MOHAMED_OS Universal) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/softcams/-/tree/main/softcam-key",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "restart": False,
@@ -6452,6 +6798,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SubExtractorLite v2.5.1 (DVB & Media Sub Extractor) by Arian7s — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Arian7s/SubExtractorLite",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6469,6 +6816,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Subssupport (MOHAMED_OS Mod) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/subssupport/subssupport.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/subssupport/subssupport.sh -O - | /bin/sh",
         "restart": True,
@@ -6486,6 +6834,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SubSupport by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/subssupport/subssupport.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/subssupport/subssupport.sh -O - | /bin/sh",
         "restart": True,
@@ -6503,6 +6852,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "SubSupport Pro by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/SubsSupportPro",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/SubsSupportPro/main/myinstaller.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/popking159/SubsSupportPro/main/myinstaller.sh -O - | /bin/sh",
         "restart": True,
@@ -6520,6 +6870,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "SupCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/supcam-ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -6537,6 +6888,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "SupCam + OSCam 11725-r798 (Emil IPK) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/Cam_Emulator",
         "cmd_opkg": "rm -f /tmp/supcam.ipk && (wget -q \"--no-check-certificate\" -O /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/supcam.ipk && rm -f /tmp/supcam.ipk",
         "cmd_dpkg": "rm -rf /tmp/supcam_d && mkdir -p /tmp/supcam_d && (wget -q \"--no-check-certificate\" -O /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk || curl -fsSLk -o /tmp/supcam_d/s.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-supcam-oscam_11725-emu-r798_all.ipk) && (cd /tmp/supcam_d && ar -x s.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/supcam_d && echo \"[mizou1984] SupCam 11725 installed!\"",
         "restart": False,
@@ -6554,6 +6906,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "SupCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/2711",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/supcam--oscam_11991-r802.sh -O - | /bin/sh",
         "restart": False,
@@ -6571,6 +6924,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "TeamBlue 7.6 (GigaBlue Official Live) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://images.teamblue.tech/7.6-release/",
         "cmd_opkg": "echo \"[mizou1984] Browse TeamBlue 7.6 directly inside mizou1984 Store -> Images\"",
         "cmd_dpkg": "echo \"[mizou1984] Browse TeamBlue 7.6 directly inside mizou1984 Store -> Images\"",
         "restart": False,
@@ -6588,6 +6942,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TheWeather by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/theweather/theweather.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/theweather/theweather.sh -O - | /bin/sh",
         "restart": True,
@@ -6605,6 +6960,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TiviMate Manager (Companion E2) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/opesboy/TiviMateManager",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -6622,6 +6978,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TiviMateE2 Player v1.0.51 by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/opesboy/TiviMateE2",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh -O - | /bin/sh",
         "restart": True,
@@ -6639,6 +6996,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TMDB Movie Info by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/oe-alliance",
         "cmd_opkg": "opkg install enigma2-plugin-extensions-tmdb",
         "cmd_dpkg": "apt-get install -y enigma2-plugin-extensions-tmdb",
         "restart": True,
@@ -6656,6 +7014,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Translate AI by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/translateai/translateai.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/translateai/translateai.sh -O - | /bin/sh",
         "restart": True,
@@ -6673,6 +7032,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TSmedia Media Center (All Images) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/plugins",
         "cmd_opkg": "rm -f /tmp/tsmedia_all.ipk && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_all.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tsmedia_all.ipk && rm -f /tmp/tsmedia_all.ipk",
         "cmd_dpkg": "rm -rf /tmp/tsmedia_unpack && mkdir -p /tmp/tsmedia_unpack && (wget -q \"--no-check-certificate\" -O /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk || curl -fsSLk -o /tmp/tsmedia_unpack/p.ipk https://raw.githubusercontent.com/emil237/plugins/main/tsmedia_all.ipk) && (cd /tmp/tsmedia_unpack && ar -x p.ipk && tar -xf data.tar.* -C /) && rm -rf /tmp/tsmedia_unpack",
         "restart": True,
@@ -6690,6 +7050,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TunisiaSat Panel (TSpanel) by TunisiaSat & SatVenus Team — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ostende/ostende-3rdparty-plugins",
         "cmd_opkg": "rm -f /tmp/tspanel.ipk && (wget --no-check-certificate -q -O /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/tspanel.ipk && rm -f /tmp/tspanel.ipk",
         "cmd_dpkg": "rm -rf /tmp/tspanel_deb && mkdir -p /tmp/tspanel_deb && (wget --no-check-certificate -q -O /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk || curl -fsSLk -o /tmp/tspanel_deb/ts.ipk https://raw.githubusercontent.com/ostende/ostende-3rdparty-plugins/master/enigma2-plugin-extensions-tspanel_8.1_all.ipk) && (cd /tmp/tspanel_deb && ar -x ts.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/tspanel_deb && echo \"[mizou1984] TSpanel v8.1 installed!\"",
         "restart": True,
@@ -6707,6 +7068,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "TV Garden v3.0 (World Live TV) by Opesboy (TiviMateE2 & OwnerPlugins) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/OwnerPlugins/TVGarden",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OwnerPlugins/TVGarden/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6724,6 +7086,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "UltraCam + NCam Universal (MOHAMED_OS) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam-ncam.sh -O - | /bin/sh",
         "restart": False,
@@ -6741,6 +7104,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "UltraCam + OSCam 11991-r802 (Ham-ahmed) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ham-ahmed/2711",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ham-ahmed/2711/main/ultracam--oscam_11991-r802.sh -O - | /bin/sh",
         "restart": False,
@@ -6758,6 +7122,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "UltraCam Universal (MOHAMED_OS / ElieSat) by MOHAMED_OS — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/MOHAMED19OS/Enigma2_Store",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/mohamed-os/ultracam.sh -O - | /bin/sh",
         "restart": False,
@@ -6775,6 +7140,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "UltraCam v1.0 Official Package (IPK/DEB) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/Cam_Emulator",
         "cmd_opkg": "rm -f /tmp/ultracam.ipk && (wget -q \"--no-check-certificate\" -O /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/ultracam.ipk && rm -f /tmp/ultracam.ipk",
         "cmd_dpkg": "rm -rf /tmp/ultracam_d && mkdir -p /tmp/ultracam_d && (wget -q \"--no-check-certificate\" -O /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk || curl -fsSLk -o /tmp/ultracam_d/u.ipk https://raw.githubusercontent.com/emil237/Cam_Emulator/main/enigma2-plugin-softcams-ultracam_1.0_all.ipk) && (cd /tmp/ultracam_d && ar -x u.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && rm -rf /tmp/ultracam_d && echo \"[mizou1984] UltraCam 1.0 installed!\"",
         "restart": False,
@@ -6792,6 +7158,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "UltraStalker v9.2.2 (Advanced Stalker & VOD Player) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Ahmadarjan1/EnigmaPlay-Repo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/k3bora/9.2.2/install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/files/k3bora/9.2.2/install.sh -O - | /bin/sh",
         "restart": True,
@@ -6803,12 +7170,13 @@ PLUGIN_CATALOG = [
         "category": "iptv",
         "family": "",
         "family_title": "",
-        "version": "1.94",
+        "version": "1.95",
         "size": "840 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Vavoo Stream Live by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Belfagor2005/vavoo",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/vavoo/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/vavoo/main/installer.sh -O - | /bin/sh",
         "restart": True,
@@ -6826,6 +7194,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Vhannibal Autosetting Plugin by Morpheus883 & Vhannibal — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.vhannibal.net/",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/vhannibal-settings-motor/vhannibal-settings-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/vhannibal-settings-motor/vhannibal-settings-motor.sh -O - | /bin/sh",
         "restart": True,
@@ -6843,6 +7212,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Vhannibal Settings (Italian Motor & Dual) by Morpheus883 & Vhannibal — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.vhannibal.net/",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/vhannibal/vhannibal-motor.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/settings/-/raw/main/vhannibal/vhannibal-motor.sh -O - | /bin/sh",
         "restart": False,
@@ -6860,6 +7230,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "VisualWeather by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/visualweather/visualweather.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/visualweather/visualweather.sh -O - | /bin/sh",
         "restart": True,
@@ -6877,6 +7248,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","mips"],
         "images": "all",
         "description": "VTi Image (Vu+ Team 15.0.02 Official) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://www.vuplus-support.org/wbb4/vtisoftware/",
         "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); echo \"[mizou1984] VTi 15.0.02 (Vu+ Exclusive) | Box: $BOX\"; echo \"Official Portal: https://www.vuplus-support.org/wbb4/vtisoftware/\"",
         "cmd_dpkg": "echo \"[mizou1984] VTi Official Portal: https://www.vuplus-support.org/wbb4/vtisoftware/\"",
         "restart": False,
@@ -6894,6 +7266,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "WeatherPlugin (Classic) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/weatherplugin/weatherplugin.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/weatherplugin/weatherplugin.sh -O - | /bin/sh",
         "restart": True,
@@ -6911,6 +7284,7 @@ PLUGIN_CATALOG = [
         "arch": ["arm","aarch64","mips"],
         "images": "all",
         "description": "WireGuard VPN by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/m4dhouse",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/wireguard-vpn/wireguard-vpn.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/wireguard-vpn/wireguard-vpn.sh -O - | /bin/sh",
         "restart": True,
@@ -6928,6 +7302,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XCplugin IPTV (XCPlugin Forever) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xcplugin-forever/xcplugin-forever.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xcplugin-forever/xcplugin-forever.sh -O - | /bin/sh",
         "restart": True,
@@ -6945,6 +7320,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
         "description": "XKlass by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/XKlass",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xklass/xklass.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xklass/xklass.sh -O - | /bin/sh",
         "restart": True,
@@ -6962,6 +7338,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XStreamity by KiddaC — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/kiddac/XStreamity",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xstreamity/xstreamity.sh -O - | /bin/sh",
         "restart": True,
@@ -6979,6 +7356,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent Mod (by M.Nasr) by Lululla (Linuxsat) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/xtraeventplugin",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/popking159/xtraeventplugin/raw/main/xtraevent-install.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/popking159/xtraeventplugin/raw/main/xtraevent-install.sh -O - | /bin/sh",
         "restart": True,
@@ -6996,6 +7374,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v4.2 (Classic Py2/Py3) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-4.2.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-4.2.sh -O - | /bin/sh",
         "restart": True,
@@ -7013,6 +7392,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v4.6 (Py2/Py3) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/emil237/download-plugins/raw/main/Xtraevent-v4.6.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/emil237/download-plugins/raw/main/Xtraevent-v4.6.sh -O - | /bin/sh",
         "restart": True,
@@ -7030,6 +7410,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v5.3 (Light Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-5.3.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-5.3.sh -O - | /bin/sh",
         "restart": True,
@@ -7047,6 +7428,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v6.6 (Stable) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-6.6.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-6.6.sh -O - | /bin/sh",
         "restart": True,
@@ -7064,6 +7446,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v6.7 (ElieSat Edition) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-6.7.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-6.7.sh -O - | /bin/sh",
         "restart": True,
@@ -7081,6 +7464,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v6.840 (Python 3 Mod) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent/xtraevent-6.840.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent/xtraevent-6.840.sh -O - | /bin/sh",
         "restart": True,
@@ -7098,6 +7482,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v6.890 (All-Python Latest) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent-6.890.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://github.com/emilnabil/download-plugins/raw/refs/heads/main/xtraevent-6.890.sh -O - | /bin/sh",
         "restart": True,
@@ -7115,6 +7500,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "XtraEvent v7.1 (ElieSat Latest Py3) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions/-/tree/main/xtraevent/new",
         "cmd_opkg": "rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo \"[mizou1984] XtraEvent v7.1 installed!\"",
         "cmd_dpkg": "rm -f /tmp/xtraevent.tar.gz && (wget --no-check-certificate -q -O /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz || curl -fsSLk -o /tmp/xtraevent.tar.gz https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/new/xtraevent.tar.gz) && tar -xzf /tmp/xtraevent.tar.gz -C / && rm -f /tmp/xtraevent.tar.gz && echo \"[mizou1984] XtraEvent v7.1 installed!\"",
         "restart": True,
@@ -7132,6 +7518,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix","satdreamgr"],
         "description": "Youchie-PLI-FHD Skin by Madhouse & DreamSat — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/popking159/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/youchie-pli-fhd/youchie-pli-fhd.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/all/youchie-pli-fhd/youchie-pli-fhd.sh -O - | /bin/sh",
         "restart": True,
@@ -7149,6 +7536,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "YouTube-E2 (Taapat Mod) by fairbird (رائد) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/Taapat/enigma2-plugin-youtube",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/youtube/youtube.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/youtube/youtube.sh -O - | /bin/sh",
         "restart": True,
@@ -7166,6 +7554,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openvix","openatv","openbh"],
         "description": "YouViX PX FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-px-mod-hamdy.sh -O - | /bin/sh",
         "restart": True,
@@ -7183,6 +7572,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openvix","openatv","openbh"],
         "description": "YouViX XE FHD (Hamdy Mod) by Hamdy Ahmed (Ham-ahmed) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/skins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/skins/-/raw/main/openvix/youvix-xe-mod-hamdy.sh -O - | /bin/sh",
         "restart": True,
@@ -7200,6 +7590,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "Zoom FreeServer (CFG Zoom Final) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/zoom/zoom.sh -O - | /bin/sh",
         "restart": True,
@@ -7217,6 +7608,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "إذكار المسلم (Azkar AlMuslim) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emil237/plugins",
         "cmd_opkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
         "cmd_dpkg": "rm -f /tmp/azkar.tar.gz && (wget -q \"--no-check-certificate\" -O /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz || curl -fsSLk -o /tmp/azkar.tar.gz https://raw.githubusercontent.com/emil237/plugins/main/azkar-almuslim_v1.1_all_by_bahaa.tar.gz) && tar -xzf /tmp/azkar.tar.gz -C / && rm -f /tmp/azkar.tar.gz",
         "restart": True,
@@ -7234,6 +7626,7 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "حصن المسلم (Hisn AlMuslim) by Emil Nabil (Emil237) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/emilnabil/download-plugins",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/emilnabil/download-plugins/main/hisnmuslim/hisnmuslim.sh -O - | /bin/sh",
         "restart": True,
@@ -9406,15 +9799,15 @@ INTERACTIVE_AUTO_PICON_IDS = set([
 
 AUTO_PICON_STUDIO_ITEM = {
     "id": "skyblue-auto-picons",
-    "name": "SkyBlue Auto-Picon Studio (By Receiver Satellites)",
+    "name": "SkyBlue Auto-Picon Studio (Bouquets + Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "6.6.0",
+    "version": "7.0.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],
     "images": "all",
-    "description": "Scans your receiver lamedb & satellites.xml, detects your installed satellites (13.0E, 19.2E, 7.0W, 26.0E...), and fetches 220x132 PNG picons from picons/picons GitHub + PanelAIO with smart crisp badge fallback!",
+    "description": "Scans your receiver lamedb, userbouquets & satellites.xml, downloads picons ONLY for your installed bouquet channels or selected satellites directly to USB/HDD with multi-threaded parallel speed & badge fallback!",
     "cmd_opkg": "echo SkyBlue Auto-Picon Studio",
     "cmd_dpkg": "echo SkyBlue Auto-Picon Studio",
     "restart": False,
@@ -10104,6 +10497,24 @@ def resolve_live_version_url(plugin):
     pid = str(plugin.get("id", "") or "").lower()
     urls = []
 
+    if pid == "mizou1984backup" or "mizouh1984/mizou1984backup" in cmd:
+        urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/version.json"))
+    if pid == "epg-translator-ai-mizouh1984" or "epg-translator-ai-mizouh1984" in cmd:
+        urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/version.json"))
+    if pid == "epg-pro-mizouh1984" or "epg-pro-mizouh1984" in cmd:
+        urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/epg-pro-mizouh1984/main/version.json"))
+    if pid == "satmaster-pro" or "SatMaster-Pro" in cmd:
+        urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/SatMaster-Pro/main/version.json"))
+    if pid == "mizou-screenshot" or "MizouScreenShot" in cmd:
+        urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/MizouScreenShot/main/version.json"))
+    if pid == "aio-panel" or "OliOli2013/PanelAIO-Plugin" in cmd:
+        urls.append(("text", "https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/version.txt"))
+    if pid == "gtplayer-v130" or "GT-IPTV-Player-Pro" in cmd:
+        urls.append(("script", "https://raw.githubusercontent.com/biko-73/GT-IPTV-Player-Pro/main/installer.sh"))
+    if pid == "vavoo-live" or "Belfagor2005/vavoo" in cmd:
+        urls.append(("text", "https://raw.githubusercontent.com/Belfagor2005/vavoo/main/version.txt"))
+    if pid == "raedquicksignal" or "fairbird/RaedQuickSignal" in cmd:
+        urls.append(("text", "https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/version.txt"))
     if "islam-2412/IPKS" in cmd or "fury" in pid:
         urls.append(("text", "https://raw.githubusercontent.com/islam-2412/IPKS/main/fury/furyversion.txt"))
     if "mido00020/MohammedSkin" in cmd or "mohammedskin" in pid:
@@ -11941,6 +12352,31 @@ def scan_receiver_satellites():
     return out
 
 
+def scan_bouquet_srefs():
+    refs = set()
+    if not os.path.isdir("/etc/enigma2"):
+        return refs
+    try:
+        for fn in os.listdir("/etc/enigma2"):
+            if fn.startswith("userbouquet.") and (fn.endswith(".tv") or fn.endswith(".radio")):
+                fp = os.path.join("/etc/enigma2", fn)
+                try:
+                    with open(fp, "rb") as f:
+                        for raw in f:
+                            ln = to_e2_str(raw.decode("utf-8", "ignore")).strip()
+                            if ln.startswith("#SERVICE "):
+                                body = ln[9:].strip().split(" ", 1)[0]
+                                pts = body.split(":")
+                                if len(pts) >= 10 and pts[0] == "1":
+                                    sref = "_".join([x.upper() for x in pts[:10]])
+                                    refs.add(sref)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return refs
+
+
 AUTO_PICON_WORKER_PY = r'''# -*- coding: utf-8 -*-
 from __future__ import print_function
 import json
@@ -12050,10 +12486,18 @@ def _pick_tmp_dir(dest):
 def _download_file(url, out_path):
     url = _py2_s(url)
     out_path = _py2_s(out_path)
-    for args in (
-        ["curl", "-fsSLk", "--connect-timeout", "25", "-o", out_path, url],
+    out_dir = os.path.dirname(out_path) or "/tmp"
+    out_name = os.path.basename(out_path)
+    aria_cmds = []
+    try:
+        if subprocess.call(["which", "aria2c"], stdout=open(os.devnull, "w"), stderr=open(os.devnull, "w")) == 0:
+            aria_cmds.append(["aria2c", "-x", "8", "-s", "8", "-k", "1M", "--check-certificate=false", "--allow-overwrite=true", "--summary-interval=2", "-d", out_dir, "-o", out_name, url])
+    except Exception:
+        pass
+    for args in aria_cmds + [
+        ["curl", "-fSLk", "--connect-timeout", "25", "-o", out_path, url],
         ["wget", "--no-check-certificate", "-q", "-O", out_path, url],
-    ):
+    ]:
         try:
             rc = subprocess.call([_py2_s(a) for a in args])
             if rc == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
@@ -12062,7 +12506,7 @@ def _download_file(url, out_path):
             pass
     try:
         ctx = ssl._create_unverified_context() if hasattr(ssl, "_create_unverified_context") else None
-        req = Request(url, headers={"User-Agent": "mizou1984-E2Store/6.2"})
+        req = Request(url, headers={"User-Agent": "mizou1984-E2Store/7.0"})
         resp = urlopen(req, timeout=45, context=ctx) if ctx else urlopen(req, timeout=45)
         with open(out_path, "wb") as wf:
             while True:
@@ -12758,7 +13202,7 @@ class Mizou1984Console(Screen):
 
 
 class Mizou1984StoreScreen(Screen):
-    def __init__(self, session):
+    def __init__(self, session, initial_mode="categories"):
         prefs = load_panel_settings()
         self.lang = prefs["lang"]
         self.theme_id = prefs["theme"]
@@ -12768,6 +13212,7 @@ class Mizou1984StoreScreen(Screen):
 
         Screen.__init__(self, session)
         self.session = session
+        self.initial_mode = initial_mode or "categories"
         self.mode = "categories"
         self.current_hub = None
         self.current_category = "all"
@@ -12797,6 +13242,7 @@ class Mizou1984StoreScreen(Screen):
         self.catalog = list(PLUGIN_CATALOG)
         self._cat_plugins = {}
         self._cat_counts = {}
+        self._smart_updates_list = []
         self._bg_sync_result = None
         self._bg_ver_result = None
         self._bg_ver_inflight = set()
@@ -12923,7 +13369,10 @@ class Mizou1984StoreScreen(Screen):
 
         self.applyStaticLabels()
         self.refreshHeaderInfo()
-        self.loadCategories()
+        if self.initial_mode == "crash_doctor":
+            self.loadCrashDoctor()
+        else:
+            self.loadCategories()
         try:
             self.netTimer.start(1800, False)
         except Exception:
@@ -13004,7 +13453,7 @@ class Mizou1984StoreScreen(Screen):
         self.syncTimer.start(700, True)
 
     def _bgCloudSyncWorker(self):
-        res = {"plugins": None, "changelog": None, "remote_ver": None}
+        res = {"plugins": None, "changelog": None, "remote_ver": None, "smart_updates": []}
         try:
             raw_cat = fetch_remote_text(UPDATE_FEED_BASE + "/catalog.json", timeout=4)
             if raw_cat:
@@ -13026,6 +13475,15 @@ class Mizou1984StoreScreen(Screen):
             raw_compat = fetch_remote_text(UPDATE_FEED_BASE + "/compatibility.json", timeout=4)
             if raw_compat:
                 save_compat_matrix_raw(raw_compat)
+        except Exception:
+            pass
+        try:
+            flagship_ids = set(["mizou1984backup", "epg-translator-ai-mizouh1984", "epg-pro-mizouh1984", "satmaster-pro", "quran-mizouh", "aio-panel"])
+            for cp in self.catalog:
+                if cp.get("id") in flagship_ids:
+                    lv = fetch_live_plugin_version(cp)
+                    if lv and to_e2_str(lv) != to_e2_str(cp.get("version", "")):
+                        res["smart_updates"].append((cp, lv))
         except Exception:
             pass
         self._bg_sync_result = res
@@ -13059,6 +13517,8 @@ class Mizou1984StoreScreen(Screen):
         self._bg_sync_result = None
         if res.get("changelog") is not None:
             self.remote_changelog = res["changelog"]
+        if isinstance(res.get("smart_updates"), list):
+            self._smart_updates_list = res["smart_updates"]
         if res.get("plugins"):
             self.catalog = res["plugins"]
             self.rebuildCatalogIndex()
@@ -13069,6 +13529,11 @@ class Mizou1984StoreScreen(Screen):
                 self.loadCategories()
                 if prev_idx > 0 and prev_idx < len(self._entries):
                     self._set_selected_idx(prev_idx)
+        elif self._smart_updates_list and self.mode == "categories":
+            prev_idx = self._get_selected_idx()
+            self.loadCategories()
+            if prev_idx > 0 and prev_idx < len(self._entries):
+                self._set_selected_idx(prev_idx)
         remote_ver = res.get("remote_ver")
         if remote_ver and remote_ver != PLUGIN_VERSION:
             self.pending_update_ver = remote_ver
@@ -13623,7 +14088,27 @@ class Mizou1984StoreScreen(Screen):
             self["detail_desc"].setText(desc)
         elif self.mode == "system_care":
             act = sel[1]
-            if act == "web_remote":
+            if act == "live_cam":
+                self["detail_kicker"].setText("LIVE CAM MONITOR  |  OSCAM / NCAM / CCCAM")
+                self["detail_title"].setText(self.t("care_live_cam"))
+                self["detail_meta"].setText("Inspect: Active PID + /tmp/ecm.info + Ping + 1-Click Restart")
+                self["detail_desc"].setText("Monitors active Softcam process, CAID, ECM latency & reader status directly inside E2Store with instant 1-click Softcam restart.")
+            elif act == "smart_swap":
+                self["detail_kicker"].setText("MEMORY PROTECTION  |  SMART SWAP CREATOR")
+                self["detail_title"].setText(self.t("care_swap"))
+                self["detail_meta"].setText("Targets: /media/hdd/swapfile or /media/usb/swapfile + /etc/fstab")
+                self["detail_desc"].setText("Creates persistent 512MB or 1GB Swap memory on HDD/USB to prevent freezes during Heavy Skins, EPG imports, and updates.")
+            elif act == "batch_stack":
+                self["detail_kicker"].setText("CLOUD SYNC & BATCH INSTALLER  |  FAVORITES")
+                self["detail_title"].setText(self.t("care_batch_stack"))
+                self["detail_meta"].setText("Includes: mizou1984 Essentials | IPTV/Sports Stack | favorite_plugins.json")
+                self["detail_desc"].setText("Install complete curated plugin bundles in 1 click or save/restore your installed plugin list via /etc/mizou1984_store/favorite_plugins.json.")
+            elif act == "smart_updates":
+                self["detail_kicker"].setText("SMART UPDATE NOTIFIER  |  UPSTREAM VERSION.JSON")
+                self["detail_title"].setText(self.t("care_smart_updates"))
+                self["detail_meta"].setText("Tracked: mizou1984backup, EPG Pro, EPG Translator AI, SatMaster Pro, Quran, AIO")
+                self["detail_desc"].setText("Compares your box plugins directly against official version.json repositories and updates outdated packages in 1 click.")
+            elif act == "web_remote":
                 self["detail_kicker"].setText("E2STORE WEB REMOTE  |  TWISTED PORT 8899")
                 self["detail_title"].setText(self.t("care_web_remote"))
                 self["detail_meta"].setText("URL: %s\nScan QR on TV -> Browse, Install, Crash Logs & Paste IPTV/OSCam" % WEB_REMOTE_MGR.get_url())
@@ -13887,7 +14372,11 @@ class Mizou1984StoreScreen(Screen):
         entries.append(("  %s" % self.t("hub_care"), "__system_care__"))
         entries.append(("  %s" % self.t("hub_web_lcd"), "__web_remote__"))
         entries.append(("  00. %s   [%d]" % (self.t("cat_all"), self._cat_counts.get("all", len(self.catalog))), "all"))
-        self["list_title"].setText(self.t("hub_home_title") % len(self.catalog))
+        upd_cnt = len(getattr(self, "_smart_updates_list", []))
+        title_txt = self.t("hub_home_title") % len(self.catalog)
+        if upd_cnt > 0:
+            title_txt = "%s  [+%d Updates]" % (title_txt, upd_cnt)
+        self["list_title"].setText(title_txt)
         self._set_entries(entries)
         self["key_red"].setText(self.t("exit"))
         self["key_green"].setText(self.t("open_cat"))
@@ -13920,12 +14409,16 @@ class Mizou1984StoreScreen(Screen):
         self.mode = "system_care"
         self._clear_batch()
         entries = [
-            ("  [QR] %s" % self.t("care_web_remote"), "web_remote"),
-            ("  [LC] %s" % self.t("care_lcd4linux"), "lcd4linux"),
-            ("  [+]  %s" % self.t("cat_doctor"), "doctor"),
-            ("  [X]  %s" % self.t("cat_uninstall"), "uninstall"),
-            ("  [M]  %s" % self.t("care_ram"), "ram_boost"),
-            ("  [F]  %s" % self.t("care_filter"), "quick_filter"),
+            ("  [CAM] %s" % self.t("care_live_cam"), "live_cam"),
+            ("  [SWP] %s" % self.t("care_swap"), "smart_swap"),
+            ("  [STK] %s" % self.t("care_batch_stack"), "batch_stack"),
+            ("  [UPD] %s" % self.t("care_smart_updates"), "smart_updates"),
+            ("  [QR]  %s" % self.t("care_web_remote"), "web_remote"),
+            ("  [LC]  %s" % self.t("care_lcd4linux"), "lcd4linux"),
+            ("  [+]   %s" % self.t("cat_doctor"), "doctor"),
+            ("  [X]   %s" % self.t("cat_uninstall"), "uninstall"),
+            ("  [M]   %s" % self.t("care_ram"), "ram_boost"),
+            ("  [F]   %s" % self.t("care_filter"), "quick_filter"),
         ]
         self["list_title"].setText(self.t("care_title"))
         self._set_entries(entries)
@@ -13959,29 +14452,29 @@ class Mizou1984StoreScreen(Screen):
         tgt = diag.get("fix_target", "")
         opts = []
         if act == "open_cleaner":
-            opts.append(("[1] Launch Deep Orphan Cleaner (Free Flash Now)", ("open_cleaner", "")))
+            opts.append(("[FIX NOW] Launch Deep Orphan Cleaner (Free Flash Space)", ("open_cleaner", "")))
         elif act == "install_module":
-            opts.append(("[1] Install Missing Library: python3-%s" % tgt, ("install_module", tgt)))
+            opts.append(("[FIX NOW] Install Missing Library: python3-%s (Auto-Fix)" % tgt, ("install_module", tgt)))
         elif act == "reset_skin":
-            opts.append(("[1] Reset to Default Safe Skin (Backup settings)", ("reset_skin", tgt)))
+            opts.append(("[FIX NOW] Reset to Default Safe Skin (Saves .bak First)", ("reset_skin", tgt)))
         elif act == "clean_pyc":
-            opts.append(("[1] Purge Stale .pyc Bytecode & Recompile", ("clean_pyc", tgt)))
+            opts.append(("[FIX NOW] Purge Stale .pyc Bytecode & Recompile", ("clean_pyc", tgt)))
             opts.append(("[2] Safely Disable Crashing Plugin (Reversible)", ("disable_plugin", tgt)))
             opts.append(("[3] Permanently Delete Crashing Plugin Folder", ("remove_plugin", tgt)))
         elif act == "disable_plugin":
-            opts.append(("[1] Safely Disable Crashing Plugin (Reversible)", ("disable_plugin", tgt)))
+            opts.append(("[FIX NOW] Safely Disable Crashing Plugin (Reversible)", ("disable_plugin", tgt)))
             opts.append(("[2] Purge .pyc Cache & Recompile Plugin", ("clean_pyc", tgt)))
             opts.append(("[3] Permanently Delete Crashing Plugin Folder", ("remove_plugin", tgt)))
         elif act == "ram_boost":
-            opts.append(("[1] Run RAM & Cache Booster Now", ("ram_boost", "")))
+            opts.append(("[FIX NOW] Run RAM & Cache Booster Now", ("ram_boost", "")))
         else:
-            opts.append(("[1] Run System Package Check (opkg / apt)", ("repair_pkg", "")))
+            opts.append(("[FIX NOW] Run System Package Check (opkg / apt)", ("repair_pkg", "")))
             opts.append(("[2] Reset to Default Safe Skin (If GUI loops)", ("reset_skin", "")))
         opts.append(("[*] Restart Enigma2 GUI Cleanly", ("restart_gui", "")))
         self.session.openWithCallback(
             self.onCrashFixChosen,
             ChoiceBox,
-            title="AI Crash Doctor — Direct Fix for %s" % to_e2_str(diag.get("culprit", "")),
+            title="One-Click Auto-Fix: %s" % to_e2_str(diag.get("culprit", "")),
             list=opts,
         )
 
@@ -14207,16 +14700,19 @@ class Mizou1984StoreScreen(Screen):
             )
             return
         self._autopicon_sats = sats
+        self._autopicon_bouquet_refs = scan_bouquet_srefs()
         total_ch = sum([len(s["channels"]) for s in sats])
-        opts = [
-            ("[ALL] All Installed Satellites (%d Satellites | %d Channels)" % (len(sats), total_ch), "ALL")
-        ]
+        bq_cnt = len(self._autopicon_bouquet_refs)
+        opts = []
+        if bq_cnt > 0:
+            opts.append(("[SMART BOUQUETS] Installed Bouquet Channels Only (%d Channels — Saves Flash)" % bq_cnt, "BOUQUETS"))
+        opts.append(("[ALL] All Installed Satellites (%d Satellites | %d Channels)" % (len(sats), total_ch), "ALL"))
         for s in sats:
             opts.append(("    %s (%s)  —  %d Channels" % (s["name"], s["orb"], len(s["channels"])), s["orb"]))
         self.session.openWithCallback(
             self.onAutoPiconSatChosen,
             ChoiceBox,
-            title="Auto-Picon Studio — Detected %d Installed Satellites" % len(sats),
+            title="Auto-Picon Studio — %d Satellites | %d Bouquet Channels" % (len(sats), bq_cnt),
             list=opts,
         )
 
@@ -14246,7 +14742,7 @@ class Mizou1984StoreScreen(Screen):
         if os.path.isdir("/media/usb"):
             dirs.append(("/media/usb/picon  (USB Stick — Recommended)", "/media/usb/picon"))
         if os.path.isdir("/media/hdd"):
-            dirs.append(("/media/hdd/picon  (HDD)", "/media/hdd/picon"))
+            dirs.append(("/media/hdd/picon  (HDD — Safe External Storage)", "/media/hdd/picon"))
         dirs.append(("/usr/share/enigma2/picon  (Internal Flash)", "/usr/share/enigma2/picon"))
         dirs.append(("/picon  (Root Standard Folder)", "/picon"))
         self.session.openWithCallback(
@@ -14264,13 +14760,20 @@ class Mizou1984StoreScreen(Screen):
         style = getattr(self, "_autopicon_style", "dark.on.transparent")
         use_fb = getattr(self, "_autopicon_fallback", True)
         sats = getattr(self, "_autopicon_sats", [])
+        bq_refs = getattr(self, "_autopicon_bouquet_refs", set())
         targets = []
         sat_list = []
         for s in sats:
-            if sat_sel == "ALL" or s["orb"] == sat_sel:
+            if sat_sel == "BOUQUETS":
+                matched_ch = [ch for ch in s["channels"] if ch[0] in bq_refs or ch[1] in bq_refs]
+                if matched_ch:
+                    sat_list.append(s["orb"])
+                    targets.extend(matched_ch)
+            elif sat_sel == "ALL" or s["orb"] == sat_sel:
                 sat_list.append(s["orb"])
                 targets.extend(s["channels"])
         if not targets:
+            self.session.open(MessageBox, "No matching channels found for selection: %s" % sat_sel, MessageBox.TYPE_INFO, timeout=4)
             return
         worker_py = "/tmp/mizou1984_autopicon.py"
         job_json = "/tmp/mizou1984_picon_job.json"
@@ -14720,14 +15223,204 @@ class Mizou1984StoreScreen(Screen):
         cmd = (
             'mkdir -p "%s" && '
             'echo "============================================================" && '
-            'echo "[mizou1984] Downloading Official Image: %s" && '
+            'echo "[mizou1984] Parallel Download (8 Threads): %s" && '
             'echo "[mizou1984] Destination: %s" && '
             'echo "============================================================" && '
-            '(curl -fSLk --connect-timeout 25 -o "%s" "%s" || wget --no-check-certificate -O "%s" "%s") && '
+            'if command -v aria2c >/dev/null 2>&1; then '
+            'aria2c -x 8 -s 8 -k 1M --check-certificate=false --allow-overwrite=true --summary-interval=2 -d "%s" -o "%s" "%s"; '
+            'else '
+            '(curl -#fSLk --connect-timeout 25 -o "%s" "%s" || wget --no-check-certificate -O "%s" "%s"); '
+            'fi && '
             'ls -lh "%s" && '
             'echo "[mizou1984] DOWNLOAD COMPLETE! Ready to flash via FlashOnline / MultiBoot!"'
-        ) % (target_dir, fname, dest, dest, url, dest, url, dest)
+        ) % (target_dir, fname, dest, target_dir, fname, url, dest, url, dest, url, dest)
         self.runConsoleCmd("mizou1984 — Downloading %s" % fname, cmd)
+
+    def openLiveCamMonitor(self):
+        pids = ""
+        try:
+            pids = to_e2_str(subprocess.check_output("pidof oscam ncam cccam ultracam supcam powercam 2>/dev/null || true", shell=True)).strip()
+        except Exception:
+            pids = ""
+        ecm_raw = ""
+        if os.path.exists("/tmp/ecm.info"):
+            try:
+                ecm_raw = to_e2_str(open("/tmp/ecm.info", "rb").read(2048).decode("utf-8", "ignore")).strip()
+            except Exception:
+                ecm_raw = ""
+        status_hdr = ("ACTIVE (PID: %s)" % pids) if pids else "DISCONNECTED / NO ACTIVE CAM"
+        ecm_preview = ecm_raw.splitlines()[0][:60] if ecm_raw else "No active ECM (/tmp/ecm.info empty)"
+        opts = [
+            ("[STATUS] %s | %s" % (status_hdr, ecm_preview), "inspect"),
+            ("[RESTART] Restart Active Softcam Now (1-Click)", "restart"),
+            ("[REFRESH] Re-Check Server Status & Ping", "refresh"),
+        ]
+        self.session.openWithCallback(
+            self.onLiveCamAction,
+            ChoiceBox,
+            title="Live Cam Monitor — %s" % status_hdr,
+            list=opts,
+        )
+
+    def onLiveCamAction(self, choice):
+        if not choice:
+            return
+        act = choice[1]
+        if act == "refresh":
+            self.openLiveCamMonitor()
+            return
+        if act == "restart":
+            cmd = (
+                'echo "[mizou1984 Live Cam] Restarting active softcam..."; '
+                'for s in /etc/init.d/softcam*; do [ -x "$s" ] && "$s" restart; done; '
+                'sleep 2; '
+                'echo "=== Active PID ==="; pidof oscam ncam cccam ultracam supcam powercam || echo "None"; '
+                'echo "=== /tmp/ecm.info ==="; cat /tmp/ecm.info 2>/dev/null || echo "Waiting for ECM..."'
+            )
+            self.runConsoleCmd("mizou1984 — Live Softcam Restart", cmd)
+            return
+        cmd = (
+            'echo "=== Active Softcam Process ==="; '
+            'pidof oscam ncam cccam ultracam supcam powercam || echo "Not running"; '
+            'echo "=== /tmp/ecm.info ==="; '
+            'cat /tmp/ecm.info 2>/dev/null || echo "No active ECM"; '
+            'echo "=== Server Ping Test ==="; '
+            'HOST=$(grep -E "^(using|from|address):" /tmp/ecm.info 2>/dev/null | head -n1 | sed "s/.*:[[:space:]]*//;s/:.*//" | tr -dc "a-zA-Z0-9.-"); '
+            'if [ -n "$HOST" ]; then ping -c 2 -W 2 "$HOST" || true; else echo "No external host in ecm.info"; fi'
+        )
+        self.runConsoleCmd("mizou1984 — Live Cam Monitor & Ping", cmd)
+
+    def openSmartSwapMenu(self):
+        opts = []
+        if os.path.isdir("/media/hdd"):
+            opts.append(("512 MB Swap on /media/hdd/swapfile (Recommended)", ("/media/hdd", 512)))
+            opts.append(("1024 MB (1 GB) Swap on /media/hdd/swapfile", ("/media/hdd", 1024)))
+        if os.path.isdir("/media/usb"):
+            opts.append(("512 MB Swap on /media/usb/swapfile (Recommended)", ("/media/usb", 512)))
+            opts.append(("1024 MB (1 GB) Swap on /media/usb/swapfile", ("/media/usb", 1024)))
+        if not opts:
+            self.session.open(MessageBox, "No /media/hdd or /media/usb storage mounted!\nInsert a USB stick or HDD first before creating Swap.", MessageBox.TYPE_WARNING, timeout=5)
+            return
+        self.session.openWithCallback(
+            self.onSmartSwapChosen,
+            ChoiceBox,
+            title="Smart Swap Creator — Select Mount & Size",
+            list=opts,
+        )
+
+    def onSmartSwapChosen(self, choice):
+        if not choice:
+            return
+        mdir, sz_mb = choice[1]
+        swp = os.path.join(mdir, "swapfile")
+        cmd = (
+            'echo "[mizou1984 Smart Swap] Creating %dMB swap at %s..."; '
+            'swapoff "%s" 2>/dev/null || true; '
+            'rm -f "%s"; '
+            'dd if=/dev/zero of="%s" bs=1M count=%d && '
+            'chmod 600 "%s" && mkswap "%s" && swapon "%s" && '
+            '(grep -q "%s" /etc/fstab 2>/dev/null || echo "%s none swap sw 0 0" >> /etc/fstab) && '
+            'free -m && cat /proc/swaps && '
+            'echo "[mizou1984 Smart Swap] ACTIVE & PERSISTED IN /etc/fstab!"'
+        ) % (sz_mb, swp, swp, swp, swp, sz_mb, swp, swp, swp, swp, swp)
+        self.runConsoleCmd("mizou1984 — Smart Swap (%dMB)" % sz_mb, cmd, self.onMaintenanceFinished)
+
+    def openBatchStackMenu(self):
+        opts = [
+            ("1. Install mizou1984 Essentials (Backup + EPG Pro + Translator AI + Quran + OSCam)", "essentials"),
+            ("2. Install IPTV & Sports Pro Stack (XStreamity + Vavoo + FootOnsat + E2iPlayer)", "iptv_sports"),
+            ("3. Install Saved Favorite Stack (/etc/mizou1984_store/favorite_plugins.json)", "fav_file"),
+            ("4. Export Currently Installed Plugins -> favorite_plugins.json", "export_fav"),
+        ]
+        self.session.openWithCallback(
+            self.onBatchStackChosen,
+            ChoiceBox,
+            title="1-Click Batch Profiles & Favorite Sync",
+            list=opts,
+        )
+
+    def onBatchStackChosen(self, choice):
+        if not choice:
+            return
+        key = choice[1]
+        if key == "export_fav":
+            ids = []
+            if os.path.exists(INSTALLED_FILE):
+                try:
+                    ids = [ln.strip() for ln in open(INSTALLED_FILE, "r").read().splitlines() if ln.strip()]
+                except Exception:
+                    ids = []
+            if not os.path.isdir(STATE_DIR):
+                os.makedirs(STATE_DIR)
+            with open(FAVORITE_PLUGINS_FILE, "w") as wf:
+                json.dump({"brand": "mizou1984 Exclusive", "favorites": ids}, wf, indent=2)
+            self.session.open(MessageBox, "Exported %d plugins to:\n%s" % (len(ids), FAVORITE_PLUGINS_FILE), MessageBox.TYPE_INFO, timeout=4)
+            return
+        if key == "fav_file":
+            if not os.path.exists(FAVORITE_PLUGINS_FILE):
+                self.session.open(MessageBox, "File not found:\n%s\n\nExport or copy favorite_plugins.json first." % FAVORITE_PLUGINS_FILE, MessageBox.TYPE_WARNING, timeout=5)
+                return
+            try:
+                raw = json_load_safe(open(FAVORITE_PLUGINS_FILE, "r"))
+                target_ids = list(raw.get("favorites", [])) if isinstance(raw, dict) else []
+            except Exception:
+                target_ids = []
+        elif key == "iptv_sports":
+            target_ids = ["xstreamity", "vavoo-live", "footonsat", "e2iplayer-plus"]
+        else:
+            target_ids = ["mizou1984backup", "epg-pro-mizouh1984", "epg-translator-ai-mizouh1984", "quran-mizouh", "oscam-emu-mohamed"]
+        items = [p for p in self.catalog if p.get("id") in target_ids]
+        if not items:
+            self.session.open(MessageBox, "No matching plugins found in catalog.", MessageBox.TYPE_INFO, timeout=4)
+            return
+        for it in items:
+            register_installed_plugin(it["id"])
+        cmd = build_batch_install_cmd(items)
+        self._pending_needs_gui_restart = True
+        self._pending_reload_name = "%d Stack Plugins" % len(items)
+        self.runConsoleCmd("mizou1984 Batch Stack (%d items)" % len(items), cmd, self.onInstallFinished)
+
+    def openSmartUpdateNotifier(self):
+        tracked = set(["mizou1984backup", "epg-translator-ai-mizouh1984", "epg-pro-mizouh1984", "satmaster-pro", "quran-mizouh", "aio-panel", "mizou-screenshot"])
+        if os.path.exists(INSTALLED_FILE):
+            try:
+                for ln in open(INSTALLED_FILE, "r").read().splitlines():
+                    if ln.strip():
+                        tracked.add(ln.strip())
+            except Exception:
+                pass
+        updates = []
+        for p in self.catalog:
+            if p.get("id") in tracked:
+                lv = fetch_live_plugin_version(p)
+                if lv and to_e2_str(lv) != to_e2_str(p.get("version", "")):
+                    updates.append((p, lv))
+        self._smart_updates_list = updates
+        if not updates:
+            self.session.open(MessageBox, "All tracked mizou1984 & installed plugins match live upstream sources!", MessageBox.TYPE_INFO, timeout=4)
+            return
+        opts = [("[UPDATE ALL %d OUTDATED PLUGINS]" % len(updates), ("ALL", updates))]
+        for p, lv in updates:
+            opts.append(("  %s  (v%s -> Live v%s)" % (to_e2_str(p.get("name", "")), to_e2_str(p.get("version", "")), to_e2_str(lv)), ("ONE", p)))
+        self.session.openWithCallback(
+            self.onSmartUpdateItemChosen,
+            ChoiceBox,
+            title="Smart Update Notifier — %d Updates Available" % len(updates),
+            list=opts,
+        )
+
+    def onSmartUpdateItemChosen(self, choice):
+        if not choice:
+            return
+        kind, payload = choice[1]
+        if kind == "ALL":
+            items = [pair[0] for pair in payload]
+            cmd = build_batch_install_cmd(items)
+            self._pending_needs_gui_restart = True
+            self._pending_reload_name = "%d Updated Plugins" % len(items)
+            self.runConsoleCmd("mizou1984 Smart Update (%d Plugins)" % len(items), cmd, self.onInstallFinished)
+        else:
+            self._executePluginInstall(payload)
 
     def handleBackupAction(self, plugin):
         pid = plugin.get("id", "")
@@ -15003,7 +15696,15 @@ class Mizou1984StoreScreen(Screen):
             self.loadPlugins(sel[1])
         elif self.mode == "system_care":
             act = sel[1]
-            if act == "web_remote":
+            if act == "live_cam":
+                self.openLiveCamMonitor()
+            elif act == "smart_swap":
+                self.openSmartSwapMenu()
+            elif act == "batch_stack":
+                self.openBatchStackMenu()
+            elif act == "smart_updates":
+                self.openSmartUpdateNotifier()
+            elif act == "web_remote":
                 self.openWebRemoteScreen()
             elif act == "lcd4linux":
                 self.openLcd4linuxMenu()
@@ -15229,6 +15930,74 @@ class Mizou1984StoreScreen(Screen):
             self.onSystemUpgrade()
 
 
+_BOOT_SESSION = None
+_BOOT_CRASH_TIMER = None
+
+
+def _on_boot_crash_reply(answer=False):
+    if answer and _BOOT_SESSION is not None:
+        try:
+            _BOOT_SESSION.openWithCallback(
+                lambda res=None: _reopen_callback(_BOOT_SESSION, res),
+                Mizou1984StoreScreen,
+                initial_mode="crash_doctor",
+            )
+        except Exception:
+            pass
+
+
+def _check_boot_crash_alert():
+    if _BOOT_SESSION is None or Notifications is None:
+        return
+    try:
+        logs = discover_crash_logs()
+        if not logs:
+            return
+        newest_mtime, newest_fp, newest_fn, newest_kb = logs[0]
+        if (time.time() - float(newest_mtime)) > (48.0 * 3600.0):
+            return
+        sig = "%s|%d" % (newest_fp, int(newest_mtime))
+        last_sig = ""
+        if os.path.exists(LAST_CRASH_ALERT_FILE):
+            try:
+                last_sig = open(LAST_CRASH_ALERT_FILE, "r").read().strip()
+            except Exception:
+                last_sig = ""
+        if last_sig == sig:
+            return
+        if not os.path.isdir(STATE_DIR):
+            os.makedirs(STATE_DIR)
+        with open(LAST_CRASH_ALERT_FILE, "w") as wf:
+            wf.write(sig)
+        prefs = load_panel_settings()
+        diag = analyze_crash_log_file(newest_fp, newest_fn, newest_mtime, newest_kb, prefs.get("lang", DEFAULT_LANG))
+        msg = tr_text(prefs.get("lang", DEFAULT_LANG), "boot_crash_alert") % (newest_fn, to_e2_str(diag.get("culprit", "Unknown")))
+        Notifications.AddNotificationWithCallback(
+            _on_boot_crash_reply,
+            MessageBox,
+            msg,
+            type=MessageBox.TYPE_YESNO,
+            timeout=18,
+        )
+    except Exception:
+        pass
+
+
+def autostart(reason, **kwargs):
+    global _BOOT_SESSION, _BOOT_CRASH_TIMER
+    if reason == 0 and "session" in kwargs:
+        _BOOT_SESSION = kwargs["session"]
+        try:
+            _BOOT_CRASH_TIMER = eTimer()
+            try:
+                _BOOT_CRASH_TIMER.callback.append(_check_boot_crash_alert)
+            except AttributeError:
+                _BOOT_CRASH_TIMER.timeout.connect(_check_boot_crash_alert)
+            _BOOT_CRASH_TIMER.start(14000, True)
+        except Exception:
+            pass
+
+
 def _reopen_callback(session, result=None):
     if result == "reopen":
         session.openWithCallback(lambda res=None: _reopen_callback(session, res), Mizou1984StoreScreen)
@@ -15246,7 +16015,13 @@ def Plugins(**kwargs):
             where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU],
             icon="plugin.png",
             fnc=main,
-        )
+        ),
+        PluginDescriptor(
+            name="mizou1984 E2 Store Boot Crash Guard",
+            description="Proactive Enigma2 boot crash log scanner by mizou1984",
+            where=[PluginDescriptor.WHERE_AUTOSTART],
+            fnc=autostart,
+        ),
     ]
 
 EOF_MIZOU1984_PY
@@ -15254,7 +16029,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v6.6.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.0.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -15280,19 +16055,19 @@ fi
 # Silent background Store self-update (no account info shown on TV)
 CB_TS=$(date +%s 2>/dev/null || echo 1)
 LOCAL_STORE_VER=$(cat "$STORE_VER_FILE" 2>/dev/null | tr -d '\r\n ')
-REMOTE_STORE_VER=$(wget -q --no-check-certificate -O - "https://raw.githubusercontent.com/mizouh1984/E2Store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
+REMOTE_STORE_VER=$(wget -q --no-check-certificate -O - "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
 if [ -z "$REMOTE_STORE_VER" ] && command -v curl >/dev/null 2>&1; then
-  REMOTE_STORE_VER=$(curl -fsSLk "https://raw.githubusercontent.com/mizouh1984/E2Store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
+  REMOTE_STORE_VER=$(curl -fsSLk "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
 fi
 
 if [ -n "$REMOTE_STORE_VER" ] && [ "$REMOTE_STORE_VER" != "$LOCAL_STORE_VER" ]; then
   log "New mizou1984 Store update available ($LOCAL_STORE_VER -> $REMOTE_STORE_VER). Updating silently..."
   rm -f /tmp/mizou1984_selfupdate.sh /tmp/mizou1984_selfupdate.clean
   if command -v curl >/dev/null 2>&1; then
-    curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh?t=$CB_TS" -o /tmp/mizou1984_selfupdate.sh 2>/dev/null
+    curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/installer.sh?t=$CB_TS" -o /tmp/mizou1984_selfupdate.sh 2>/dev/null
   fi
   if [ ! -s /tmp/mizou1984_selfupdate.sh ]; then
-    wget -q --no-check-certificate "https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh?t=$CB_TS" -O /tmp/mizou1984_selfupdate.sh 2>/dev/null
+    wget -q --no-check-certificate "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/installer.sh?t=$CB_TS" -O /tmp/mizou1984_selfupdate.sh 2>/dev/null
   fi
   if [ -s /tmp/mizou1984_selfupdate.sh ]; then
     tr -d '\015' < /tmp/mizou1984_selfupdate.sh > /tmp/mizou1984_selfupdate.clean 2>/dev/null && mv -f /tmp/mizou1984_selfupdate.clean /tmp/mizou1984_selfupdate.sh
@@ -15305,7 +16080,7 @@ if [ -n "$REMOTE_STORE_VER" ] && [ "$REMOTE_STORE_VER" != "$LOCAL_STORE_VER" ]; 
     else
       log "installer.sh version ($DL_VER) != version.txt ($REMOTE_STORE_VER); trying direct plugin.py fallback..."
       rm -f /tmp/mizou1984_plugin_new.py
-      (curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizouh1984/E2Store/main/plugin.py?t=$CB_TS" -o /tmp/mizou1984_plugin_new.py 2>/dev/null || wget -q --no-check-certificate "https://raw.githubusercontent.com/mizouh1984/E2Store/main/plugin.py?t=$CB_TS" -O /tmp/mizou1984_plugin_new.py 2>/dev/null)
+      (curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/plugin.py?t=$CB_TS" -o /tmp/mizou1984_plugin_new.py 2>/dev/null || wget -q --no-check-certificate "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/plugin.py?t=$CB_TS" -O /tmp/mizou1984_plugin_new.py 2>/dev/null)
       if [ -s /tmp/mizou1984_plugin_new.py ] && grep -q 'Mizou1984StoreScreen' /tmp/mizou1984_plugin_new.py 2>/dev/null; then
         tr -d '\015' < /tmp/mizou1984_plugin_new.py > /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.py
         rm -rf /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/__pycache__ /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyc /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyo
@@ -15361,10 +16136,10 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="Ciefp Panel (CIFP)"
       ;;
     "aio-panel")
-      API_URL=""
-      CMD_OPKG='rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk'
-      CMD_DPKG='rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.3/enigma2-plugin-extensions-panelaio_18.2.3_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb'
-      PLUGIN_NAME="AIO Panel v18.2.3 (All-In-One)"
+      API_URL="https://api.github.com/repos/OliOli2013/PanelAIO-Plugin/commits?per_page=1"
+      CMD_OPKG='rm -f /tmp/panelaio.ipk && (wget --no-check-certificate -q -O /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.ipk || curl -fsSLk -o /tmp/panelaio.ipk https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/panelaio.ipk && rm -f /tmp/panelaio.ipk'
+      CMD_DPKG='rm -f /tmp/panelaio.deb && (wget --no-check-certificate -q -O /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.deb || curl -fsSLk -o /tmp/panelaio.deb https://github.com/OliOli2013/PanelAIO-Plugin/releases/download/18.2.4/enigma2-plugin-extensions-panelaio_18.2.4_all.deb) && dpkg -i --force-overwrite /tmp/panelaio.deb && apt-get -f install -y && rm -f /tmp/panelaio.deb'
+      PLUGIN_NAME="AIO Panel v18.2.4 (All-In-One)"
       ;;
     "enigma-play")
       API_URL="https://api.github.com/repos/Ahmadarjan1/EnigmaPlay-Repo/commits?per_page=1"
@@ -15385,7 +16160,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="SatVenus Panel"
       ;;
     "eliesat-panel")
-      API_URL="https://api.github.com/repos/eliesat/eliesatpanel/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Feliesatpanel/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/eliesatpanel/-/raw/main/eliesatpanel.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/eliesatpanel/-/raw/main/eliesatpanel.sh -O - | /bin/sh'
       PLUGIN_NAME="ElieSat Panel"
@@ -15415,13 +16190,13 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="BitrateViewer"
       ;;
     "bootlogo-swapper")
-      API_URL="https://api.github.com/repos/eliesat/eliesatpanel/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogoswapper/bootlogoswapper-eliesat-special-edition.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/bootlogoswapper/bootlogoswapper-eliesat-special-edition.sh -O - | /bin/sh'
       PLUGIN_NAME="BootLogoSwapper"
       ;;
     "epg-translator")
-      API_URL="https://api.github.com/repos/eliesat/eliesatpanel/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='opkg install enigma2-plugin-extensions-epgtranslator || opkg install enigma2-plugin-extensions-translator'
       CMD_DPKG='apt-get install -y enigma2-plugin-extensions-epgtranslator'
       PLUGIN_NAME="EPGTranslator"
@@ -15433,7 +16208,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="IPAudio Pro (ElieSat Multi-Arch)"
       ;;
     "xtraevent")
-      API_URL="https://api.github.com/repos/digiteng/xtra/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-4.2.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/xtraevent/xtraevent-4.2.sh -O - | /bin/sh'
       PLUGIN_NAME="XtraEvent v4.2 (Classic Py2/Py3)"
@@ -15697,13 +16472,13 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="XKlass"
       ;;
     "bouquetmakerxtream")
-      API_URL="https://api.github.com/repos/kiddac/BouquetMakerXtream/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/bouquetmakerxtream/bouquetmakerxtream.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/bouquetmakerxtream/bouquetmakerxtream.sh -O - | /bin/sh'
       PLUGIN_NAME="BouquetMakerXtream"
       ;;
     "multistalker-pro")
-      API_URL="https://api.github.com/repos/ziko-ZR1/Multi-StalkerPro/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/multistalker-pro/multistalkerpro.sh -O - | /bin/sh'
       PLUGIN_NAME="MultiStalker Pro"
@@ -15871,7 +16646,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="BackupSuite (Full Image Backup)"
       ;;
     "foreca-weather")
-      API_URL="https://api.github.com/repos/Belfagor2005/Foreca/commits?per_page=1"
+      API_URL="https://gitlab.com/api/v4/projects/eliesat%2Fextensions/repository/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/foreca/foreca.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/foreca/foreca.sh -O - | /bin/sh'
       PLUGIN_NAME="Foreca Weather"
@@ -16489,7 +17264,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       PLUGIN_NAME="XtraEvent Mod (by M.Nasr)"
       ;;
     "quran-mizouh")
-      API_URL=""
+      API_URL="https://api.github.com/repos/mizouh1984/quran_mizouh/commits?per_page=1"
       CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh'
       CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/install_quran_mizouh_allinone.sh -O - | /bin/sh'
       PLUGIN_NAME="Quran Reader - mizouh (قارئ القرآن)"
@@ -17174,9 +17949,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "gtplayer-v130")
       API_URL="https://api.github.com/repos/VicTuS59/GT-IPTV-Player-Pro/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/gtplayer199.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer199.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer199.ipk && rm -f /tmp/gtplayer199.ipk'
-      CMD_DPKG='rm -rf /tmp/gt199_d && mkdir -p /tmp/gt199_d && (wget --no-check-certificate -q -O /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk || curl -fsSLk -o /tmp/gt199_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk) && (cd /tmp/gt199_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt199_d && echo "[mizou1984] GTPlayer v1.9.9-r0 installed!"'
-      PLUGIN_NAME="GTPlayer v1.9.9-r0 (GT IPTV Player Pro)"
+      CMD_OPKG='rm -f /tmp/gtplayer.ipk && (wget --no-check-certificate -q -O /tmp/gtplayer.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk || curl -fsSLk -o /tmp/gtplayer.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/gtplayer.ipk && rm -f /tmp/gtplayer.ipk'
+      CMD_DPKG='rm -rf /tmp/gt201_d && mkdir -p /tmp/gt201_d && (wget --no-check-certificate -q -O /tmp/gt201_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk || curl -fsSLk -o /tmp/gt201_d/gt.ipk https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v2.0.1-r0/enigma2-plugin-extensions-gtiptvplayerpro_2.0.1-r0_all.ipk) && (cd /tmp/gt201_d && ar -x gt.ipk && tar -xzf data.tar.gz -C /) && rm -rf /tmp/gt201_d && echo "[mizou1984] GTPlayer v2.0.1-r0 installed!"'
+      PLUGIN_NAME="GTPlayer v2.0.1-r0 (GT IPTV Player Pro)"
       ;;
     "tv-garden")
       API_URL="https://api.github.com/repos/OwnerPlugins/TVGarden/commits?per_page=1"
@@ -17348,14 +18123,14 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "epg-translator-ai-mizouh1984")
       API_URL="https://api.github.com/repos/mizouh1984/epg-translator-ai-mizouh1984/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/epgtrans-ai.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk || curl -fsSLk -o /tmp/epgtrans-ai.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-ai.ipk && rm -f /tmp/epgtrans-ai.ipk'
-      CMD_DPKG='rm -f /tmp/epgtrans-ai.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb || curl -fsSLk -o /tmp/epgtrans-ai.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.0.8/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.0.8_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-ai.deb && apt-get -f install -y && rm -f /tmp/epgtrans-ai.deb'
-      PLUGIN_NAME="Epg Translator AI mizouh1984 v1.0.8"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="Epg Translator AI mizouh1984 v1.1.7"
       ;;
     "epg-pro-mizouh1984")
       API_URL="https://api.github.com/repos/mizouh1984/epg-pro-mizouh1984/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk'
-      CMD_DPKG='rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v12.11/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb'
+      CMD_OPKG='rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk'
+      CMD_DPKG='rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb'
       PLUGIN_NAME="EPG PRO mizou1984 v12.11"
       ;;
     "skyblue-iptv")
@@ -17363,6 +18138,12 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       CMD_OPKG='rm -f /tmp/skyblueiptv.ipk && (wget --no-check-certificate -q -O /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk || curl -fsSLk -o /tmp/skyblueiptv.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.2.2_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblueiptv.ipk && rm -f /tmp/skyblueiptv.ipk'
       CMD_DPKG='rm -f /tmp/skyblueiptv.deb && (wget --no-check-certificate -q -O /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb || curl -fsSLk -o /tmp/skyblueiptv.deb https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblueiptv_13.1.3_all.deb) && dpkg -i --force-overwrite /tmp/skyblueiptv.deb && apt-get -f install -y && rm -f /tmp/skyblueiptv.deb'
       PLUGIN_NAME="SkyBlue IPTV v13.2.2 (Cinematic 60fps IPTV)"
+      ;;
+    "mizou1984backup")
+      API_URL="https://api.github.com/repos/mizouh1984/mizou1984backup/commits?per_page=1"
+      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/install.sh -O - | /bin/sh'
+      CMD_DPKG='rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb'
+      PLUGIN_NAME="mizou1984backup v1.2.0 (Full Backup & Restore)"
       ;;
     *)
       continue
@@ -17373,7 +18154,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/6.6.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.0.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -17438,7 +18219,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 6.6.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 7.0.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -17458,7 +18239,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-6.6.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-7.0.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -17466,7 +18247,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-6.6.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-7.0.0}..."
 sync
 sleep 1
 

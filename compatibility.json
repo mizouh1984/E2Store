@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "6.6.0",
-  "updated_at": "2026-12-12",
+  "version": "7.0.0",
+  "updated_at": "2026-12-15",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -5816,6 +5816,23 @@
       "by_image": {}
     },
     "skyblue-iptv": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "mizou1984backup": {
       "py": [
         "py3",
         "py2"
