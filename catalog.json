@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "7.0.0",
-  "updated_at": "2026-12-15",
+  "store_version": "7.1.0",
+  "updated_at": "2026-12-17",
   "changelog": [
-    "NEW (v7.0.0): Added mizou1984backup v1.2.0, Cloud Sync & Favorite Batch Profiles (1-Click Full Stack Installer)",
-    "SMART TOOLS (v7.0.0): Smart Bouquet-Only Picons Manager, Live Cam Monitor + 1-Click Softcam Restart & Smart Swap Creator (512MB/1GB)",
-    "AI DOCTOR (v7.0.0): One-Click Safe Auto-Fix + Proactive Boot Crash Alert (autostart scan on /home/root/logs & /media/hdd)",
-    "UPSTREAM SYNC (v7.0.0): Updated EPG Translator AI to v1.1.7, Quran Reader to v3.5.4, AIO Panel to v18.2.4, GTPlayer to v2.0.1-r0, Vavoo v1.95 & RaedQuickSignal v19.1 + aria2c Parallel Downloads"
+    "NEW (v7.1.0): Added SatMaster Pro mizou1984 v3.5.1 + mizouh1984 Official Suite Hub (1-Click Update All) & jsDelivr CDN Mirrors",
+    "STABILITY & EGAMI FIX (v7.1.0): Duplicate /usr/lib64 cleanup, --force-reinstall IPK upgrade fix, atomic py_compile verification on auto-updates",
+    "PROACTIVE MAINTENANCE (v7.1.0): Smart Flash Cleaner (opkg/apt, EPG cache, extra bootlogos, old crash logs), Uninstall Orphan Config Prompt & Pre-Install Compat Gate",
+    "QR WEB PANEL & SAFETY (v7.1.0): Live Flash/RAM/Swap/Softcam telemetry, Phone File Upload (.ipk/Channels/Softcam), Pre-Update Snapshots & Safe Skin Guard"
   ],
   "plugins": [
     {
@@ -3956,17 +3956,17 @@
     },
     {
       "id": "satmaster-pro",
-      "name": "SatMaster Pro mizou1984 v3.5.0",
+      "name": "SatMaster Pro mizou1984 v3.5.1",
       "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
       "category": "system_tools",
-      "version": "3.5.0",
-      "size": "85 KB",
+      "version": "3.5.1",
+      "size": "88 KB",
       "family": "",
       "family_title": "",
-      "description": "SatMaster Pro mizou1984 v3.5.0 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
+      "description": "SatMaster Pro mizou1984 v3.5.1 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
       "source_url": "https://github.com/mizouh1984/SatMaster-Pro-mizou1984",
-      "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
-      "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.0 installed!\"",
+      "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
+      "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.1 installed!\"",
       "restart": true
     },
     {

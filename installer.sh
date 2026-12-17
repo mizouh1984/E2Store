@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v7.0.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v7.1.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v7.0.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v7.1.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -32,7 +32,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "7.0.0" > "$STATE_DIR/store_version.txt"
+echo "7.1.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +298,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.0.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.1.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -307,11 +307,13 @@ cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # ==============================================================================
 
 from __future__ import print_function
+import base64
 import hmac
 import json
 import os
 import platform
 import re
+import shutil
 import socket
 import ssl
 import struct
@@ -366,9 +368,9 @@ except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
 
-PLUGIN_VERSION = "7.0.0"
+PLUGIN_VERSION = "7.1.0"
 BRAND_MARK = "mizou1984 Exclusive"
-UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizou1984-store/e2-store/main"
+UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
 DEFAULT_LANG = "en"
 DEFAULT_THEME = "midnight_cyan"
@@ -384,6 +386,7 @@ COMPAT_CACHE_FILE = os.path.join(STATE_DIR, "compatibility.json")
 LOCAL_VOTES_FILE = os.path.join(STATE_DIR, "local_votes.json")
 LAST_CRASH_ALERT_FILE = os.path.join(STATE_DIR, "last_crash_alert.txt")
 FAVORITE_PLUGINS_FILE = os.path.join(STATE_DIR, "favorite_plugins.json")
+SKIN_GUARD_FILE = os.path.join(STATE_DIR, "skin_guard.json")
 WEB_QR_PNG_PATH = "/tmp/mizou1984_web_qr.png"
 WEB_REMOTE_PORT = 8899
 AUTO_UPDATER_BIN = os.path.join(PLUGIN_DIR, "auto_updater.sh")
@@ -725,6 +728,10 @@ TRANSLATIONS = {
         "care_batch_stack": "1-Click Batch Profiles & Favorite Sync Stack",
         "care_smart_updates": "Smart Update Notifier (Check Upstream Repos Now)",
         "boot_crash_alert": "mizou1984 Crash Guard detected a new Enigma2 crash log:\n%s\n\nCulprit: %s\nOpen AI Crash Doctor to fix this issue now?",
+        "cat_mizou_suite": "mizouh1984 Official Suite (6 Plugins + 1-Click Update All)",
+        "care_snapshots": "Quick Snapshots, Rollback & Safe Skin Guard",
+        "uninstall_orphan_ask": "Removed %s successfully!\n\nDo you also want to clean its leftover config files/settings in /etc/enigma2 (%d folder/file(s), %d setting key(s))?",
+        "compat_gate_warn": "COMPATIBILITY WARNING (%s)!\n\nPlugin: %s\nYour Box: %s | %s | %s\n\nInstalling an incompatible package may freeze Enigma2 or trigger a Green Screen.\nInstall anyway?",
     },
     "fr": {
         "store_categories": "Catégories du Store (%d Plugins)",
@@ -875,6 +882,10 @@ TRANSLATIONS = {
         "care_batch_stack": "Profils Batch 1-Clic & Favoris Synchronisés",
         "care_smart_updates": "Notifieur de Mises à Jour (Vérifier Dépôts Officiels)",
         "boot_crash_alert": "mizou1984 Crash Guard a détecté un nouveau crash Enigma2 :\n%s\n\nCause : %s\nOuvrir AI Crash Doctor pour réparer maintenant ?",
+        "cat_mizou_suite": "Suite Officielle mizouh1984 (6 Plugins + Maj 1-Clic)",
+        "care_snapshots": "Snapshots Rapides, Rollback & Protection Skin",
+        "uninstall_orphan_ask": "%s supprimé avec succès !\n\nVoulez-vous aussi nettoyer les fichiers de configuration restants dans /etc/enigma2 (%d dossier(s), %d clé(s)) ?",
+        "compat_gate_warn": "ALERTE DE COMPATIBILITÉ (%s) !\n\nPlugin : %s\nRécepteur : %s | %s | %s\n\nInstaller un paquet incompatible peut bloquer Enigma2 (Écran Vert).\nForcer l'installation ?",
     },
     "tr": {
         "store_categories": "Mağaza Kategorileri (%d Eklenti)",
@@ -1025,6 +1036,10 @@ TRANSLATIONS = {
         "care_batch_stack": "Tek Tıkla Toplu Kurulum Profilleri & Favori Paketi",
         "care_smart_updates": "Akıllı Güncelleme Denetleyicisi (Resmi Kaynaklar)",
         "boot_crash_alert": "mizou1984 Crash Guard yeni bir Enigma2 çökmesi algıladı:\n%s\n\nSebep: %s\nSorunu şimdi onarmak için AI Crash Doctor açılsın mı?",
+        "cat_mizou_suite": "mizouh1984 Resmi Paketi (6 Eklenti + Tek Tıkla Güncelle)",
+        "care_snapshots": "Hızlı Yedekleme (Snapshot), Rollback & Skin Koruması",
+        "uninstall_orphan_ask": "%s başarıyla kaldırıldı!\n\n/etc/enigma2 içindeki kalan ayar dosyalarını da temizlemek ister misiniz (%d dosya/klasör, %d ayar)?",
+        "compat_gate_warn": "UYUMLULUK UYARISI (%s)!\n\nEklenti: %s\nCihazınız: %s | %s | %s\n\nUyumsuz paket yüklemek cihazı kilitleyebilir.\nYine de yüklensin mi?",
     },
     "ar": {
         "store_categories": "أقسام المتجر (%d إضافة)",
@@ -1183,6 +1198,10 @@ TRANSLATIONS = {
         "care_batch_stack": "التثبيت المجمع ومزامنة حزم المفضلة بضغطة زر",
         "care_smart_updates": "إشعارات التحديثات الذكية (فحص مستودعات المطورين الآن)",
         "boot_crash_alert": "التنبيه الاستباقي mizou1984 رصد انهياراً جديداً للنظام:\n%s\n\nالمسبب: %s\nهل تريد فتح طبيب الأعطال لإصلاح المشكلة الآن؟",
+        "cat_mizou_suite": "منظومة mizouh1984 الرسمية (6 إضافات متكاملة + تحديث بلمسة واحدة)",
+        "care_snapshots": "نقاط الاستعادة السريعة (Rollback) وحماية السكين التلقائية",
+        "uninstall_orphan_ask": "تم حذف %s بنجاح!\n\nهل تريد حذف ملفات إعداداتها المتبقية في /etc/enigma2 لتنظيف النظام تماماً (%d ملف/مجلد، %d إعدادات)؟",
+        "compat_gate_warn": "تحذير توافق قبل التثبيت (%s)!\n\nالإضافة: %s\nمواصفات جهازك: %s | %s | %s\n\nتثبيت إضافة غير متوافقة قد يسبب شاشة خضراء أو انهيار النظام.\nهل تريد المتابعة رغم التحذير؟",
     },
     "es": {
         "store_categories": "Categorías de la Tienda (%d Plugins)",
@@ -1333,6 +1352,10 @@ TRANSLATIONS = {
         "care_batch_stack": "Perfiles Batch 1-Clic y Favoritos Sincronizados",
         "care_smart_updates": "Notificador de Actualizaciones (Repos Oficiales)",
         "boot_crash_alert": "mizou1984 Crash Guard detectó un nuevo fallo en Enigma2:\n%s\n\nCausa: %s\n¿Abrir AI Crash Doctor para repararlo ahora?",
+        "cat_mizou_suite": "Suite Oficial mizouh1984 (6 Plugins + Act. 1-Clic)",
+        "care_snapshots": "Snapshots Rápidos, Rollback y Protección de Skin",
+        "uninstall_orphan_ask": "¡%s eliminado con éxito!\n\n¿Deseas eliminar también sus archivos de configuración restantes en /etc/enigma2 (%d archivo(s), %d clave(s))?",
+        "compat_gate_warn": "¡ADVERTENCIA DE COMPATIBILIDAD (%s)!\n\nPlugin: %s\nTu receptor: %s | %s | %s\n\nInstalar un paquete incompatible puede bloquear Enigma2.\n¿Continuar de todos modos?",
     },
     "de": {
         "store_categories": "Store-Kategorien (%d Plugins)",
@@ -1483,17 +1506,47 @@ TRANSLATIONS = {
         "care_batch_stack": "1-Klick-Stapelprofile & Favoriten-Sync",
         "care_smart_updates": "Smarter Update-Melder (Offizielle Repos prüfen)",
         "boot_crash_alert": "mizou1984 Crash Guard hat ein neues Enigma2-Crash-Log gefunden:\n%s\n\nUrsache: %s\nAI Crash Doctor jetzt öffnen, um das Problem zu beheben?",
+        "cat_mizou_suite": "Offizielle mizouh1984 Suite (6 Plugins + 1-Klick-Update)",
+        "care_snapshots": "Schnell-Snapshots, Rollback & Skin-Schutz",
+        "uninstall_orphan_ask": "%s erfolgreich entfernt!\n\nMöchten Sie auch verbliebene Konfigurationsdateien in /etc/enigma2 bereinigen (%d Datei(en), %d Eintrag/Einträge)?",
+        "compat_gate_warn": "KOMPATIBILITÄTSWARNUNG (%s)!\n\nPlugin: %s\nReceiver: %s | %s | %s\n\nEin inkompatibles Paket kann einen Grün-Screen auslösen.\nTrotzdem installieren?",
     },
 }
 
+MIZOU_SUITE_IDS = set([
+    "epg-pro-mizouh1984",
+    "epg-translator-ai-mizouh1984",
+    "satmaster-pro",
+    "mizou1984backup",
+    "mizou-screenshot",
+    "quran-mizouh",
+])
+
+MIZOU_SUITE_UPDATER_ITEM = {
+    "id": "__update_mizou_suite__",
+    "name": "Update ALL mizouh1984 Suite Plugins Now (1-Click Batch)",
+    "developer": "mizouh1984 Official Ecosystem",
+    "category": "mizou_suite",
+    "version": "7.1.0",
+    "size": "6 Plugins",
+    "py": ["py3", "py2"],
+    "arch": ["all"],
+    "images": "all",
+    "description": "Checks & updates all 6 official mizouh1984 Suite plugins together (EPG Pro, EPG Translator AI, SatMaster Pro v3.5.1, mizou1984backup, MizouScreenShot & Quran Reader) with automatic pre-update safety snapshots.",
+    "cmd_opkg": "echo mizouh1984 Suite Updater",
+    "cmd_dpkg": "echo mizouh1984 Suite Updater",
+    "restart": True,
+}
+
 PANEL_HUBS = [
-    ("addons_hub", "hub_addons", "hub_addons_desc", ["panels", "plugins_hub", "softcams", "iptv", "sports_media", "epg_subtitles"]),
+    ("addons_hub", "hub_addons", "hub_addons_desc", ["mizou_suite", "panels", "plugins_hub", "softcams", "iptv", "sports_media", "epg_subtitles"]),
     ("visuals_hub", "hub_visuals", "hub_visuals_desc", ["skins", "channels", "picons_feeds", "bootlogos"]),
     ("system_hub", "hub_system", "hub_system_desc", ["images", "multiboot", "backup", "system_tools"]),
 ]
 
 CATEGORIES = [
     ("all", "cat_all", "Browse all verified Enigma2 plugins from top developers with live official source installation."),
+    ("mizou_suite", "cat_mizou_suite", "Complete official mizouh1984 Ecosystem: EPG Pro, EPG Translator AI, SatMaster Pro v3.5.1, mizou1984backup, MizouScreenShot & Quran Reader with 1-click Update All."),
     ("panels", "cat_panels", "AJPanel, Plugins Panel (Lululla), TunisiaSat (TSpanel), SatVenus, ElieSat, EnigmaPlay, SkyBlue, Ciefp, Levi45, AIO, Linuxsat & DreamSat."),
     ("plugins_hub", "cat_plugins_hub", "Sky Blue Display Studio, HbbTV, Acherone Script, ESChColor, Quran Reader - mizouh (v3.3.0), XtraEvent Suite, Screen Grab, IPtoSAT, Weather, SkyBlue Team & more."),
     ("images", "cat_images", "Official Enigma2 Images Live Browser: TeamBlue 7.6, SatDreamGR 8, Dream-Elite 7.1, EGAMI, OpenPLi, OpenBH, BlackHole, OpenATV, HDSatelit, Hyperion zukonMOD, OpenSPA, OpenViX, PurE2, OpenHDF & OpenDroid."),
@@ -6247,20 +6300,20 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "satmaster-pro",
-        "name": "SatMaster Pro mizou1984 v3.5.0",
+        "name": "SatMaster Pro mizou1984 v3.5.1",
         "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "system_tools",
         "family": "",
         "family_title": "",
-        "version": "3.5.0",
-        "size": "85 KB",
+        "version": "3.5.1",
+        "size": "88 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "SatMaster Pro mizou1984 v3.5.0 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "SatMaster Pro mizou1984 v3.5.1 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
         "source_url": "https://github.com/mizouh1984/SatMaster-Pro-mizou1984",
-        "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
-        "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.0 installed!\"",
+        "cmd_opkg": "rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk",
+        "cmd_dpkg": "rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo \"[mizou1984] SatMaster Pro v3.5.1 installed!\"",
         "restart": True,
     },
     {
@@ -8284,6 +8337,24 @@ def is_valid_version(val):
     return bool(re.match(r"^[0-9A-Za-z._-]{1,24}$", val.strip()))
 
 
+def _parse_ver_tuple(val):
+    parts = []
+    for tok in re.findall(r"[0-9]+", to_e2_str(val)):
+        try:
+            parts.append(int(tok))
+        except Exception:
+            parts.append(0)
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts[:4])
+
+
+def is_remote_version_newer(remote_ver, local_ver):
+    if not is_valid_version(remote_ver):
+        return False
+    return _parse_ver_tuple(remote_ver) > _parse_ver_tuple(local_ver)
+
+
 def is_safe_pkg_name(name):
     return bool(name and re.match(r"^[a-zA-Z0-9._+-]{2,128}$", name))
 
@@ -8500,6 +8571,101 @@ def build_remove_command(item):
     if kind in ("dir", "bin") and is_safe_remove_path(target):
         return 'rm -rf "%s" && echo "[mizou1984] Removed %s successfully."' % (target, target)
     return 'echo "[mizou1984] Refused unsafe removal target."'
+
+
+_ORPHAN_PROTECTED_E2_NAMES = set([
+    "lamedb", "lamedb5", "settings", "bouquets.tv", "bouquets.radio",
+    "blacklist", "whitelist", "timers.xml", "autotimer.xml", "profile",
+    "skin_user.xml", "installed_packages.txt", "timezone.xml",
+])
+
+
+def _extract_item_slugs(item):
+    slugs = []
+    raw_name = to_e2_str(item.get("name", "")).lower()
+    raw_tgt = os.path.basename(to_e2_str(item.get("target", "")).rstrip("/")).lower()
+    for base in (raw_name, raw_tgt):
+        cleaned = re.sub(r"^enigma2-plugin-(?:extensions|systemplugins|skins|softcams|settings|picons)-", "", base)
+        cleaned = re.sub(r"[^a-z0-9]", "", cleaned)
+        if cleaned and len(cleaned) >= 4 and cleaned not in slugs:
+            slugs.append(cleaned)
+        for tok in re.split(r"[-_.\s]+", base):
+            tok_c = re.sub(r"[^a-z0-9]", "", tok)
+            if tok_c and len(tok_c) >= 5 and tok_c not in ("enigma2", "plugin", "extensions", "systemplugins") and tok_c not in slugs:
+                slugs.append(tok_c)
+    return slugs
+
+
+def find_orphan_configs_for_item(item):
+    if not isinstance(item, dict):
+        return ([], [])
+    slugs = _extract_item_slugs(item)
+    if not slugs:
+        return ([], [])
+    paths = []
+    seen_p = set()
+    for cfg_path, req_keys in ORPHAN_CONFIG_REGISTRY:
+        if not os.path.exists(cfg_path):
+            continue
+        for rk in req_keys:
+            if any(rk in sl or sl in rk for sl in slugs):
+                if cfg_path not in seen_p:
+                    seen_p.add(cfg_path)
+                    paths.append(cfg_path)
+                break
+    if os.path.isdir("/etc/enigma2"):
+        try:
+            for fn in os.listdir("/etc/enigma2"):
+                low = fn.lower()
+                if low in _ORPHAN_PROTECTED_E2_NAMES or low.endswith(".tv") or low.endswith(".radio") or low.endswith(".bak"):
+                    continue
+                fn_c = re.sub(r"[^a-z0-9]", "", low)
+                if len(fn_c) >= 4 and any((sl in fn_c or fn_c in sl) for sl in slugs if len(sl) >= 5):
+                    fp = os.path.join("/etc/enigma2", fn)
+                    if fp not in seen_p:
+                        seen_p.add(fp)
+                        paths.append(fp)
+        except Exception:
+            pass
+    setting_prefixes = []
+    settings_fp = "/etc/enigma2/settings"
+    if os.path.isfile(settings_fp):
+        try:
+            seen_k = set()
+            with open(settings_fp, "rb") as f:
+                for raw in f:
+                    ln = raw.decode("utf-8", "ignore").strip()
+                    if "=" not in ln or not ln.startswith("config."):
+                        continue
+                    key_part = ln.split("=", 1)[0]
+                    segs = key_part.lower().split(".")
+                    cand_seg = segs[2] if (len(segs) >= 3 and segs[1] == "plugins") else (segs[1] if len(segs) >= 2 else "")
+                    cand_c = re.sub(r"[^a-z0-9]", "", cand_seg)
+                    if len(cand_c) >= 5 and any(cand_c == sl or sl in cand_c for sl in slugs if len(sl) >= 5):
+                        pref = ".".join(segs[:3]) + "." if (len(segs) >= 3 and segs[1] == "plugins") else (".".join(segs[:2]) + ".")
+                        if pref not in seen_k:
+                            seen_k.add(pref)
+                            setting_prefixes.append(pref)
+        except Exception:
+            pass
+    return (paths, setting_prefixes)
+
+
+def build_clean_orphan_item_cmd(paths, setting_prefixes):
+    safe_paths = [
+        p for p in (paths or [])
+        if p and p.startswith("/etc/enigma2/") and ".." not in p and p != "/etc/enigma2/"
+    ]
+    cmds = ['echo "=== [mizou1984] Cleaning Leftover Configs in /etc/enigma2 ==="']
+    for p in safe_paths:
+        cmds.append('rm -rf "%s" && echo "[CLEANED] %s"' % (p, p))
+    safe_prefs = [re.sub(r"[^A-Za-z0-9._-]", "", pr) for pr in (setting_prefixes or []) if pr and pr.startswith("config.")]
+    if safe_prefs:
+        cmds.append('cp -f /etc/enigma2/settings /etc/enigma2/settings.mizou.bak 2>/dev/null || true')
+        grep_args = " ".join(['-e "^%s"' % pr.replace(".", "\\.") for pr in safe_prefs])
+        cmds.append('grep -v %s /etc/enigma2/settings > /tmp/mizou_settings_clean.tmp 2>/dev/null && mv -f /tmp/mizou_settings_clean.tmp /etc/enigma2/settings && echo "[CLEANED] Pruned settings keys (.bak saved)"' % grep_args)
+    cmds.append('sync; echo "[mizou1984] Orphan Config Cleanup Complete!"')
+    return "; ".join(cmds)
 
 
 MODULE_TO_PKG = {
@@ -9321,11 +9487,13 @@ def scan_deep_orphan_cleaner():
             cfg_targets.append(cfg_path)
             cfg_bytes += sz
 
-    # Also include opkg cache & temp packages
-    for extra_dir in ("/var/cache/opkg", "/var/lib/opkg/tmp"):
+    # Also include opkg/apt cache & temp packages
+    for extra_dir in ("/var/cache/opkg", "/var/lib/opkg/tmp", "/var/cache/apt/archives"):
         if os.path.isdir(extra_dir):
             try:
                 for fn in os.listdir(extra_dir):
+                    if fn in ("partial", "lock"):
+                        continue
                     fp = os.path.join(extra_dir, fn)
                     cfg_targets.append(fp)
                     cfg_bytes += _calc_path_bytes(fp)
@@ -9344,13 +9512,122 @@ def scan_deep_orphan_cleaner():
     results.append({
         "key": "orphan_configs",
         "tag": "[CONFIGS]",
-        "title": "Deleted Plugin Leftovers & Package Cache",
+        "title": "Deleted Plugin Leftovers & Package Cache (opkg/apt)",
         "count": len(cfg_targets),
         "bytes": cfg_bytes,
         "mb": cfg_bytes / (1024.0 * 1024.0),
         "targets": cfg_targets,
         "sample": ", ".join([os.path.basename(p) for p in cfg_targets[:6]]) or "No leftover configs found",
-        "desc": "Removes leftover config directories in /etc/enigma2 belonging to plugins no longer installed, plus /var/cache/opkg & temp packages (active plugins & latest crash logs are untouched).",
+        "desc": "Removes leftover config directories in /etc/enigma2 belonging to plugins no longer installed, plus /var/cache/opkg, apt archives & temp packages (active plugins remain untouched).",
+    })
+
+    # 5. Stale / Unused EPG Cache Files
+    epg_targets = []
+    epg_bytes = 0
+    epg_cutoff = time.time() - (7 * 86400)
+    ext_epg_present = os.path.exists("/media/hdd/epg.dat") or os.path.exists("/media/usb/epg.dat")
+    for ed in ("/etc/enigma2", "/media/hdd", "/media/usb", "/tmp"):
+        if not os.path.isdir(ed):
+            continue
+        try:
+            for fn in os.listdir(ed):
+                low = fn.lower()
+                fp = os.path.join(ed, fn)
+                if not os.path.isfile(fp):
+                    continue
+                is_stale = False
+                if fn.startswith("epg.dat.") or low.endswith(".epg.tmp") or ("epg" in low and ed == "/tmp" and low.endswith((".dat", ".xml", ".gz", ".xz"))):
+                    is_stale = True
+                elif ed == "/etc/enigma2" and low == "epg.dat" and ext_epg_present:
+                    is_stale = True
+                elif low.startswith("ext.epg"):
+                    try:
+                        if os.stat(fp).st_mtime < epg_cutoff:
+                            is_stale = True
+                    except Exception:
+                        pass
+                if is_stale:
+                    epg_targets.append(fp)
+                    epg_bytes += _calc_path_bytes(fp)
+        except Exception:
+            pass
+    results.append({
+        "key": "epg_cache",
+        "tag": "[EPG CACHE]",
+        "title": "Stale & Unused EPG Cache Files",
+        "count": len(epg_targets),
+        "bytes": epg_bytes,
+        "mb": epg_bytes / (1024.0 * 1024.0),
+        "targets": epg_targets,
+        "sample": ", ".join([os.path.basename(p) for p in epg_targets[:5]]) or "No stale EPG files found",
+        "desc": "Safely purges temporary /tmp EPG XML/GZ dumps, epg.dat.* leftovers & stale internal flash epg.dat when external HDD/USB EPG is configured.",
+    })
+
+    # 6. Extra / Backup Bootlogo MVI Files
+    boot_targets = []
+    boot_bytes = 0
+    for bd in ("/tmp", "/usr/share", "/usr/share/enigma2", "/etc/enigma2"):
+        if not os.path.isdir(bd):
+            continue
+        try:
+            for fn in os.listdir(bd):
+                low = fn.lower()
+                fp = os.path.join(bd, fn)
+                if not os.path.isfile(fp):
+                    continue
+                if (bd == "/tmp" and low.endswith(".mvi")) or (".mvi." in low) or ("bootlogo" in low and low.endswith((".bak", ".old", ".orig", ".mvi.bak"))):
+                    boot_targets.append(fp)
+                    boot_bytes += _calc_path_bytes(fp)
+        except Exception:
+            pass
+    results.append({
+        "key": "extra_bootlogos",
+        "tag": "[BOOTLOGOS]",
+        "title": "Extra / Backup Bootlogo Files (.mvi.bak / /tmp)",
+        "count": len(boot_targets),
+        "bytes": boot_bytes,
+        "mb": boot_bytes / (1024.0 * 1024.0),
+        "targets": boot_targets,
+        "sample": ", ".join([os.path.basename(p) for p in boot_targets[:5]]) or "No extra bootlogo backups found",
+        "desc": "Removes temporary .mvi bootlogos in /tmp and backup .bak/.old bootlogo files while protecting the active bootlogo.",
+    })
+
+    # 7. Old Crash Logs (Keeps newest crash log intact for AI Crash Doctor)
+    crash_targets = []
+    crash_bytes = 0
+    all_crashes = []
+    seen_cr = set()
+    for cd in ("/home/root/logs", "/media/hdd", "/media/hdd/logs", "/media/usb", "/tmp"):
+        if not os.path.isdir(cd):
+            continue
+        try:
+            for fn in os.listdir(cd):
+                low = fn.lower()
+                if ("enigma2_crash" in low or "dvbapp2_crash" in low or low.startswith("crash")) and low.endswith((".log", ".txt")):
+                    fp = os.path.join(cd, fn)
+                    rp = os.path.realpath(fp)
+                    if rp not in seen_cr and os.path.isfile(fp):
+                        seen_cr.add(rp)
+                        try:
+                            all_crashes.append((os.stat(fp).st_mtime, fp))
+                        except Exception:
+                            pass
+        except Exception:
+            pass
+    all_crashes.sort(key=lambda x: x[0], reverse=True)
+    for _mt, fp in all_crashes[1:]:
+        crash_targets.append(fp)
+        crash_bytes += _calc_path_bytes(fp)
+    results.append({
+        "key": "old_crash_logs",
+        "tag": "[CRASH LOGS]",
+        "title": "Old Crash Logs (Keeps Newest Log Safe)",
+        "count": len(crash_targets),
+        "bytes": crash_bytes,
+        "mb": crash_bytes / (1024.0 * 1024.0),
+        "targets": crash_targets,
+        "sample": ", ".join([os.path.basename(p) for p in crash_targets[:5]]) or "No old crash logs found",
+        "desc": "Purges old Enigma2 crash logs across /home/root/logs, HDD, USB & /tmp while preserving the single latest log for AI Crash Doctor.",
     })
 
     return results
@@ -9616,14 +9893,206 @@ def analyze_crash_log_file(fp, fn, mtime, size_kb, lang="en"):
     }
 
 
-def build_crash_fix_cmd(action_kind, target):
-    if action_kind == "reset_skin":
+def _get_snapshot_dir():
+    for d in ("/media/hdd/mizou1984_snapshots", "/media/usb/mizou1984_snapshots", os.path.join(STATE_DIR, "snapshots")):
+        parent = os.path.dirname(d)
+        if os.path.isdir(parent) or d.startswith(STATE_DIR):
+            try:
+                if not os.path.isdir(d):
+                    os.makedirs(d)
+                return d
+            except Exception:
+                pass
+    return "/tmp/mizou1984_snapshots"
+
+
+def _read_current_primary_skin():
+    settings_fp = "/etc/enigma2/settings"
+    if os.path.isfile(settings_fp):
+        try:
+            with open(settings_fp, "rb") as f:
+                for raw in f:
+                    ln = raw.decode("utf-8", "ignore").strip()
+                    if ln.startswith("config.skin.primary_skin="):
+                        return ln.split("=", 1)[1].strip()
+        except Exception:
+            pass
+    return ""
+
+
+def _save_skin_guard(prev_skin, installed_name):
+    try:
+        ensure_state_dir()
+        with open(SKIN_GUARD_FILE, "w") as wf:
+            json.dump({
+                "previous_skin": to_e2_str(prev_skin),
+                "installed_skin": to_e2_str(installed_name),
+                "ts": int(time.time()),
+            }, wf)
+    except Exception:
+        pass
+
+
+def _load_skin_guard():
+    try:
+        if os.path.isfile(SKIN_GUARD_FILE):
+            with open(SKIN_GUARD_FILE, "r") as rf:
+                d = json_load_safe(rf)
+            if isinstance(d, dict):
+                return d
+    except Exception:
+        pass
+    return None
+
+
+def _revert_skin_guard_silent():
+    guard = _load_skin_guard()
+    if not guard:
+        return None
+    prev_skin = to_e2_str(guard.get("previous_skin", "")).strip()
+    settings_fp = "/etc/enigma2/settings"
+    if os.path.isfile(settings_fp):
+        try:
+            with open(settings_fp, "rb") as f:
+                lines = f.read().decode("utf-8", "ignore").splitlines()
+            with open(settings_fp + ".mizou_bak", "w") as bf:
+                bf.write("\n".join(lines) + "\n")
+            kept = [ln for ln in lines if not ln.startswith("config.skin.primary_skin=")]
+            if prev_skin:
+                kept.append("config.skin.primary_skin=%s" % prev_skin)
+            with open(settings_fp + ".tmp", "w") as tf:
+                tf.write("\n".join(kept) + "\n")
+            os.rename(settings_fp + ".tmp", settings_fp)
+        except Exception:
+            pass
+    try:
+        if os.path.exists(SKIN_GUARD_FILE):
+            os.remove(SKIN_GUARD_FILE)
+    except Exception:
+        pass
+    return prev_skin or "Default Image Skin"
+
+
+def create_preinstall_snapshot(plugin_or_tag, cat=""):
+    try:
+        sdir = _get_snapshot_dir()
+        if not os.path.isdir(sdir):
+            os.makedirs(sdir)
+        raw_id = to_e2_str(plugin_or_tag.get("id", "snap") if isinstance(plugin_or_tag, dict) else plugin_or_tag)
+        safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", raw_id)[:32] or "snap"
+        ts_str = time.strftime("%Y%m%d_%H%M%S")
+        out_fp = os.path.join(sdir, "pre_%s_%s.tar.gz" % (safe_id, ts_str))
+        paths = ["/etc/enigma2/settings"]
+        cur_skin = _read_current_primary_skin()
+        cur_skin_dir = cur_skin.split("/", 1)[0].strip() if cur_skin else ""
+        if cur_skin_dir and cur_skin_dir not in PROTECTED_SKIN_DIRS:
+            sp = os.path.join("/usr/share/enigma2", cur_skin_dir)
+            if os.path.isdir(sp):
+                paths.append(sp)
+        if isinstance(plugin_or_tag, dict):
+            pid_c = re.sub(r"[^a-z0-9]", "", raw_id.lower())
+            pnm_c = re.sub(r"[^a-z0-9]", "", to_e2_str(plugin_or_tag.get("name", "")).lower())
+            for root_d in ("/usr/lib/enigma2/python/Plugins/Extensions", "/usr/lib/enigma2/python/Plugins/SystemPlugins", "/usr/share/enigma2"):
+                if not os.path.isdir(root_d):
+                    continue
+                try:
+                    for entry in os.listdir(root_d):
+                        if entry in PROTECTED_SKIN_DIRS or entry in ("Mizou1984Store", "__pycache__"):
+                            continue
+                        ec = re.sub(r"[^a-z0-9]", "", entry.lower())
+                        if len(ec) >= 4 and (ec in pid_c or ec in pnm_c or (len(pid_c) >= 5 and pid_c in ec)):
+                            cand = os.path.join(root_d, entry)
+                            if cand not in paths:
+                                paths.append(cand)
+                except Exception:
+                    pass
+            if (cat or plugin_or_tag.get("category")) == "skins":
+                _save_skin_guard(cur_skin, plugin_or_tag.get("name", raw_id))
+        existing_paths = [p for p in paths if os.path.exists(p)]
+        if existing_paths:
+            import tarfile
+            with tarfile.open(out_fp, "w:gz") as tf:
+                for p in existing_paths:
+                    try:
+                        tf.add(p, arcname=p.lstrip("/"))
+                    except Exception:
+                        pass
+        snaps = list_snapshots()
+        for _mt, old_fp, _fn, _kb in snaps[8:]:
+            try:
+                os.remove(old_fp)
+            except Exception:
+                pass
+        return out_fp if os.path.isfile(out_fp) else None
+    except Exception:
+        return None
+
+
+def list_snapshots():
+    out = []
+    seen = set()
+    for d in ("/media/hdd/mizou1984_snapshots", "/media/usb/mizou1984_snapshots", os.path.join(STATE_DIR, "snapshots"), "/tmp/mizou1984_snapshots"):
+        if not os.path.isdir(d):
+            continue
+        try:
+            for fn in os.listdir(d):
+                if fn.endswith(".tar.gz") and fn.startswith("pre_"):
+                    fp = os.path.join(d, fn)
+                    rp = os.path.realpath(fp)
+                    if rp in seen:
+                        continue
+                    seen.add(rp)
+                    try:
+                        st = os.stat(fp)
+                        out.append((st.st_mtime, fp, fn, max(1, int(st.st_size // 1024))))
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+    out.sort(key=lambda x: x[0], reverse=True)
+    return out[:20]
+
+
+def build_restore_snapshot_cmd(snap_path):
+    if not snap_path or ".." in snap_path or not snap_path.endswith(".tar.gz"):
+        return 'echo "[mizou1984] Invalid snapshot path."'
+    return (
+        'echo "============================================================"; '
+        'echo "[mizou1984 Rollback] Restoring Snapshot Archive: %s"; '
+        'echo "============================================================"; '
+        'cp -f /etc/enigma2/settings /etc/enigma2/settings.mizou_pre_rollback 2>/dev/null || true; '
+        'tar -xzf "%s" -C / && sync && '
+        'echo "[mizou1984 Rollback] Snapshot restored cleanly! Restart Enigma2 GUI if prompted."'
+    ) % (snap_path, snap_path)
+
+
+def build_revert_skin_guard_cmd():
+    guard = _load_skin_guard()
+    prev_skin = to_e2_str(guard.get("previous_skin", "")).strip() if guard else ""
+    if prev_skin:
+        safe_prev = re.sub(r"[^A-Za-z0-9._/-]", "", prev_skin)
         return (
-            'echo "[mizou1984 Crash Doctor] Backing up /etc/enigma2/settings..."; '
+            'echo "[mizou1984 Skin Guard] Reverting to previous safe skin: %s..."; '
             'cp -f /etc/enigma2/settings /etc/enigma2/settings.mizou_bak 2>/dev/null || true; '
-            'grep -v -F "config.skin.primary_skin=" /etc/enigma2/settings > /tmp/mizou_settings.tmp && mv -f /tmp/mizou_settings.tmp /etc/enigma2/settings; '
-            'sync; echo "[mizou1984 Crash Doctor] Reset to Default Safe Skin DONE! Restart Enigma2 GUI from MENU to apply."'
-        )
+            'grep -v -F "config.skin.primary_skin=" /etc/enigma2/settings > /tmp/mizou_settings.tmp; '
+            'echo "config.skin.primary_skin=%s" >> /tmp/mizou_settings.tmp; '
+            'mv -f /tmp/mizou_settings.tmp /etc/enigma2/settings; '
+            'rm -f "%s"; sync; '
+            'echo "[mizou1984 Skin Guard] Restored safe skin %s! Restart Enigma2 GUI to apply."'
+        ) % (safe_prev, safe_prev, SKIN_GUARD_FILE, safe_prev)
+    return (
+        'echo "[mizou1984 Crash Doctor] Backing up /etc/enigma2/settings..."; '
+        'cp -f /etc/enigma2/settings /etc/enigma2/settings.mizou_bak 2>/dev/null || true; '
+        'grep -v -F "config.skin.primary_skin=" /etc/enigma2/settings > /tmp/mizou_settings.tmp && mv -f /tmp/mizou_settings.tmp /etc/enigma2/settings; '
+        'rm -f "%s"; sync; echo "[mizou1984 Crash Doctor] Reset to Default Safe Skin DONE! Restart Enigma2 GUI from MENU to apply."'
+    ) % SKIN_GUARD_FILE
+
+
+def build_crash_fix_cmd(action_kind, target):
+    if action_kind == "restore_latest_snap" and target:
+        return build_restore_snapshot_cmd(target)
+    if action_kind == "reset_skin":
+        return build_revert_skin_guard_cmd()
     if action_kind == "disable_plugin" and is_safe_plugin_dir(target):
         dst = target.rstrip("/") + ".disabled_by_mizou"
         return (
@@ -9802,7 +10271,7 @@ AUTO_PICON_STUDIO_ITEM = {
     "name": "SkyBlue Auto-Picon Studio (Bouquets + Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "7.0.0",
+    "version": "7.1.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],
@@ -10499,14 +10968,19 @@ def resolve_live_version_url(plugin):
 
     if pid == "mizou1984backup" or "mizouh1984/mizou1984backup" in cmd:
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/mizou1984backup@main/version.json"))
     if pid == "epg-translator-ai-mizouh1984" or "epg-translator-ai-mizouh1984" in cmd:
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/epg-translator-ai-mizouh1984@main/version.json"))
     if pid == "epg-pro-mizouh1984" or "epg-pro-mizouh1984" in cmd:
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/epg-pro-mizouh1984/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/epg-pro-mizouh1984@main/version.json"))
     if pid == "satmaster-pro" or "SatMaster-Pro" in cmd:
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/SatMaster-Pro/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/SatMaster-Pro@main/version.json"))
     if pid == "mizou-screenshot" or "MizouScreenShot" in cmd:
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/MizouScreenShot/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/MizouScreenShot@main/version.json"))
     if pid == "aio-panel" or "OliOli2013/PanelAIO-Plugin" in cmd:
         urls.append(("text", "https://raw.githubusercontent.com/OliOli2013/PanelAIO-Plugin/main/version.txt"))
     if pid == "gtplayer-v130" or "GT-IPTV-Player-Pro" in cmd:
@@ -10524,6 +10998,7 @@ def resolve_live_version_url(plugin):
         urls.append(("text", "https://raw.githubusercontent.com/biko-73/AjPanel/main/version"))
     if "quran_mizouh" in cmd or pid == "quran-mizouh":
         urls.append(("json", "https://raw.githubusercontent.com/mizouh1984/quran_mizouh/main/version.json"))
+        urls.append(("json", "https://cdn.jsdelivr.net/gh/mizouh1984/quran_mizouh@main/version.json"))
     if "KravenHD/KravenHD" in cmd or pid == "kraven-hd":
         urls.append(("control", "https://raw.githubusercontent.com/KravenHD/KravenHD/master/CONTROL/control"))
     if "KravenHD/KravenFHD" in cmd or pid == "kraven-fhd":
@@ -10752,8 +11227,12 @@ def get_plugin_compat_info(plugin):
         return ("DreamOS Only", "bad", works, broken)
     if isinstance(img_spec, list) and IS_DREAMOS and "dreamos" not in img_spec:
         return ("OE2.0 Only", "bad", works, broken)
-    if BOX_PY_MAJOR not in py_list:
-        req = "Py3 Only" if "py3" in py_list else "Py2 Only"
+    py_minor = "%d.%d" % (sys.version_info[0], sys.version_info[1])
+    py_ok = (BOX_PY_MAJOR in py_list) or (py_minor in py_list)
+    if not py_ok and BOX_PY_MAJOR == "py3" and any(str(x).startswith("3.") for x in py_list):
+        py_ok = False
+    if not py_ok:
+        req = "Py3 Only" if any("py3" in str(x) or str(x).startswith("3.") for x in py_list) else "Py2 Only"
         return (req, "bad", works, broken)
     if "all" not in arch_list and BOX_ARCH_ID not in arch_list:
         return ("%s Only" % "/".join([a.upper() for a in arch_list]), "bad", works, broken)
@@ -11458,6 +11937,169 @@ def _html_escape(s):
     return to_e2_str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def get_system_telemetry():
+    flash_mb = get_free_flash_mb("/", force=True)
+    flash_total_mb = None
+    try:
+        st = os.statvfs("/")
+        flash_total_mb = round((float(st.f_blocks) * float(st.f_frsize)) / (1024.0 * 1024.0), 1)
+    except Exception:
+        pass
+    ram_mb = get_free_ram_mb(force=True)
+    ram_total_mb = None
+    swap_total_mb = 0.0
+    swap_free_mb = 0.0
+    try:
+        mi = {}
+        with open("/proc/meminfo", "r") as f:
+            for ln in f:
+                pts = ln.split()
+                if len(pts) >= 2:
+                    mi[pts[0].rstrip(":")] = float(pts[1])
+        if "MemTotal" in mi:
+            ram_total_mb = round(mi["MemTotal"] / 1024.0, 1)
+        if "SwapTotal" in mi:
+            swap_total_mb = round(mi["SwapTotal"] / 1024.0, 1)
+        if "SwapFree" in mi:
+            swap_free_mb = round(mi["SwapFree"] / 1024.0, 1)
+    except Exception:
+        pass
+    softcam_pid = ""
+    softcam_name = "None"
+    for cname in ("oscam", "ncam", "cccam", "ultracam", "supcam", "powercam"):
+        try:
+            out = to_e2_str(subprocess.check_output("pidof %s 2>/dev/null || true" % cname, shell=True)).strip()
+            if out:
+                softcam_name = cname.upper()
+                softcam_pid = out.split()[0]
+                break
+        except Exception:
+            pass
+    ecm_summary = ""
+    if os.path.exists("/tmp/ecm.info"):
+        try:
+            ecm_raw = to_e2_str(open("/tmp/ecm.info", "rb").read(1024).decode("utf-8", "ignore")).strip()
+            if ecm_raw:
+                ecm_summary = ecm_raw.splitlines()[0][:64]
+        except Exception:
+            pass
+    return {
+        "flash_mb": flash_mb,
+        "flash_total_mb": flash_total_mb,
+        "ram_mb": ram_mb,
+        "ram_total_mb": ram_total_mb,
+        "swap_total_mb": swap_total_mb,
+        "swap_free_mb": swap_free_mb,
+        "softcam_name": softcam_name,
+        "softcam_pid": softcam_pid,
+        "ecm_summary": ecm_summary,
+    }
+
+
+def handle_web_file_upload(kind, filename, content_b64):
+    raw_b64 = to_e2_str(content_b64 or "").strip()
+    if "," in raw_b64 and raw_b64.startswith("data:"):
+        raw_b64 = raw_b64.split(",", 1)[1]
+    if not raw_b64:
+        return (False, "Empty file payload.")
+    if len(raw_b64) > 35000000:
+        return (False, "File too large (max ~25 MB via LAN Web Panel).")
+    try:
+        data = base64.b64decode(raw_b64)
+    except Exception as e:
+        return (False, "Invalid Base64 upload data: %s" % str(e))
+    safe_fn = os.path.basename(re.sub(r"[^A-Za-z0-9._-]", "_", to_e2_str(filename or "upload.bin"))) or "upload.bin"
+    kb = max(1, int(len(data) // 1024))
+    low_fn = safe_fn.lower()
+    if kind == "ipk" or low_fn.endswith((".ipk", ".deb")):
+        dst = os.path.join("/tmp", safe_fn)
+        try:
+            with open(dst, "wb") as wf:
+                wf.write(data)
+            if low_fn.endswith(".deb") or IS_DREAMOS:
+                cmd = wrap_exec_command('dpkg -i --force-overwrite "%s" || apt-get install -f -y; rm -f "%s"' % (dst, dst))
+            else:
+                cmd = wrap_exec_command('opkg install --force-overwrite --force-reinstall "%s"; rm -f "%s"' % (dst, dst))
+            def _run_upk(c):
+                try:
+                    env = _py2_clean_env()
+                    if env is not None:
+                        subprocess.Popen([to_e2_str("/bin/sh"), to_e2_str("-c"), to_e2_str(c)], stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT, env=env)
+                    else:
+                        subprocess.Popen(to_e2_str(c), shell=True, stdout=open("/tmp/mizou1984_web_install.log", "w"), stderr=subprocess.STDOUT)
+                except Exception:
+                    pass
+            th = threading.Thread(target=_run_upk, args=(cmd,))
+            th.daemon = True
+            th.start()
+            return (True, "Uploaded %s (%d KB) and started package installer on receiver!" % (safe_fn, kb))
+        except Exception as e:
+            return (False, "Failed saving package: %s" % str(e))
+    if kind == "channels" or low_fn.endswith((".tar.gz", ".tgz", ".zip")):
+        tmp_arch = os.path.join("/tmp", "mizou_ch_" + safe_fn)
+        try:
+            with open(tmp_arch, "wb") as wf:
+                wf.write(data)
+            extracted = 0
+            if low_fn.endswith(".zip"):
+                import zipfile
+                with zipfile.ZipFile(tmp_arch, "r") as zf:
+                    names = zf.namelist()
+                    has_etc = any(nm.lstrip("/").startswith("etc/enigma2/") for nm in names)
+                    base_out = "/" if has_etc else "/etc/enigma2"
+                    for nm in names:
+                        if nm.endswith("/") or ".." in nm or nm.startswith("/"):
+                            continue
+                        dest_fp = os.path.realpath(os.path.join(base_out, nm))
+                        if not (dest_fp.startswith("/etc/enigma2/") or dest_fp.startswith("/etc/tuxbox/")):
+                            continue
+                        dest_dir = os.path.dirname(dest_fp)
+                        if not os.path.isdir(dest_dir):
+                            os.makedirs(dest_dir)
+                        with zf.open(nm) as src_f, open(dest_fp, "wb") as dst_f:
+                            dst_f.write(src_f.read())
+                        extracted += 1
+            else:
+                import tarfile
+                with tarfile.open(tmp_arch, "r:gz") as tf:
+                    members = tf.getmembers()
+                    has_etc = any(mb.name.lstrip("/").startswith("etc/enigma2/") for mb in members)
+                    base_out = "/" if has_etc else "/etc/enigma2"
+                    for mb in members:
+                        if not mb.isfile() or ".." in mb.name or mb.name.startswith("/"):
+                            continue
+                        dest_fp = os.path.realpath(os.path.join(base_out, mb.name))
+                        if not (dest_fp.startswith("/etc/enigma2/") or dest_fp.startswith("/etc/tuxbox/")):
+                            continue
+                        dest_dir = os.path.dirname(dest_fp)
+                        if not os.path.isdir(dest_dir):
+                            os.makedirs(dest_dir)
+                        src_f = tf.extractfile(mb)
+                        if src_f is not None:
+                            with open(dest_fp, "wb") as dst_f:
+                                dst_f.write(src_f.read())
+                            extracted += 1
+            try:
+                os.remove(tmp_arch)
+            except Exception:
+                pass
+            try:
+                fetch_remote_text("http://127.0.0.1/web/servicelistreload?mode=0", timeout=3)
+            except Exception:
+                pass
+            return (True, "Extracted %d channel list file(s) from %s & reloaded Enigma2!" % (extracted, safe_fn))
+        except Exception as e:
+            return (False, "Channel archive error: %s" % str(e))
+    if kind == "softcam":
+        try:
+            txt = data.decode("utf-8", "ignore")
+            tgt = "cccam" if low_fn.endswith(".cfg") else "oscam"
+            return inject_oscam_from_web(tgt, txt)
+        except Exception as e:
+            return (False, "Softcam config error: %s" % str(e))
+    return (False, "Unsupported upload type.")
+
+
 def _build_mobile_web_html(pin, box_name):
     safe_box = _html_escape(box_name)
     safe_pin = _html_escape(pin)
@@ -11474,6 +12116,10 @@ def _build_mobile_web_html(pin, box_name):
         '.tab{border:1px solid #334155;background:#111827;color:#cbd5e1;padding:9px 8px;border-radius:8px;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}'
         '.tab.active{background:#0284c7;border-color:#38bdf8;color:#fff}'
         '.wrap{max-width:760px;margin:0 auto;padding:12px}'
+        '.tel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}'
+        '@media(min-width:600px){.tel-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+        '.tel-box{background:#0f172a;border:1px solid #1e293b;border-radius:9px;padding:9px 10px}'
+        '.tel-lbl{font-size:11px;color:#94a3b8}.tel-val{font-size:13px;font-weight:800;color:#e2e8f0;margin-top:2px}'
         '.card{background:#111827;border:1px solid #1e293b;border-radius:10px;padding:13px;margin-bottom:10px}'
         '.card.checked{border-color:#38bdf8}'
         'input,select,textarea{width:100%;background:#090f1d;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:10px;font-size:13px;margin-top:6px}'
@@ -11488,18 +12134,25 @@ def _build_mobile_web_html(pin, box_name):
         '.batchbar{display:none;background:#0f172a;border:1px solid #0284c7;border-radius:10px;padding:10px 12px;margin-bottom:10px}'
         '.btn-group{display:flex;gap:6px;flex-wrap:wrap}'
         '</style></head><body>'
-        '<header><div class="brand">mizou1984 E2Store Web v' + PLUGIN_VERSION + '</div>'
-        '<div class="sub">' + safe_box + ' · ' + BOX_IMAGE_ID.upper() + ' · ' + BOX_PY_SHORT + '/' + BOX_ARCH_SHORT + '</div></header>'
+        '<header><div class="row"><div><div class="brand">mizou1984 E2Store Web v' + PLUGIN_VERSION + '</div>'
+        '<div class="sub">' + safe_box + ' · ' + BOX_IMAGE_ID.upper() + ' · ' + BOX_PY_SHORT + '/' + BOX_ARCH_SHORT + '</div></div>'
+        '<button type="button" class="btn btn-sec" id="btn_tel_ref" style="margin-top:0">تحديث الحالة</button></div></header>'
         '<div class="tabs">'
         '<button type="button" class="tab active" data-tab="0">المتجر والتثبيت</button>'
-        '<button type="button" class="tab" data-tab="1">حاقن IPTV و OSCam</button>'
+        '<button type="button" class="tab" data-tab="1">رفع ملفات و IPTV</button>'
         '<button type="button" class="tab" data-tab="2">طبيب الأعطال</button>'
         '<button type="button" class="tab" data-tab="3">شاشة Lcd4linux</button>'
         '</div><div class="wrap">'
+        '<div class="tel-grid">'
+        '<div class="tel-box"><div class="tel-lbl">ذاكرة الفلاش</div><div class="tel-val" id="tel_flash">-- MB</div></div>'
+        '<div class="tel-box"><div class="tel-lbl">الرام المتاحة</div><div class="tel-val" id="tel_ram">-- MB</div></div>'
+        '<div class="tel-box"><div class="tel-lbl">ذاكرة Swap</div><div class="tel-val" id="tel_swap">-- MB</div></div>'
+        '<div class="tel-box"><div class="tel-lbl">السوفتكام النشط</div><div class="tel-val" id="tel_cam">--</div></div>'
+        '</div>'
         '<div id="t0">'
         '<div class="card">'
-        '<input id="q" type="search" placeholder="ابحث عن بلوجن أو سكين أو باك آب (JAKITAKI / Ciefp)...">'
-        '<select id="cat"><option value="all">كل الأقسام</option></select>'
+        '<input id="q" type="search" placeholder="ابحث عن بلوجن أو سكين أو باك آب (SatMaster / Ciefp)...">'
+        '<select id="cat"><option value="all">كل الأقسام</option><option value="mizou_suite">★ حزمة mizouh1984 الكاملة (Suite)</option></select>'
         '<div id="st_msg" class="msg"></div>'
         '</div>'
         '<div id="batch_bar" class="batchbar"><div class="row">'
@@ -11510,7 +12163,12 @@ def _build_mobile_web_html(pin, box_name):
         '</div></div></div>'
         '<div id="plist"><div class="card">جارٍ تحميل القائمة من الرسيفر...</div></div>'
         '</div>'
-        '<div id="t1" style="display:none"><div class="card"><b>إرسال اشتراك IPTV من الهاتف مباشرة للرسيفر</b>'
+        '<div id="t1" style="display:none">'
+        '<div class="card"><b>رفع ملف مباشر من الهاتف إلى الرسيفر (.ipk / .deb / قنوات / oscam.server)</b>'
+        '<select id="up_kind"><option value="ipk">تثبيت حزمة (.ipk / .deb)</option><option value="channels">ملف قنوات (.tar.gz / .tgz / .zip)</option><option value="softcam">ملف سوفتكام (oscam.server / CCcam.cfg)</option></select>'
+        '<input id="up_file" type="file">'
+        '<button type="button" class="btn btn-ok" id="btn_up_file">رفع وتطبيق على الرسيفر الآن</button><div id="up_msg" class="msg"></div></div>'
+        '<div class="card"><b>إرسال اشتراك IPTV من الهاتف مباشرة للرسيفر</b>'
         '<select id="iptv_tgt"><option value="xstreamity">XStreamity (playlists.txt)</option><option value="jedi">JediMakerXtream</option><option value="bouquet">باقة قنوات مباشرة (UserBouquet .tv)</option></select>'
         '<input id="iptv_name" value="Phone_IPTV" placeholder="اسم القائمة">'
         '<textarea id="iptv_url" rows="3" dir="ltr" placeholder="الصق رابط M3U / Xtream get.php الكامل هنا..."></textarea>'
@@ -11538,14 +12196,16 @@ def _build_mobile_web_html(pin, box_name):
         'function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined&&txt!==null)n.textContent=txt;return n;}'
         'function showTab(i){for(var k=0;k<4;k++){document.getElementById("t"+k).style.display=(k===i?"block":"none");}var ts=document.querySelectorAll(".tab");for(var j=0;j<ts.length;j++){ts[j].classList.toggle("active",j===i);}if(i===2)loadCrashes();}'
         'function flash(id,txt,err){var e=document.getElementById(id);e.textContent=txt;e.className="msg"+(err?" err":"");e.style.display="block";}'
-        'function api(path,body){var opts={method:body?"POST":"GET",headers:{"X-Mizou-Pin":PIN,"Content-Type":"application/json"}};if(body)opts.body=JSON.stringify(body);return fetch(path+(path.indexOf("?")>-1?"&":"?")+"pin="+encodeURIComponent(PIN),opts).then(function(r){if(!r.ok){throw new Error("HTTP "+r.status);}return r.json();});}'
+        'function api(path,body){var opts={method:body?"POST":"GET",headers:{"X-Mizou-Pin":PIN,"Content-Type":"application/json"}};if(body)opts.body=JSON.stringify(body);return fetch(path+(path.indexOf("?")>-1?"&":"?")+"pin="+encodeURIComponent(PIN),opts).then(function(r){return r.text().then(function(tx){var j={};try{j=JSON.parse(tx);}catch(e){}if(!r.ok){var er=new Error(j.message||("HTTP "+r.status));er.data=j;er.status=r.status;throw er;}return j;});});}'
+        'function refreshStatus(){api("/api/status").then(function(s){document.getElementById("tel_flash").textContent=(s.flash_mb!==null&&s.flash_mb!==undefined?s.flash_mb+" MB":"--")+(s.flash_total_mb?" / "+s.flash_total_mb:"");document.getElementById("tel_ram").textContent=(s.ram_mb!==null&&s.ram_mb!==undefined?s.ram_mb+" MB":"--")+(s.ram_total_mb?" / "+s.ram_total_mb:"");document.getElementById("tel_swap").textContent=s.swap_total_mb>0?(s.swap_free_mb+" / "+s.swap_total_mb+" MB"):"غير مفعّل";document.getElementById("tel_cam").textContent=s.softcam_name&&s.softcam_name!=="None"?(s.softcam_name+(s.softcam_pid?" ("+s.softcam_pid+")":"")):"متوقف";}).catch(function(){});}'
         'function updateBatchBar(){var cnt=0;for(var k in BATCH){if(BATCH[k])cnt++;}var bar=document.getElementById("batch_bar");bar.style.display=cnt>0?"block":"none";document.getElementById("batch_lbl").textContent="تم تحديد "+cnt+" إضافة للتثبيت الجماعي";}'
-        'function populateCats(){var sel=document.getElementById("cat");var seen={};while(sel.options.length>1)sel.remove(1);for(var i=0;i<PLUGINS.length;i++){var c=PLUGINS[i].category||"other";if(!seen[c]){seen[c]=1;var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}}}'
+        'function populateCats(){var sel=document.getElementById("cat");var seen={"all":1,"mizou_suite":1};while(sel.options.length>2)sel.remove(2);for(var i=0;i<PLUGINS.length;i++){var c=PLUGINS[i].category||"other";if(!seen[c]){seen[c]=1;var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}}}'
         'function loadPlugins(){api("/api/plugins").then(function(d){PLUGINS=d.plugins||[];populateCats();renderPlugins();}).catch(function(err){var box=document.getElementById("plist");box.innerHTML="";var c=el("div","card");c.appendChild(el("b","","تعذر تحميل القائمة: "+err.message));var rb=el("button","btn","إعادة المحاولة");rb.type="button";rb.onclick=loadPlugins;c.appendChild(document.createElement("br"));c.appendChild(rb);box.appendChild(c);});}'
-        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var cat=document.getElementById("cat").value;if(q)ACTIVE_FAM=null;var base=PLUGINS.filter(function(p){if(cat!=="all"&&p.category!==cat)return false;if(!q)return true;return (p.name+" "+p.id+" "+p.category+" "+(p.developer||"")+" "+(p.family_title||"")).toLowerCase().indexOf(q)>-1;});var box=document.getElementById("plist");box.innerHTML="";if(!base.length){box.appendChild(el("div","card","لا توجد نتائج مطابقة."));return;}if(ACTIVE_FAM){var fItems=base.filter(function(p){return p.family===ACTIVE_FAM;});if(!fItems.length){ACTIVE_FAM=null;}else{var hdr=el("div","card");var hr=el("div","row");hr.appendChild(el("b","", (fItems[0].family_title||ACTIVE_FAM)+" ("+fItems.length+" نسخ)"));var bb=el("button","btn btn-sec","العودة للقائمة");bb.type="button";bb.onclick=function(){ACTIVE_FAM=null;renderPlugins();};hr.appendChild(bb);hdr.appendChild(hr);box.appendChild(hdr);renderLeafCards(fItems,box);return;}}var entries=[];if(!q){var buckets={};for(var i=0;i<base.length;i++){var fk=base[i].family||"";if(fk){if(!buckets[fk])buckets[fk]=[];buckets[fk].push(base[i]);}}var seenF={};for(var j=0;j<base.length;j++){var fp=base[j];var fk2=fp.family||"";if(fk2&&buckets[fk2]&&buckets[fk2].length>=2){if(seenF[fk2])continue;seenF[fk2]=1;entries.push({isFam:true,key:fk2,title:fp.family_title||fk2,items:buckets[fk2]});}else{entries.push({isFam:false,p:fp});}}}else{for(var k=0;k<base.length;k++)entries.push({isFam:false,p:base[k]});}entries=entries.slice(0,80);var leaves=[];for(var m=0;m<entries.length;m++){var ent=entries[m];if(ent.isFam){(function(f){var card=el("div","card");var top=el("div","row");top.appendChild(el("b","",f.title));top.appendChild(el("span","badge",f.items.length+" نسخ"));card.appendChild(top);card.appendChild(el("div","sub",(f.items[0].category||"")+" · مجلد نسخ متعددة"));var bo=el("button","btn","عرض جميع النسخ ("+f.items.length+")");bo.type="button";bo.onclick=function(){ACTIVE_FAM=f.key;renderPlugins();};card.appendChild(bo);box.appendChild(card);})(ent);}else{leaves.push(ent.p);}}if(leaves.length)renderLeafCards(leaves,box);}'
-        'function renderLeafCards(list,box){for(var i=0;i<list.length;i++){(function(p){var checked=!!BATCH[p.id];var card=el("div","card"+(checked?" checked":""));var top=el("div","row");var tw=el("label","title-wrap");var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=function(){if(cb.checked){BATCH[p.id]=true;card.classList.add("checked");}else{delete BATCH[p.id];card.classList.remove("checked");}updateBatchBar();};tw.appendChild(cb);tw.appendChild(el("b","",p.name));var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");top.appendChild(tw);top.appendChild(el("span","badge "+bc,p.compat_badge));card.appendChild(top);card.appendChild(el("div","sub","v"+p.version+" · "+(p.developer||"")+" · "+(p.category||"")+" · يعمل: "+p.works+" | لا يعمل: "+p.broken));var act=el("div","row");var bInst=el("button","btn","تثبيت على الرسيفر");bInst.type="button";bInst.onclick=function(){installP(p.id);};var vg=el("div","btn-group");var bOk=el("button","btn btn-ok","تعمل");bOk.type="button";bOk.onclick=function(){voteP(p.id,true);};var bBad=el("button","btn btn-warn","لا تعمل");bBad.type="button";bBad.onclick=function(){voteP(p.id,false);};vg.appendChild(bOk);vg.appendChild(bBad);act.appendChild(bInst);act.appendChild(vg);card.appendChild(act);box.appendChild(card);})(list[i]);}}'
-        'function installP(id){flash("st_msg","جارٍ إرسال أمر التثبيت للرسيفر...");api("/api/install",{plugin_id:id}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت",!d.ok);}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
+        'function renderPlugins(){var q=(document.getElementById("q").value||"").toLowerCase();var cat=document.getElementById("cat").value;if(q)ACTIVE_FAM=null;var base=PLUGINS.filter(function(p){if(cat==="mizou_suite"){if(!p.suite&&p.category!=="mizou_suite")return false;}else if(cat!=="all"&&p.category!==cat){return false;}if(!q)return true;return (p.name+" "+p.id+" "+p.category+" "+(p.developer||"")+" "+(p.family_title||"")).toLowerCase().indexOf(q)>-1;});var box=document.getElementById("plist");box.innerHTML="";if(!base.length){box.appendChild(el("div","card","لا توجد نتائج مطابقة."));return;}if(ACTIVE_FAM){var fItems=base.filter(function(p){return p.family===ACTIVE_FAM;});if(!fItems.length){ACTIVE_FAM=null;}else{var hdr=el("div","card");var hr=el("div","row");hr.appendChild(el("b","", (fItems[0].family_title||ACTIVE_FAM)+" ("+fItems.length+" نسخ)"));var bb=el("button","btn btn-sec","العودة للقائمة");bb.type="button";bb.onclick=function(){ACTIVE_FAM=null;renderPlugins();};hr.appendChild(bb);hdr.appendChild(hr);box.appendChild(hdr);renderLeafCards(fItems,box);return;}}var entries=[];if(!q){var buckets={};for(var i=0;i<base.length;i++){var fk=base[i].family||"";if(fk){if(!buckets[fk])buckets[fk]=[];buckets[fk].push(base[i]);}}var seenF={};for(var j=0;j<base.length;j++){var fp=base[j];var fk2=fp.family||"";if(fk2&&buckets[fk2]&&buckets[fk2].length>=2){if(seenF[fk2])continue;seenF[fk2]=1;entries.push({isFam:true,key:fk2,title:fp.family_title||fk2,items:buckets[fk2]});}else{entries.push({isFam:false,p:fp});}}}else{for(var k=0;k<base.length;k++)entries.push({isFam:false,p:base[k]});}entries=entries.slice(0,80);var leaves=[];for(var m=0;m<entries.length;m++){var ent=entries[m];if(ent.isFam){(function(f){var card=el("div","card");var top=el("div","row");top.appendChild(el("b","",f.title));top.appendChild(el("span","badge",f.items.length+" نسخ"));card.appendChild(top);card.appendChild(el("div","sub",(f.items[0].category||"")+" · مجلد نسخ متعددة"));var bo=el("button","btn","عرض جميع النسخ ("+f.items.length+")");bo.type="button";bo.onclick=function(){ACTIVE_FAM=f.key;renderPlugins();};card.appendChild(bo);box.appendChild(card);})(ent);}else{leaves.push(ent.p);}}if(leaves.length)renderLeafCards(leaves,box);}'
+        'function renderLeafCards(list,box){for(var i=0;i<list.length;i++){(function(p){var checked=!!BATCH[p.id];var card=el("div","card"+(checked?" checked":""));var top=el("div","row");var tw=el("label","title-wrap");var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=function(){if(cb.checked){BATCH[p.id]=true;card.classList.add("checked");}else{delete BATCH[p.id];card.classList.remove("checked");}updateBatchBar();};tw.appendChild(cb);tw.appendChild(el("b","",p.name));var bc=p.compat_state==="bad"?"bad":(p.compat_state==="warn"?"warn":"");top.appendChild(tw);top.appendChild(el("span","badge "+bc,p.compat_badge));card.appendChild(top);card.appendChild(el("div","sub","v"+p.version+" · "+(p.developer||"")+" · "+(p.category||"")+" · يعمل: "+p.works+" | لا يعمل: "+p.broken));var act=el("div","row");var bInst=el("button","btn","تثبيت على الرسيفر");bInst.type="button";bInst.onclick=function(){installP(p.id,false);};var vg=el("div","btn-group");var bOk=el("button","btn btn-ok","تعمل");bOk.type="button";bOk.onclick=function(){voteP(p.id,true);};var bBad=el("button","btn btn-warn","لا تعمل");bBad.type="button";bBad.onclick=function(){voteP(p.id,false);};vg.appendChild(bOk);vg.appendChild(bBad);act.appendChild(bInst);act.appendChild(vg);card.appendChild(act);box.appendChild(card);})(list[i]);}}'
+        'function installP(id,force){flash("st_msg","جارٍ إرسال أمر التثبيت للرسيفر...");api("/api/install",{plugin_id:id,force:!!force}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت",!d.ok);}).catch(function(e){if(e.status===409&&e.data&&e.data.compat_warning){if(window.confirm(e.message+"\n\nتثبيت قسري رغم عدم التوافق؟")){installP(id,true);return;}}flash("st_msg","خطأ: "+e.message,true);});}'
         'function installBatch(){var ids=[];for(var k in BATCH){if(BATCH[k])ids.push(k);}if(!ids.length)return;flash("st_msg","جارٍ بدء التثبيت الجماعي ("+ids.length+" إضافات)...");api("/api/install_batch",{plugin_ids:ids}).then(function(d){flash("st_msg",d.message||"تم بدء التثبيت الجماعي",!d.ok);if(d.ok){BATCH={};updateBatchBar();renderPlugins();}}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
+        'function uploadFile(){var inp=document.getElementById("up_file");var f=inp&&inp.files&&inp.files[0];if(!f){flash("up_msg","اختر ملفاً من هاتفك أولاً.",true);return;}var kind=document.getElementById("up_kind").value;var rd=new FileReader();flash("up_msg","جارٍ قراءة ورفع "+f.name+"...");rd.onload=function(){api("/api/upload_file",{kind:kind,filename:f.name,content_b64:rd.result}).then(function(d){flash("up_msg",d.message,!d.ok);}).catch(function(e){flash("up_msg","خطأ: "+e.message,true);});};rd.readAsDataURL(f);}'
         'function voteP(id,w){api("/api/compat/vote",{plugin_id:id,works:w}).then(function(d){flash("st_msg",d.message||"تم حفظ تقييمك",!d.ok);loadPlugins();}).catch(function(e){flash("st_msg","خطأ: "+e.message,true);});}'
         'function sendIptv(){api("/api/inject/iptv",{target:document.getElementById("iptv_tgt").value,name:document.getElementById("iptv_name").value,url:document.getElementById("iptv_url").value}).then(function(d){flash("iptv_msg",d.message,!d.ok);}).catch(function(e){flash("iptv_msg","خطأ: "+e.message,true);});}'
         'function sendOscam(){api("/api/inject/oscam",{target:document.getElementById("osc_tgt").value,lines:document.getElementById("osc_lines").value}).then(function(d){flash("osc_msg",d.message,!d.ok);}).catch(function(e){flash("osc_msg","خطأ: "+e.message,true);});}'
@@ -11557,11 +12217,13 @@ def _build_mobile_web_html(pin, box_name):
         'document.getElementById("cat").addEventListener("change",function(){ACTIVE_FAM=null;renderPlugins();});'
         'document.getElementById("btn_batch_go").addEventListener("click",installBatch);'
         'document.getElementById("btn_batch_clr").addEventListener("click",function(){BATCH={};updateBatchBar();renderPlugins();});'
+        'document.getElementById("btn_up_file").addEventListener("click",uploadFile);'
+        'document.getElementById("btn_tel_ref").addEventListener("click",refreshStatus);'
         'document.getElementById("btn_send_iptv").addEventListener("click",sendIptv);'
         'document.getElementById("btn_send_oscam").addEventListener("click",sendOscam);'
         'document.getElementById("btn_reload_crash").addEventListener("click",loadCrashes);'
         'var lbtns=document.querySelectorAll(".lcd-btn");for(var li=0;li<lbtns.length;li++){(function(btn){btn.onclick=function(){setLcd(btn.getAttribute("data-preset"));};})(lbtns[li]);}'
-        'loadPlugins();'
+        'refreshStatus();setInterval(refreshStatus,12000);loadPlugins();'
         '</script></body></html>'
     )
 
@@ -11615,11 +12277,22 @@ class MizouWebRemoteManager(object):
             class MizouWebResource(tw_resource.Resource):
                 isLeaf = True
 
+                def _cors(self, req):
+                    req.setHeader(b"Access-Control-Allow-Origin", b"*")
+                    req.setHeader(b"Access-Control-Allow-Headers", b"Content-Type, X-Mizou-Pin")
+                    req.setHeader(b"Access-Control-Allow-Methods", b"GET, POST, OPTIONS")
+
                 def _json(self, req, payload, code=200):
                     req.setResponseCode(code)
+                    self._cors(req)
                     req.setHeader(b"Content-Type", b"application/json; charset=utf-8")
                     req.setHeader(b"Cache-Control", b"no-store")
                     return json.dumps(payload).encode("utf-8")
+
+                def render_OPTIONS(self, req):
+                    req.setResponseCode(204)
+                    self._cors(req)
+                    return b""
 
                 def _read_json(self, req):
                     try:
@@ -11645,15 +12318,16 @@ class MizouWebRemoteManager(object):
                             req.setHeader(b"Cache-Control", b"no-store")
                             return _build_mobile_web_html(mgr.pin, mgr.box_name).encode("utf-8")
                         if path == "/api/status":
-                            return self._json(req, {
+                            tel = get_system_telemetry()
+                            payload = {
                                 "ok": True,
                                 "version": PLUGIN_VERSION,
                                 "image": BOX_IMAGE_ID,
                                 "arch": BOX_ARCH_ID,
                                 "python": BOX_PY_SHORT,
-                                "flash_mb": get_free_flash_mb("/", force=False),
-                                "ram_mb": get_free_ram_mb(force=False),
-                            })
+                            }
+                            payload.update(tel)
+                            return self._json(req, payload)
                         if path == "/api/plugins":
                             items = []
                             for p in mgr.catalog_ref:
@@ -11663,6 +12337,7 @@ class MizouWebRemoteManager(object):
                                     "name": p.get("name", ""),
                                     "developer": p.get("developer", ""),
                                     "category": p.get("category", ""),
+                                    "suite": p.get("id", "") in MIZOU_SUITE_IDS,
                                     "family": p.get("family", ""),
                                     "family_title": p.get("family_title", ""),
                                     "version": p.get("version", ""),
@@ -11692,6 +12367,16 @@ class MizouWebRemoteManager(object):
                             if not found:
                                 return self._json(req, {"ok": False, "message": "Plugin not found in verified catalog."}, 404)
                             p = found[0]
+                            c_badge, c_state, _cw, _cb = get_plugin_compat_info(p)
+                            if c_state == "bad" and not bool(body.get("force", False)):
+                                return self._json(req, {
+                                    "ok": False,
+                                    "compat_warning": True,
+                                    "message": "Compatibility check failed (%s) on %s / %s / %s." % (c_badge, BOX_IMAGE_ID.upper(), BOX_PY_SHORT, BOX_ARCH_SHORT),
+                                }, 409)
+                            p_cat = p.get("category", "")
+                            if p_cat in ("skins", "panels", "plugins_hub", "iptv", "epg_subtitles", "system_tools") or pid in MIZOU_SUITE_IDS:
+                                create_preinstall_snapshot(p, p_cat)
                             register_installed_plugin(pid)
                             cmd = wrap_exec_command(p["cmd_dpkg"] if IS_DREAMOS else p["cmd_opkg"])
                             def _run_bg(c):
@@ -11715,6 +12400,7 @@ class MizouWebRemoteManager(object):
                             selected = [by_id[pid] for pid in pids if pid in by_id]
                             if not selected:
                                 return self._json(req, {"ok": False, "message": "Selected plugins not found."}, 404)
+                            create_preinstall_snapshot("batch_%d" % len(selected), "panels")
                             cmd = wrap_exec_command(build_batch_install_cmd(selected))
                             def _run_batch(c):
                                 try:
@@ -11729,6 +12415,9 @@ class MizouWebRemoteManager(object):
                             th.daemon = True
                             th.start()
                             return self._json(req, {"ok": True, "message": "Started batch install (%d plugins) on receiver!" % len(selected)})
+                        if path == "/api/upload_file":
+                            ok, msg = handle_web_file_upload(body.get("kind", "ipk"), body.get("filename", "upload.bin"), body.get("content_b64", ""))
+                            return self._json(req, {"ok": ok, "message": msg}, 200 if ok else 400)
                         if path == "/api/compat/vote":
                             pid = to_e2_str(body.get("plugin_id", "")).strip()
                             works = bool(body.get("works", True))
@@ -11745,7 +12434,7 @@ class MizouWebRemoteManager(object):
                         if path == "/api/crashes/fix":
                             act = to_e2_str(body.get("action", ""))
                             tgt = to_e2_str(body.get("target", ""))
-                            if act not in ("reset_skin", "disable_plugin", "clean_pyc", "install_module", "repair_pkg"):
+                            if act not in ("reset_skin", "disable_plugin", "clean_pyc", "install_module", "repair_pkg", "restore_latest_snap"):
                                 return self._json(req, {"ok": False, "message": "Unsupported fix action."}, 400)
                             cmd = to_e2_str(build_crash_fix_cmd(act, tgt))
                             try:
@@ -11926,6 +12615,7 @@ _ICON_THEMES = {
     "__system_care__": ((15, 118, 110), (45, 212, 191), "care"),
     "__web_remote__": ((29, 78, 216), (96, 165, 250), "qr"),
     "__auto_picons__": ((2, 132, 199), (56, 189, 248), "dish"),
+    "mizou_suite": ((14, 165, 233), (56, 189, 248), "tools"),
     "all": ((51, 65, 85), (148, 163, 184), "all"),
     "panels": ((2, 132, 199), (125, 211, 252), "tools"),
     "plugins_hub": ((13, 148, 136), (94, 234, 212), "tools"),
@@ -13413,6 +14103,7 @@ class Mizou1984StoreScreen(Screen):
             key=lambda p: to_e2_str(p.get("name", p.get("id", ""))).lower(),
         )
         grouped["all"] = all_sorted
+        grouped["mizou_suite"] = [p for p in all_sorted if p.get("id") in MIZOU_SUITE_IDS]
         for p in all_sorted:
             cid = p.get("category", "")
             if cid:
@@ -13454,8 +14145,9 @@ class Mizou1984StoreScreen(Screen):
 
     def _bgCloudSyncWorker(self):
         res = {"plugins": None, "changelog": None, "remote_ver": None, "smart_updates": []}
+        cb_ts = int(time.time())
         try:
-            raw_cat = fetch_remote_text(UPDATE_FEED_BASE + "/catalog.json", timeout=4)
+            raw_cat = fetch_remote_text("%s/catalog.json?t=%d" % (UPDATE_FEED_BASE, cb_ts), timeout=4)
             if raw_cat:
                 parsed = json_loads_safe(raw_cat)
                 if isinstance(parsed.get("changelog"), list):
@@ -13466,13 +14158,13 @@ class Mizou1984StoreScreen(Screen):
         except Exception:
             pass
         try:
-            remote_ver = fetch_remote_text(UPDATE_FEED_BASE + "/version.txt", timeout=4)
+            remote_ver = fetch_remote_text("%s/version.txt?t=%d" % (UPDATE_FEED_BASE, cb_ts), timeout=4)
             if is_valid_version(remote_ver):
                 res["remote_ver"] = remote_ver.strip()
         except Exception:
             pass
         try:
-            raw_compat = fetch_remote_text(UPDATE_FEED_BASE + "/compatibility.json", timeout=4)
+            raw_compat = fetch_remote_text("%s/compatibility.json?t=%d" % (UPDATE_FEED_BASE, cb_ts), timeout=4)
             if raw_compat:
                 save_compat_matrix_raw(raw_compat)
         except Exception:
@@ -13515,11 +14207,13 @@ class Mizou1984StoreScreen(Screen):
         except Exception:
             pass
         self._bg_sync_result = None
-        if res.get("changelog") is not None:
+        remote_ver = res.get("remote_ver")
+        is_remote_stale = bool(remote_ver and _parse_ver_tuple(remote_ver) < _parse_ver_tuple(PLUGIN_VERSION))
+        if res.get("changelog") is not None and not is_remote_stale:
             self.remote_changelog = res["changelog"]
         if isinstance(res.get("smart_updates"), list):
             self._smart_updates_list = res["smart_updates"]
-        if res.get("plugins"):
+        if res.get("plugins") and not is_remote_stale:
             self.catalog = res["plugins"]
             self.rebuildCatalogIndex()
             self.is_cloud_synced = True
@@ -13534,8 +14228,7 @@ class Mizou1984StoreScreen(Screen):
             self.loadCategories()
             if prev_idx > 0 and prev_idx < len(self._entries):
                 self._set_selected_idx(prev_idx)
-        remote_ver = res.get("remote_ver")
-        if remote_ver and remote_ver != PLUGIN_VERSION:
+        if remote_ver and is_remote_version_newer(remote_ver, PLUGIN_VERSION):
             self.pending_update_ver = remote_ver
             self.session.openWithCallback(
                 self.confirmStoreUpdate,
@@ -13548,14 +14241,15 @@ class Mizou1984StoreScreen(Screen):
         if not UPDATE_FEED_BASE:
             self.onSystemUpgrade()
             return
-        remote_ver = fetch_remote_text(UPDATE_FEED_BASE + "/version.txt", timeout=5)
+        cb_ts = int(time.time())
+        remote_ver = fetch_remote_text("%s/version.txt?t=%d" % (UPDATE_FEED_BASE, cb_ts), timeout=5)
         if not is_valid_version(remote_ver):
             self.session.open(
                 MessageBox,
                 self.t("unreachable"),
                 MessageBox.TYPE_WARNING,
             )
-        elif remote_ver.strip() == PLUGIN_VERSION:
+        elif not is_remote_version_newer(remote_ver.strip(), PLUGIN_VERSION):
             self.session.open(
                 MessageBox,
                 self.t("up_to_date") % PLUGIN_VERSION,
@@ -13564,7 +14258,7 @@ class Mizou1984StoreScreen(Screen):
         else:
             self.pending_update_ver = remote_ver.strip()
             notes = list(self.remote_changelog)
-            raw_cat = fetch_remote_text(UPDATE_FEED_BASE + "/catalog.json", timeout=4)
+            raw_cat = fetch_remote_text("%s/catalog.json?t=%d" % (UPDATE_FEED_BASE, cb_ts), timeout=4)
             if raw_cat:
                 try:
                     parsed = json_loads_safe(raw_cat)
@@ -13587,7 +14281,7 @@ class Mizou1984StoreScreen(Screen):
             py_url = "%s/plugin.py?t=%d" % (UPDATE_FEED_BASE, ts)
             exp_ver = to_e2_str(getattr(self, "pending_update_ver", "") or "")
             cmd = (
-                'rm -f /tmp/mizou1984_update.sh /tmp/mizou1984_update.clean /tmp/mizou1984_plugin_new.py; '
+                'rm -f /tmp/mizou1984_update.sh /tmp/mizou1984_update.clean /tmp/mizou1984_plugin_new.py /tmp/mizou1984_plugin_new.clean; '
                 'echo "============================================================"; '
                 'echo "[mizou1984] Downloading Store Update (Expected: v%s)..."; '
                 'echo "============================================================"; '
@@ -13597,21 +14291,26 @@ class Mizou1984StoreScreen(Screen):
                 r'tr -d "\015" < /tmp/mizou1984_update.sh > /tmp/mizou1984_update.clean && mv -f /tmp/mizou1984_update.clean /tmp/mizou1984_update.sh; '
                 """DL_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' /tmp/mizou1984_update.sh 2>/dev/null); """
                 'echo "[mizou1984] Downloaded installer.sh version: v$DL_VER"; '
-                'if grep -q "EOF_MIZOU1984_UPDATER" /tmp/mizou1984_update.sh 2>/dev/null && [ -n "$DL_VER" ] && [ "$DL_VER" != "%s" ]; then '
+                'if grep -q "EOF_MIZOU1984_UPDATER" /tmp/mizou1984_update.sh 2>/dev/null && [ -n "$DL_VER" ] && [ "$DL_VER" = "%s" ]; then '
                 'chmod +x /tmp/mizou1984_update.sh && /bin/sh /tmp/mizou1984_update.sh; '
                 'else '
                 'echo "[mizou1984] installer.sh on server is still v$DL_VER (expected v%s) or incomplete — checking direct plugin.py..."; '
                 '(curl -fsSLk -H "Cache-Control: no-cache" -o /tmp/mizou1984_plugin_new.py "%s" 2>/dev/null '
                 '|| wget --no-check-certificate -q -O /tmp/mizou1984_plugin_new.py "%s"); '
                 'if [ -s /tmp/mizou1984_plugin_new.py ] && grep -q "Mizou1984StoreScreen" /tmp/mizou1984_plugin_new.py 2>/dev/null; then '
-                r'tr -d "\015" < /tmp/mizou1984_plugin_new.py > "%s/plugin.py"; '
-                'rm -rf "%s/__pycache__" "%s"/*.pyc "%s"/*.pyo; '
-                '(python3 -m py_compile "%s/plugin.py" 2>/dev/null || python -m py_compile "%s/plugin.py" 2>/dev/null || true); '
+                r'tr -d "\015" < /tmp/mizou1984_plugin_new.py > /tmp/mizou1984_plugin_new.clean; '
+                """PY_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' /tmp/mizou1984_plugin_new.clean 2>/dev/null); """
+                'if [ "$PY_VER" = "%s" ] && grep -q "def Plugins" /tmp/mizou1984_plugin_new.clean 2>/dev/null && (python3 -W error -m py_compile /tmp/mizou1984_plugin_new.clean 2>/dev/null || python -m py_compile /tmp/mizou1984_plugin_new.clean 2>/dev/null); then '
+                'cp -f /tmp/mizou1984_plugin_new.clean "%s/plugin.py"; '
+                'if [ -d "/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store" ] && [ ! -L "/usr/lib64" ]; then rm -rf "/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"; fi; '
+                'rm -rf "%s/__pycache__" "%s"/*.pyc "%s"/*.pyo /tmp/mizou1984_plugin_new*; '
+                '(python3 -W error -m py_compile "%s/plugin.py" 2>/dev/null || python -m py_compile "%s/plugin.py" 2>/dev/null || true); '
                 '[ -n "%s" ] && echo "%s" > "%s/store_version.txt"; '
-                'echo "[mizou1984] Updated plugin.py directly! Restarting Enigma2 GUI..."; '
+                'echo "[mizou1984] Verified & updated plugin.py cleanly! Restarting Enigma2 GUI..."; '
                 'sync; sleep 1; '
                 '(wget -qO- "http://127.0.0.1/web/powerstate?newstate=3" >/dev/null 2>&1 || true); '
                 '(sleep 2; if [ -f /var/lib/dpkg/status ]; then systemctl restart enigma2; else killall -9 enigma2; fi) >/dev/null 2>&1 & '
+                'else echo "[mizou1984] ERROR: Downloaded plugin.py failed version/syntax check (v$PY_VER vs v%s) — keeping current v%s safe!"; fi; '
                 'else '
                 'echo "[mizou1984] ERROR: installer.sh on GitHub is still v$DL_VER! Please upload the new v%s installer.sh to your repo."; '
                 'fi; fi; '
@@ -13620,10 +14319,11 @@ class Mizou1984StoreScreen(Screen):
                 exp_ver,
                 raw_url,
                 raw_url,
-                PLUGIN_VERSION,
+                exp_ver,
                 exp_ver,
                 py_url,
                 py_url,
+                exp_ver,
                 PLUGIN_DIR,
                 PLUGIN_DIR,
                 PLUGIN_DIR,
@@ -13633,6 +14333,8 @@ class Mizou1984StoreScreen(Screen):
                 exp_ver,
                 exp_ver,
                 STATE_DIR,
+                exp_ver,
+                PLUGIN_VERSION,
                 exp_ver,
             )
             self.runConsoleCmd(
@@ -13675,7 +14377,7 @@ class Mizou1984StoreScreen(Screen):
             if data.get("_is_family"):
                 return None
             pid = data.get("id", "")
-            if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS or pid in INTERACTIVE_AUTO_PICON_IDS:
+            if pid in LIVE_IMAGE_IDS or pid in INTERACTIVE_BACKUP_IDS or pid in INTERACTIVE_AUTO_PICON_IDS or pid == "__update_mizou_suite__":
                 return None
             return pid
         if self.mode == "uninstall_list":
@@ -14093,6 +14795,14 @@ class Mizou1984StoreScreen(Screen):
                 self["detail_title"].setText(self.t("care_live_cam"))
                 self["detail_meta"].setText("Inspect: Active PID + /tmp/ecm.info + Ping + 1-Click Restart")
                 self["detail_desc"].setText("Monitors active Softcam process, CAID, ECM latency & reader status directly inside E2Store with instant 1-click Softcam restart.")
+            elif act == "snapshots_guard":
+                snaps = list_snapshots()
+                guard = _load_skin_guard()
+                g_txt = to_e2_str(guard.get("previous_skin", "Default")) if guard else "Armed / Ready"
+                self["detail_kicker"].setText("SAFETY & ROLLBACK  |  QUICK SNAPSHOTS")
+                self["detail_title"].setText(self.t("care_snapshots"))
+                self["detail_meta"].setText("Saved Snapshots: %d  |  Skin Guard: %s" % (len(snaps), g_txt))
+                self["detail_desc"].setText("Create or restore pre-update plugin/skin/settings snapshots in 1 click, or revert your previous working skin immediately.")
             elif act == "smart_swap":
                 self["detail_kicker"].setText("MEMORY PROTECTION  |  SMART SWAP CREATOR")
                 self["detail_title"].setText(self.t("care_swap"))
@@ -14362,7 +15072,9 @@ class Mizou1984StoreScreen(Screen):
         self.mode = "categories"
         self.current_hub = None
         self._clear_batch()
-        entries = []
+        entries = [
+            ("  [*] %s   [%d]" % (self.t("cat_mizou_suite"), self._cat_counts.get("mizou_suite", 0)), "mizou_suite"),
+        ]
         for h_id, h_key, _h_desc, h_cats in PANEL_HUBS:
             h_total = sum([self._cat_counts.get(cid, 0) for cid in h_cats])
             if h_total > 0:
@@ -14410,6 +15122,7 @@ class Mizou1984StoreScreen(Screen):
         self._clear_batch()
         entries = [
             ("  [CAM] %s" % self.t("care_live_cam"), "live_cam"),
+            ("  [SNP] %s" % self.t("care_snapshots"), "snapshots_guard"),
             ("  [SWP] %s" % self.t("care_swap"), "smart_swap"),
             ("  [STK] %s" % self.t("care_batch_stack"), "batch_stack"),
             ("  [UPD] %s" % self.t("care_smart_updates"), "smart_updates"),
@@ -14470,6 +15183,9 @@ class Mizou1984StoreScreen(Screen):
         else:
             opts.append(("[FIX NOW] Run System Package Check (opkg / apt)", ("repair_pkg", "")))
             opts.append(("[2] Reset to Default Safe Skin (If GUI loops)", ("reset_skin", "")))
+        snaps = list_snapshots()
+        if snaps:
+            opts.append(("[ROLLBACK] Restore Snapshot: %s (%d KB)" % (snaps[0][2], snaps[0][3]), ("restore_latest_snap", snaps[0][1])))
         opts.append(("[*] Restart Enigma2 GUI Cleanly", ("restart_gui", "")))
         self.session.openWithCallback(
             self.onCrashFixChosen,
@@ -14584,7 +15300,7 @@ class Mizou1984StoreScreen(Screen):
         out = []
         pinned = []
         for p in items:
-            if p.get("id") in INTERACTIVE_AUTO_PICON_IDS:
+            if p.get("id") in INTERACTIVE_AUTO_PICON_IDS or p.get("id") == "__update_mizou_suite__":
                 pinned.append((self._format_plugin_row(p), p))
                 continue
             fk = p.get("family") or ""
@@ -14636,6 +15352,9 @@ class Mizou1984StoreScreen(Screen):
             if cat_id in ("picons_feeds", "skins"):
                 filtered = [p for p in filtered if p.get("id") != "skyblue-auto-picons"]
                 filtered.insert(0, dict(AUTO_PICON_STUDIO_ITEM))
+            if cat_id == "mizou_suite":
+                filtered = [p for p in filtered if p.get("id") != "__update_mizou_suite__"]
+                filtered.insert(0, dict(MIZOU_SUITE_UPDATER_ITEM))
             entries = self._build_grouped_plugin_entries(filtered, cat_id)
             self["list_title"].setText(self.t("plugins_in_cat") % len(entries))
         self._set_entries(entries)
@@ -14680,12 +15399,34 @@ class Mizou1984StoreScreen(Screen):
     def onUninstallFinished(self, *args):
         self._clear_batch()
         self.loadUninstallList(self.current_uninstall_filter)
+        item = getattr(self, "_last_removed_item", None)
+        self._last_removed_item = None
+        if item and isinstance(item, dict):
+            paths, prefs = find_orphan_configs_for_item(item)
+            if paths or prefs:
+                self._pending_orphan_cleanup = (paths, prefs)
+                self.session.openWithCallback(
+                    self.confirmCleanOrphanAfterUninstall,
+                    MessageBox,
+                    self.t("uninstall_orphan_ask") % (to_e2_str(item.get("name", "")), len(paths), len(prefs)),
+                    MessageBox.TYPE_YESNO,
+                )
+
+    def confirmCleanOrphanAfterUninstall(self, answer):
+        pending = getattr(self, "_pending_orphan_cleanup", None)
+        self._pending_orphan_cleanup = None
+        if not answer or not pending:
+            return
+        paths, prefs = pending
+        cmd = build_clean_orphan_item_cmd(paths, prefs)
+        self.runConsoleCmd("mizou1984 — Orphan Config Cleaner (/etc/enigma2)", cmd)
 
     def confirmRemoveItem(self, answer):
         item = self.pending_remove_item
         self.pending_remove_item = None
         if not answer or not item:
             return
+        self._last_removed_item = item
         cmd = build_remove_command(item)
         self.runConsoleCmd(self.t("u_console_title") % to_e2_str(item.get("name", "")), cmd, self.onUninstallFinished)
 
@@ -15422,6 +16163,62 @@ class Mizou1984StoreScreen(Screen):
         else:
             self._executePluginInstall(payload)
 
+    def openSnapshotsMenu(self):
+        snaps = list_snapshots()
+        guard = _load_skin_guard()
+        opts = [
+            ("[CREATE] Take Manual System & Settings Snapshot Now", ("create", "")),
+        ]
+        if guard and guard.get("previous_skin"):
+            opts.append(("[SKIN GUARD] Revert Skin -> %s" % to_e2_str(guard.get("previous_skin", "")), ("revert_skin", "")))
+        else:
+            opts.append(("[SKIN GUARD] Reset to Default Image Safe Skin", ("revert_skin", "")))
+        for _mt, fp, fn, kb in snaps[:10]:
+            opts.append(("[RESTORE] %s  (%d KB)" % (fn, kb), ("restore", fp)))
+        self.session.openWithCallback(
+            self.onSnapshotChoiceChosen,
+            ChoiceBox,
+            title="Safety & Rollback — %d Snapshots Available" % len(snaps),
+            list=opts,
+        )
+
+    def onSnapshotChoiceChosen(self, choice):
+        if not choice:
+            return
+        act, val = choice[1]
+        if act == "create":
+            out = create_preinstall_snapshot("manual_rescue", "system_tools")
+            msg = ("Snapshot saved safely:\n%s" % out) if out else "Snapshot creation failed — check free HDD/USB/flash space."
+            self.session.open(MessageBox, msg, MessageBox.TYPE_INFO if out else MessageBox.TYPE_WARNING, timeout=5)
+            self.updateInspector()
+            return
+        if act == "revert_skin":
+            cmd = build_revert_skin_guard_cmd()
+            self._pending_needs_gui_restart = True
+            self._pending_reload_name = "Safe Skin Guard"
+            self._last_install_rc = 0
+            self.runConsoleCmd("mizou1984 — Safe Skin Guard Revert", cmd, self.onMaintenanceFinished)
+            return
+        if act == "restore" and val:
+            self._pending_snap_restore = val
+            self.session.openWithCallback(
+                self.confirmRollbackSnap,
+                MessageBox,
+                "Restore snapshot archive:\n%s\n\nYour saved plugin/skin/settings will be restored. Continue?" % val,
+                MessageBox.TYPE_YESNO,
+            )
+
+    def confirmRollbackSnap(self, answer):
+        fp = getattr(self, "_pending_snap_restore", None)
+        self._pending_snap_restore = None
+        if not answer or not fp:
+            return
+        cmd = build_restore_snapshot_cmd(fp)
+        self._pending_needs_gui_restart = True
+        self._pending_reload_name = "Snapshot Rollback"
+        self._last_install_rc = 0
+        self.runConsoleCmd("mizou1984 — Restoring Snapshot", cmd, self.onMaintenanceFinished)
+
     def handleBackupAction(self, plugin):
         pid = plugin.get("id", "")
         if pid == "backup-jakitaki-pack-hub":
@@ -15698,6 +16495,8 @@ class Mizou1984StoreScreen(Screen):
             act = sel[1]
             if act == "live_cam":
                 self.openLiveCamMonitor()
+            elif act == "snapshots_guard":
+                self.openSnapshotsMenu()
             elif act == "smart_swap":
                 self.openSmartSwapMenu()
             elif act == "batch_stack":
@@ -15742,6 +16541,20 @@ class Mizou1984StoreScreen(Screen):
             )
         elif self.mode == "plugins":
             plugin = sel[1]
+            if plugin.get("id") == "__update_mizou_suite__":
+                suite_items = [p for p in self.catalog if p.get("id") in MIZOU_SUITE_IDS]
+                if not suite_items:
+                    self.session.open(MessageBox, "No mizouh1984 Suite plugins found in catalog.", MessageBox.TYPE_INFO, timeout=4)
+                    return
+                create_preinstall_snapshot("mizou_suite", "panels")
+                for it in suite_items:
+                    register_installed_plugin(it["id"])
+                cmd = build_batch_install_cmd(suite_items)
+                self._pending_needs_gui_restart = True
+                self._pending_reload_name = "mizouh1984 Suite (%d)" % len(suite_items)
+                self._last_install_rc = 1
+                self.runConsoleCmd("Updating ALL mizouh1984 Suite (%d Plugins)" % len(suite_items), cmd, self.onInstallFinished)
+                return
             if plugin.get("id") in LIVE_IMAGE_IDS:
                 self.openImageBrowser(plugin)
                 return
@@ -15751,19 +16564,17 @@ class Mizou1984StoreScreen(Screen):
             if plugin.get("id") in INTERACTIVE_AUTO_PICON_IDS:
                 self.openAutoPiconWizard()
                 return
-            free_mb = get_free_flash_mb("/", force=True)
-            heavy_cats = ("skins", "picons_feeds", "bootlogos", "multiboot", "panels", "images")
-            min_mb = 25 if plugin.get("category") in heavy_cats else 15
-            if free_mb is not None and free_mb < float(min_mb):
-                self.pending_install_plugin = plugin
+            c_badge, c_state, _cw, _cb = get_plugin_compat_info(plugin)
+            if c_state == "bad":
+                self.pending_compat_plugin = plugin
                 self.session.openWithCallback(
-                    self.confirmLowFlashInstall,
+                    self.confirmCompatForceInstall,
                     MessageBox,
-                    self.t("flash_low_warn") % (free_mb, min_mb, to_e2_str(plugin.get("name", plugin.get("id", "")))),
+                    self.t("compat_gate_warn") % (c_badge, to_e2_str(plugin.get("name", plugin.get("id", ""))), BOX_IMAGE_ID.upper(), BOX_PY_SHORT, BOX_ARCH_SHORT),
                     MessageBox.TYPE_YESNO,
                 )
                 return
-            self._executePluginInstall(plugin)
+            self._continueInstallWithFlashCheck(plugin)
         elif self.mode == "image_brands":
             if sel[1]:
                 self.openImageBrand(sel[1])
@@ -15815,6 +16626,27 @@ class Mizou1984StoreScreen(Screen):
                 MessageBox.TYPE_YESNO,
             )
 
+    def confirmCompatForceInstall(self, answer):
+        plugin = getattr(self, "pending_compat_plugin", None)
+        self.pending_compat_plugin = None
+        if answer and plugin:
+            self._continueInstallWithFlashCheck(plugin)
+
+    def _continueInstallWithFlashCheck(self, plugin):
+        free_mb = get_free_flash_mb("/", force=True)
+        heavy_cats = ("skins", "picons_feeds", "bootlogos", "multiboot", "panels", "images")
+        min_mb = 25 if plugin.get("category") in heavy_cats else 15
+        if free_mb is not None and free_mb < float(min_mb):
+            self.pending_install_plugin = plugin
+            self.session.openWithCallback(
+                self.confirmLowFlashInstall,
+                MessageBox,
+                self.t("flash_low_warn") % (free_mb, min_mb, to_e2_str(plugin.get("name", plugin.get("id", "")))),
+                MessageBox.TYPE_YESNO,
+            )
+            return
+        self._executePluginInstall(plugin)
+
     def confirmLowFlashInstall(self, answer):
         plugin = getattr(self, "pending_install_plugin", None)
         self.pending_install_plugin = None
@@ -15824,6 +16656,8 @@ class Mizou1984StoreScreen(Screen):
     def _executePluginInstall(self, plugin):
         pid = plugin["id"]
         cat = plugin.get("category", "")
+        if cat in ("skins", "panels", "plugins_hub", "iptv", "epg_subtitles", "system_tools") or pid in MIZOU_SUITE_IDS:
+            create_preinstall_snapshot(plugin, cat)
         register_installed_plugin(pid)
         cmd = to_e2_str(plugin["cmd_dpkg"] if IS_DREAMOS else plugin["cmd_opkg"])
         stripped_cmd = cmd.strip()
@@ -15971,6 +16805,17 @@ def _check_boot_crash_alert():
             wf.write(sig)
         prefs = load_panel_settings()
         diag = analyze_crash_log_file(newest_fp, newest_fn, newest_mtime, newest_kb, prefs.get("lang", DEFAULT_LANG))
+        if diag.get("crash_type") == "skin":
+            guard = _load_skin_guard()
+            if guard and (time.time() - float(guard.get("ts", 0))) < (24.0 * 3600.0):
+                reverted_to = _revert_skin_guard_silent()
+                Notifications.AddNotification(
+                    MessageBox,
+                    "mizou1984 Safe Skin Guard detected a SkinError crash (%s) and automatically restored your previous skin: %s.\n\nRestart Enigma2 GUI if needed." % (newest_fn, to_e2_str(reverted_to)),
+                    type=MessageBox.TYPE_INFO,
+                    timeout=14,
+                )
+                return
         msg = tr_text(prefs.get("lang", DEFAULT_LANG), "boot_crash_alert") % (newest_fn, to_e2_str(diag.get("culprit", "Unknown")))
         Notifications.AddNotificationWithCallback(
             _on_boot_crash_reply,
@@ -16029,7 +16874,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.0.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.1.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -16055,19 +16900,28 @@ fi
 # Silent background Store self-update (no account info shown on TV)
 CB_TS=$(date +%s 2>/dev/null || echo 1)
 LOCAL_STORE_VER=$(cat "$STORE_VER_FILE" 2>/dev/null | tr -d '\r\n ')
-REMOTE_STORE_VER=$(wget -q --no-check-certificate -O - "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
+REMOTE_STORE_VER=$(wget -q --no-check-certificate -O - "https://raw.githubusercontent.com/mizouh1984/E2Store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
 if [ -z "$REMOTE_STORE_VER" ] && command -v curl >/dev/null 2>&1; then
-  REMOTE_STORE_VER=$(curl -fsSLk "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
+  REMOTE_STORE_VER=$(curl -fsSLk "https://raw.githubusercontent.com/mizouh1984/E2Store/main/version.txt?t=$CB_TS" 2>/dev/null | tr -d '\r\n ')
 fi
 
+IS_REMOTE_NEWER=0
 if [ -n "$REMOTE_STORE_VER" ] && [ "$REMOTE_STORE_VER" != "$LOCAL_STORE_VER" ]; then
+  if command -v python3 >/dev/null 2>&1; then
+    IS_REMOTE_NEWER=$(python3 -c 'import sys,re; p=lambda s: tuple([int(x) for x in re.findall("[0-9]+",s)]+[0,0,0])[:4]; print(1 if p(sys.argv[1])>p(sys.argv[2]) else 0)' "$REMOTE_STORE_VER" "$LOCAL_STORE_VER" 2>/dev/null || echo 0)
+  elif command -v python >/dev/null 2>&1; then
+    IS_REMOTE_NEWER=$(python -c 'import sys,re; p=lambda s: tuple([int(x) for x in re.findall("[0-9]+",s)]+[0,0,0])[:4]; print(1 if p(sys.argv[1])>p(sys.argv[2]) else 0)' "$REMOTE_STORE_VER" "$LOCAL_STORE_VER" 2>/dev/null || echo 0)
+  fi
+fi
+
+if [ "$IS_REMOTE_NEWER" = "1" ]; then
   log "New mizou1984 Store update available ($LOCAL_STORE_VER -> $REMOTE_STORE_VER). Updating silently..."
   rm -f /tmp/mizou1984_selfupdate.sh /tmp/mizou1984_selfupdate.clean
   if command -v curl >/dev/null 2>&1; then
-    curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/installer.sh?t=$CB_TS" -o /tmp/mizou1984_selfupdate.sh 2>/dev/null
+    curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh?t=$CB_TS" -o /tmp/mizou1984_selfupdate.sh 2>/dev/null
   fi
   if [ ! -s /tmp/mizou1984_selfupdate.sh ]; then
-    wget -q --no-check-certificate "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/installer.sh?t=$CB_TS" -O /tmp/mizou1984_selfupdate.sh 2>/dev/null
+    wget -q --no-check-certificate "https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh?t=$CB_TS" -O /tmp/mizou1984_selfupdate.sh 2>/dev/null
   fi
   if [ -s /tmp/mizou1984_selfupdate.sh ]; then
     tr -d '\015' < /tmp/mizou1984_selfupdate.sh > /tmp/mizou1984_selfupdate.clean 2>/dev/null && mv -f /tmp/mizou1984_selfupdate.clean /tmp/mizou1984_selfupdate.sh
@@ -16079,15 +16933,32 @@ if [ -n "$REMOTE_STORE_VER" ] && [ "$REMOTE_STORE_VER" != "$LOCAL_STORE_VER" ]; 
       log "mizou1984 Store updated silently to v$REMOTE_STORE_VER."
     else
       log "installer.sh version ($DL_VER) != version.txt ($REMOTE_STORE_VER); trying direct plugin.py fallback..."
-      rm -f /tmp/mizou1984_plugin_new.py
-      (curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/plugin.py?t=$CB_TS" -o /tmp/mizou1984_plugin_new.py 2>/dev/null || wget -q --no-check-certificate "https://raw.githubusercontent.com/mizou1984-store/e2-store/main/plugin.py?t=$CB_TS" -O /tmp/mizou1984_plugin_new.py 2>/dev/null)
-      if [ -s /tmp/mizou1984_plugin_new.py ] && grep -q 'Mizou1984StoreScreen' /tmp/mizou1984_plugin_new.py 2>/dev/null; then
-        tr -d '\015' < /tmp/mizou1984_plugin_new.py > /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.py
-        rm -rf /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/__pycache__ /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyc /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyo
-        echo "$REMOTE_STORE_VER" > "$STORE_VER_FILE"
-        log "Updated plugin.py directly to v$REMOTE_STORE_VER."
+      rm -f /tmp/mizou1984_plugin_new.py /tmp/mizou1984_plugin_new.clean
+      (curl -fsSLk -H "Cache-Control: no-cache" "https://raw.githubusercontent.com/mizouh1984/E2Store/main/plugin.py?t=$CB_TS" -o /tmp/mizou1984_plugin_new.py 2>/dev/null || wget -q --no-check-certificate "https://raw.githubusercontent.com/mizouh1984/E2Store/main/plugin.py?t=$CB_TS" -O /tmp/mizou1984_plugin_new.py 2>/dev/null)
+      if [ -s /tmp/mizou1984_plugin_new.py ] && grep -q 'Mizou1984StoreScreen' /tmp/mizou1984_plugin_new.py 2>/dev/null && grep -q 'def Plugins' /tmp/mizou1984_plugin_new.py 2>/dev/null; then
+        tr -d '\015' < /tmp/mizou1984_plugin_new.py > /tmp/mizou1984_plugin_new.clean
+        PY_OK=0
+        if command -v python3 >/dev/null 2>&1; then
+          python3 -W error -m py_compile /tmp/mizou1984_plugin_new.clean >/dev/null 2>&1 && PY_OK=1
+        elif command -v python >/dev/null 2>&1; then
+          python -m py_compile /tmp/mizou1984_plugin_new.clean >/dev/null 2>&1 && PY_OK=1
+        else
+          PY_OK=1
+        fi
+        if [ "$PY_OK" -eq 1 ]; then
+          mv -f /tmp/mizou1984_plugin_new.clean /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.py
+          chmod 644 /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.py
+          rm -rf /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/__pycache__ /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyc /usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/*.pyo
+          if [ -d "/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store" ] && [ ! -L "/usr/lib64" ]; then
+            rm -rf /usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store 2>/dev/null || true
+          fi
+          echo "$REMOTE_STORE_VER" > "$STORE_VER_FILE"
+          log "Updated & verified plugin.py directly to v$REMOTE_STORE_VER."
+        else
+          log "Direct plugin.py failed py_compile safety check — keeping current plugin.py intact."
+        fi
       fi
-      rm -f /tmp/mizou1984_selfupdate.sh /tmp/mizou1984_plugin_new.py
+      rm -f /tmp/mizou1984_selfupdate.sh /tmp/mizou1984_plugin_new.py /tmp/mizou1984_plugin_new.clean /tmp/mizou1984_plugin_new.clean.pyc 2>/dev/null || true
     fi
   fi
 fi
@@ -18117,9 +18988,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "satmaster-pro")
       API_URL="https://api.github.com/repos/mizouh1984/SatMaster-Pro-mizou1984/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk'
-      CMD_DPKG='rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.0/enigma2-plugin-extensions-satmasterpro_3.5.0_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo "[mizou1984] SatMaster Pro v3.5.0 installed!"'
-      PLUGIN_NAME="SatMaster Pro mizou1984 v3.5.0"
+      CMD_OPKG='rm -f /tmp/satmasterpro.ipk && (wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/satmasterpro.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/satmasterpro.ipk && rm -f /tmp/satmasterpro.ipk'
+      CMD_DPKG='rm -rf /tmp/sm_ext && mkdir -p /tmp/sm_ext && (wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/download/v3.5.1/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || wget --no-check-certificate -q -O /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk || curl -fsSLk -o /tmp/sm_ext/sm.ipk https://github.com/mizouh1984/SatMaster-Pro-mizou1984/releases/latest/download/enigma2-plugin-extensions-satmasterpro_3.5.1_all.ipk) && (cd /tmp/sm_ext && ar -x sm.ipk && (tar -xzf data.tar.gz -C / 2>/dev/null || tar -xf data.tar.* -C /)) && mkdir -p /etc/enigma2/satmaster_backups && rm -rf /tmp/sm_ext && echo "[mizou1984] SatMaster Pro v3.5.1 installed!"'
+      PLUGIN_NAME="SatMaster Pro mizou1984 v3.5.1"
       ;;
     "epg-translator-ai-mizouh1984")
       API_URL="https://api.github.com/repos/mizouh1984/epg-translator-ai-mizouh1984/commits?per_page=1"
@@ -18154,7 +19025,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.0.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.1.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -18212,14 +19083,14 @@ elif command -v python >/dev/null 2>&1; then
   python -m py_compile "$PLUGIN_DIR/plugin.py" 2>/dev/null || true
 fi
 
-# Mirror to /usr/lib64 only if it is a separate non-symlink Enigma2 plugin directory
-if [ -d "/usr/lib64/enigma2/python/Plugins/Extensions" ] && [ ! -L "/usr/lib64" ] && [ "$(readlink -f /usr/lib64/enigma2/python/Plugins/Extensions 2>/dev/null)" != "$(readlink -f /usr/lib/enigma2/python/Plugins/Extensions 2>/dev/null)" ]; then
-  cp -a "$PLUGIN_DIR" "$PLUGIN_DIR64" 2>/dev/null || true
+# Ensure /usr/lib64 never holds a duplicate copy (causes double plugin warning in EGAMI/OE-A)
+if [ -d "$PLUGIN_DIR64" ] && [ ! -L "/usr/lib64" ] && [ "$(readlink -f "$PLUGIN_DIR64" 2>/dev/null)" != "$(readlink -f "$PLUGIN_DIR" 2>/dev/null)" ]; then
+  rm -rf "$PLUGIN_DIR64" 2>/dev/null || true
 fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 7.0.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 7.1.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -18239,7 +19110,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-7.0.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-7.1.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -18247,7 +19118,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-7.0.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-7.1.0}..."
 sync
 sleep 1
 
