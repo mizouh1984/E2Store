@@ -1,34 +1,37 @@
-<div align="center">
+# 🚀 E2Store (`mizou1984store`) — v7.1.0
 
-# 🛰️ Mizou1984 E2Store — Enigma2 All-in-One Panel
-
-<p align="center">
-  <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/total?style=for-the-badge&logo=github&label=Total%20Downloads&color=007ec6" alt="Total Downloads" />
-  <a href="https://github.com/mizouh1984/E2Store/releases/latest">
-    <img src="https://img.shields.io/github/v/release/mizouh1984/E2Store?style=for-the-badge&label=LATEST%20VERSION&color=2ea44f" alt="Latest Release" />
-  </a>
-  <img src="https://img.shields.io/github/downloads/mizouh1984/E2Store/latest/total?style=for-the-badge&label=Latest%20Downloads&color=orange" alt="Release Downloads" />
-  <br>
-  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/E2Store-latest.ipk">
-    <img src="https://img.shields.io/badge/DOWNLOAD-.IPK%20(OpenATV%20%7C%20OpenPLi)-0284c7?style=for-the-badge&logo=linux&logoColor=white" alt="Download IPK" />
-  </a>
-  <a href="https://github.com/mizouh1984/E2Store/releases/latest/download/E2Store-latest.deb">
-    <img src="https://img.shields.io/badge/DOWNLOAD-.DEB%20(Dreambox%20%7C%20DreamOS)-8b5cf6?style=for-the-badge&logo=debian&logoColor=white" alt="Download DEB" />
-  </a>
-  <br>
-  <img src="https://img.shields.io/badge/FLASH%20SPACE%20GUARD-ACTIVE-16a34a?style=for-the-badge&logo=shield&logoColor=white" alt="Flash Guard" />
-  <img src="https://img.shields.io/badge/PYTHON-2.7%20%26%203.x-0284c7?style=for-the-badge&logo=python&logoColor=white" alt="Python Support" />
-  <img src="https://img.shields.io/badge/PACKAGES-IPK%20%26%20DEB-d97706?style=for-the-badge&logo=linux&logoColor=white" alt="Formats" />
-</p>
-
-**البانل الشامل لأجهزة Enigma2 — تحميل الصور الرسمية، الإضافات، السيرفرات، القنوات، التنظيف العميق، وصيانة النظام مباشرة من التلفاز**
-
-</div>
+**E2Store** is a modern, all-in-one Enigma2 plugin, skin, softcam, and live image browser panel designed for maximum stability, fast updates, and smart receiver maintenance.
 
 ---
 
-### 🚀 أمر التثبيت المباشر (Telnet / SSH Installation)
+## ✨ What's New in v7.1.0
 
-للتثبيت أو التحديث التلقائي المباشر على جهازك (Vu+, Novaler, Dreambox وغيرها)، انسخ الأمر التالي والصقه في برنامج **PuTTY** أو **Terminal**:
+### 🆕 New Features & Official Suite Hub
+* **SatMaster Pro mizou1984 v3.5.1** added directly to the store.
+* **mizouh1984 Official Suite Hub:** Manage and update all official mizouh1984 plugins with **1-Click Update All**.
+* **jsDelivr CDN Mirrors:** Faster, more reliable package delivery and update checks without server downtime.
 
-wget -qO- https://raw.githubusercontent.com/mizouh1984/E2Store/main/installer.sh | sh
+### 🛠️ Stability & EGAMI Fixes
+* **Duplicate `/usr/lib64` Cleanup:** Automatic detection and cleanup of conflicting library files.
+* **`--force-reinstall` IPK Upgrade Fix:** Ensures smooth package upgrades over older versions without `opkg` conflicts.
+* **Atomic `py_compile` Verification:** Verifies Python bytecode integrity during auto-updates to prevent crashes or bootloops.
+
+### 🧹 Proactive Maintenance
+* **Smart Flash Cleaner:** Safely clears `opkg`/`apt` caches, EPG cache, extra bootlogos, and old crash logs to free up flash memory.
+* **Uninstall Orphan Config Prompt:** Automatically asks whether to remove leftover configuration files when uninstalling a plugin.
+* **Pre-Install Compatibility Gate:** Checks receiver compatibility before installing packages to protect your image.
+
+### 📱 QR Web Panel & Safety
+* **Live Telemetry:** Real-time monitoring of **Flash / RAM / Swap** usage and active **Softcam** status.
+* **Phone File Upload:** Upload `.ipk` packages, channel lists, and softcam configs directly from your smartphone browser.
+* **Pre-Update Snapshots:** Automatic safety snapshots created before major updates.
+* **Safe Skin Guard:** Protects your Enigma2 GUI from crashing if an incompatible skin is applied.
+
+---
+
+## 📦 Installation
+
+Run the following command via **Telnet / SSH** on your Enigma2 receiver:
+
+```bash
+wget -qO- [https://raw.githubusercontent.com/mizouh1984/mizou1984store/main/installer.sh](https://raw.githubusercontent.com/mizouh1984/mizou1984store/main/installer.sh) | sh
