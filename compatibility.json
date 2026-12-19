@@ -1,7 +1,7 @@
 {
   "schema": "mizou1984-compat-v1",
-  "version": "7.1.0",
-  "updated_at": "2026-12-17",
+  "version": "7.2.0",
+  "updated_at": "2026-12-19",
   "plugins": {
     "ajpanel": {
       "py": [
@@ -5833,6 +5833,80 @@
       "by_image": {}
     },
     "mizou1984backup": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "ciefp-ai-assistant": {
+      "py": [
+        "py3",
+        "py2"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3/Py2 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "backup-hdsatelit-ready": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": "all",
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "skyblue-audio-pro-v2": {
+      "py": [
+        "py3"
+      ],
+      "arch": [
+        "all",
+        "arm",
+        "aarch64",
+        "mips"
+      ],
+      "images": [
+        "openatv",
+        "openpli",
+        "openbh",
+        "egami",
+        "pure2",
+        "openspa",
+        "openvix"
+      ],
+      "badge": "Py3 / ALL",
+      "works": 0,
+      "broken": 0,
+      "by_image": {}
+    },
+    "soundstream-v48": {
       "py": [
         "py3",
         "py2"

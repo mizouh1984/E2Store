@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "7.1.0",
-  "updated_at": "2026-12-17",
+  "store_version": "7.2.0",
+  "updated_at": "2026-12-19",
   "changelog": [
-    "NEW (v7.1.0): Added SatMaster Pro mizou1984 v3.5.1 + mizouh1984 Official Suite Hub (1-Click Update All) & jsDelivr CDN Mirrors",
-    "STABILITY & EGAMI FIX (v7.1.0): Duplicate /usr/lib64 cleanup, --force-reinstall IPK upgrade fix, atomic py_compile verification on auto-updates",
-    "PROACTIVE MAINTENANCE (v7.1.0): Smart Flash Cleaner (opkg/apt, EPG cache, extra bootlogos, old crash logs), Uninstall Orphan Config Prompt & Pre-Install Compat Gate",
-    "QR WEB PANEL & SAFETY (v7.1.0): Live Flash/RAM/Swap/Softcam telemetry, Phone File Upload (.ipk/Channels/Softcam), Pre-Update Snapshots & Safe Skin Guard"
+    "NEW (v7.2.0): Crystal Glass 4K / WQHD luxury skin + Live Quality Switcher (Auto / 4K UHD / WQHD / FHD / HD) across all 6 layouts",
+    "CLOUD VAULT FIX (v7.2.0): Exact 24-char device_id (MIZOU-XXXXXXXX), X-Device-ID Worker protocol, 300s curl+urllib timeout & bundled cloud_restore.py",
+    "CATALOG & FIXES (v7.2.0): Fixed EPG PRO v3.0.0 installer, updated mizou1984backup v1.4.1, EPG Translator AI v1.1.9, Quran v3.5.4 & Sky Blue Store v0.9.10",
+    "NEW PLUGINS & BACKUPS (v7.2.0): Added CiefpAI Assistant v1.0, HDSatelit 0.8.0 Official Hub, SkyBlue Audio PRO v2.0 & SoundStream v4.8"
   ],
   "plugins": [
     {
@@ -143,6 +143,21 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
       "restart": true
+    },
+    {
+      "id": "backup-hdsatelit-ready",
+      "name": "[Ready Backup] HDSatelit 0.8.0 Official Image Hub",
+      "developer": "HD Satelit & PKTeam zukonMOD",
+      "category": "backup",
+      "version": "0.8.0",
+      "size": "Live Hub",
+      "family": "",
+      "family_title": "",
+      "description": "[Ready Backup] HDSatelit 0.8.0 Official Image Hub by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "source_url": "https://stb.hdsatelit.com/en/receptoare/",
+      "cmd_opkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/\" && (mkdir -p /media/hdd/images && curl -fsSLk --max-time 15 https://stb.hdsatelit.com/en/changelog/ | head -n 5 || true)",
+      "cmd_dpkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/\"",
+      "restart": false
     },
     {
       "id": "backup-ready-openatv-settings",
@@ -922,6 +937,21 @@
       "source_url": "https://github.com/ciefp/CiefpsettingsPanel",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "ciefp-ai-assistant",
+      "name": "CiefpAI Assistant v1.0 (Groq AI & Local EPG)",
+      "developer": "Pavel Čief (Ciefp / CIFP)",
+      "category": "plugins_hub",
+      "version": "1.0",
+      "size": "1.1 MB",
+      "family": "",
+      "family_title": "",
+      "description": "CiefpAI Assistant v1.0 (Groq AI & Local EPG) by Pavel Čief (Ciefp / CIFP) — Auto-updated directly from official developer source.",
+      "source_url": "https://github.com/ciefp/CiefpAIAssistant",
+      "cmd_opkg": "SKIP_REBOOT=1 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh",
+      "cmd_dpkg": "SKIP_REBOOT=1 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh",
       "restart": true
     },
     {
@@ -1721,32 +1751,32 @@
     },
     {
       "id": "epg-pro-mizouh1984",
-      "name": "EPG PRO mizou1984 v12.11",
+      "name": "EPG PRO mizouh1984 v3.0.0",
       "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
       "category": "epg_subtitles",
-      "version": "12.11",
-      "size": "85 KB",
+      "version": "3.0.0",
+      "size": "92 KB",
       "family": "",
       "family_title": "",
-      "description": "EPG PRO mizou1984 v12.11 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
+      "description": "EPG PRO mizouh1984 v3.0.0 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
       "source_url": "https://github.com/mizouh1984/epg-pro-mizouh1984",
-      "cmd_opkg": "rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
-      "cmd_dpkg": "rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
+      "cmd_opkg": "rm -rf /tmp/epg-pro-mizou.ipk /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (opkg remove --force-depends enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
+      "cmd_dpkg": "rm -rf /tmp/epg-pro-mizou.deb /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (dpkg --purge --force-all enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
       "restart": true
     },
     {
       "id": "epg-translator-ai-mizouh1984",
-      "name": "Epg Translator AI mizouh1984 v1.1.7",
+      "name": "Epg Translator AI mizouh1984 v1.1.9",
       "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
       "category": "epg_subtitles",
-      "version": "1.1.7",
-      "size": "48 KB",
+      "version": "1.1.9",
+      "size": "54 KB",
       "family": "",
       "family_title": "",
-      "description": "Epg Translator AI mizouh1984 v1.1.7 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
+      "description": "Epg Translator AI mizouh1984 v1.1.9 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
       "source_url": "https://github.com/mizouh1984/epg-translator-ai-mizouh1984",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
-      "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
+      "cmd_opkg": "rm -f /tmp/epgtrans-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || curl -fsSLk -o /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-mizou.ipk && rm -f /tmp/epgtrans-mizou.ipk",
+      "cmd_dpkg": "rm -f /tmp/epgtrans-mizou.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb || curl -fsSLk -o /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-mizou.deb && apt-get -f install -y && rm -f /tmp/epgtrans-mizou.deb",
       "restart": true
     },
     {
@@ -2096,17 +2126,17 @@
     },
     {
       "id": "image-hdsatelit",
-      "name": "HDSatelit Image (0.7.8 Live — All Boxes)",
+      "name": "HDSatelit Image (0.8.0 Live — All Boxes)",
       "developer": "HD Satelit & PKTeam zukonMOD",
       "category": "images",
-      "version": "0.7.8",
+      "version": "0.8.0",
       "size": "Live Mirror",
       "family": "",
       "family_title": "",
-      "description": "HDSatelit Image (0.7.8 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
+      "description": "HDSatelit Image (0.8.0 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Auto-updated directly from official developer source.",
       "source_url": "https://stb.hdsatelit.com/en/receptoare/",
-      "cmd_opkg": "echo \"[mizou1984] Open HDSatelit inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/\"",
-      "cmd_dpkg": "echo \"[mizou1984] HDSatelit Official Portal: https://stb.hdsatelit.com/en/receptoare/\"",
+      "cmd_opkg": "echo \"[mizou1984] Open HDSatelit 0.8.0 inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/\"",
+      "cmd_dpkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Portal: https://stb.hdsatelit.com/en/receptoare/\"",
       "restart": false
     },
     {
@@ -2516,17 +2546,17 @@
     },
     {
       "id": "mizou1984backup",
-      "name": "mizou1984backup v1.2.0 (Full Backup & Restore)",
+      "name": "mizou1984backup v1.4.1 (Full Backup & Cloud Vault)",
       "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
       "category": "backup",
-      "version": "1.2.0",
-      "size": "185 KB",
+      "version": "1.4.1",
+      "size": "215 KB",
       "family": "",
       "family_title": "",
-      "description": "mizou1984backup v1.2.0 (Full Backup & Restore) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
+      "description": "mizou1984backup v1.4.1 (Full Backup & Cloud Vault) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Auto-updated directly from official developer source.",
       "source_url": "https://github.com/mizouh1984/mizou1984backup",
-      "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/install.sh -O - | /bin/sh",
-      "cmd_dpkg": "rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb",
+      "cmd_opkg": "rm -f /tmp/mizou1984backup.ipk && (wget --no-check-certificate -q -O /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk || curl -fsSLk -o /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/mizou1984backup.ipk && rm -f /tmp/mizou1984backup.ipk",
+      "cmd_dpkg": "rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb",
       "restart": true
     },
     {
@@ -3199,9 +3229,9 @@
       "family": "",
       "family_title": "",
       "description": "OpenATV Image (8.0 / 8.1 Live — 336+ Boxes) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
-      "source_url": "https://images.mynonpublic.com/openatv/7.5.1/",
-      "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenATV Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX | grep -oE \"openatv-7\\.5\\.1-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://images.mynonpublic.com/openatv/7.5.1/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX\"; fi",
-      "cmd_dpkg": "echo \"[mizou1984] OpenATV Official Portal: https://images.mynonpublic.com/openatv/7.5.1/\"",
+      "source_url": "https://images.mynonpublic.com/openatv/index.php?v=8.0",
+      "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenATV 8.0 Image Fetcher | Box: $BOX | Save: $DIR\"; LINK=$(wget -qO- --no-check-certificate \"https://images.mynonpublic.com/openatv/json/$BOX\" | grep -oE \"https:\\\\/\\\\/images\\.mynonpublic\\.com\\\\/openatv\\\\/8\\.0\\\\/[^\\\"]+\\.zip\" | tail -n 1 | sed \"s#\\\\\\\\/#/#g\"); if [ -z \"$LINK\" ]; then LINK=$(wget -qO- --no-check-certificate \"https://images.mynonpublic.com/openatv/json/$BOX\" | grep -oE \"https:\\\\/\\\\/images\\.mynonpublic\\.com\\\\/openatv\\\\/8\\.[01]\\\\/[^\\\"]+\\.zip\" | tail -n 1 | sed \"s#\\\\\\\\/#/#g\"); fi; if [ -n \"$LINK\" ]; then FILE=$(basename \"$LINK\"); echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"$LINK\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/index.php?v=8.0&open=$BOX\"; fi",
+      "cmd_dpkg": "echo \"[mizou1984] OpenATV 8.0 Official Portal: https://images.mynonpublic.com/openatv/index.php?v=8.0\"",
       "restart": false
     },
     {
@@ -3259,9 +3289,9 @@
       "family": "",
       "family_title": "",
       "description": "OpenHDF Image (7.5 Live — 74+ Boxes) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
-      "source_url": "https://v73.hdfreaks.cc/",
-      "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenHDF Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://v73.hdfreaks.cc/$BOX/ | grep -oE \"openhdf-[0-9A-Za-z._-]+\\.zip\" | tail -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://v73.hdfreaks.cc/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE!\"; else echo \"[mizou1984] Box $BOX: Visit https://v73.hdfreaks.cc/$BOX/\"; fi",
-      "cmd_dpkg": "echo \"[mizou1984] OpenHDF Official Portal: https://v73.hdfreaks.cc/\"",
+      "source_url": "https://v75.hdfreaks.cc/",
+      "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenHDF 7.5 Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://v75.hdfreaks.cc/$BOX/ | grep -oE \"openhdf-7\\.5-[0-9A-Za-z._-]+\\.zip\" | tail -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://v75.hdfreaks.cc/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE!\"; else echo \"[mizou1984] Box $BOX: Visit https://v75.hdfreaks.cc/$BOX/\"; fi",
+      "cmd_dpkg": "echo \"[mizou1984] OpenHDF 7.5 Official Portal: https://v75.hdfreaks.cc/\"",
       "restart": false
     },
     {
@@ -4181,17 +4211,17 @@
     },
     {
       "id": "skybluestore-elfatlawi",
-      "name": "Sky Blue Store (محمد الفتلاوي)",
+      "name": "Sky Blue Store v0.9.10 (محمد الفتلاوي)",
       "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
       "category": "panels",
-      "version": "0.9.10+",
+      "version": "0.9.10",
       "size": "25.5 MB",
       "family": "",
       "family_title": "",
-      "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Auto-updated directly from official developer source.",
-      "source_url": "https://updates.skyblue1.us/e2/",
-      "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ) && [ -n \"$SB_URL\" ] && echo \"[mizou1984] Fetching $SB_URL\" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
-      "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg).\" && exit 1",
+      "description": "Sky Blue Store v0.9.10 (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Auto-updated directly from official developer source.",
+      "source_url": "https://updates.skyblue1.us/",
+      "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ); [ -z \"$SB_URL\" ] && SB_URL=\"https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skybluestore_0.9.10_all.ipk\"; echo \"[mizou1984] Fetching $SB_URL\"; (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
+      "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg). Official portal: https://updates.skyblue1.us/\" && exit 1",
       "restart": true
     },
     {
@@ -4267,6 +4297,21 @@
       "source_url": "https://gitlab.com/eliesat/extensions",
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
+      "restart": true
+    },
+    {
+      "id": "skyblue-audio-pro-v2",
+      "name": "SkyBlue Audio PRO v2.0 (Official Suite)",
+      "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
+      "category": "sports_media",
+      "version": "2.0",
+      "size": "Portal / IPK",
+      "family": "",
+      "family_title": "",
+      "description": "SkyBlue Audio PRO v2.0 (Official Suite) by Mohamed Elfatlawi (محمد الفتلاوي) — Auto-updated directly from official developer source.",
+      "source_url": "https://updates.skyblue1.us/",
+      "cmd_opkg": "rm -f /tmp/skyblue-audio.ipk && (wget --no-check-certificate -q -O /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk || curl -fsSLk -o /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblue-audio.ipk && rm -f /tmp/skyblue-audio.ipk && echo \"[mizou1984] SkyBlue Audio PRO portal (M3U/JSON trial): https://updates.skyblue1.us/\"",
+      "cmd_dpkg": "echo \"[mizou1984] SkyBlue Audio PRO v2.0 requires OE2.0 (opkg). Official portal: https://updates.skyblue1.us/\" && exit 1",
       "restart": true
     },
     {
@@ -4403,6 +4448,21 @@
       "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
       "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
       "restart": false
+    },
+    {
+      "id": "soundstream-v48",
+      "name": "SoundStream v4.8 (IPAudio Multi-Arch Engine)",
+      "developer": "ElieSat (إيلي سات)",
+      "category": "sports_media",
+      "version": "4.8",
+      "size": "Multi-Arch",
+      "family": "",
+      "family_title": "",
+      "description": "SoundStream v4.8 (IPAudio Multi-Arch Engine) by ElieSat (إيلي سات) — Auto-updated directly from official developer source.",
+      "source_url": "https://github.com/zKhadiri/IPAudioPro-Releases-",
+      "cmd_opkg": "((wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))",
+      "cmd_dpkg": "((wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))",
+      "restart": true
     },
     {
       "id": "sub-extractor-lite",

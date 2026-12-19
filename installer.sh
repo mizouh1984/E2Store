@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Official Public Installer (v7.1.0)
+# mizou1984 Exclusive E2 Store — Official Public Installer (v7.2.0)
 # Includes: Full-HD Grid UI (96px Icons) + Mini-TV + Auto-Picon Studio + Batch Install/Remove
 #           + Live Execution Console (Hide-to-TV) + 6 Languages + 10 Themes + 5 Skin Layouts
 # Works on ALL Enigma2 Images (OpenATV, OpenPLi, OpenBH, Egami, PurE2, VTi, DreamOS)
@@ -12,7 +12,7 @@ PLUGIN_DIR64="/usr/lib64/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR="/etc/mizou1984_store"
 
 echo "============================================================"
-echo "  Installing mizou1984 E2 Store v7.1.0 (mizou1984 Exclusive)"
+echo "  Installing mizou1984 E2 Store v7.2.0 (mizou1984 Exclusive)"
 echo "  Flash & RAM Guard + Live Version + System Cleaner + Doctor"
 echo "============================================================"
 
@@ -25,6 +25,12 @@ if [ -n "$FREE_MB" ] && [ "$FREE_MB" -lt 4 ]; then
 fi
 [ -n "$FREE_MB" ] && echo "[mizou1984] Internal Flash Free: ${FREE_MB} MB (OK)"
 
+CLOUD_RESTORE_BAK="/tmp/mizou1984_cloud_restore.py.bak"
+rm -f "$CLOUD_RESTORE_BAK"
+if [ -f "$PLUGIN_DIR/cloud_restore.py" ]; then
+  cp -f "$PLUGIN_DIR/cloud_restore.py" "$CLOUD_RESTORE_BAK" 2>/dev/null || true
+fi
+
 rm -rf "$PLUGIN_DIR"
 if [ -d "/usr/lib64/enigma2/python/Plugins/Extensions" ] && [ ! -L "/usr/lib64" ]; then
   rm -rf "$PLUGIN_DIR64"
@@ -32,7 +38,7 @@ fi
 mkdir -p "$PLUGIN_DIR" "$STATE_DIR"
 rm -f "$STATE_DIR/github.conf"
 touch "$PLUGIN_DIR/__init__.py" "$STATE_DIR/installed.list" "$STATE_DIR/upstream_sha.db"
-echo "7.1.0" > "$STATE_DIR/store_version.txt"
+echo "7.2.0" > "$STATE_DIR/store_version.txt"
 
 cat << 'EOF_MIZOU1984_ICON' > /tmp/mizou1984_icon.b64
 iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAACvlBMVEUEChYFDRkEEB0LDBIJEB0I
@@ -298,7 +304,7 @@ rm -f /tmp/mizou1984_icon.b64
 cat << 'EOF_MIZOU1984_PY' > "$PLUGIN_DIR/plugin.py"
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.1.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.2.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -333,6 +339,10 @@ except ImportError:
 
 from Plugins.Plugin import PluginDescriptor
 from Screens.Screen import Screen
+try:
+    from Screens.InputBox import InputBox
+except Exception:
+    InputBox = None
 from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.Console import Console
@@ -367,14 +377,23 @@ try:
 except Exception:
     from enigma import getDesktop, eTimer
     eConsoleAppContainer = None
+try:
+    from .cloud_restore import check_cloud_backup, download_and_restore
+except Exception:
+    try:
+        from cloud_restore import check_cloud_backup, download_and_restore
+    except Exception:
+        check_cloud_backup = None
+        download_and_restore = None
 
-PLUGIN_VERSION = "7.1.0"
+PLUGIN_VERSION = "7.2.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
 DEFAULT_LANG = "en"
 DEFAULT_THEME = "midnight_cyan"
 DEFAULT_LAYOUT = "fhd_grid_tv"
+DEFAULT_RESOLUTION = "auto"
 
 IS_DREAMOS = os.path.exists("/var/lib/dpkg/status")
 DESKTOP_WIDTH = getDesktop(0).size().width()
@@ -437,6 +456,17 @@ PANEL_LANGUAGES = [
 ]
 
 PANEL_THEMES = {
+    "crystal_glass_4k": {
+        "name": "Crystal Glass 4K (Luxury)",
+        "bg": "#030814",
+        "bar": "#0b162c",
+        "panel": "#10203d",
+        "border": "#38bdf8",
+        "accent": "#d4af37",
+        "accent_light": "#7dd3fc",
+        "text": "#f8fbff",
+        "muted": "#b8cce6",
+    },
     "midnight_cyan": {
         "name": "Midnight Cyan",
         "bg": "#070d19",
@@ -550,6 +580,7 @@ PANEL_THEMES = {
 }
 
 PANEL_THEME_ORDER = [
+    "crystal_glass_4k",
     "midnight_cyan",
     "emerald_matrix",
     "crimson_sport",
@@ -563,11 +594,20 @@ PANEL_THEME_ORDER = [
 ]
 
 PANEL_LAYOUTS = [
+    ("luxury_glass_4k", "Luxury Glass 4K / WQHD (Crystal Frosted + Gold + Mini-TV)"),
     ("fhd_grid_tv", "Full-HD Grid + Mini-TV (Icons & Live Telemetry)"),
     ("aurora_dock", "Aurora Studio Dock (Modern Sidebar + Top Hero)"),
     ("classic_split", "Classic Split (List Left / Details Right)"),
     ("mirror_split", "Mirror Split (Details Left / List Right)"),
     ("cinema_wide", "Cinema Wide (Full-Width List + Bottom Bar)"),
+]
+
+PANEL_RESOLUTIONS = [
+    ("auto", "Auto (Detect Receiver Resolution)"),
+    ("uhd_4k", "4K UHD (3840x2160)"),
+    ("wqhd", "WQHD 2K+ (2560x1440)"),
+    ("fhd", "Full HD (1920x1080)"),
+    ("hd", "HD Ready (1280x720)"),
 ]
 
 TRANSLATIONS = {
@@ -650,6 +690,7 @@ TRANSLATIONS = {
         "m_lang": "6. Panel Language  [%s]",
         "m_theme": "7. Panel Color Theme  [%s]",
         "m_layout": "8. Panel Skin Layout  [%s]",
+        "m_resolution": "8B. Display Quality / Resolution  [%s]",
         "m_update": "9. Check Store Update",
         "m_upgrade": "10. System Feed Upgrade (opkg / apt)",
         "m_restart_gui": "11. Restart Enigma2 GUI",
@@ -657,6 +698,7 @@ TRANSLATIONS = {
         "choose_lang": "Select Panel Language",
         "choose_theme": "Select Panel Color Theme (Instant Apply)",
         "choose_layout": "Select Panel Skin Layout (Instant Apply)",
+        "choose_resolution": "Select Skin Quality (Auto / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "Quick Filter — Jump to Plugins",
         "filter_title": "Filtered: %s (%d)",
         "restart_confirm": "Restart Enigma2 GUI now?\n\nActive recordings may be interrupted briefly.",
@@ -730,6 +772,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "mizou1984 Crash Guard detected a new Enigma2 crash log:\n%s\n\nCulprit: %s\nOpen AI Crash Doctor to fix this issue now?",
         "cat_mizou_suite": "mizouh1984 Official Suite (6 Plugins + 1-Click Update All)",
         "care_snapshots": "Quick Snapshots, Rollback & Safe Skin Guard",
+        "care_cloud_vault": "Cloud Vault Restore (Download & Decrypt via PIN)",
+        "m_cloud_restore": "0H. Restore from Cloud (Cloud Vault)",
         "uninstall_orphan_ask": "Removed %s successfully!\n\nDo you also want to clean its leftover config files/settings in /etc/enigma2 (%d folder/file(s), %d setting key(s))?",
         "compat_gate_warn": "COMPATIBILITY WARNING (%s)!\n\nPlugin: %s\nYour Box: %s | %s | %s\n\nInstalling an incompatible package may freeze Enigma2 or trigger a Green Screen.\nInstall anyway?",
     },
@@ -812,6 +856,7 @@ TRANSLATIONS = {
         "m_lang": "6. Langue du Panel  [%s]",
         "m_theme": "7. Couleur / Thème du Panel  [%s]",
         "m_layout": "8. Skin / Disposition du Panel  [%s]",
+        "m_resolution": "8B. Qualité d'affichage / Résolution  [%s]",
         "m_update": "9. Vérifier Mise à Jour du Store",
         "m_upgrade": "10. Mise à Jour Système (opkg / apt)",
         "m_restart_gui": "11. Redémarrer Interface Enigma2 (GUI)",
@@ -819,6 +864,7 @@ TRANSLATIONS = {
         "choose_lang": "Choisir la langue du Panel",
         "choose_theme": "Choisir la couleur du Panel (Application immédiate)",
         "choose_layout": "Choisir le Skin du Panel (Application immédiate)",
+        "choose_resolution": "Choisir la qualité du Skin (Auto / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "Filtre Rapide — Accès Direct",
         "filter_title": "Filtre : %s (%d)",
         "restart_confirm": "Redémarrer l'interface Enigma2 (GUI) maintenant ?",
@@ -861,6 +907,14 @@ TRANSLATIONS = {
         "care_filter": "Filtre Rapide (A-Z / IPTV / Skins / Sport / Coran)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Écran Vert/Bleu)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Nettoyage Flash)",
+        "m_web_remote": "0C. Télécommande Web QR (Port 8899 + IPTV/OSCam)",
+        "m_lcd4linux": "0D. Contrôleur Écran LCD Couleur Lcd4linux",
+        "m_rate_plugin": "0E. Évaluer le Plugin (Fonctionne / Cassé)",
+        "hub_web_lcd": "07. Télécommande Web QR (8899) & Écran Lcd4linux",
+        "hub_web_lcd_desc": "Scannez le QR sur TV pour ouvrir E2Store Web sur mobile (Parcourir, Installer, Crash Logs & Coller IPTV/OSCam) + Contrôleur LCD Lcd4linux.",
+        "care_web_remote": "Serveur Web QR Remote (Port 8899 — Scanner au Mobile)",
+        "care_lcd4linux": "Préréglages & Installateur Écran LCD Lcd4linux",
+        "compat_label": "Compatibilité : %s",
         "batch_install": "Installer Lot (%d)",
         "batch_remove": "Supprimer Lot (%d)",
         "hint_batch": "0/INFO: Sélection [v] (%d)  |  VERT: Exécuter Lot  |  MENU: Réglages",
@@ -884,6 +938,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "mizou1984 Crash Guard a détecté un nouveau crash Enigma2 :\n%s\n\nCause : %s\nOuvrir AI Crash Doctor pour réparer maintenant ?",
         "cat_mizou_suite": "Suite Officielle mizouh1984 (6 Plugins + Maj 1-Clic)",
         "care_snapshots": "Snapshots Rapides, Rollback & Protection Skin",
+        "care_cloud_vault": "Restauration Cloud Vault (Télécharger via PIN)",
+        "m_cloud_restore": "0H. Restaurer depuis le Cloud (Cloud Vault)",
         "uninstall_orphan_ask": "%s supprimé avec succès !\n\nVoulez-vous aussi nettoyer les fichiers de configuration restants dans /etc/enigma2 (%d dossier(s), %d clé(s)) ?",
         "compat_gate_warn": "ALERTE DE COMPATIBILITÉ (%s) !\n\nPlugin : %s\nRécepteur : %s | %s | %s\n\nInstaller un paquet incompatible peut bloquer Enigma2 (Écran Vert).\nForcer l'installation ?",
     },
@@ -966,6 +1022,7 @@ TRANSLATIONS = {
         "m_lang": "6. Panel Dili  [%s]",
         "m_theme": "7. Panel Renk Teması  [%s]",
         "m_layout": "8. Panel Skin Düzeni  [%s]",
+        "m_resolution": "8B. Görüntü Kalitesi / Çözünürlük  [%s]",
         "m_update": "9. Mağaza Güncellemesini Kontrol Et",
         "m_upgrade": "10. Sistem Paket Güncellemesi (opkg / apt)",
         "m_restart_gui": "11. Enigma2 Arayüzünü Yeniden Başlat (GUI)",
@@ -973,6 +1030,7 @@ TRANSLATIONS = {
         "choose_lang": "Panel Dilini Seçin",
         "choose_theme": "Panel Renk Temasını Seçin (Anında Uygulanır)",
         "choose_layout": "Panel Skin Düzenini Seçin (Anında Uygulanır)",
+        "choose_resolution": "Skin Kalitesini Seçin (Auto / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "Hızlı Filtre — Eklentilere Geç",
         "filter_title": "Filtrelendi: %s (%d)",
         "restart_confirm": "Enigma2 arayüzü (GUI) şimdi yeniden başlatılsın mı?",
@@ -1015,6 +1073,14 @@ TRANSLATIONS = {
         "care_filter": "Hızlı Filtre (A-Z / IPTV / Skin / Spor / Kuran)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Yeşil/Mavi Ekran Onarım)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Derin Flash Temizleyici)",
+        "m_web_remote": "0C. QR Web Uzaktan Kontrol (Port 8899 + IPTV/OSCam)",
+        "m_lcd4linux": "0D. Lcd4linux Renkli Ön Panel LCD Kontrolcüsü",
+        "m_rate_plugin": "0E. Eklentiyi Oyla (Çalışıyor / Sorunlu)",
+        "hub_web_lcd": "07. Telefon QR Web Kontrolü (8899) & Lcd4linux LCD",
+        "hub_web_lcd_desc": "TV'deki QR kodu okutarak mobilden E2Store Web açın (Gözat, Yükle, Crash Log & IPTV/OSCam Yapıştır) + Lcd4linux LCD Kontrolü.",
+        "care_web_remote": "QR Web Kontrol Sunucusu (Port 8899 — Telefondan Tara)",
+        "care_lcd4linux": "Lcd4linux Renkli Ön Panel LCD Şablonları",
+        "compat_label": "Uyumluluk: %s",
         "batch_install": "Toplu Yükle (%d)",
         "batch_remove": "Toplu Sil (%d)",
         "hint_batch": "0/INFO: Çoklu Seçim [v] (%d)  |  YEŞİL: Toplu İşlem  |  MENU: Ayarlar",
@@ -1038,6 +1104,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "mizou1984 Crash Guard yeni bir Enigma2 çökmesi algıladı:\n%s\n\nSebep: %s\nSorunu şimdi onarmak için AI Crash Doctor açılsın mı?",
         "cat_mizou_suite": "mizouh1984 Resmi Paketi (6 Eklenti + Tek Tıkla Güncelle)",
         "care_snapshots": "Hızlı Yedekleme (Snapshot), Rollback & Skin Koruması",
+        "care_cloud_vault": "Cloud Vault Geri Yükleme (PIN ile İndir & Çöz)",
+        "m_cloud_restore": "0H. Buluttan Geri Yükle (Cloud Vault)",
         "uninstall_orphan_ask": "%s başarıyla kaldırıldı!\n\n/etc/enigma2 içindeki kalan ayar dosyalarını da temizlemek ister misiniz (%d dosya/klasör, %d ayar)?",
         "compat_gate_warn": "UYUMLULUK UYARISI (%s)!\n\nEklenti: %s\nCihazınız: %s | %s | %s\n\nUyumsuz paket yüklemek cihazı kilitleyebilir.\nYine de yüklensin mi?",
     },
@@ -1120,6 +1188,7 @@ TRANSLATIONS = {
         "m_lang": "6. لغة البانل  [%s]",
         "m_theme": "7. لون البانل  [%s]",
         "m_layout": "8. سكين وتخطيط البانل  [%s]",
+        "m_resolution": "8B. جودة ودقة العرض للسكين  [%s]",
         "m_update": "9. فحص تحديث المتجر",
         "m_upgrade": "10. تحديث حزم النظام (opkg / apt)",
         "m_restart_gui": "11. إعادة تشغيل واجهة إنيجما2 (Restart GUI)",
@@ -1127,6 +1196,7 @@ TRANSLATIONS = {
         "choose_lang": "اختر لغة البانل",
         "choose_theme": "اختر لون البانل (تطبيق فوري)",
         "choose_layout": "اختر سكين البانل (تطبيق فوري)",
+        "choose_resolution": "اختر جودة السكين (تلقائي / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "تصفية سريعة — انتقال مباشر للإضافات",
         "filter_title": "تصفية: %s (%d)",
         "restart_confirm": "هل تريد إعادة تشغيل واجهة إنيجما2 (Restart GUI) الآن؟",
@@ -1200,6 +1270,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "التنبيه الاستباقي mizou1984 رصد انهياراً جديداً للنظام:\n%s\n\nالمسبب: %s\nهل تريد فتح طبيب الأعطال لإصلاح المشكلة الآن؟",
         "cat_mizou_suite": "منظومة mizouh1984 الرسمية (6 إضافات متكاملة + تحديث بلمسة واحدة)",
         "care_snapshots": "نقاط الاستعادة السريعة (Rollback) وحماية السكين التلقائية",
+        "care_cloud_vault": "استعادة من السحابة (Cloud Vault — عبر كود الـ PIN)",
+        "m_cloud_restore": "استعادة من السحابة (Cloud Vault)",
         "uninstall_orphan_ask": "تم حذف %s بنجاح!\n\nهل تريد حذف ملفات إعداداتها المتبقية في /etc/enigma2 لتنظيف النظام تماماً (%d ملف/مجلد، %d إعدادات)؟",
         "compat_gate_warn": "تحذير توافق قبل التثبيت (%s)!\n\nالإضافة: %s\nمواصفات جهازك: %s | %s | %s\n\nتثبيت إضافة غير متوافقة قد يسبب شاشة خضراء أو انهيار النظام.\nهل تريد المتابعة رغم التحذير؟",
     },
@@ -1282,6 +1354,7 @@ TRANSLATIONS = {
         "m_lang": "6. Idioma del Panel  [%s]",
         "m_theme": "7. Color / Tema del Panel  [%s]",
         "m_layout": "8. Skin / Diseño del Panel  [%s]",
+        "m_resolution": "8B. Calidad / Resolución del Skin  [%s]",
         "m_update": "9. Buscar Actualización de la Tienda",
         "m_upgrade": "10. Actualizar Paquetes del Sistema (opkg / apt)",
         "m_restart_gui": "11. Reiniciar Interfaz Enigma2 (GUI)",
@@ -1289,6 +1362,7 @@ TRANSLATIONS = {
         "choose_lang": "Seleccionar idioma del Panel",
         "choose_theme": "Seleccionar color del Panel (Cambio instantáneo)",
         "choose_layout": "Seleccionar Skin del Panel (Cambio instantáneo)",
+        "choose_resolution": "Seleccionar calidad del Skin (Auto / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "Filtro Rápido — Saltar a Plugins",
         "filter_title": "Filtro: %s (%d)",
         "restart_confirm": "¿Reiniciar la interfaz de Enigma2 (GUI) ahora?",
@@ -1331,6 +1405,14 @@ TRANSLATIONS = {
         "care_filter": "Filtro Rápido (A-Z / IPTV / Skins / Deportes)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Pantalla Verde/Azul)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Limpieza Flash)",
+        "m_web_remote": "0C. Control Web QR (Puerto 8899 + IPTV/OSCam)",
+        "m_lcd4linux": "0D. Controlador LCD Frontal Lcd4linux",
+        "m_rate_plugin": "0E. Valorar Plugin (Funciona / Falla)",
+        "hub_web_lcd": "07. Control Web QR Móvil (8899) y Lcd4linux LCD",
+        "hub_web_lcd_desc": "Escanea el QR en TV para abrir E2Store Web en tu móvil (Explorar, Instalar, Logs y Pegar IPTV/OSCam) + Controlador LCD Lcd4linux.",
+        "care_web_remote": "Servidor Web QR (Puerto 8899 — Escanear desde Móvil)",
+        "care_lcd4linux": "Ajustes e Instalador Pantalla LCD Lcd4linux",
+        "compat_label": "Compatibilidad: %s",
         "batch_install": "Instalar Lote (%d)",
         "batch_remove": "Eliminar Lote (%d)",
         "hint_batch": "0/INFO: Selección [v] (%d)  |  VERDE: Ejecutar Lote  |  MENU: Ajustes",
@@ -1354,6 +1436,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "mizou1984 Crash Guard detectó un nuevo fallo en Enigma2:\n%s\n\nCausa: %s\n¿Abrir AI Crash Doctor para repararlo ahora?",
         "cat_mizou_suite": "Suite Oficial mizouh1984 (6 Plugins + Act. 1-Clic)",
         "care_snapshots": "Snapshots Rápidos, Rollback y Protección de Skin",
+        "care_cloud_vault": "Restauración Cloud Vault (Descargar con PIN)",
+        "m_cloud_restore": "0H. Restaurar desde la Nube (Cloud Vault)",
         "uninstall_orphan_ask": "¡%s eliminado con éxito!\n\n¿Deseas eliminar también sus archivos de configuración restantes en /etc/enigma2 (%d archivo(s), %d clave(s))?",
         "compat_gate_warn": "¡ADVERTENCIA DE COMPATIBILIDAD (%s)!\n\nPlugin: %s\nTu receptor: %s | %s | %s\n\nInstalar un paquete incompatible puede bloquear Enigma2.\n¿Continuar de todos modos?",
     },
@@ -1436,6 +1520,7 @@ TRANSLATIONS = {
         "m_lang": "6. Panel-Sprache  [%s]",
         "m_theme": "7. Panel-Farbthema  [%s]",
         "m_layout": "8. Panel-Skin-Layout  [%s]",
+        "m_resolution": "8B. Anzeige-Qualität / Auflösung  [%s]",
         "m_update": "9. Store-Update prüfen",
         "m_upgrade": "10. System-Feed Upgrade (opkg / apt)",
         "m_restart_gui": "11. Enigma2 GUI neu starten",
@@ -1443,6 +1528,7 @@ TRANSLATIONS = {
         "choose_lang": "Panel-Sprache auswählen",
         "choose_theme": "Panel-Farbthema wählen (Sofort aktiv)",
         "choose_layout": "Panel-Skin-Layout wählen (Sofort aktiv)",
+        "choose_resolution": "Skin-Qualität wählen (Auto / 4K UHD / WQHD / FHD / HD)",
         "choose_filter": "Schnellfilter — Plugins anzeigen",
         "filter_title": "Filter: %s (%d)",
         "restart_confirm": "Enigma2 Oberfläche (GUI) jetzt neu starten?",
@@ -1485,6 +1571,14 @@ TRANSLATIONS = {
         "care_filter": "Schnellfilter (A-Z / IPTV / Skins / Sport)",
         "m_crash_doctor": "0. AI Crash Log Doctor (Grün/Blau-Screen Fix)",
         "m_deep_cleaner": "0B. Deep Orphan Cleaner (Flash-Tiefenreinigung)",
+        "m_web_remote": "0C. QR Web-Fernbedienung (Port 8899 + IPTV/OSCam)",
+        "m_lcd4linux": "0D. Lcd4linux Farb-Frontdisplay Controller",
+        "m_rate_plugin": "0E. Plugin bewerten (Läuft / Defekt)",
+        "hub_web_lcd": "07. Handy QR Web-Remote (8899) & Lcd4linux LCD",
+        "hub_web_lcd_desc": "QR auf dem TV scannen für E2Store Web am Handy (Durchsuchen, Installieren, Crash-Logs & IPTV/OSCam) + Lcd4linux Front-LCD.",
+        "care_web_remote": "QR Web-Remote Server (Port 8899 — Vom Handy scannen)",
+        "care_lcd4linux": "Lcd4linux Farb-Frontdisplay Vorlagen & Installer",
+        "compat_label": "Kompatibilität: %s",
         "batch_install": "Stapel Installieren (%d)",
         "batch_remove": "Stapel Löschen (%d)",
         "hint_batch": "0/INFO: Auswahl [v] (%d)  |  GRÜN: Stapel starten  |  MENU: Optionen",
@@ -1508,6 +1602,8 @@ TRANSLATIONS = {
         "boot_crash_alert": "mizou1984 Crash Guard hat ein neues Enigma2-Crash-Log gefunden:\n%s\n\nUrsache: %s\nAI Crash Doctor jetzt öffnen, um das Problem zu beheben?",
         "cat_mizou_suite": "Offizielle mizouh1984 Suite (6 Plugins + 1-Klick-Update)",
         "care_snapshots": "Schnell-Snapshots, Rollback & Skin-Schutz",
+        "care_cloud_vault": "Cloud Vault Wiederherstellung (Per PIN entschlüsseln)",
+        "m_cloud_restore": "0H. Aus der Cloud wiederherstellen (Cloud Vault)",
         "uninstall_orphan_ask": "%s erfolgreich entfernt!\n\nMöchten Sie auch verbliebene Konfigurationsdateien in /etc/enigma2 bereinigen (%d Datei(en), %d Eintrag/Einträge)?",
         "compat_gate_warn": "KOMPATIBILITÄTSWARNUNG (%s)!\n\nPlugin: %s\nReceiver: %s | %s | %s\n\nEin inkompatibles Paket kann einen Grün-Screen auslösen.\nTrotzdem installieren?",
     },
@@ -1527,7 +1623,7 @@ MIZOU_SUITE_UPDATER_ITEM = {
     "name": "Update ALL mizouh1984 Suite Plugins Now (1-Click Batch)",
     "developer": "mizouh1984 Official Ecosystem",
     "category": "mizou_suite",
-    "version": "7.1.0",
+    "version": "7.2.0",
     "size": "6 Plugins",
     "py": ["py3", "py2"],
     "arch": ["all"],
@@ -1725,6 +1821,24 @@ PLUGIN_CATALOG = [
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/images/-/raw/main/egami-11/backup.sh -O - | /bin/sh",
         "restart": True,
+    },
+    {
+        "id": "backup-hdsatelit-ready",
+        "name": "[Ready Backup] HDSatelit 0.8.0 Official Image Hub",
+        "developer": "HD Satelit & PKTeam zukonMOD",
+        "category": "backup",
+        "family": "",
+        "family_title": "",
+        "version": "0.8.0",
+        "size": "Live Hub",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "[Ready Backup] HDSatelit 0.8.0 Official Image Hub by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://stb.hdsatelit.com/en/receptoare/",
+        "cmd_opkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/\" && (mkdir -p /media/hdd/images && curl -fsSLk --max-time 15 https://stb.hdsatelit.com/en/changelog/ | head -n 5 || true)",
+        "cmd_dpkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/\"",
+        "restart": False,
     },
     {
         "id": "backup-ready-openatv-settings",
@@ -2660,6 +2774,24 @@ PLUGIN_CATALOG = [
         "source_url": "https://github.com/ciefp/CiefpsettingsPanel",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "ciefp-ai-assistant",
+        "name": "CiefpAI Assistant v1.0 (Groq AI & Local EPG)",
+        "developer": "Pavel Čief (Ciefp / CIFP)",
+        "category": "plugins_hub",
+        "family": "",
+        "family_title": "",
+        "version": "1.0",
+        "size": "1.1 MB",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "CiefpAI Assistant v1.0 (Groq AI & Local EPG) by Pavel Čief (Ciefp / CIFP) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/ciefp/CiefpAIAssistant",
+        "cmd_opkg": "SKIP_REBOOT=1 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh",
+        "cmd_dpkg": "SKIP_REBOOT=1 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh",
         "restart": True,
     },
     {
@@ -3618,38 +3750,38 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "epg-pro-mizouh1984",
-        "name": "EPG PRO mizou1984 v12.11",
+        "name": "EPG PRO mizouh1984 v3.0.0",
         "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "epg_subtitles",
         "family": "",
         "family_title": "",
-        "version": "12.11",
-        "size": "85 KB",
+        "version": "3.0.0",
+        "size": "92 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "EPG PRO mizou1984 v12.11 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "EPG PRO mizouh1984 v3.0.0 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
         "source_url": "https://github.com/mizouh1984/epg-pro-mizouh1984",
-        "cmd_opkg": "rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
-        "cmd_dpkg": "rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
+        "cmd_opkg": "rm -rf /tmp/epg-pro-mizou.ipk /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (opkg remove --force-depends enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk",
+        "cmd_dpkg": "rm -rf /tmp/epg-pro-mizou.deb /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (dpkg --purge --force-all enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb",
         "restart": True,
     },
     {
         "id": "epg-translator-ai-mizouh1984",
-        "name": "Epg Translator AI mizouh1984 v1.1.7",
+        "name": "Epg Translator AI mizouh1984 v1.1.9",
         "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "epg_subtitles",
         "family": "",
         "family_title": "",
-        "version": "1.1.7",
-        "size": "48 KB",
+        "version": "1.1.9",
+        "size": "54 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "Epg Translator AI mizouh1984 v1.1.7 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "Epg Translator AI mizouh1984 v1.1.9 by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
         "source_url": "https://github.com/mizouh1984/epg-translator-ai-mizouh1984",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
-        "cmd_dpkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh",
+        "cmd_opkg": "rm -f /tmp/epgtrans-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || curl -fsSLk -o /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-mizou.ipk && rm -f /tmp/epgtrans-mizou.ipk",
+        "cmd_dpkg": "rm -f /tmp/epgtrans-mizou.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb || curl -fsSLk -o /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-mizou.deb && apt-get -f install -y && rm -f /tmp/epgtrans-mizou.deb",
         "restart": True,
     },
     {
@@ -4068,20 +4200,20 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "image-hdsatelit",
-        "name": "HDSatelit Image (0.7.8 Live — All Boxes)",
+        "name": "HDSatelit Image (0.8.0 Live — All Boxes)",
         "developer": "HD Satelit & PKTeam zukonMOD",
         "category": "images",
         "family": "",
         "family_title": "",
-        "version": "0.7.8",
+        "version": "0.8.0",
         "size": "Live Mirror",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "HDSatelit Image (0.7.8 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "HDSatelit Image (0.8.0 Live — All Boxes) by HD Satelit & PKTeam zukonMOD — Latest build pulled directly from official developer source with automatic updates.",
         "source_url": "https://stb.hdsatelit.com/en/receptoare/",
-        "cmd_opkg": "echo \"[mizou1984] Open HDSatelit inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/\"",
-        "cmd_dpkg": "echo \"[mizou1984] HDSatelit Official Portal: https://stb.hdsatelit.com/en/receptoare/\"",
+        "cmd_opkg": "echo \"[mizou1984] Open HDSatelit 0.8.0 inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/\"",
+        "cmd_dpkg": "echo \"[mizou1984] HDSatelit 0.8.0 Official Portal: https://stb.hdsatelit.com/en/receptoare/\"",
         "restart": False,
     },
     {
@@ -4572,20 +4704,20 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "mizou1984backup",
-        "name": "mizou1984backup v1.2.0 (Full Backup & Restore)",
+        "name": "mizou1984backup v1.4.1 (Full Backup & Cloud Vault)",
         "developer": "mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI)",
         "category": "backup",
         "family": "",
         "family_title": "",
-        "version": "1.2.0",
-        "size": "185 KB",
+        "version": "1.4.1",
+        "size": "215 KB",
         "py": ["py3","py2"],
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
-        "description": "mizou1984backup v1.2.0 (Full Backup & Restore) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
+        "description": "mizou1984backup v1.4.1 (Full Backup & Cloud Vault) by mizouh / mizou1984 (قارئ القرآن · mizou1984backup · SatMaster · EPG PRO & AI) — Latest build pulled directly from official developer source with automatic updates.",
         "source_url": "https://github.com/mizouh1984/mizou1984backup",
-        "cmd_opkg": "wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/install.sh -O - | /bin/sh",
-        "cmd_dpkg": "rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb",
+        "cmd_opkg": "rm -f /tmp/mizou1984backup.ipk && (wget --no-check-certificate -q -O /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk || curl -fsSLk -o /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/mizou1984backup.ipk && rm -f /tmp/mizou1984backup.ipk",
+        "cmd_dpkg": "rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb",
         "restart": True,
     },
     {
@@ -5393,9 +5525,9 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenATV Image (8.0 / 8.1 Live — 336+ Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
-        "source_url": "https://images.mynonpublic.com/openatv/7.5.1/",
-        "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenATV Image Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX | grep -oE \"openatv-7\\.5\\.1-[0-9A-Za-z._-]+\\.zip\" | head -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://images.mynonpublic.com/openatv/7.5.1/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX\"; fi",
-        "cmd_dpkg": "echo \"[mizou1984] OpenATV Official Portal: https://images.mynonpublic.com/openatv/7.5.1/\"",
+        "source_url": "https://images.mynonpublic.com/openatv/index.php?v=8.0",
+        "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenATV 8.0 Image Fetcher | Box: $BOX | Save: $DIR\"; LINK=$(wget -qO- --no-check-certificate \"https://images.mynonpublic.com/openatv/json/$BOX\" | grep -oE \"https:\\\\/\\\\/images\\.mynonpublic\\.com\\\\/openatv\\\\/8\\.0\\\\/[^\\\"]+\\.zip\" | tail -n 1 | sed \"s#\\\\\\\\/#/#g\"); if [ -z \"$LINK\" ]; then LINK=$(wget -qO- --no-check-certificate \"https://images.mynonpublic.com/openatv/json/$BOX\" | grep -oE \"https:\\\\/\\\\/images\\.mynonpublic\\.com\\\\/openatv\\\\/8\\.[01]\\\\/[^\\\"]+\\.zip\" | tail -n 1 | sed \"s#\\\\\\\\/#/#g\"); fi; if [ -n \"$LINK\" ]; then FILE=$(basename \"$LINK\"); echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"$LINK\" && echo \"[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!\"; else echo \"[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/index.php?v=8.0&open=$BOX\"; fi",
+        "cmd_dpkg": "echo \"[mizou1984] OpenATV 8.0 Official Portal: https://images.mynonpublic.com/openatv/index.php?v=8.0\"",
         "restart": False,
     },
     {
@@ -5465,9 +5597,9 @@ PLUGIN_CATALOG = [
         "arch": ["all","arm","aarch64","mips"],
         "images": "all",
         "description": "OpenHDF Image (7.5 Live — 74+ Boxes) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
-        "source_url": "https://v73.hdfreaks.cc/",
-        "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenHDF Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://v73.hdfreaks.cc/$BOX/ | grep -oE \"openhdf-[0-9A-Za-z._-]+\\.zip\" | tail -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://v73.hdfreaks.cc/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE!\"; else echo \"[mizou1984] Box $BOX: Visit https://v73.hdfreaks.cc/$BOX/\"; fi",
-        "cmd_dpkg": "echo \"[mizou1984] OpenHDF Official Portal: https://v73.hdfreaks.cc/\"",
+        "source_url": "https://v75.hdfreaks.cc/",
+        "cmd_opkg": "BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo \"[mizou1984] OpenHDF 7.5 Fetcher | Box: $BOX | Save: $DIR\"; FILE=$(wget -qO- --no-check-certificate https://v75.hdfreaks.cc/$BOX/ | grep -oE \"openhdf-7\\.5-[0-9A-Za-z._-]+\\.zip\" | tail -n 1); if [ -n \"$FILE\" ]; then echo \"[mizou1984] Downloading $FILE ...\"; wget --no-check-certificate -O \"$DIR/$FILE\" \"https://v75.hdfreaks.cc/$BOX/$FILE\" && echo \"[mizou1984] Saved to $DIR/$FILE!\"; else echo \"[mizou1984] Box $BOX: Visit https://v75.hdfreaks.cc/$BOX/\"; fi",
+        "cmd_dpkg": "echo \"[mizou1984] OpenHDF 7.5 Official Portal: https://v75.hdfreaks.cc/\"",
         "restart": False,
     },
     {
@@ -6570,20 +6702,20 @@ PLUGIN_CATALOG = [
     },
     {
         "id": "skybluestore-elfatlawi",
-        "name": "Sky Blue Store (محمد الفتلاوي)",
+        "name": "Sky Blue Store v0.9.10 (محمد الفتلاوي)",
         "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
         "category": "panels",
         "family": "",
         "family_title": "",
-        "version": "0.9.10+",
+        "version": "0.9.10",
         "size": "25.5 MB",
         "py": ["py3"],
         "arch": ["all","arm","aarch64","mips"],
         "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
-        "description": "Sky Blue Store (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
-        "source_url": "https://updates.skyblue1.us/e2/",
-        "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ) && [ -n \"$SB_URL\" ] && echo \"[mizou1984] Fetching $SB_URL\" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
-        "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg).\" && exit 1",
+        "description": "Sky Blue Store v0.9.10 (محمد الفتلاوي) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://updates.skyblue1.us/",
+        "cmd_opkg": "rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE \"https://[^\\\"[:space:]]+\\.ipk\" | head -n 1 ); [ -z \"$SB_URL\" ] && SB_URL=\"https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skybluestore_0.9.10_all.ipk\"; echo \"[mizou1984] Fetching $SB_URL\"; (wget --no-check-certificate -q -O /tmp/skybluestore.ipk \"$SB_URL\" || curl -fsSLk -o /tmp/skybluestore.ipk \"$SB_URL\") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk",
+        "cmd_dpkg": "echo \"[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg). Official portal: https://updates.skyblue1.us/\" && exit 1",
         "restart": True,
     },
     {
@@ -6674,6 +6806,24 @@ PLUGIN_CATALOG = [
         "source_url": "https://gitlab.com/eliesat/extensions",
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/tvmanager/tvmanager.sh -O - | /bin/sh",
+        "restart": True,
+    },
+    {
+        "id": "skyblue-audio-pro-v2",
+        "name": "SkyBlue Audio PRO v2.0 (Official Suite)",
+        "developer": "Mohamed Elfatlawi (محمد الفتلاوي)",
+        "category": "sports_media",
+        "family": "",
+        "family_title": "",
+        "version": "2.0",
+        "size": "Portal / IPK",
+        "py": ["py3"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": ["openatv","openpli","openbh","egami","pure2","openspa","openvix"],
+        "description": "SkyBlue Audio PRO v2.0 (Official Suite) by Mohamed Elfatlawi (محمد الفتلاوي) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://updates.skyblue1.us/",
+        "cmd_opkg": "rm -f /tmp/skyblue-audio.ipk && (wget --no-check-certificate -q -O /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk || curl -fsSLk -o /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblue-audio.ipk && rm -f /tmp/skyblue-audio.ipk && echo \"[mizou1984] SkyBlue Audio PRO portal (M3U/JSON trial): https://updates.skyblue1.us/\"",
+        "cmd_dpkg": "echo \"[mizou1984] SkyBlue Audio PRO v2.0 requires OE2.0 (opkg). Official portal: https://updates.skyblue1.us/\" && exit 1",
         "restart": True,
     },
     {
@@ -6837,6 +6987,24 @@ PLUGIN_CATALOG = [
         "cmd_opkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "cmd_dpkg": "wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/softcams/-/raw/main/softcam-key/Cam-softcam.key-mohamed_os.sh -O - | /bin/sh",
         "restart": False,
+    },
+    {
+        "id": "soundstream-v48",
+        "name": "SoundStream v4.8 (IPAudio Multi-Arch Engine)",
+        "developer": "ElieSat (إيلي سات)",
+        "category": "sports_media",
+        "family": "",
+        "family_title": "",
+        "version": "4.8",
+        "size": "Multi-Arch",
+        "py": ["py3","py2"],
+        "arch": ["all","arm","aarch64","mips"],
+        "images": "all",
+        "description": "SoundStream v4.8 (IPAudio Multi-Arch Engine) by ElieSat (إيلي سات) — Latest build pulled directly from official developer source with automatic updates.",
+        "source_url": "https://github.com/zKhadiri/IPAudioPro-Releases-",
+        "cmd_opkg": "((wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))",
+        "cmd_dpkg": "((wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))",
+        "restart": True,
     },
     {
         "id": "sub-extractor-lite",
@@ -7752,6 +7920,7 @@ def load_panel_settings():
         "lang": DEFAULT_LANG,
         "theme": DEFAULT_THEME,
         "layout": DEFAULT_LAYOUT,
+        "resolution": DEFAULT_RESOLUTION,
     }
     try:
         if os.path.exists(SETTINGS_FILE):
@@ -7761,22 +7930,26 @@ def load_panel_settings():
                 lang = to_e2_str(raw.get("lang", DEFAULT_LANG))
                 theme = to_e2_str(raw.get("theme", DEFAULT_THEME))
                 layout = to_e2_str(raw.get("layout", DEFAULT_LAYOUT))
+                resolution = to_e2_str(raw.get("resolution", DEFAULT_RESOLUTION))
                 if lang in TRANSLATIONS:
                     data["lang"] = lang
                 if theme in PANEL_THEMES:
                     data["theme"] = theme
                 if layout in [x[0] for x in PANEL_LAYOUTS]:
                     data["layout"] = layout
+                if resolution in [x[0] for x in PANEL_RESOLUTIONS]:
+                    data["resolution"] = resolution
     except Exception:
         pass
     return data
 
 
-def save_panel_settings(lang, theme, layout):
+def save_panel_settings(lang, theme, layout, resolution=None):
     try:
         if not os.path.isdir(STATE_DIR):
             os.makedirs(STATE_DIR)
-        payload = {"lang": lang, "theme": theme, "layout": layout}
+        res_val = resolution if resolution in [x[0] for x in PANEL_RESOLUTIONS] else DEFAULT_RESOLUTION
+        payload = {"lang": lang, "theme": theme, "layout": layout, "resolution": res_val}
         with open(SETTINGS_FILE, "w") as f:
             json.dump(payload, f)
     except Exception:
@@ -7799,11 +7972,69 @@ def get_layout_name(layout_id):
     for lid, lname in PANEL_LAYOUTS:
         if lid == layout_id:
             return lname
-    return "Classic Split"
+    return "Luxury Glass 4K / WQHD"
 
 
-def build_skin(theme_id, layout_id, desktop_width):
-    t = PANEL_THEMES.get(theme_id, PANEL_THEMES["midnight_cyan"])
+def get_resolution_label(resolution_id):
+    for rid, rname in PANEL_RESOLUTIONS:
+        if rid == resolution_id:
+            return rname
+    return "Auto"
+
+
+def resolve_target_dimensions(resolution_id, desktop_width):
+    if resolution_id == "uhd_4k":
+        return (3840, 2160)
+    if resolution_id == "wqhd":
+        return (2560, 1440)
+    if resolution_id == "fhd":
+        return (1920, 1080)
+    if resolution_id == "hd":
+        return (1280, 720)
+    if desktop_width >= 3840:
+        return (3840, 2160)
+    if desktop_width >= 2560:
+        return (2560, 1440)
+    if desktop_width >= 1920:
+        return (1920, 1080)
+    return (1280, 720)
+
+
+def _scale_skin_xml(xml_str, target_w, target_h, base_w=1920, base_h=1080):
+    if target_w == base_w and target_h == base_h:
+        return xml_str
+    sx = float(target_w) / float(base_w)
+    sy = float(target_h) / float(base_h)
+    sf = min(sx, sy)
+
+    def _rep_pos(m):
+        x = int(round(int(m.group(1)) * sx))
+        y = int(round(int(m.group(2)) * sy))
+        return 'position="%d,%d"' % (x, y)
+
+    def _rep_size(m):
+        w = max(1, int(round(int(m.group(1)) * sx)))
+        h = max(1, int(round(int(m.group(2)) * sy)))
+        return 'size="%d,%d"' % (w, h)
+
+    def _rep_font(m):
+        fname = m.group(1)
+        fsize = max(10, int(round(int(m.group(2)) * sf)))
+        return 'font="%s;%d"' % (fname, fsize)
+
+    def _rep_ih(m):
+        ih = max(18, int(round(int(m.group(1)) * sy)))
+        return 'itemHeight="%d"' % ih
+
+    out = re.sub(r'position="(-?\d+),(-?\d+)"', _rep_pos, xml_str)
+    out = re.sub(r'size="(\d+),(\d+)"', _rep_size, out)
+    out = re.sub(r'font="([^;]+);(\d+)"', _rep_font, out)
+    out = re.sub(r'itemHeight="(\d+)"', _rep_ih, out)
+    return out
+
+
+def build_skin(theme_id, layout_id, desktop_width, resolution_id="auto"):
+    t = PANEL_THEMES.get(theme_id, PANEL_THEMES["crystal_glass_4k"])
     bg = t["bg"]
     bar = t["bar"]
     panel = t["panel"]
@@ -7813,8 +8044,110 @@ def build_skin(theme_id, layout_id, desktop_width):
     txt = t["text"]
     muted = t["muted"]
 
-    if desktop_width >= 1920:
-        if layout_id == "fhd_grid_tv":
+    target_w, target_h = resolve_target_dimensions(resolution_id, desktop_width)
+    use_fhd_base = (target_w >= 1920)
+    if use_fhd_base:
+        if layout_id == "luxury_glass_4k":
+            glass_cards = []
+            for idx in range(9):
+                col = idx % 3
+                row = idx // 3
+                cx = 678 + (col * 398)
+                cy = 214 + (row * 246)
+                glass_cards.append(
+                    '            <eLabel position="%d,%d" size="378,228" backgroundColor="%%(border)s" zPosition="3" />\n'
+                    '            <widget name="grid_sel_%d" position="%d,%d" size="378,228" backgroundColor="%%(accent)s" zPosition="4" />\n'
+                    '            <eLabel position="%d,%d" size="372,222" backgroundColor="%%(panel)s" zPosition="5" />\n'
+                    '            <eLabel position="%d,%d" size="372,4" backgroundColor="%%(accent_l)s" zPosition="6" />\n'
+                    '            <eLabel position="%d,%d" size="372,1" backgroundColor="#ffffff" zPosition="7" />\n'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="96,96" alphatest="blend" scale="1" zPosition="8" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="226,34" font="Regular;21" halign="right" foregroundColor="#fde68a" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="340,62" font="Regular;25" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="340,34" font="Regular;19" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />'
+                    % (
+                        cx, cy,
+                        idx, cx, cy,
+                        cx + 3, cy + 3,
+                        cx + 3, cy + 3,
+                        cx + 3, cy + 7,
+                        idx, cx + 16, cy + 16,
+                        idx, cx + 126, cy + 26,
+                        idx, cx + 16, cy + 118,
+                        idx, cx + 16, cy + 182,
+                    )
+                )
+            glass_grid_xml = "\n".join(glass_cards)
+            tpl = """
+        <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <!-- Deep Luxury Obsidian Backdrop + Top Specular Glass Rail -->
+            <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
+            <eLabel position="0,0" size="1920,114" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="1920,4" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="0,4" size="1920,1" backgroundColor="#ffffff" zPosition="3" />
+            <eLabel position="0,112" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
+
+            <!-- Crystal Glass Header Brand & Live Telemetry -->
+            <eLabel position="34,12" size="218,88" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="36,14" size="214,84" backgroundColor="%(panel)s" zPosition="3" />
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="40,16" size="206,80" alphatest="blend" scale="1" zPosition="4" />
+            <widget name="header" position="274,16" size="1140,44" font="Regular;36" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <widget name="sysinfo" position="274,64" size="1260,34" font="Regular;20" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <eLabel position="1520,22" size="364,66" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="1522,24" size="360,62" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1522,24" size="360,3" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="brand" position="1532,32" size="340,46" font="Regular;23" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Floating Glass Mini-TV Frame -->
+            <eLabel position="34,132" size="598,48" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="34,132" size="598,3" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="34,135" size="598,1" backgroundColor="#ffffff" zPosition="4" />
+            <eLabel position="34,132" size="14,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="618,132" size="14,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="34,462" size="598,14" backgroundColor="%(panel)s" zPosition="2" />
+            <widget name="minitv_title" position="50,142" size="566,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget source="session.VideoPicture" render="Pig" position="48,180" size="570,282" backgroundColor="transparent" zPosition="5" />
+
+            <!-- Floating Glass Inspector Card -->
+            <eLabel position="34,492" size="598,468" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="36,494" size="594,464" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="36,494" size="594,4" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="36,498" size="594,1" backgroundColor="#ffffff" zPosition="4" />
+            <widget name="detail_kicker" position="56,512" size="554,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_title" position="56,544" size="554,64" font="Regular;30" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_meta" position="56,614" size="554,96" font="Regular;21" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_desc" position="56,716" size="554,122" font="Regular;20" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <eLabel position="56,844" size="554,1" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="detail_status" position="56,854" size="554,66" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_hint" position="56,924" size="554,26" font="Regular;18" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+
+            <!-- Right Crystal Glass 3x3 Workspace -->
+            <eLabel position="654,132" size="1232,828" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="656,134" size="1228,824" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="656,134" size="1228,62" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="656,134" size="1228,4" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="656,138" size="1228,1" backgroundColor="#ffffff" zPosition="4" />
+            <eLabel position="656,196" size="1228,2" backgroundColor="%(border)s" zPosition="3" />
+            <widget name="list_title" position="680,144" size="840,42" font="Regular;26" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="grid_page" position="1540,144" size="320,42" font="Regular;22" halign="right" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+""" + glass_grid_xml + """
+
+            <!-- Luxury Glass Footer Command Dock -->
+            <eLabel position="0,972" size="1920,108" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,972" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="0,974" size="1920,1" backgroundColor="#ffffff" zPosition="3" />
+            <eLabel position="54,992" size="354,5" backgroundColor="#f43f5e" zPosition="2" />
+            <widget name="key_red" position="54,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="434,992" size="354,5" backgroundColor="#10b981" zPosition="2" />
+            <widget name="key_green" position="434,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="814,992" size="354,5" backgroundColor="#f59e0b" zPosition="2" />
+            <widget name="key_yellow" position="814,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1194,992" size="326,5" backgroundColor="%(accent_l)s" zPosition="2" />
+            <widget name="key_blue" position="1194,1002" size="326,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1546,992" size="320,5" backgroundColor="%(accent)s" zPosition="2" />
+            <widget name="key_menu" position="1546,1002" size="320,54" font="Regular;23" halign="center" valign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" zPosition="3" />
+        </screen>
+        """
+        elif layout_id == "fhd_grid_tv":
             cards = []
             for idx in range(9):
                 col = idx % 3
@@ -8079,7 +8412,7 @@ def build_skin(theme_id, layout_id, desktop_width):
         </screen>
         """
     else:
-        if layout_id == "fhd_grid_tv":
+        if layout_id in ("fhd_grid_tv", "luxury_glass_4k"):
             cards = []
             for idx in range(9):
                 col = idx % 3
@@ -8319,7 +8652,7 @@ def build_skin(theme_id, layout_id, desktop_width):
         </screen>
         """
 
-    return tpl % {
+    rendered = tpl % {
         "bg": bg,
         "bar": bar,
         "panel": panel,
@@ -8329,6 +8662,9 @@ def build_skin(theme_id, layout_id, desktop_width):
         "txt": txt,
         "muted": muted,
     }
+    if use_fhd_base and (target_w != 1920 or target_h != 1080):
+        return _scale_skin_xml(rendered, target_w, target_h, 1920, 1080)
+    return rendered
 
 
 def is_valid_version(val):
@@ -10271,7 +10607,7 @@ AUTO_PICON_STUDIO_ITEM = {
     "name": "SkyBlue Auto-Picon Studio (Bouquets + Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "7.1.0",
+    "version": "7.2.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],
@@ -10366,9 +10702,9 @@ def fetch_image_step1(image_id):
     global _OPENSPA_TREE_CACHE
 
     if image_id == "image-openatv":
-        html = fetch_url_raw("https://images.mynonpublic.com/openatv/8.0/", timeout=10)
+        html = fetch_url_raw("https://images.mynonpublic.com/openatv/index.php?v=8.0", timeout=10)
         if not html:
-            html = fetch_url_raw("https://images.mynonpublic.com/openatv/7.6/", timeout=10) or ""
+            html = fetch_url_raw("https://images.mynonpublic.com/openatv/8.0/", timeout=10) or ""
         boxes = sorted(set(re.findall(r"[?&]open=([a-zA-Z0-9_-]+)", html)))
         items = [{"label": b, "key": b, "extra": ""} for b in boxes]
         return ("image_boxes", _pin_my_box(items, my_box, ""), "OpenATV 8.0 / 8.1 — Select Receiver (%d)" % len(items))
@@ -13897,8 +14233,9 @@ class Mizou1984StoreScreen(Screen):
         self.lang = prefs["lang"]
         self.theme_id = prefs["theme"]
         self.layout_id = prefs["layout"]
-        self.is_grid_mode = (self.layout_id == "fhd_grid_tv")
-        self.skin = build_skin(self.theme_id, self.layout_id, DESKTOP_WIDTH)
+        self.resolution_id = prefs.get("resolution", DEFAULT_RESOLUTION)
+        self.is_grid_mode = self.layout_id in ("fhd_grid_tv", "luxury_glass_4k")
+        self.skin = build_skin(self.theme_id, self.layout_id, DESKTOP_WIDTH, self.resolution_id)
 
         Screen.__init__(self, session)
         self.session = session
@@ -14354,7 +14691,9 @@ class Mizou1984StoreScreen(Screen):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         free_mb = get_free_flash_mb("/", force=force_stats)
         ram_mb = get_free_ram_mb(force=force_stats)
-        parts = [img_name, "Py %s" % py_ver, "Net: %s" % net_state, "IP: %s" % ip_addr]
+        tw, th = resolve_target_dimensions(self.resolution_id, DESKTOP_WIDTH)
+        res_tag = "4K" if tw >= 3840 else ("WQHD" if tw >= 2560 else ("FHD" if tw >= 1920 else "HD"))
+        parts = [img_name, "Py %s" % py_ver, "Skin: %s" % res_tag, "Net: %s" % net_state, "IP: %s" % ip_addr]
         if free_mb is not None:
             parts.append((self.t("flash_low_lbl") if free_mb < 25.0 else self.t("flash_free_lbl")) % free_mb)
         if ram_mb is not None:
@@ -14363,7 +14702,7 @@ class Mizou1984StoreScreen(Screen):
         bg_note = "  [BG RUNNING]" if EXEC_JOB_MGR.running else ""
         self["detail_status"].setText(
             (self.t("status_line") % (BRAND_MARK, PLUGIN_VERSION, AUTO_SCHEDULE, theme_name, get_lang_name(self.lang)))
-            + ("\n%s%s" % (sync_label, bg_note))
+            + ("\nQuality: %dx%d (%s)  |  %s%s" % (tw, th, res_tag, sync_label, bg_note))
         )
 
     def _clear_batch(self):
@@ -14795,6 +15134,11 @@ class Mizou1984StoreScreen(Screen):
                 self["detail_title"].setText(self.t("care_live_cam"))
                 self["detail_meta"].setText("Inspect: Active PID + /tmp/ecm.info + Ping + 1-Click Restart")
                 self["detail_desc"].setText("Monitors active Softcam process, CAID, ECM latency & reader status directly inside E2Store with instant 1-click Softcam restart.")
+            elif act == "cloud_vault":
+                self["detail_kicker"].setText("CLOUD VAULT  |  ENCRYPTED CLOUD RESTORE")
+                self["detail_title"].setText(self.t("care_cloud_vault"))
+                self["detail_meta"].setText("Requires: cloud_restore.py + PIN Code | Source: Cloud Vault")
+                self["detail_desc"].setText("Checks for your device's saved encrypted backup in Cloud Vault, asks for your PIN code, decrypts safely and restores settings.")
             elif act == "snapshots_guard":
                 snaps = list_snapshots()
                 guard = _load_skin_guard()
@@ -15122,6 +15466,7 @@ class Mizou1984StoreScreen(Screen):
         self._clear_batch()
         entries = [
             ("  [CAM] %s" % self.t("care_live_cam"), "live_cam"),
+            ("  [CLD] %s" % self.t("care_cloud_vault"), "cloud_vault"),
             ("  [SNP] %s" % self.t("care_snapshots"), "snapshots_guard"),
             ("  [SWP] %s" % self.t("care_swap"), "smart_swap"),
             ("  [STK] %s" % self.t("care_batch_stack"), "batch_stack"),
@@ -15595,6 +15940,7 @@ class Mizou1984StoreScreen(Screen):
                 choices.append((self.t("m_batch_run") % len(self.batch_order), "batch_run"))
                 choices.append((self.t("m_batch_clear") % len(self.batch_order), "batch_clear"))
         choices.extend([
+            (self.t("m_cloud_restore"), "cloud_restore"),
             (self.t("m_auto_picons"), "auto_picons"),
             (self.t("m_web_remote"), "web_remote"),
             (self.t("m_lcd4linux"), "lcd4linux"),
@@ -15612,6 +15958,7 @@ class Mizou1984StoreScreen(Screen):
             (self.t("m_lang") % get_lang_name(self.lang), "lang"),
             (self.t("m_theme") % theme_name, "theme"),
             (self.t("m_layout") % get_layout_name(self.layout_id), "layout"),
+            (self.t("m_resolution") % get_resolution_label(self.resolution_id), "resolution"),
             (self.t("m_update"), "update"),
             (self.t("m_upgrade"), "upgrade"),
             (self.t("m_restart_gui"), "restart_gui"),
@@ -15630,6 +15977,8 @@ class Mizou1984StoreScreen(Screen):
         action = choice[1]
         if action == "bg_task":
             self.session.openWithCallback(self.onConsoleClosed, Mizou1984Console, title=EXEC_JOB_MGR.title or "Background Task", theme_id=self.theme_id, attach_only=True)
+        elif action == "cloud_restore":
+            self.action_cloud_restore()
         elif action == "auto_picons":
             self.openAutoPiconWizard()
         elif action == "batch_toggle":
@@ -15691,6 +16040,17 @@ class Mizou1984StoreScreen(Screen):
                 self.onLayoutSelected,
                 ChoiceBox,
                 title=self.t("choose_layout"),
+                list=opts,
+            )
+        elif action == "resolution":
+            opts = [
+                ("%s  %s" % ("*" if rid == self.resolution_id else " ", rname), rid)
+                for rid, rname in PANEL_RESOLUTIONS
+            ]
+            self.session.openWithCallback(
+                self.onResolutionSelected,
+                ChoiceBox,
+                title=self.t("choose_resolution"),
                 list=opts,
             )
         elif action == "update":
@@ -15830,7 +16190,7 @@ class Mizou1984StoreScreen(Screen):
         new_lang = choice[1]
         if new_lang in TRANSLATIONS:
             self.lang = new_lang
-            save_panel_settings(self.lang, self.theme_id, self.layout_id)
+            save_panel_settings(self.lang, self.theme_id, self.layout_id, self.resolution_id)
             self.applyStaticLabels()
             self.refreshHeaderInfo()
             if self.mode == "categories":
@@ -15850,7 +16210,7 @@ class Mizou1984StoreScreen(Screen):
         new_theme = choice[1]
         if new_theme in PANEL_THEMES and new_theme != self.theme_id:
             self.theme_id = new_theme
-            save_panel_settings(self.lang, self.theme_id, self.layout_id)
+            save_panel_settings(self.lang, self.theme_id, self.layout_id, self.resolution_id)
             self.close("reopen")
 
     def onLayoutSelected(self, choice):
@@ -15859,7 +16219,16 @@ class Mizou1984StoreScreen(Screen):
         new_layout = choice[1]
         if new_layout in [x[0] for x in PANEL_LAYOUTS] and new_layout != self.layout_id:
             self.layout_id = new_layout
-            save_panel_settings(self.lang, self.theme_id, self.layout_id)
+            save_panel_settings(self.lang, self.theme_id, self.layout_id, self.resolution_id)
+            self.close("reopen")
+
+    def onResolutionSelected(self, choice):
+        if not choice:
+            return
+        new_res = choice[1]
+        if new_res in [x[0] for x in PANEL_RESOLUTIONS] and new_res != self.resolution_id:
+            self.resolution_id = new_res
+            save_panel_settings(self.lang, self.theme_id, self.layout_id, self.resolution_id)
             self.close("reopen")
 
     def onShowAbout(self):
@@ -15868,7 +16237,7 @@ class Mizou1984StoreScreen(Screen):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         self.session.open(
             MessageBox,
-            "mizou1984 E2 Store v%s\n%s\n\nPlugins: %d verified official sources\nSystem: %s | Python %s\nLanguage: %s | Theme: %s\nLayout: %s\nAuto-Update: Active (%s)"
+            "mizou1984 E2 Store v%s\n%s\n\nPlugins: %d verified official sources\nSystem: %s | Python %s\nLanguage: %s | Theme: %s\nLayout: %s\nQuality: %s\nAuto-Update: Active (%s)"
             % (
                 PLUGIN_VERSION,
                 BRAND_MARK,
@@ -15878,6 +16247,7 @@ class Mizou1984StoreScreen(Screen):
                 get_lang_name(self.lang),
                 theme_name,
                 get_layout_name(self.layout_id),
+                get_resolution_label(self.resolution_id),
                 AUTO_SCHEDULE,
             ),
             MessageBox.TYPE_INFO,
@@ -16396,6 +16766,92 @@ class Mizou1984StoreScreen(Screen):
         ) % (path, path)
         self.runConsoleCmd("mizou1984 — Restoring Backup", cmd)
 
+    def action_cloud_restore(self):
+        """التحقق من وجود نسخة سحابية مطابقة لبصمة mizou1984backup ثم طلب كود الـ PIN"""
+        if check_cloud_backup is None or download_and_restore is None:
+            self.session.open(
+                MessageBox,
+                "وحدة الاستعادة السحابية (cloud_restore.py) غير موجودة في مجلد المتجر.\nتأكد من تثبيت حزمة .ipk الكاملة أو إعادة تثبيت E2Store.",
+                MessageBox.TYPE_ERROR,
+                timeout=6
+            )
+            return
+        try:
+            info = check_cloud_backup() or {}
+        except Exception as err:
+            self.session.open(
+                MessageBox,
+                "تعذر التحقق من النسخة السحابية:\n%s" % to_e2_str(err),
+                MessageBox.TYPE_ERROR,
+                timeout=6
+            )
+            return
+        found = bool(isinstance(info, dict) and info.get("ok") and (info.get("found") or info.get("exists")))
+        short_id = to_e2_str(info.get("short_id", "")) if isinstance(info, dict) else ""
+        if not found:
+            msg = to_e2_str(info.get("message") or info.get("error") or "") if isinstance(info, dict) else ""
+            id_line = ("\nمعرف الجهاز (Device ID): %s" % short_id) if short_id else ""
+            self.session.open(
+                MessageBox,
+                (msg or "لا توجد نسخة احتياطية سحابية محفوظة لهذا الجهاز.") + id_line,
+                MessageBox.TYPE_INFO,
+                timeout=7
+            )
+            return
+        if InputBox is None:
+            self.session.open(
+                MessageBox,
+                "شاشة إدخال كود الـ PIN (Screens.InputBox) غير متوفرة على هذه الصورة.",
+                MessageBox.TYPE_ERROR,
+                timeout=6
+            )
+            return
+        try:
+            raw_size = int(info.get("size", 0) or info.get("size_bytes", 0) or 0)
+            size_kb = raw_size // 1024 if raw_size > 0 else int(info.get("size_kb", 0) or 0)
+        except Exception:
+            size_kb = 0
+        title_id = (" [%s]" % short_id) if short_id else ""
+        self.session.openWithCallback(
+            self._on_cloud_pin_entered,
+            InputBox,
+            title="تم العثور على نسخة%s (%d KB) - أدخل كود الـ PIN:" % (title_id, size_kb),
+            text="",
+            maxSize=16
+        )
+
+    def _on_cloud_pin_entered(self, pin_code):
+        """بعد إدخال الـ PIN يتم التحميل (مهلة 300s) وفك التشفير والاستعادة الآمنة"""
+        if not pin_code:
+            return
+        if download_and_restore is None:
+            return
+        try:
+            res = download_and_restore(to_e2_str(pin_code).strip()) or {}
+        except Exception as err:
+            self.session.open(
+                MessageBox,
+                "فشل الاستعادة السحابية:\n%s" % to_e2_str(err),
+                MessageBox.TYPE_ERROR,
+                timeout=6
+            )
+            return
+        if isinstance(res, dict) and res.get("ok"):
+            self.session.open(
+                MessageBox,
+                to_e2_str(res.get("message", "")) or "تم فك التشفير والاستعادة بنجاح، جاري إعادة تشغيل الواجهة...",
+                MessageBox.TYPE_INFO,
+                timeout=5
+            )
+        else:
+            err_msg = to_e2_str(res.get("message") or res.get("error") or "") if isinstance(res, dict) else ""
+            self.session.open(
+                MessageBox,
+                err_msg or "فشل الاستعادة، تأكد من كود الـ PIN.",
+                MessageBox.TYPE_ERROR,
+                timeout=6
+            )
+
     def executeBatchAction(self):
         if not self.batch_order:
             return
@@ -16495,6 +16951,8 @@ class Mizou1984StoreScreen(Screen):
             act = sel[1]
             if act == "live_cam":
                 self.openLiveCamMonitor()
+            elif act == "cloud_vault":
+                self.action_cloud_restore()
             elif act == "snapshots_guard":
                 self.openSnapshotsMenu()
             elif act == "smart_swap":
@@ -16874,7 +17332,7 @@ EOF_MIZOU1984_PY
 cat << 'EOF_MIZOU1984_UPDATER' > "$PLUGIN_DIR/auto_updater.sh"
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.1.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.2.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -17650,8 +18108,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "image-openatv")
       API_URL=""
-      CMD_OPKG='BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo "[mizou1984] OpenATV Image Fetcher | Box: $BOX | Save: $DIR"; FILE=$(wget -qO- --no-check-certificate https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX | grep -oE "openatv-7\.5\.1-[0-9A-Za-z._-]+\.zip" | head -n 1); if [ -n "$FILE" ]; then echo "[mizou1984] Downloading $FILE ..."; wget --no-check-certificate -O "$DIR/$FILE" "https://images.mynonpublic.com/openatv/7.5.1/$BOX/$FILE" && echo "[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!"; else echo "[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/7.5.1/index.php?open=$BOX"; fi'
-      CMD_DPKG='echo "[mizou1984] OpenATV Official Portal: https://images.mynonpublic.com/openatv/7.5.1/"'
+      CMD_OPKG='BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo "[mizou1984] OpenATV 8.0 Image Fetcher | Box: $BOX | Save: $DIR"; LINK=$(wget -qO- --no-check-certificate "https://images.mynonpublic.com/openatv/json/$BOX" | grep -oE "https:\\/\\/images\.mynonpublic\.com\\/openatv\\/8\.0\\/[^\"]+\.zip" | tail -n 1 | sed "s#\\\\/#/#g"); if [ -z "$LINK" ]; then LINK=$(wget -qO- --no-check-certificate "https://images.mynonpublic.com/openatv/json/$BOX" | grep -oE "https:\\/\\/images\.mynonpublic\.com\\/openatv\\/8\.[01]\\/[^\"]+\.zip" | tail -n 1 | sed "s#\\\\/#/#g"); fi; if [ -n "$LINK" ]; then FILE=$(basename "$LINK"); echo "[mizou1984] Downloading $FILE ..."; wget --no-check-certificate -O "$DIR/$FILE" "$LINK" && echo "[mizou1984] Saved to $DIR/$FILE — Flash via Menu > Setup > Software Management > Flash Online!"; else echo "[mizou1984] Box $BOX: Visit https://images.mynonpublic.com/openatv/index.php?v=8.0&open=$BOX"; fi'
+      CMD_DPKG='echo "[mizou1984] OpenATV 8.0 Official Portal: https://images.mynonpublic.com/openatv/index.php?v=8.0"'
       PLUGIN_NAME="OpenATV Image (8.0 / 8.1 Live — 336+ Boxes)"
       ;;
     "image-openspa")
@@ -17674,8 +18132,8 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "image-openhdf")
       API_URL=""
-      CMD_OPKG='BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo "[mizou1984] OpenHDF Fetcher | Box: $BOX | Save: $DIR"; FILE=$(wget -qO- --no-check-certificate https://v73.hdfreaks.cc/$BOX/ | grep -oE "openhdf-[0-9A-Za-z._-]+\.zip" | tail -n 1); if [ -n "$FILE" ]; then echo "[mizou1984] Downloading $FILE ..."; wget --no-check-certificate -O "$DIR/$FILE" "https://v73.hdfreaks.cc/$BOX/$FILE" && echo "[mizou1984] Saved to $DIR/$FILE!"; else echo "[mizou1984] Box $BOX: Visit https://v73.hdfreaks.cc/$BOX/"; fi'
-      CMD_DPKG='echo "[mizou1984] OpenHDF Official Portal: https://v73.hdfreaks.cc/"'
+      CMD_OPKG='BOX=$(cat /proc/stb/info/boxtype 2>/dev/null || cat /proc/stb/info/model 2>/dev/null || hostname); DIR=/media/hdd/images; [ -d /media/hdd ] || DIR=/media/usb/images; [ -d /media/usb ] || [ -d /media/hdd ] || DIR=/tmp/images; mkdir -p $DIR; echo "[mizou1984] OpenHDF 7.5 Fetcher | Box: $BOX | Save: $DIR"; FILE=$(wget -qO- --no-check-certificate https://v75.hdfreaks.cc/$BOX/ | grep -oE "openhdf-7\.5-[0-9A-Za-z._-]+\.zip" | tail -n 1); if [ -n "$FILE" ]; then echo "[mizou1984] Downloading $FILE ..."; wget --no-check-certificate -O "$DIR/$FILE" "https://v75.hdfreaks.cc/$BOX/$FILE" && echo "[mizou1984] Saved to $DIR/$FILE!"; else echo "[mizou1984] Box $BOX: Visit https://v75.hdfreaks.cc/$BOX/"; fi'
+      CMD_DPKG='echo "[mizou1984] OpenHDF 7.5 Official Portal: https://v75.hdfreaks.cc/"'
       PLUGIN_NAME="OpenHDF Image (7.5 Live — 74+ Boxes)"
       ;;
     "image-opendroid")
@@ -17698,9 +18156,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "image-hdsatelit")
       API_URL=""
-      CMD_OPKG='echo "[mizou1984] Open HDSatelit inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/"'
-      CMD_DPKG='echo "[mizou1984] HDSatelit Official Portal: https://stb.hdsatelit.com/en/receptoare/"'
-      PLUGIN_NAME="HDSatelit Image (0.7.8 Live — All Boxes)"
+      CMD_OPKG='echo "[mizou1984] Open HDSatelit 0.8.0 inside mizou1984 TV Store to browse all boxes & download latest .zip from https://stb.hdsatelit.com/en/receptoare/"'
+      CMD_DPKG='echo "[mizou1984] HDSatelit 0.8.0 Official Portal: https://stb.hdsatelit.com/en/receptoare/"'
+      PLUGIN_NAME="HDSatelit Image (0.8.0 Live — All Boxes)"
       ;;
     "image-hyperion")
       API_URL=""
@@ -18688,9 +19146,9 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "skybluestore-elfatlawi")
       API_URL=""
-      CMD_OPKG='rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE "https://[^\"[:space:]]+\.ipk" | head -n 1 ) && [ -n "$SB_URL" ] && echo "[mizou1984] Fetching $SB_URL" && (wget --no-check-certificate -q -O /tmp/skybluestore.ipk "$SB_URL" || curl -fsSLk -o /tmp/skybluestore.ipk "$SB_URL") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk'
-      CMD_DPKG='echo "[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg)." && exit 1'
-      PLUGIN_NAME="Sky Blue Store (محمد الفتلاوي)"
+      CMD_OPKG='rm -f /tmp/skybluestore.ipk && SB_URL=$( (wget -qO- --no-check-certificate https://updates.skyblue1.us/e2/store-latest.json || curl -fsSLk https://updates.skyblue1.us/e2/store-latest.json) | grep -oE "https://[^\"[:space:]]+\.ipk" | head -n 1 ); [ -z "$SB_URL" ] && SB_URL="https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skybluestore_0.9.10_all.ipk"; echo "[mizou1984] Fetching $SB_URL"; (wget --no-check-certificate -q -O /tmp/skybluestore.ipk "$SB_URL" || curl -fsSLk -o /tmp/skybluestore.ipk "$SB_URL") && opkg install --force-overwrite --force-reinstall /tmp/skybluestore.ipk && rm -f /tmp/skybluestore.ipk'
+      CMD_DPKG='echo "[mizou1984] Sky Blue Store requires Python 3 (python3-core) and OE2.0 (opkg). Official portal: https://updates.skyblue1.us/" && exit 1'
+      PLUGIN_NAME="Sky Blue Store v0.9.10 (محمد الفتلاوي)"
       ;;
     "mohamed-store")
       API_URL="https://api.github.com/repos/tarek1902/MohamedStore/commits?per_page=1"
@@ -18994,15 +19452,15 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "epg-translator-ai-mizouh1984")
       API_URL="https://api.github.com/repos/mizouh1984/epg-translator-ai-mizouh1984/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh'
-      CMD_DPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/epg-translator-ai-mizouh1984/main/installer.sh -O - | /bin/sh'
-      PLUGIN_NAME="Epg Translator AI mizouh1984 v1.1.7"
+      CMD_OPKG='rm -f /tmp/epgtrans-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || wget --no-check-certificate -q -O /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk || curl -fsSLk -o /tmp/epgtrans-mizou.ipk https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epgtrans-mizou.ipk && rm -f /tmp/epgtrans-mizou.ipk'
+      CMD_DPKG='rm -f /tmp/epgtrans-mizou.deb && (wget --no-check-certificate -q -O /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb || curl -fsSLk -o /tmp/epgtrans-mizou.deb https://github.com/mizouh1984/epg-translator-ai-mizouh1984/releases/download/v1.1.9/enigma2-plugin-extensions-epgtranslator-ai-mizouh1984_1.1.9_all.deb) && dpkg -i --force-overwrite /tmp/epgtrans-mizou.deb && apt-get -f install -y && rm -f /tmp/epgtrans-mizou.deb'
+      PLUGIN_NAME="Epg Translator AI mizouh1984 v1.1.9"
       ;;
     "epg-pro-mizouh1984")
       API_URL="https://api.github.com/repos/mizouh1984/epg-pro-mizouh1984/commits?per_page=1"
-      CMD_OPKG='rm -f /tmp/epg-pro-mizou.ipk && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk'
-      CMD_DPKG='rm -f /tmp/epg-pro-mizou.deb && (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_12.11_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb'
-      PLUGIN_NAME="EPG PRO mizou1984 v12.11"
+      CMD_OPKG='rm -rf /tmp/epg-pro-mizou.ipk /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (opkg remove --force-depends enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || wget --no-check-certificate -q -O /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/latest/download/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk || curl -fsSLk -o /tmp/epg-pro-mizou.ipk https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/epg-pro-mizou.ipk && rm -f /tmp/epg-pro-mizou.ipk'
+      CMD_DPKG='rm -rf /tmp/epg-pro-mizou.deb /usr/lib/enigma2/python/Plugins/Extensions/EPGProMizou1984 2>/dev/null || true; (dpkg --purge --force-all enigma2-plugin-extensions-epg-pro-mizou1984 >/dev/null 2>&1 || true); (wget --no-check-certificate -q -O /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb || curl -fsSLk -o /tmp/epg-pro-mizou.deb https://github.com/mizouh1984/epg-pro-mizouh1984/releases/download/v3.0.0/enigma2-plugin-extensions-epg-pro-mizouh1984_3.0.0_all.deb) && dpkg -i --force-overwrite /tmp/epg-pro-mizou.deb && apt-get -f install -y && rm -f /tmp/epg-pro-mizou.deb'
+      PLUGIN_NAME="EPG PRO mizouh1984 v3.0.0"
       ;;
     "skyblue-iptv")
       API_URL=""
@@ -19012,9 +19470,33 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
       ;;
     "mizou1984backup")
       API_URL="https://api.github.com/repos/mizouh1984/mizou1984backup/commits?per_page=1"
-      CMD_OPKG='wget -q "--no-check-certificate" https://raw.githubusercontent.com/mizouh1984/mizou1984backup/main/install.sh -O - | /bin/sh'
-      CMD_DPKG='rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.2.0/enigma2-plugin-extensions-mizou1984backup_1.2.0_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb'
-      PLUGIN_NAME="mizou1984backup v1.2.0 (Full Backup & Restore)"
+      CMD_OPKG='rm -f /tmp/mizou1984backup.ipk && (wget --no-check-certificate -q -O /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk || curl -fsSLk -o /tmp/mizou1984backup.ipk https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/mizou1984backup.ipk && rm -f /tmp/mizou1984backup.ipk'
+      CMD_DPKG='rm -f /tmp/mizou1984backup.deb && (wget --no-check-certificate -q -O /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb || curl -fsSLk -o /tmp/mizou1984backup.deb https://github.com/mizouh1984/mizou1984backup/releases/download/v1.4.1/enigma2-plugin-extensions-mizou1984backup_1.4.1_all.deb) && dpkg -i --force-overwrite /tmp/mizou1984backup.deb && apt-get -f install -y && rm -f /tmp/mizou1984backup.deb'
+      PLUGIN_NAME="mizou1984backup v1.4.1 (Full Backup & Cloud Vault)"
+      ;;
+    "ciefp-ai-assistant")
+      API_URL="https://api.github.com/repos/ciefp/CiefpAIAssistant/commits?per_page=1"
+      CMD_OPKG='SKIP_REBOOT=1 wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh'
+      CMD_DPKG='SKIP_REBOOT=1 wget -q "--no-check-certificate" https://raw.githubusercontent.com/ciefp/CiefpAIAssistant/main/installer.sh -O - | /bin/sh'
+      PLUGIN_NAME="CiefpAI Assistant v1.0 (Groq AI & Local EPG)"
+      ;;
+    "backup-hdsatelit-ready")
+      API_URL=""
+      CMD_OPKG='echo "[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/" && (mkdir -p /media/hdd/images && curl -fsSLk --max-time 15 https://stb.hdsatelit.com/en/changelog/ | head -n 5 || true)'
+      CMD_DPKG='echo "[mizou1984] HDSatelit 0.8.0 Official Backups & Images: https://stb.hdsatelit.com/en/receptoare/"'
+      PLUGIN_NAME="[Ready Backup] HDSatelit 0.8.0 Official Image Hub"
+      ;;
+    "skyblue-audio-pro-v2")
+      API_URL=""
+      CMD_OPKG='rm -f /tmp/skyblue-audio.ipk && (wget --no-check-certificate -q -O /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk || curl -fsSLk -o /tmp/skyblue-audio.ipk https://updates.skyblue1.us/e2/enigma2-plugin-extensions-skyblue_1.8.42_all.ipk) && opkg install --force-overwrite --force-reinstall /tmp/skyblue-audio.ipk && rm -f /tmp/skyblue-audio.ipk && echo "[mizou1984] SkyBlue Audio PRO portal (M3U/JSON trial): https://updates.skyblue1.us/"'
+      CMD_DPKG='echo "[mizou1984] SkyBlue Audio PRO v2.0 requires OE2.0 (opkg). Official portal: https://updates.skyblue1.us/" && exit 1'
+      PLUGIN_NAME="SkyBlue Audio PRO v2.0 (Official Suite)"
+      ;;
+    "soundstream-v48")
+      API_URL=""
+      CMD_OPKG='((wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q "--no-check-certificate" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))'
+      CMD_DPKG='((wget -q "--no-check-certificate" https://gitlab.com/eliesat/extensions/-/raw/main/ipaudiopro/ipaudiopro.sh -O - | /bin/sh) || (wget -q "--no-check-certificate" https://raw.githubusercontent.com/zKhadiri/IPAudioPro-Releases-/main/installer.sh -O - | /bin/sh))'
+      PLUGIN_NAME="SoundStream v4.8 (IPAudio Multi-Arch Engine)"
       ;;
     *)
       continue
@@ -19025,7 +19507,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.1.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.2.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"
@@ -19072,15 +19554,365 @@ exit 0
 
 EOF_MIZOU1984_UPDATER
 
-chmod 644 "$PLUGIN_DIR/__init__.py" "$PLUGIN_DIR/plugin.py" "$PLUGIN_DIR/plugin.png" "$STATE_DIR/store_version.txt"
+cat << 'EOF_MIZOU1984_CLOUD_RESTORE' > "$PLUGIN_DIR/cloud_restore.py"
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+import hashlib
+import io
+import json
+import os
+import shutil
+import ssl
+import subprocess
+import tarfile
+import tempfile
+
+try:
+    from urllib.request import Request, urlopen
+    from urllib.error import HTTPError
+except ImportError:
+    from urllib2 import Request, urlopen, HTTPError
+
+CLOUD_API_URL = "https://e2store-vault-api.hamouzmizou1984.workers.dev"
+CLOUD_CONNECT_TIMEOUT = 30
+CLOUD_TRANSFER_TIMEOUT = 300  # 5 minutes for large 20-50MB+ encrypted vaults
+
+
+def _read_first_existing(paths):
+    for p in paths:
+        if os.path.isfile(p):
+            try:
+                with io.open(p, "r", encoding="utf-8", errors="ignore") as f:
+                    val = f.read().strip()
+                if val:
+                    return val
+            except Exception:
+                pass
+    return ""
+
+
+def get_device_id():
+    """
+    Computes the exact deterministic 24-char hardware fingerprint (X-Device-ID)
+    copied from mizou1984backup/plugin/cloud_vault.py so E2Store locates the
+    exact same Cloudflare R2 vault path: backups/<device_id>/latest.enc
+    """
+    mac = _read_first_existing([
+        "/sys/class/net/eth0/address",
+        "/sys/class/net/wlan0/address",
+        "/sys/class/net/enp0s3/address",
+    ])
+    box = _read_first_existing([
+        "/proc/stb/info/boxtype",
+        "/proc/stb/info/model",
+        "/etc/hostname",
+    ])
+    mach = _read_first_existing(["/etc/machine-id", "/var/lib/dbus/machine-id"])
+    raw_seed = "%s|%s|%s|mizou1984_vault" % (mac.lower(), box.lower(), mach.lower())
+    digest = hashlib.sha256(raw_seed.encode("utf-8")).hexdigest()
+    return digest[:24]
+
+
+def short_device_id(device_id=None):
+    dev = device_id or get_device_id()
+    return "MIZOU-%s" % dev[:8].upper()
+
+
+def _normalize_worker_url(url):
+    raw = (url or CLOUD_API_URL or "").strip().rstrip("/")
+    if not raw:
+        return ""
+    if not raw.startswith("http://") and not raw.startswith("https://"):
+        raw = "https://" + raw.lstrip("/")
+    return raw
+
+
+def _ssl_context():
+    if hasattr(ssl, "_create_unverified_context"):
+        return ssl._create_unverified_context()
+    return None
+
+
+def _find_curl():
+    which_fn = getattr(shutil, "which", None)
+    if which_fn:
+        found = which_fn("curl")
+        if found:
+            return found
+    for candidate in ("/usr/bin/curl", "/bin/curl", "/usr/local/bin/curl"):
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def _run_curl(args, timeout_sec=CLOUD_TRANSFER_TIMEOUT):
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        out, err = proc.communicate(timeout=timeout_sec + 15)
+    except TypeError:
+        out, err = proc.communicate()
+    out_txt = out.decode("utf-8", "ignore") if isinstance(out, bytes) else str(out)
+    err_txt = err.decode("utf-8", "ignore") if isinstance(err, bytes) else str(err)
+    return proc.returncode, out_txt, err_txt
+
+
+def _curl_get_text(curl_bin, url, headers, timeout_sec=30):
+    args = [
+        curl_bin, "-sS", "-k", "-L",
+        "--connect-timeout", str(CLOUD_CONNECT_TIMEOUT),
+        "--max-time", str(timeout_sec),
+        "-w", "\n__HTTP_CODE__:%{http_code}",
+    ]
+    for hk, hv in headers.items():
+        args.extend(["-H", "%s: %s" % (hk, hv)])
+    args.append(url)
+    rc, out_txt, err_txt = _run_curl(args, timeout_sec=timeout_sec)
+    http_code = 0
+    body = out_txt
+    if "__HTTP_CODE__:" in out_txt:
+        parts = out_txt.rsplit("__HTTP_CODE__:", 1)
+        body = parts[0].strip()
+        try:
+            http_code = int(parts[1].strip())
+        except Exception:
+            http_code = 0
+    ok = (rc == 0 and 200 <= http_code < 300)
+    if not ok and not body:
+        body = err_txt.strip() or ("HTTP %d" % http_code)
+    return ok, http_code, body
+
+
+def _curl_download_file(curl_bin, url, dest_path, headers, timeout_sec=CLOUD_TRANSFER_TIMEOUT):
+    args = [
+        curl_bin, "-sS", "-k", "-L",
+        "--connect-timeout", str(CLOUD_CONNECT_TIMEOUT),
+        "--max-time", str(timeout_sec),
+        "-o", dest_path,
+        "-w", "%{http_code}",
+    ]
+    for hk, hv in headers.items():
+        args.extend(["-H", "%s: %s" % (hk, hv)])
+    args.append(url)
+    rc, out_txt, err_txt = _run_curl(args, timeout_sec=timeout_sec)
+    try:
+        http_code = int(out_txt.strip())
+    except Exception:
+        http_code = 0
+    if rc == 0 and 200 <= http_code < 300 and os.path.isfile(dest_path) and os.path.getsize(dest_path) > 0:
+        return True, http_code, ""
+    return False, http_code, (err_txt.strip() or ("HTTP %d" % http_code))
+
+
+def _run_openssl(args, pin):
+    env = os.environ.copy()
+    env["MIZOU_VAULT_PIN"] = str(pin)
+    try:
+        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        _out, err = proc.communicate()
+        err_txt = err.decode("utf-8", "ignore") if isinstance(err, bytes) else str(err)
+        return proc.returncode, err_txt.strip()
+    except Exception as err:
+        return -1, "OpenSSL execution error: %s" % err
+
+
+def decrypt_file(input_enc, output_tar_gz, pin_code):
+    """Decrypts AES-256-CBC archive matching mizou1984backup (PBKDF2 100k iter + legacy fallback)."""
+    if not os.path.isfile(input_enc):
+        return False
+    cmd_pbkdf2 = [
+        "openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "100000",
+        "-in", input_enc, "-out", output_tar_gz, "-pass", "env:MIZOU_VAULT_PIN",
+    ]
+    rc, _err = _run_openssl(cmd_pbkdf2, pin_code)
+    if rc != 0 or not os.path.isfile(output_tar_gz) or os.path.getsize(output_tar_gz) == 0:
+        cmd_legacy = [
+            "openssl", "enc", "-d", "-aes-256-cbc",
+            "-in", input_enc, "-out", output_tar_gz, "-pass", "env:MIZOU_VAULT_PIN",
+        ]
+        rc, _err = _run_openssl(cmd_legacy, pin_code)
+    return rc == 0 and os.path.isfile(output_tar_gz) and os.path.getsize(output_tar_gz) > 0
+
+
+def check_cloud_backup(worker_url=None):
+    """Checks Cloudflare Worker /check using X-Device-ID (matches mizou1984backup v1.4.1)."""
+    base_url = _normalize_worker_url(worker_url)
+    dev_id = get_device_id()
+    short_id = short_device_id(dev_id)
+    if not base_url:
+        return {"ok": False, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id, "error": "Empty Worker URL"}
+    headers = {
+        "User-Agent": "E2Store/CloudVault",
+        "X-Device-ID": dev_id,
+    }
+    check_url = "%s/check" % base_url
+    try:
+        curl_bin = _find_curl()
+        if curl_bin:
+            ok, http_code, body = _curl_get_text(curl_bin, check_url, headers, timeout_sec=CLOUD_CONNECT_TIMEOUT)
+            if http_code == 404:
+                return {"ok": True, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id}
+            if not ok:
+                return {"ok": False, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id, "error": body or ("HTTP %d" % http_code)}
+            info = json.loads(body)
+        else:
+            req = Request(check_url, headers=headers)
+            ctx = _ssl_context()
+            resp = urlopen(req, timeout=CLOUD_CONNECT_TIMEOUT, context=ctx) if ctx else urlopen(req, timeout=CLOUD_CONNECT_TIMEOUT)
+            info = json.loads(resp.read().decode("utf-8", "ignore"))
+        is_found = bool(info.get("found") or info.get("exists"))
+        info["ok"] = bool(info.get("ok", True))
+        info["found"] = is_found
+        info["exists"] = is_found
+        info["device_id"] = dev_id
+        info["short_id"] = short_id
+        return info
+    except HTTPError as herr:
+        if herr.code == 404:
+            return {"ok": True, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id}
+        return {"ok": False, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id, "error": "HTTP %s" % herr.code}
+    except Exception as err:
+        return {"ok": False, "found": False, "exists": False, "device_id": dev_id, "short_id": short_id, "error": str(err)}
+
+
+def merge_settings(filtered_settings_path):
+    """Smart merge of essential /etc/enigma2/settings keys without wiping new image defaults."""
+    current_settings = "/etc/enigma2/settings"
+    if not os.path.isfile(filtered_settings_path):
+        return
+    with io.open(filtered_settings_path, "r", encoding="utf-8", errors="ignore") as f:
+        new_lines = [line.strip() for line in f if "=" in line]
+    new_keys = set([line.split("=", 1)[0] for line in new_lines])
+    existing_lines = []
+    if os.path.isfile(current_settings):
+        with io.open(current_settings, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if s and "=" in s and s.split("=", 1)[0] not in new_keys:
+                    existing_lines.append(s)
+    merged = existing_lines + new_lines
+    with io.open(current_settings, "w", encoding="utf-8") as f:
+        f.write(u"\n".join([x if isinstance(x, type(u"")) else x.decode("utf-8", "ignore") for x in merged]) + u"\n")
+
+
+def download_and_restore(pin_code, worker_url=None, progress_cb=None):
+    """
+    Downloads backups/<device_id>/latest.enc (300s curl/urllib timeout), decrypts with
+    OpenSSL PBKDF2 + PIN, safely extracts & restores configs/channels/softcams, and triggers GUI reload.
+    """
+    pin = str(pin_code or "").strip()
+    if len(pin) < 4:
+        return {"ok": False, "message": "Invalid PIN code (min 4 characters)."}
+
+    base_url = _normalize_worker_url(worker_url)
+    dev_id = get_device_id()
+    short_id = short_device_id(dev_id)
+    work_dir = tempfile.mkdtemp(prefix="e2store_restore_")
+    enc_path = os.path.join(work_dir, "%s.enc" % dev_id)
+    tar_path = os.path.join(work_dir, "vault_raw.tar.gz")
+    extract_dir = os.path.join(work_dir, "extracted")
+    try:
+        os.makedirs(extract_dir)
+    except Exception:
+        pass
+
+    try:
+        if progress_cb:
+            progress_cb("Downloading encrypted vault (%s)..." % short_id)
+        headers = {
+            "User-Agent": "E2Store/CloudVault",
+            "X-Device-ID": dev_id,
+        }
+        dl_url = "%s/download" % base_url
+        curl_bin = _find_curl()
+        if curl_bin:
+            ok, _code, err_txt = _curl_download_file(curl_bin, dl_url, enc_path, headers, timeout_sec=CLOUD_TRANSFER_TIMEOUT)
+            if not ok:
+                return {"ok": False, "message": "Cloud download failed: %s" % err_txt}
+        else:
+            req = Request(dl_url, headers=headers)
+            ctx = _ssl_context()
+            resp = urlopen(req, timeout=CLOUD_TRANSFER_TIMEOUT, context=ctx) if ctx else urlopen(req, timeout=CLOUD_TRANSFER_TIMEOUT)
+            with open(enc_path, "wb") as ef:
+                ef.write(resp.read())
+
+        if progress_cb:
+            progress_cb("Decrypting backup locally with OpenSSL...")
+        if not decrypt_file(enc_path, tar_path, pin):
+            return {"ok": False, "message": "Decryption failed! Check your PIN code."}
+
+        if progress_cb:
+            progress_cb("Extracting & restoring channels, softcam and settings...")
+        try:
+            with tarfile.open(tar_path, "r:*") as tf:
+                for member in tf.getmembers():
+                    mname = member.name.lstrip("/")
+                    if ".." in mname.split("/"):
+                        continue
+                    tf.extract(member, extract_dir)
+        except Exception as err:
+            return {"ok": False, "message": "Archive extract error: %s" % err}
+
+        # Check for nested mizou1984backup settings overlay or direct root extraction
+        settings_overlay = os.path.join(extract_dir, "etc", "enigma2", "settings")
+        if os.path.isfile(settings_overlay):
+            merge_settings(settings_overlay)
+            try:
+                os.remove(settings_overlay)
+            except Exception:
+                pass
+
+        for root, _dirs, files in os.walk(extract_dir):
+            rel_dir = os.path.relpath(root, extract_dir)
+            dst_dir = "/" if rel_dir == "." else os.path.join("/", rel_dir)
+            if not os.path.isdir(dst_dir):
+                try:
+                    os.makedirs(dst_dir)
+                except Exception:
+                    continue
+            for fname in files:
+                src_f = os.path.join(root, fname)
+                dst_f = os.path.join(dst_dir, fname)
+                try:
+                    shutil.copy2(src_f, dst_f)
+                except Exception:
+                    pass
+
+        try:
+            subprocess.Popen(
+                '(sleep 2; wget -qO- "http://127.0.0.1/web/servicelistreload?mode=0" >/dev/null 2>&1 || true; '
+                'if [ -f /var/lib/dpkg/status ]; then systemctl restart enigma2; else killall -9 enigma2; fi) >/dev/null 2>&1 &',
+                shell=True,
+            )
+        except Exception:
+            pass
+        return {
+            "ok": True,
+            "device_id": dev_id,
+            "short_id": short_id,
+            "message": "Cloud Vault restored (%s)! Restarting Enigma2 GUI..." % short_id,
+        }
+    except Exception as err:
+        return {"ok": False, "message": "Restore failed: %s" % err}
+    finally:
+        try:
+            shutil.rmtree(work_dir)
+        except Exception:
+            pass
+
+EOF_MIZOU1984_CLOUD_RESTORE
+rm -f "$CLOUD_RESTORE_BAK" 2>/dev/null || true
+
+chmod 644 "$PLUGIN_DIR/__init__.py" "$PLUGIN_DIR/plugin.py" "$PLUGIN_DIR/cloud_restore.py" "$PLUGIN_DIR/plugin.png" "$STATE_DIR/store_version.txt"
 chmod 755 "$PLUGIN_DIR/auto_updater.sh"
 
-# Purge any stale bytecode & pre-compile fresh plugin.py
+# Purge any stale bytecode & pre-compile fresh plugin.py (and cloud_restore.py if present)
 rm -rf "$PLUGIN_DIR/__pycache__" "$PLUGIN_DIR"/*.pyc "$PLUGIN_DIR"/*.pyo 2>/dev/null || true
 if command -v python3 >/dev/null 2>&1; then
   python3 -m py_compile "$PLUGIN_DIR/plugin.py" 2>/dev/null || true
+  [ -f "$PLUGIN_DIR/cloud_restore.py" ] && python3 -m py_compile "$PLUGIN_DIR/cloud_restore.py" 2>/dev/null || true
 elif command -v python >/dev/null 2>&1; then
   python -m py_compile "$PLUGIN_DIR/plugin.py" 2>/dev/null || true
+  [ -f "$PLUGIN_DIR/cloud_restore.py" ] && python -m py_compile "$PLUGIN_DIR/cloud_restore.py" 2>/dev/null || true
 fi
 
 # Ensure /usr/lib64 never holds a duplicate copy (causes double plugin warning in EGAMI/OE-A)
@@ -19090,7 +19922,7 @@ fi
 
 # Sync opkg status version if originally installed via .ipk
 if [ -f /var/lib/opkg/status ] && grep -q "Package: enigma2-plugin-extensions-mizou1984store" /var/lib/opkg/status 2>/dev/null; then
-  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 7.1.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
+  awk '/^Package: enigma2-plugin-extensions-mizou1984store$/{f=1} f&&/^Version:/{$0="Version: 7.2.0"; f=0} {print}' /var/lib/opkg/status > /tmp/opkg_status.mizou && mv -f /tmp/opkg_status.mizou /var/lib/opkg/status 2>/dev/null || true
 fi
 
 # Configure automatic background Store & Plugin updates via Enigma2 Cron
@@ -19110,7 +19942,7 @@ if command -v crond >/dev/null 2>&1; then
 fi
 
 INSTALLED_VER=$(awk -F'"' '/^PLUGIN_VERSION = /{print $2; exit}' "$PLUGIN_DIR/plugin.py" 2>/dev/null)
-echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-7.1.0}"
+echo "[mizou1984] Verified installed version: v${INSTALLED_VER:-7.2.0}"
 echo "[mizou1984] Auto-Updater scheduled: 0 4 * * *"
 
 if [ "$1" = "--no-restart" ]; then
@@ -19118,7 +19950,7 @@ if [ "$1" = "--no-restart" ]; then
   exit 0
 fi
 
-echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-7.1.0}..."
+echo "[mizou1984] Restarting Enigma2 GUI to load v${INSTALLED_VER:-7.2.0}..."
 sync
 sleep 1
 
