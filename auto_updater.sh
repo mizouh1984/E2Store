@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.2.0)
+# mizou1984 Exclusive E2 Store — Autonomous Background Auto-Updater (v7.3.0)
 # Silent Store Self-Update + Direct Official Developer Plugin Updates
 # ==============================================================================
 
@@ -2175,7 +2175,7 @@ while IFS= read -r PLUGIN_ID || [ -n "$PLUGIN_ID" ]; do
     continue
   fi
 
-  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.2.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
+  REMOTE_SHA=$(wget -q --no-check-certificate -U "mizou1984-e2-updater/7.3.0" -O - "$API_URL" 2>/dev/null | grep -oE '"(sha|short_id)"[[:space:]]*:[[:space:]]*"[0-9a-f]+"' | head -n 1 | sed -E 's/.*"([0-9a-f]+)"/\1/' | cut -c1-12)
 
   if [ -z "$REMOTE_SHA" ]; then
     log "Skipping $PLUGIN_NAME (official source temporarily unreachable)"

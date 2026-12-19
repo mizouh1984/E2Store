@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.2.0)
+# mizou1984 E2 Store — Exclusive Edition by mizou1984 (v7.3.0)
 # Embedded Twisted Web Control Panel + On-Screen QR Code (Port 8899)
 # Phone-to-Box IPTV & OSCam Injector + Live Compatibility Badges + Lcd4linux
 # Full Uninstall Manager + AI Crash Doctor + Deep Orphan Cleaner + 10 Themes
@@ -86,7 +86,7 @@ except Exception:
         check_cloud_backup = None
         download_and_restore = None
 
-PLUGIN_VERSION = "7.2.0"
+PLUGIN_VERSION = "7.3.0"
 BRAND_MARK = "mizou1984 Exclusive"
 UPDATE_FEED_BASE = "https://raw.githubusercontent.com/mizouh1984/E2Store/main"
 
@@ -1329,7 +1329,7 @@ MIZOU_SUITE_UPDATER_ITEM = {
     "name": "Update ALL mizouh1984 Suite Plugins Now (1-Click Batch)",
     "developer": "mizouh1984 Official Ecosystem",
     "category": "mizou_suite",
-    "version": "7.2.0",
+    "version": "7.3.0",
     "size": "6 Plugins",
     "py": ["py3", "py2"],
     "arch": ["all"],
@@ -10373,7 +10373,7 @@ AUTO_PICON_STUDIO_ITEM = {
     "name": "SkyBlue Auto-Picon Studio (Bouquets + Receiver Satellites)",
     "developer": "mizou1984 / picons.xyz / PanelAIO",
     "category": "picons_feeds",
-    "version": "7.2.0",
+    "version": "7.3.0",
     "size": "Smart Auto",
     "py": ["2.7", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
     "arch": ["all"],

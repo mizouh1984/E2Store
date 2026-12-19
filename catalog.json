@@ -1,12 +1,12 @@
 {
   "brand": "mizou1984 Exclusive",
-  "store_version": "7.2.0",
+  "store_version": "7.3.0",
   "updated_at": "2026-12-19",
   "changelog": [
-    "NEW (v7.2.0): Crystal Glass 4K / WQHD luxury skin + Live Quality Switcher (Auto / 4K UHD / WQHD / FHD / HD) across all 6 layouts",
-    "CLOUD VAULT FIX (v7.2.0): Exact 24-char device_id (MIZOU-XXXXXXXX), X-Device-ID Worker protocol, 300s curl+urllib timeout & bundled cloud_restore.py",
-    "CATALOG & FIXES (v7.2.0): Fixed EPG PRO v3.0.0 installer, updated mizou1984backup v1.4.1, EPG Translator AI v1.1.9, Quran v3.5.4 & Sky Blue Store v0.9.10",
-    "NEW PLUGINS & BACKUPS (v7.2.0): Added CiefpAI Assistant v1.0, HDSatelit 0.8.0 Official Hub, SkyBlue Audio PRO v2.0 & SoundStream v4.8"
+    "NEW (v7.3.0): Redesigned Panoramic Crystal Glass 4K / WQHD skin (Wide Left Hero + Top-Right Floating Mini-TV + Full-Width Horizontal 3x3 Glass Deck)",
+    "SKIN FIX (v7.3.0): Safe OSD Framebuffer Guard clamps 4K/WQHD skin dimensions to the receiver actual resolution so right/bottom edges are never cropped on 1080p boxes",
+    "CLOUD VAULT PIN FIX (v7.3.0): Replaced InputBox with native remote-friendly 0-9 numeric Mizou1984StorePinScreen matching mizou1984backup v1.4.1",
+    "ECOSYSTEM (v7.3.0): Includes fixed EPG PRO v3.0.0, EPG Translator AI v1.1.9, Sky Blue Store v0.9.10, CiefpAI Assistant v1.0, HDSatelit 0.8.0, SkyBlue Audio PRO v2.0 & SoundStream v4.8"
   ],
   "plugins": [
     {
