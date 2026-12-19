@@ -343,6 +343,10 @@ try:
     from Screens.InputBox import InputBox
 except Exception:
     InputBox = None
+try:
+    from Screens.VirtualKeyBoard import VirtualKeyBoard
+except Exception:
+    VirtualKeyBoard = None
 from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.Console import Console
@@ -396,7 +400,13 @@ DEFAULT_LAYOUT = "fhd_grid_tv"
 DEFAULT_RESOLUTION = "auto"
 
 IS_DREAMOS = os.path.exists("/var/lib/dpkg/status")
-DESKTOP_WIDTH = getDesktop(0).size().width()
+try:
+    _dsize = getDesktop(0).size()
+    DESKTOP_WIDTH = int(_dsize.width())
+    DESKTOP_HEIGHT = int(_dsize.height())
+except Exception:
+    DESKTOP_WIDTH = 1920
+    DESKTOP_HEIGHT = 1080
 PLUGIN_DIR = "/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store"
 STATE_DIR = "/etc/mizou1984_store"
 INSTALLED_FILE = os.path.join(STATE_DIR, "installed.list")
@@ -594,7 +604,7 @@ PANEL_THEME_ORDER = [
 ]
 
 PANEL_LAYOUTS = [
-    ("luxury_glass_4k", "Luxury Glass 4K / WQHD (Crystal Frosted + Gold + Mini-TV)"),
+    ("luxury_glass_4k", "Luxury Glass 4K / WQHD (Panoramic Hero + Top-Right Mini-TV)"),
     ("fhd_grid_tv", "Full-HD Grid + Mini-TV (Icons & Live Telemetry)"),
     ("aurora_dock", "Aurora Studio Dock (Modern Sidebar + Top Hero)"),
     ("classic_split", "Classic Split (List Left / Details Right)"),
@@ -7982,22 +7992,42 @@ def get_resolution_label(resolution_id):
     return "Auto"
 
 
-def resolve_target_dimensions(resolution_id, desktop_width):
+def resolve_target_dimensions(resolution_id, desktop_width, desktop_height=None, clamp_to_fb=True):
+    try:
+        fb_w = int(desktop_width or 1920)
+    except Exception:
+        fb_w = 1920
+    try:
+        fb_h = int(desktop_height) if desktop_height else (2160 if fb_w >= 3840 else (1440 if fb_w >= 2560 else (1080 if fb_w >= 1920 else 720)))
+    except Exception:
+        fb_h = 1080 if fb_w >= 1920 else 720
     if resolution_id == "uhd_4k":
-        return (3840, 2160)
-    if resolution_id == "wqhd":
-        return (2560, 1440)
-    if resolution_id == "fhd":
-        return (1920, 1080)
-    if resolution_id == "hd":
+        req_w, req_h = 3840, 2160
+    elif resolution_id == "wqhd":
+        req_w, req_h = 2560, 1440
+    elif resolution_id == "fhd":
+        req_w, req_h = 1920, 1080
+    elif resolution_id == "hd":
+        req_w, req_h = 1280, 720
+    else:
+        if fb_w >= 3840:
+            req_w, req_h = 3840, 2160
+        elif fb_w >= 2560:
+            req_w, req_h = 2560, 1440
+        elif fb_w >= 1920:
+            req_w, req_h = 1920, 1080
+        else:
+            req_w, req_h = 1280, 720
+    # Enigma2 does NOT downscale a skin larger than the OSD framebuffer; clamp to avoid cropping
+    if clamp_to_fb and (req_w > fb_w or req_h > fb_h):
+        if fb_w >= 3840 and fb_h >= 2160:
+            return (3840, 2160)
+        if fb_w >= 2560 and fb_h >= 1440:
+            return (2560, 1440)
+        if fb_w >= 1920 and fb_h >= 1080:
+            return (1920, 1080)
         return (1280, 720)
-    if desktop_width >= 3840:
-        return (3840, 2160)
-    if desktop_width >= 2560:
-        return (2560, 1440)
-    if desktop_width >= 1920:
-        return (1920, 1080)
-    return (1280, 720)
+    return (req_w, req_h)
 
 
 def _scale_skin_xml(xml_str, target_w, target_h, base_w=1920, base_h=1080):
@@ -8033,7 +8063,47 @@ def _scale_skin_xml(xml_str, target_w, target_h, base_w=1920, base_h=1080):
     return out
 
 
-def build_skin(theme_id, layout_id, desktop_width, resolution_id="auto"):
+def build_pin_screen_skin(theme_id, desktop_width, desktop_height=None, resolution_id="auto"):
+    t = PANEL_THEMES.get(theme_id, PANEL_THEMES["crystal_glass_4k"])
+    tw, th = resolve_target_dimensions(resolution_id, desktop_width, desktop_height)
+    tpl = """
+        <screen name="Mizou1984StorePinScreen" position="center,center" size="980,520" flags="wfNoBorder" backgroundColor="%(bg)s">
+            <eLabel position="0,0" size="980,520" backgroundColor="%(border)s" zPosition="0" />
+            <eLabel position="3,3" size="974,514" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="3,3" size="974,5" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="3,8" size="974,1" backgroundColor="#ffffff" zPosition="3" />
+            <widget name="pin_title" position="36,28" size="908,46" font="Regular;32" halign="center" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <widget name="pin_prompt" position="46,84" size="888,78" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <eLabel position="160,178" size="660,104" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="163,181" size="654,98" backgroundColor="%(panel)s" zPosition="3" />
+            <widget name="pin_display" position="176,192" size="628,76" font="Regular;46" halign="center" valign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget name="pin_error" position="46,296" size="888,38" font="Regular;22" halign="center" foregroundColor="#fb7185" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <widget name="pin_hint" position="46,342" size="888,58" font="Regular;20" halign="center" valign="center" foregroundColor="%(muted)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <eLabel position="36,422" size="212,4" backgroundColor="#f43f5e" zPosition="3" />
+            <widget name="key_red" position="36,430" size="212,56" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="266,422" size="212,4" backgroundColor="#10b981" zPosition="3" />
+            <widget name="key_green" position="266,430" size="212,56" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="496,422" size="212,4" backgroundColor="#f59e0b" zPosition="3" />
+            <widget name="key_yellow" position="496,430" size="212,56" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="726,422" size="218,4" backgroundColor="%(accent_l)s" zPosition="3" />
+            <widget name="key_blue" position="726,430" size="218,56" font="Regular;22" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+        </screen>
+    """ % {
+        "bg": t["bg"],
+        "bar": t["bar"],
+        "panel": t["panel"],
+        "border": t["border"],
+        "accent": t["accent"],
+        "accent_l": t["accent_light"],
+        "txt": t["text"],
+        "muted": t["muted"],
+    }
+    if tw != 1920 or th != 1080:
+        return _scale_skin_xml(tpl, tw, th, 1920, 1080)
+    return tpl
+
+
+def build_skin(theme_id, layout_id, desktop_width, resolution_id="auto", desktop_height=None):
     t = PANEL_THEMES.get(theme_id, PANEL_THEMES["crystal_glass_4k"])
     bg = t["bg"]
     bar = t["bar"]
@@ -8044,107 +8114,107 @@ def build_skin(theme_id, layout_id, desktop_width, resolution_id="auto"):
     txt = t["text"]
     muted = t["muted"]
 
-    target_w, target_h = resolve_target_dimensions(resolution_id, desktop_width)
-    use_fhd_base = (target_w >= 1920)
+    target_w, target_h = resolve_target_dimensions(resolution_id, desktop_width, desktop_height)
+    # Panoramic luxury_glass_4k always renders from its 1920x1080 crystal master and scales cleanly to any framebuffer (720p/1080p/WQHD/4K)
+    use_fhd_base = (layout_id == "luxury_glass_4k") or (target_w >= 1920)
     if use_fhd_base:
         if layout_id == "luxury_glass_4k":
             glass_cards = []
             for idx in range(9):
                 col = idx % 3
                 row = idx // 3
-                cx = 678 + (col * 398)
-                cy = 214 + (row * 246)
+                cx = 52 + (col * 609)
+                cy = 530 + (row * 140)
                 glass_cards.append(
-                    '            <eLabel position="%d,%d" size="378,228" backgroundColor="%%(border)s" zPosition="3" />\n'
-                    '            <widget name="grid_sel_%d" position="%d,%d" size="378,228" backgroundColor="%%(accent)s" zPosition="4" />\n'
-                    '            <eLabel position="%d,%d" size="372,222" backgroundColor="%%(panel)s" zPosition="5" />\n'
-                    '            <eLabel position="%d,%d" size="372,4" backgroundColor="%%(accent_l)s" zPosition="6" />\n'
-                    '            <eLabel position="%d,%d" size="372,1" backgroundColor="#ffffff" zPosition="7" />\n'
-                    '            <widget name="grid_icon_%d" position="%d,%d" size="96,96" alphatest="blend" scale="1" zPosition="8" />\n'
-                    '            <widget name="grid_chk_%d" position="%d,%d" size="226,34" font="Regular;21" halign="right" foregroundColor="#fde68a" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
-                    '            <widget name="grid_title_%d" position="%d,%d" size="340,62" font="Regular;25" valign="top" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
-                    '            <widget name="grid_sub_%d" position="%d,%d" size="340,34" font="Regular;19" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />'
+                    '            <eLabel position="%d,%d" size="594,128" backgroundColor="%%(border)s" zPosition="3" />\n'
+                    '            <widget name="grid_sel_%d" position="%d,%d" size="594,128" backgroundColor="%%(accent)s" zPosition="4" />\n'
+                    '            <eLabel position="%d,%d" size="588,122" backgroundColor="%%(panel)s" zPosition="5" />\n'
+                    '            <eLabel position="%d,%d" size="6,122" backgroundColor="%%(accent_l)s" zPosition="6" />\n'
+                    '            <eLabel position="%d,%d" size="582,1" backgroundColor="#ffffff" zPosition="7" />\n'
+                    '            <widget name="grid_icon_%d" position="%d,%d" size="84,84" alphatest="blend" scale="1" zPosition="8" />\n'
+                    '            <widget name="grid_title_%d" position="%d,%d" size="456,58" font="Regular;23" valign="center" foregroundColor="%%(txt)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
+                    '            <widget name="grid_sub_%d" position="%d,%d" size="300,30" font="Regular;18" valign="center" foregroundColor="%%(muted)s" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />\n'
+                    '            <widget name="grid_chk_%d" position="%d,%d" size="154,30" font="Regular;19" halign="right" valign="center" foregroundColor="#fde68a" backgroundColor="%%(panel)s" transparent="1" zPosition="8" />'
                     % (
                         cx, cy,
                         idx, cx, cy,
                         cx + 3, cy + 3,
                         cx + 3, cy + 3,
-                        cx + 3, cy + 7,
-                        idx, cx + 16, cy + 16,
-                        idx, cx + 126, cy + 26,
-                        idx, cx + 16, cy + 118,
-                        idx, cx + 16, cy + 182,
+                        cx + 9, cy + 3,
+                        idx, cx + 20, cy + 22,
+                        idx, cx + 118, cy + 16,
+                        idx, cx + 118, cy + 80,
+                        idx, cx + 422, cy + 80,
                     )
                 )
             glass_grid_xml = "\n".join(glass_cards)
             tpl = """
         <screen name="Mizou1984StoreScreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="%(bg)s">
-            <!-- Deep Luxury Obsidian Backdrop + Top Specular Glass Rail -->
+            <!-- Panoramic Crystal Glass Backdrop -->
             <eLabel position="0,0" size="1920,1080" backgroundColor="%(bg)s" zPosition="0" />
-            <eLabel position="0,0" size="1920,114" backgroundColor="%(bar)s" zPosition="1" />
+            <eLabel position="0,0" size="1920,92" backgroundColor="%(bar)s" zPosition="1" />
             <eLabel position="0,0" size="1920,4" backgroundColor="%(accent)s" zPosition="2" />
             <eLabel position="0,4" size="1920,1" backgroundColor="#ffffff" zPosition="3" />
-            <eLabel position="0,112" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="0,90" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
 
-            <!-- Crystal Glass Header Brand & Live Telemetry -->
-            <eLabel position="34,12" size="218,88" backgroundColor="%(border)s" zPosition="2" />
-            <eLabel position="36,14" size="214,84" backgroundColor="%(panel)s" zPosition="3" />
-            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="40,16" size="206,80" alphatest="blend" scale="1" zPosition="4" />
-            <widget name="header" position="274,16" size="1140,44" font="Regular;36" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
-            <widget name="sysinfo" position="274,64" size="1260,34" font="Regular;20" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
-            <eLabel position="1520,22" size="364,66" backgroundColor="%(border)s" zPosition="2" />
-            <eLabel position="1522,24" size="360,62" backgroundColor="%(panel)s" zPosition="3" />
-            <eLabel position="1522,24" size="360,3" backgroundColor="%(accent)s" zPosition="4" />
-            <widget name="brand" position="1532,32" size="340,46" font="Regular;23" halign="center" valign="center" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <!-- Slim Crystal Header & Quality Badge -->
+            <eLabel position="34,10" size="186,72" backgroundColor="%(border)s" zPosition="2" />
+            <eLabel position="36,12" size="182,68" backgroundColor="%(panel)s" zPosition="3" />
+            <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/Mizou1984Store/plugin.png" position="38,12" size="178,68" alphatest="blend" scale="1" zPosition="4" />
+            <widget name="header" position="236,12" size="1240,38" font="Regular;33" foregroundColor="%(txt)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <widget name="sysinfo" position="236,52" size="1270,30" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(bar)s" transparent="1" zPosition="4" />
+            <eLabel position="1520,16" size="366,60" backgroundColor="%(accent)s" zPosition="2" />
+            <eLabel position="1522,18" size="362,56" backgroundColor="%(panel)s" zPosition="3" />
+            <eLabel position="1522,18" size="362,1" backgroundColor="#ffffff" zPosition="4" />
+            <widget name="brand" position="1530,22" size="346,48" font="Regular;22" halign="center" valign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
 
-            <!-- Floating Glass Mini-TV Frame -->
-            <eLabel position="34,132" size="598,48" backgroundColor="%(panel)s" zPosition="2" />
-            <eLabel position="34,132" size="598,3" backgroundColor="%(accent)s" zPosition="3" />
-            <eLabel position="34,135" size="598,1" backgroundColor="#ffffff" zPosition="4" />
-            <eLabel position="34,132" size="14,344" backgroundColor="%(panel)s" zPosition="2" />
-            <eLabel position="618,132" size="14,344" backgroundColor="%(panel)s" zPosition="2" />
-            <eLabel position="34,462" size="598,14" backgroundColor="%(panel)s" zPosition="2" />
-            <widget name="minitv_title" position="50,142" size="566,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
-            <widget source="session.VideoPicture" render="Pig" position="48,180" size="570,282" backgroundColor="transparent" zPosition="5" />
+            <!-- UPPER PANORAMIC STAGE: Wide Spotlight Hero (Left) + Floating Crystal Mini-TV (Top-Right) -->
+            <eLabel position="34,106" size="1228,344" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="36,108" size="1224,340" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="36,108" size="8,340" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="36,108" size="1224,2" backgroundColor="#ffffff" zPosition="4" />
+            <widget name="detail_kicker" position="62,126" size="1176,28" font="Regular;19" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_title" position="62,158" size="1176,54" font="Regular;36" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_meta" position="62,216" size="1176,56" font="Regular;21" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_desc" position="62,276" size="1176,90" font="Regular;21" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <eLabel position="62,374" size="1176,1" backgroundColor="%(accent)s" zPosition="4" />
+            <widget name="detail_status" position="62,382" size="760,56" font="Regular;18" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="detail_hint" position="836,386" size="402,48" font="Regular;17" halign="right" valign="center" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
 
-            <!-- Floating Glass Inspector Card -->
-            <eLabel position="34,492" size="598,468" backgroundColor="%(border)s" zPosition="1" />
-            <eLabel position="36,494" size="594,464" backgroundColor="%(panel)s" zPosition="2" />
-            <eLabel position="36,494" size="594,4" backgroundColor="%(accent)s" zPosition="3" />
-            <eLabel position="36,498" size="594,1" backgroundColor="#ffffff" zPosition="4" />
-            <widget name="detail_kicker" position="56,512" size="554,28" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <widget name="detail_title" position="56,544" size="554,64" font="Regular;30" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <widget name="detail_meta" position="56,614" size="554,96" font="Regular;21" foregroundColor="%(txt)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <widget name="detail_desc" position="56,716" size="554,122" font="Regular;20" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <eLabel position="56,844" size="554,1" backgroundColor="%(accent)s" zPosition="4" />
-            <widget name="detail_status" position="56,854" size="554,66" font="Regular;19" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <widget name="detail_hint" position="56,924" size="554,26" font="Regular;18" foregroundColor="%(muted)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <!-- Top-Right Floating Crystal Mini-TV Bezel -->
+            <eLabel position="1282,106" size="604,44" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="1282,106" size="604,4" backgroundColor="%(accent)s" zPosition="3" />
+            <eLabel position="1282,110" size="604,1" backgroundColor="#ffffff" zPosition="4" />
+            <eLabel position="1282,106" size="12,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="1874,106" size="12,344" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="1282,438" size="604,12" backgroundColor="%(panel)s" zPosition="2" />
+            <widget name="minitv_title" position="1298,114" size="572,28" font="Regular;19" halign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="4" />
+            <widget source="session.VideoPicture" render="Pig" position="1294,150" size="580,288" backgroundColor="transparent" zPosition="5" />
 
-            <!-- Right Crystal Glass 3x3 Workspace -->
-            <eLabel position="654,132" size="1232,828" backgroundColor="%(border)s" zPosition="1" />
-            <eLabel position="656,134" size="1228,824" backgroundColor="%(bar)s" zPosition="2" />
-            <eLabel position="656,134" size="1228,62" backgroundColor="%(panel)s" zPosition="2" />
-            <eLabel position="656,134" size="1228,4" backgroundColor="%(accent)s" zPosition="3" />
-            <eLabel position="656,138" size="1228,1" backgroundColor="#ffffff" zPosition="4" />
-            <eLabel position="656,196" size="1228,2" backgroundColor="%(border)s" zPosition="3" />
-            <widget name="list_title" position="680,144" size="840,42" font="Regular;26" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
-            <widget name="grid_page" position="1540,144" size="320,42" font="Regular;22" halign="right" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <!-- LOWER FULL-WIDTH HORIZONTAL GLASS CARD DECK (3x3 Wide Panoramic Tiles) -->
+            <eLabel position="34,466" size="1852,490" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="36,468" size="1848,486" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="36,468" size="1848,48" backgroundColor="%(panel)s" zPosition="2" />
+            <eLabel position="36,468" size="1848,2" backgroundColor="#ffffff" zPosition="4" />
+            <eLabel position="36,516" size="1848,2" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="list_title" position="58,476" size="1200,34" font="Regular;24" foregroundColor="%(accent_l)s" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
+            <widget name="grid_page" position="1520,476" size="342,34" font="Regular;21" halign="right" foregroundColor="#fde68a" backgroundColor="%(panel)s" transparent="1" zPosition="5" />
 """ + glass_grid_xml + """
 
-            <!-- Luxury Glass Footer Command Dock -->
-            <eLabel position="0,972" size="1920,108" backgroundColor="%(bar)s" zPosition="1" />
-            <eLabel position="0,972" size="1920,2" backgroundColor="%(border)s" zPosition="2" />
-            <eLabel position="0,974" size="1920,1" backgroundColor="#ffffff" zPosition="3" />
-            <eLabel position="54,992" size="354,5" backgroundColor="#f43f5e" zPosition="2" />
-            <widget name="key_red" position="54,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
-            <eLabel position="434,992" size="354,5" backgroundColor="#10b981" zPosition="2" />
-            <widget name="key_green" position="434,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
-            <eLabel position="814,992" size="354,5" backgroundColor="#f59e0b" zPosition="2" />
-            <widget name="key_yellow" position="814,1002" size="354,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
-            <eLabel position="1194,992" size="326,5" backgroundColor="%(accent_l)s" zPosition="2" />
-            <widget name="key_blue" position="1194,1002" size="326,54" font="Regular;25" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="3" />
-            <eLabel position="1546,992" size="320,5" backgroundColor="%(accent)s" zPosition="2" />
-            <widget name="key_menu" position="1546,1002" size="320,54" font="Regular;23" halign="center" valign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" zPosition="3" />
+            <!-- Inset Floating Glass Command Dock -->
+            <eLabel position="34,972" size="1852,88" backgroundColor="%(border)s" zPosition="1" />
+            <eLabel position="36,974" size="1848,84" backgroundColor="%(bar)s" zPosition="2" />
+            <eLabel position="36,974" size="1848,1" backgroundColor="#ffffff" zPosition="3" />
+            <eLabel position="52,984" size="352,4" backgroundColor="#f43f5e" zPosition="3" />
+            <widget name="key_red" position="52,992" size="352,52" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="416,984" size="352,4" backgroundColor="#10b981" zPosition="3" />
+            <widget name="key_green" position="416,992" size="352,52" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="780,984" size="352,4" backgroundColor="#f59e0b" zPosition="3" />
+            <widget name="key_yellow" position="780,992" size="352,52" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="1144,984" size="352,4" backgroundColor="%(accent_l)s" zPosition="3" />
+            <widget name="key_blue" position="1144,992" size="352,52" font="Regular;24" halign="center" valign="center" foregroundColor="%(txt)s" backgroundColor="%(panel)s" zPosition="4" />
+            <eLabel position="1508,984" size="352,4" backgroundColor="%(accent)s" zPosition="3" />
+            <widget name="key_menu" position="1508,992" size="352,52" font="Regular;22" halign="center" valign="center" foregroundColor="#fde68a" backgroundColor="%(panel)s" zPosition="4" />
         </screen>
         """
         elif layout_id == "fhd_grid_tv":
@@ -14227,6 +14297,99 @@ class Mizou1984Console(Screen):
         self.close("back_store")
 
 
+class Mizou1984StorePinScreen(Screen):
+    """
+    Native Enigma2 remote-friendly 0-9 numeric PIN entry dialog (matches mizou1984backup).
+    Avoids InputBox quirks on Egami / OpenATV / OpenPLi / OpenBH / DreamOS.
+    """
+    def __init__(self, session, prompt_text="", theme_id="crystal_glass_4k", resolution_id="auto"):
+        self.skin = build_pin_screen_skin(theme_id, DESKTOP_WIDTH, DESKTOP_HEIGHT, resolution_id)
+        Screen.__init__(self, session)
+        self.session = session
+        self.pin_value = ""
+
+        self["pin_title"] = Label("Cloud Vault — PIN")
+        self["pin_prompt"] = Label(prompt_text or "أدخل كود الـ PIN السري (أرقام 0-9 فقط):")
+        self["pin_display"] = Label("- - - -")
+        self["pin_error"] = Label("")
+        self["pin_hint"] = Label("0-9: كتابة الأرقام  |  LEFT/YELLOW: مسح رقم  |  OK/GREEN: تأكيد  |  RED/EXIT: إلغاء")
+        self["key_red"] = Label("إلغاء")
+        self["key_green"] = Label("تأكيد")
+        self["key_yellow"] = Label("مسح")
+        self["key_blue"] = Label("كيبورد")
+
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "ColorActions", "NumberActions", "DirectionActions"],
+            {
+                "ok": self._confirm,
+                "green": self._confirm,
+                "cancel": self._cancel,
+                "red": self._cancel,
+                "yellow": self._backspace,
+                "left": self._backspace,
+                "blue": self._open_vkbd,
+                "0": lambda: self._add_digit("0"),
+                "1": lambda: self._add_digit("1"),
+                "2": lambda: self._add_digit("2"),
+                "3": lambda: self._add_digit("3"),
+                "4": lambda: self._add_digit("4"),
+                "5": lambda: self._add_digit("5"),
+                "6": lambda: self._add_digit("6"),
+                "7": lambda: self._add_digit("7"),
+                "8": lambda: self._add_digit("8"),
+                "9": lambda: self._add_digit("9"),
+            },
+            -1,
+        )
+        self._refresh_display()
+
+    def _refresh_display(self):
+        if self.pin_value:
+            masked = " ".join(["*"] * len(self.pin_value))
+            self["pin_display"].setText("%s   (%d)" % (masked, len(self.pin_value)))
+        else:
+            self["pin_display"].setText("- - - -")
+
+    def _add_digit(self, ch):
+        if len(self.pin_value) < 16:
+            self.pin_value += ch
+            self["pin_error"].setText("")
+            self._refresh_display()
+
+    def _backspace(self):
+        if self.pin_value:
+            self.pin_value = self.pin_value[:-1]
+            self["pin_error"].setText("")
+            self._refresh_display()
+
+    def _open_vkbd(self):
+        if VirtualKeyBoard is not None:
+            self.session.openWithCallback(
+                self._on_vkbd_done,
+                VirtualKeyBoard,
+                title="Cloud Vault — PIN",
+                text=self.pin_value,
+            )
+
+    def _on_vkbd_done(self, text):
+        if text is not None:
+            clean = "".join([c for c in str(text).strip() if c.isdigit()])
+            if clean:
+                self.pin_value = clean[:16]
+                self["pin_error"].setText("")
+                self._refresh_display()
+
+    def _confirm(self):
+        clean = self.pin_value.strip()
+        if len(clean) < 4:
+            self["pin_error"].setText("يجب إدخال 4 أرقام على الأقل!")
+            return
+        self.close(clean)
+
+    def _cancel(self):
+        self.close(None)
+
+
 class Mizou1984StoreScreen(Screen):
     def __init__(self, session, initial_mode="categories"):
         prefs = load_panel_settings()
@@ -14235,7 +14398,7 @@ class Mizou1984StoreScreen(Screen):
         self.layout_id = prefs["layout"]
         self.resolution_id = prefs.get("resolution", DEFAULT_RESOLUTION)
         self.is_grid_mode = self.layout_id in ("fhd_grid_tv", "luxury_glass_4k")
-        self.skin = build_skin(self.theme_id, self.layout_id, DESKTOP_WIDTH, self.resolution_id)
+        self.skin = build_skin(self.theme_id, self.layout_id, DESKTOP_WIDTH, self.resolution_id, DESKTOP_HEIGHT)
 
         Screen.__init__(self, session)
         self.session = session
@@ -14691,8 +14854,11 @@ class Mizou1984StoreScreen(Screen):
         theme_name = PANEL_THEMES.get(self.theme_id, PANEL_THEMES["midnight_cyan"])["name"]
         free_mb = get_free_flash_mb("/", force=force_stats)
         ram_mb = get_free_ram_mb(force=force_stats)
-        tw, th = resolve_target_dimensions(self.resolution_id, DESKTOP_WIDTH)
-        res_tag = "4K" if tw >= 3840 else ("WQHD" if tw >= 2560 else ("FHD" if tw >= 1920 else "HD"))
+        req_w, req_h = resolve_target_dimensions(self.resolution_id, DESKTOP_WIDTH, DESKTOP_HEIGHT, clamp_to_fb=False)
+        tw, th = resolve_target_dimensions(self.resolution_id, DESKTOP_WIDTH, DESKTOP_HEIGHT, clamp_to_fb=True)
+        req_tag = "4K" if req_w >= 3840 else ("WQHD" if req_w >= 2560 else ("FHD" if req_w >= 1920 else "HD"))
+        fb_tag = "4K" if tw >= 3840 else ("WQHD" if tw >= 2560 else ("FHD" if tw >= 1920 else "HD"))
+        res_tag = req_tag if (req_w == tw and req_h == th) else ("%s-fit-%s" % (req_tag, fb_tag))
         parts = [img_name, "Py %s" % py_ver, "Skin: %s" % res_tag, "Net: %s" % net_state, "IP: %s" % ip_addr]
         if free_mb is not None:
             parts.append((self.t("flash_low_lbl") if free_mb < 25.0 else self.t("flash_free_lbl")) % free_mb)
@@ -16798,14 +16964,6 @@ class Mizou1984StoreScreen(Screen):
                 timeout=7
             )
             return
-        if InputBox is None:
-            self.session.open(
-                MessageBox,
-                "شاشة إدخال كود الـ PIN (Screens.InputBox) غير متوفرة على هذه الصورة.",
-                MessageBox.TYPE_ERROR,
-                timeout=6
-            )
-            return
         try:
             raw_size = int(info.get("size", 0) or info.get("size_bytes", 0) or 0)
             size_kb = raw_size // 1024 if raw_size > 0 else int(info.get("size_kb", 0) or 0)
@@ -16814,10 +16972,10 @@ class Mizou1984StoreScreen(Screen):
         title_id = (" [%s]" % short_id) if short_id else ""
         self.session.openWithCallback(
             self._on_cloud_pin_entered,
-            InputBox,
-            title="تم العثور على نسخة%s (%d KB) - أدخل كود الـ PIN:" % (title_id, size_kb),
-            text="",
-            maxSize=16
+            Mizou1984StorePinScreen,
+            prompt_text="تم العثور على نسخة%s (%d KB) — أدخل كود الـ PIN بالأرقام (0-9 فقط):" % (title_id, size_kb),
+            theme_id=self.theme_id,
+            resolution_id=self.resolution_id,
         )
 
     def _on_cloud_pin_entered(self, pin_code):
